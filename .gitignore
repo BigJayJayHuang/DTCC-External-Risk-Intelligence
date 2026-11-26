@@ -32,6 +32,11 @@ Capstone_Project/data/events/daily_runtime/
 # Illustrative Enterprise-wide mock-up: built locally by frontend_demo/make_mock_enterprise.py, never published
 docs/data/mock_enterprise_output.json
 
+# Kalshi point-in-time snapshots: only kalshi_candidates.csv and run_log.json are committed
+Capstone_Project/data/kalshi/**/raw/
+Capstone_Project/data/kalshi/_offline_demo/
+Capstone_Project/data/kalshi/_mapping_backup_*.csv
+
 # Full article texts stay local only (never committed)
 Capstone_Project/data/events/fulltext_cache/
 **/*.fulltext.txt
