@@ -33,6 +33,11 @@ always at the top), publication date, the matching card keyword, priority outlet
 validation/related_news_rank.py and validation/related_news_display.json. related_news itself is passed through unchanged.
 related_news (Amendment D4/E3) is passed through from the scoring records; ai_unreviewed_events lists the active register events
 on the card that are AI-classified and not reviewed (Amendment C1), whether or not they set S.
+Risk families (display only; they never change S, V, severity, status or order): risk_family, risk_subfamily and
+risk_category_legacy come from config/card_lines.csv (DTCC's 12-family taxonomy), not from the scoring records, so weeks
+scored before the relabel show the current labels. The top-level risk_families table is config/risk_families.csv plus the
+card count per week and business line; events lists each active register event per week with the families of the cards
+it is attached to (an event on cards of two families carries both).
 """
 import argparse, csv, hashlib, importlib.util, json, runpy, urllib.parse
 from datetime import date
@@ -55,6 +60,14 @@ _rspec = importlib.util.spec_from_file_location('related_news_rank', CP / 'valid
 RN = importlib.util.module_from_spec(_rspec); _rspec.loader.exec_module(RN)       # standard library only, display order
 WEEKS = ['2026-10-19', '2026-10-26', '2026-11-02']
 AI_UNREVIEWED_LABEL = 'AI-classified, not reviewed'
+CARD_LINES = V13 / 'config' / 'card_lines.csv'
+RISK_FAMILIES = V13 / 'config' / 'risk_families.csv'
+# DTCC risk taxonomy: the 12 family names, and the only family with sub-families
+FAMILY_NAMES = ['Business Continuity', 'Cybersecurity and Information Protection', 'Information Technology', 'Data Management',
+                'Processing and Operations', 'Clearing and Settlement Financial Risks', 'Corporate Financial', 'Model',
+                'Legal and Regulatory Compliance', 'Third Party Risk', 'Human Capital and People', 'Strategic']
+SUBFAMILIES = {'Clearing and Settlement Financial Risks': ['Credit', 'Liquidity', 'Margin and Collateral']}
+COVERAGE_VALUES = ('monitored', 'chain_in_development', 'not_externally_monitored')
 
 # Real calendar dates only (lines.*.coming).
 COMING = {
@@ -181,6 +194,83 @@ def ai_unreviewed_events(r):
             if e.get('entered_by') == 'llm-auto' or e.get('review_status') == 'unreviewed']
 
 
+def load_risk_families(path=RISK_FAMILIES):
+    """config/risk_families.csv (hand-edited) -> rows in display_order. Refuses a table that is not DTCC's 12 families."""
+    with Path(path).open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    errors = []
+    names = [r['family'] for r in rows]
+    if sorted(names) != sorted(FAMILY_NAMES):
+        errors.append(f'families must be exactly the 12 DTCC names (missing {sorted(set(FAMILY_NAMES) - set(names))}, '
+                      f'unknown {sorted(set(names) - set(FAMILY_NAMES))})')
+    for r in rows:
+        if r['coverage'] not in COVERAGE_VALUES:
+            errors.append(f"{r['family']}: coverage {r['coverage']!r} is not one of {COVERAGE_VALUES}")
+        if not (r['short_label'] or '').strip():
+            errors.append(f"{r['family']}: short_label is empty")
+        try:
+            r['display_order'] = int(r['display_order'])
+        except ValueError:
+            errors.append(f"{r['family']}: display_order {r['display_order']!r} is not a whole number")
+    if not errors and len({r['display_order'] for r in rows}) < len(rows):
+        errors.append('display_order values must be distinct')
+    if errors:
+        raise ValueError(f'{path}: ' + '; '.join(errors))
+    return sorted(({'family': r['family'], 'short_label': r['short_label'].strip(), 'display_order': r['display_order'],
+                    'coverage': r['coverage'], 'note': (r.get('note') or '').strip()} for r in rows), key=lambda r: r['display_order'])
+
+
+def load_card_families(path=CARD_LINES):
+    """card_id -> {risk_family, risk_subfamily, risk_category_legacy} from config/card_lines.csv (one value per card)."""
+    out, errors = {}, []
+    with Path(path).open(encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f):
+            fam, sub = (r.get('risk_family') or '').strip(), (r.get('risk_subfamily') or '').strip()
+            if fam not in FAMILY_NAMES:
+                errors.append(f"{r['card_id']}: risk_family {fam!r} is not one of the 12 DTCC families")
+            elif sub and sub not in SUBFAMILIES.get(fam, []):
+                errors.append(f"{r['card_id']}: risk_subfamily {sub!r} is not allowed for {fam}")
+            entry = {'risk_family': fam, 'risk_subfamily': sub or None, 'risk_category_legacy': (r.get('risk_category_legacy') or '').strip() or None}
+            if out.setdefault(r['card_id'], entry) != entry:
+                errors.append(f"{r['card_id']}: family fields differ between its rows")
+    if errors:
+        raise ValueError(f'{path}: ' + '; '.join(errors))
+    return out
+
+
+def family_table(families, items, weeks):
+    """risk_families.csv rows plus cards[week][business_line] = number of cards (records) of that family."""
+    out = []
+    for fam in families:
+        cards = {}
+        for w in sorted(weeks):
+            per_line = {}
+            for i in items:
+                if i['snapshot'] == w and i['risk_family'] == fam['family']:
+                    per_line[i['business_line']] = per_line.get(i['business_line'], 0) + 1
+            cards[w] = dict(sorted(per_line.items()))
+        out.append({**fam, 'cards': cards})
+    return out
+
+
+def event_table(items, order):
+    """One entry per active register event and week: the cards it is attached to and their families (all of them)."""
+    events = {}
+    for i in items:
+        for e in i['event_manual']['events']:
+            ev = events.setdefault((i['snapshot'], e['event_id']), {'event_id': e['event_id'], 'snapshot': i['snapshot'], 'title': e.get('title'),
+                                                                   'record_ids': [], 'card_ids': [], 'families': set(), 'subfamilies': set()})
+            ev['record_ids'].append(i['id'])
+            if i['card_id'] not in ev['card_ids']:
+                ev['card_ids'].append(i['card_id'])
+            ev['families'].add(i['risk_family'])
+            if i['risk_subfamily']:
+                ev['subfamilies'].add(i['risk_subfamily'])
+    return [{**{k: v for k, v in ev.items() if k not in ('families', 'subfamilies')},
+             'risk_families': sorted(ev['families'], key=order.get), 'risk_subfamilies': sorted(ev['subfamilies'])}
+            for _, ev in sorted(events.items())]
+
+
 def load_narratives(week, folder=None):
     """record_id -> review-sheet row, or None when the week has no narrative sheet."""
     path = (folder or NARRATIVES) / f'review_narratives_{week}.csv'
@@ -264,13 +354,14 @@ def front_fields(r, rows, playbook):
     return out
 
 
-def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows=None, playbook=None, news_rank=None):
+def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows=None, playbook=None, news_rank=None, families=None):
     what, basis = texts(r)
     tchain, tr = transmission(r, cards, chains)
     it = dict(r)                                   # every v1.3 field is kept
+    fam = (families or {}).get(r['card_id']) or {'risk_family': r['risk_family'], 'risk_subfamily': None, 'risk_category_legacy': None}
     it.update({
         'id': r['record_id'], 'snapshot': r['week'], 'business_line': r['business_line'], 'sub_line': r['sub_line'],
-        'region': r['region'], 'risk_family': r['risk_family'], 'title': r['title'],
+        'region': r['region'], **fam, 'title': r['title'],
         'shock': r['S'], 'vulnerability': r['V'], 'confidence': r['chain_confidence']['level'], 'updated_at': run_utc,
         'what_happened': what, 'shock_basis': basis,
         'vulnerability_basis': (f"{r['V_driver']}; {r['V_quarter']}; {TIER_TEXT.get(r['V_tier'], r['V_tier'])}"
@@ -328,7 +419,17 @@ def build(weeks, narratives_dir=None):
     rn_config, rn_keywords = RN.load_config(), RN.card_keywords()
     rn_dates = {d['week']: RN.week_dates(d['week']) for d in docs}
     ranker = lambda week: lambda r, cited: RN.rank(r.get('related_news') or [], rn_keywords.get(r['card_id'], []), rn_dates[week], rn_config, cited)
-    items = [item(r, iso(d['run_utc']), cards, chains, proxy, pqd_urls, narratives[d['week']], fronts[d['week']], playbook, ranker(d['week']))
+    families, card_families = load_risk_families(), load_card_families()
+    missing = sorted({r['card_id'] for d in docs for r in d['records']} - set(card_families))
+    if missing:
+        raise ValueError(f'{CARD_LINES}: no risk_family for {missing}')
+    coverage = {f['family']: f['coverage'] for f in families}
+    wrong = sorted({f"{cid} ({v['risk_family']}: {coverage[v['risk_family']]})" for cid, v in card_families.items()
+                    if coverage[v['risk_family']] != 'monitored'})
+    if wrong:
+        raise ValueError(f'{RISK_FAMILIES}: a family with a card must have coverage monitored: {wrong}')
+    items = [item(r, iso(d['run_utc']), cards, chains, proxy, pqd_urls, narratives[d['week']], fronts[d['week']], playbook, ranker(d['week']),
+                  card_families)
              for d in docs for r in d['records']]
     lines = {}
     for line in sorted({i['business_line'] for i in items} | set(COMING)):
@@ -350,7 +451,10 @@ def build(weeks, narratives_dir=None):
                           'sha256': hashlib.sha256((V13 / f'weekly_scores_v1.3_{w}.json').read_bytes()).hexdigest()} for w in weeks],
         'snapshots': [{'id': w, 'date': w, 'label': label(w), 'news_coverage': by_week[w].get('news_coverage', 'manual_register_only')}
                       for w in sorted(weeks, reverse=True)],
-        'lines': lines, 'items': items}
+        'lines': lines,
+        'risk_families': family_table(families, items, weeks),                       # display only (coverage strip, filter)
+        'events': event_table(items, {f['family']: f['display_order'] for f in families}),
+        'items': items}
 
 
 def main():

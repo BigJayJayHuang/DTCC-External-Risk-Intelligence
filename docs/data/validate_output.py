@@ -12,7 +12,12 @@ from datetime import datetime
 from pathlib import Path
 
 LINES = {"FICC", "ECS", "RDS", "WIS", "ITP", "Asset Services", "DAS", "DDA", "Data Services", "Consulting"}
-FAMILIES = {"Credit", "Liquidity", "Market", "Operational", "Cyber", "Regulatory", "Strategic"}
+# DTCC risk taxonomy (display fields only): the 12 families, and the only family with sub-families
+FAMILIES = ["Business Continuity", "Cybersecurity and Information Protection", "Information Technology", "Data Management",
+            "Processing and Operations", "Clearing and Settlement Financial Risks", "Corporate Financial", "Model",
+            "Legal and Regulatory Compliance", "Third Party Risk", "Human Capital and People", "Strategic"]
+SUBFAMILIES = {"Clearing and Settlement Financial Risks": {"Credit", "Liquidity", "Margin and Collateral"}}
+FAMILY_COVERAGE = {"monitored", "chain_in_development", "not_externally_monitored"}
 STATUSES = {"scored", "news_not_scanned", "data_incomplete", "no_relevant_news"}
 UNSCORED = {"news_not_scanned", "data_incomplete", "no_relevant_news"}   # shock may be null only for these
 COVERAGE = {"manual_register_only", "headline_level_ai_screen"}           # snapshots[].news_coverage (Amendment F1)
@@ -134,14 +139,75 @@ CARD_LINES = Path(__file__).resolve().parents[2] / "Capstone_Project/results/sco
 
 
 def load_card_lines():
+    """(card_id, business_line) -> (record id, risk_family, risk_subfamily or None)."""
     if not CARD_LINES.exists():
         return None
     rows = {}
     with CARD_LINES.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             rid = r["card_id"].lower() + (f"-{r['id_suffix']}" if r["id_suffix"] else "")
-            rows[(r["card_id"], r["business_line"])] = rid
+            rows[(r["card_id"], r["business_line"])] = (rid, (r.get("risk_family") or "").strip(), (r.get("risk_subfamily") or "").strip() or None)
     return rows
+
+
+def family_errors(fam, sub):
+    """risk_family must be one of the 12 DTCC families; risk_subfamily only for Clearing and Settlement Financial Risks."""
+    if fam not in FAMILIES:
+        return [f"risk_family '{fam}' is not one of the 12 DTCC risk families"]
+    if sub in (None, ""):
+        return []
+    if fam not in SUBFAMILIES:
+        return [f"risk_subfamily '{sub}' is only allowed for Clearing and Settlement Financial Risks (family is {fam})"]
+    if sub not in SUBFAMILIES[fam]:
+        return [f"risk_subfamily '{sub}' is not one of {sorted(SUBFAMILIES[fam])}"]
+    return []
+
+
+def family_table_errors(data):
+    """Top-level risk_families (coverage strip) and events tables, when present. Both are derived from the items in the same
+    export run; a mismatch with the items (e.g. a cut-down test file) is a warning, the taxonomy rules are errors."""
+    errs, warns = [], []
+    items = data.get("items", [])
+    table = data.get("risk_families")
+    if table is not None:
+        names = [r.get("family") for r in table if isinstance(r, dict)]
+        if sorted(n for n in names if n) != sorted(FAMILIES) or len(names) != len(table):
+            errs.append("risk_families must list the 12 DTCC families exactly once")
+        orders = [r.get("display_order") for r in table if isinstance(r, dict)]
+        if orders != sorted(orders) or len(set(orders)) != len(orders) or not all(isinstance(o, int) for o in orders):
+            errs.append("risk_families: display_order must be distinct whole numbers, listed in order")
+        for r in table if isinstance(table, list) else []:
+            if not isinstance(r, dict):
+                continue
+            fam, cov = r.get("family"), r.get("coverage")
+            if cov not in FAMILY_COVERAGE:
+                errs.append(f"risk_families: {fam}: coverage '{cov}' is not one of {sorted(FAMILY_COVERAGE)}")
+            if not str(r.get("short_label") or "").strip():
+                errs.append(f"risk_families: {fam}: short_label is empty")
+            mine = [i for i in items if i.get("risk_family") == fam]
+            if mine and cov != "monitored":
+                errs.append(f"risk_families: {fam} has cards but coverage is '{cov}' (must be monitored)")
+            if cov == "monitored" and not mine:
+                warns.append(f"risk_families: {fam} is monitored but has no card")
+            want = {}
+            for i in mine:
+                w = want.setdefault(i.get("snapshot"), {})
+                w[i.get("business_line")] = w.get(i.get("business_line"), 0) + 1
+            got = {w: {l: n for l, n in c.items() if n} for w, c in (r.get("cards") or {}).items()}
+            if {w: c for w, c in got.items() if c} != want:
+                warns.append(f"risk_families: {fam}: card counts per week and business line do not match the items")
+    events = data.get("events")
+    if events is not None:
+        by_item = {(i.get("id"), i.get("snapshot")): i for i in items}
+        for e in events:
+            tag = f"events ({e.get('event_id')}, {e.get('snapshot')})"
+            attached = [i for i in items if i.get("snapshot") == e.get("snapshot")
+                        and any(x.get("event_id") == e.get("event_id") for x in (i.get("event_manual") or {}).get("events") or [])]
+            if sorted(i.get("id") for i in attached) != sorted(e.get("record_ids") or []) or not all((r, e.get("snapshot")) in by_item for r in e.get("record_ids") or []):
+                warns.append(f"{tag}: record_ids must be the cards the event is attached to")
+            if set(e.get("risk_families") or []) != {i.get("risk_family") for i in attached}:
+                warns.append(f"{tag}: risk_families must be the families of every card the event is attached to")
+    return errs, warns
 
 
 def is_date(s):
@@ -189,8 +255,8 @@ def main(path, playbook_path=None):
             warnings.append(f"{tag}: snapshot {it['snapshot']} not listed in snapshots (page will add it)")
         if it.get("business_line") and it["business_line"] not in LINES:
             errors.append(f"{tag}: business_line '{it['business_line']}' is not one of the 10 lines")
-        if it.get("risk_family") and it["risk_family"] not in FAMILIES:
-            warnings.append(f"{tag}: risk_family '{it['risk_family']}' is not a standard family")
+        if it.get("risk_family"):
+            errors.extend(f"{tag}: {e}" for e in family_errors(it["risk_family"], it.get("risk_subfamily")))
         status = it.get("status")
         if status is not None and status not in STATUSES:
             errors.append(f"{tag}: status '{status}' is not one of {sorted(STATUSES)}")
@@ -236,11 +302,13 @@ def main(path, playbook_path=None):
             if NC is not None and (it.get("so_what"), it.get("so_now_what")) != (NC.TEMPLATE_SO_WHAT, NC.TEMPLATE_SO_NOW_WHAT):
                 errors.append(f"{tag}: template text differs from the fixed template")
         if card_lines is not None and it.get("card_id"):
-            want = card_lines.get((it["card_id"], it.get("business_line")))
-            if want is None:
+            row = card_lines.get((it["card_id"], it.get("business_line")))
+            if row is None:
                 errors.append(f"{tag}: card {it['card_id']} has no '{it.get('business_line')}' row in card_lines.csv")
-            elif it.get("id") != want:
-                errors.append(f"{tag}: id should be '{want}' for card {it['card_id']} on {it.get('business_line')}")
+            elif it.get("id") != row[0]:
+                errors.append(f"{tag}: id should be '{row[0]}' for card {it['card_id']} on {it.get('business_line')}")
+            elif (it.get("risk_family"), it.get("risk_subfamily") or None) != row[1:]:
+                errors.append(f"{tag}: risk_family / risk_subfamily should be {row[1]!r} / {row[2]!r} (card_lines.csv)")
         if not score_ok(it.get("vulnerability"), allow_none=True):
             errors.append(f"{tag}: vulnerability must be an integer 1-5 or null (never 0)")
         if it.get("updated_at") and not is_date(it["updated_at"]):
@@ -270,9 +338,14 @@ def main(path, playbook_path=None):
         if tr is not None and not all(k in tr for k in ("event", "mechanism", "dtcc_process")):
             warnings.append(f"{tag}: transmission should have event, mechanism, dtcc_process")
 
-    for line in data.get("lines", {}):
+    for line, entry in data.get("lines", {}).items():
         if line not in LINES:
             errors.append(f"lines: '{line}' is not one of the 10 lines")
+        for k, r in enumerate((entry or {}).get("review") or []):
+            if isinstance(r, dict) and r.get("risk_family"):
+                errors.extend(f"lines.{line}.review[{k}]: {e}" for e in family_errors(r["risk_family"], r.get("risk_subfamily")))
+    fe, fw = family_table_errors(data)
+    errors.extend(fe); warnings.extend(fw)
 
     for w in warnings:
         print("WARN ", w)

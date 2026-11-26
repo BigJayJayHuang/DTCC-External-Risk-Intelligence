@@ -117,6 +117,304 @@
       ]
     }
   },
+  "risk_families": [
+    {
+      "family": "Business Continuity",
+      "short_label": "Business continuity",
+      "display_order": 1,
+      "coverage": "monitored",
+      "note": "Market-wide disruption that stops normal settlement (XE-DISRUPT)",
+      "cards": {
+        "2026-10-19": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-10-26": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-11-02": {
+          "ECS": 1,
+          "FICC": 1
+        }
+      }
+    },
+    {
+      "family": "Cybersecurity and Information Protection",
+      "short_label": "Cybersecurity",
+      "display_order": 2,
+      "coverage": "monitored",
+      "note": "Cyber events at members or messaging rails (XE-CYBER)",
+      "cards": {
+        "2026-10-19": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-10-26": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-11-02": {
+          "ECS": 1,
+          "FICC": 1
+        }
+      }
+    },
+    {
+      "family": "Information Technology",
+      "short_label": "Information technology",
+      "display_order": 3,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (vendor and platform outages); no card yet",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Data Management",
+      "short_label": "Data management",
+      "display_order": 4,
+      "coverage": "not_externally_monitored",
+      "note": "Internal data quality and governance; not visible in public data",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Processing and Operations",
+      "short_label": "Processing & operations",
+      "display_order": 5,
+      "coverage": "monitored",
+      "note": "Settlement fails and delivery processing",
+      "cards": {
+        "2026-10-19": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-10-26": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-11-02": {
+          "ECS": 1,
+          "FICC": 1
+        }
+      }
+    },
+    {
+      "family": "Clearing and Settlement Financial Risks",
+      "short_label": "Clearing & settlement financial",
+      "display_order": 6,
+      "coverage": "monitored",
+      "note": "Sub-families: Credit; Liquidity; Margin and Collateral",
+      "cards": {
+        "2026-10-19": {
+          "ECS": 6,
+          "FICC": 6
+        },
+        "2026-10-26": {
+          "ECS": 6,
+          "FICC": 6
+        },
+        "2026-11-02": {
+          "ECS": 6,
+          "FICC": 6
+        }
+      }
+    },
+    {
+      "family": "Corporate Financial",
+      "short_label": "Corporate financial",
+      "display_order": 7,
+      "coverage": "not_externally_monitored",
+      "note": "DTCC's own balance sheet and earnings; not monitored from external signals",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Model",
+      "short_label": "Model",
+      "display_order": 8,
+      "coverage": "not_externally_monitored",
+      "note": "Internal margin and risk models; not visible in public data",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Legal and Regulatory Compliance",
+      "short_label": "Legal & regulatory",
+      "display_order": 9,
+      "coverage": "monitored",
+      "note": "Rule changes and mandates",
+      "cards": {
+        "2026-10-19": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-10-26": {
+          "ECS": 1,
+          "FICC": 1
+        },
+        "2026-11-02": {
+          "ECS": 1,
+          "FICC": 1
+        }
+      }
+    },
+    {
+      "family": "Third Party Risk",
+      "short_label": "Third party",
+      "display_order": 10,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (vendor and service-provider events); no card yet",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Human Capital and People",
+      "short_label": "Human capital",
+      "display_order": 11,
+      "coverage": "not_externally_monitored",
+      "note": "Internal staffing; not monitored from external signals",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    },
+    {
+      "family": "Strategic",
+      "short_label": "Strategic",
+      "display_order": 12,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (competitors and market structure); no card yet",
+      "cards": {
+        "2026-10-19": {},
+        "2026-10-26": {},
+        "2026-11-02": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EV0006",
+      "snapshot": "2026-10-19",
+      "title": "Treasury clearing compliance date: eligible cash transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0007",
+      "snapshot": "2026-10-19",
+      "title": "Treasury clearing compliance date: eligible repo transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0006",
+      "snapshot": "2026-10-26",
+      "title": "Treasury clearing compliance date: eligible cash transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0007",
+      "snapshot": "2026-10-26",
+      "title": "Treasury clearing compliance date: eligible repo transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0006",
+      "snapshot": "2026-11-02",
+      "title": "Treasury clearing compliance date: eligible cash transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0007",
+      "snapshot": "2026-11-02",
+      "title": "Treasury clearing compliance date: eligible repo transactions",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    },
+    {
+      "event_id": "EV0011",
+      "snapshot": "2026-11-02",
+      "title": "SEC exempts certain non-US and affiliated repo transactions from the Treasury clearing requirement (Release 34-106789)",
+      "record_ids": [
+        "ficc-gsd-03"
+      ],
+      "card_ids": [
+        "FICC-GSD-03"
+      ],
+      "risk_families": [
+        "Legal and Regulatory Compliance"
+      ],
+      "risk_subfamilies": []
+    }
+  ],
   "items": [
     {
       "record_id": "ficc-gsd-01",
@@ -130,7 +428,7 @@
       "title": "Treasury volatility and GSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -255,6 +553,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-01",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 5,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -315,7 +615,7 @@
       "title": "Repo funding and GSD liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -473,6 +773,8 @@
       },
       "id": "ficc-gsd-02",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 4,
       "vulnerability": 4,
       "confidence": "Medium",
@@ -537,7 +839,7 @@
       "title": "Clearing mandate and onboarding",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -632,6 +934,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-03",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": 4,
       "vulnerability": 3,
       "confidence": "Low",
@@ -693,7 +997,7 @@
       "title": "MBS and MBSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -776,6 +1080,8 @@
       "shared_signal_fields": {},
       "id": "ficc-mbsd-01",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -840,7 +1146,7 @@
       "title": "NSCC liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -993,6 +1299,8 @@
       },
       "id": "ecs-nscc-liq",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 4,
       "vulnerability": 3,
       "confidence": "Medium",
@@ -1061,7 +1369,7 @@
       "title": "Volume and settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -1143,6 +1451,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-03",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": 1,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -1199,7 +1509,7 @@
       "title": "Settlement cycle and processing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "NSCC",
@@ -1253,6 +1563,8 @@
       "shared_signal_fields": {},
       "id": "ecs-set-01",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -1308,7 +1620,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -1440,6 +1752,8 @@
       "shared_signal_fields": {},
       "id": "xe-member-ficc",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 4,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -1500,7 +1814,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -1632,6 +1946,8 @@
       "shared_signal_fields": {},
       "id": "xe-member-ecs",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 4,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -1692,7 +2008,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -1745,6 +2061,8 @@
       "shared_signal_fields": {},
       "id": "xe-disrupt-ficc",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -1800,7 +2118,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -1853,6 +2171,8 @@
       "shared_signal_fields": {},
       "id": "xe-disrupt-ecs",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -1908,7 +2228,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -1962,6 +2282,8 @@
       "shared_signal_fields": {},
       "id": "xe-settlebank-ficc",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -2017,7 +2339,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -2071,6 +2393,8 @@
       "shared_signal_fields": {},
       "id": "xe-settlebank-ecs",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -2126,7 +2450,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -2183,6 +2507,8 @@
       "shared_signal_fields": {},
       "id": "xe-cyber-ficc",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -2238,7 +2564,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -2295,6 +2621,8 @@
       "shared_signal_fields": {},
       "id": "xe-cyber-ecs",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -2350,7 +2678,7 @@
       "title": "Agent-cleared customer stress",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -2404,6 +2732,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-11",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -2459,7 +2789,7 @@
       "title": "Pool delivery",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -2508,6 +2838,8 @@
       "shared_signal_fields": {},
       "id": "ficc-mbsd-02",
       "snapshot": "2026-10-19",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -2563,7 +2895,7 @@
       "title": "ACATS account transfers",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -2615,6 +2947,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-08",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -2670,7 +3004,7 @@
       "title": "SFT securities financing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -2724,6 +3058,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-09",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -2779,7 +3115,7 @@
       "title": "MMI commercial-paper settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "DTC"
@@ -2831,6 +3167,8 @@
       "shared_signal_fields": {},
       "id": "ecs-dtc-01",
       "snapshot": "2026-10-19",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -2886,7 +3224,7 @@
       "title": "Treasury volatility and GSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -2964,6 +3302,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-01",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -3024,7 +3364,7 @@
       "title": "Repo funding and GSD liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -3182,6 +3522,8 @@
       },
       "id": "ficc-gsd-02",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 5,
       "vulnerability": 4,
       "confidence": "Medium",
@@ -3246,7 +3588,7 @@
       "title": "Clearing mandate and onboarding",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -3341,6 +3683,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-03",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": 4,
       "vulnerability": 3,
       "confidence": "Low",
@@ -3402,7 +3746,7 @@
       "title": "MBS and MBSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -3522,6 +3866,8 @@
       "shared_signal_fields": {},
       "id": "ficc-mbsd-01",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 4,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -3586,7 +3932,7 @@
       "title": "NSCC liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -3761,6 +4107,8 @@
       },
       "id": "ecs-nscc-liq",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 5,
       "vulnerability": 3,
       "confidence": "Medium",
@@ -3829,7 +4177,7 @@
       "title": "Volume and settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -3911,6 +4259,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-03",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": 2,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -3967,7 +4317,7 @@
       "title": "Settlement cycle and processing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "NSCC",
@@ -4021,6 +4371,8 @@
       "shared_signal_fields": {},
       "id": "ecs-set-01",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -4076,7 +4428,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -4161,6 +4513,8 @@
       "shared_signal_fields": {},
       "id": "xe-member-ficc",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -4221,7 +4575,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -4306,6 +4660,8 @@
       "shared_signal_fields": {},
       "id": "xe-member-ecs",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -4366,7 +4722,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -4419,6 +4775,8 @@
       "shared_signal_fields": {},
       "id": "xe-disrupt-ficc",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -4474,7 +4832,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -4527,6 +4885,8 @@
       "shared_signal_fields": {},
       "id": "xe-disrupt-ecs",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -4582,7 +4942,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -4636,6 +4996,8 @@
       "shared_signal_fields": {},
       "id": "xe-settlebank-ficc",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -4691,7 +5053,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -4745,6 +5107,8 @@
       "shared_signal_fields": {},
       "id": "xe-settlebank-ecs",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -4800,7 +5164,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -4857,6 +5221,8 @@
       "shared_signal_fields": {},
       "id": "xe-cyber-ficc",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -4912,7 +5278,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -4969,6 +5335,8 @@
       "shared_signal_fields": {},
       "id": "xe-cyber-ecs",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -5024,7 +5392,7 @@
       "title": "Agent-cleared customer stress",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -5078,6 +5446,8 @@
       "shared_signal_fields": {},
       "id": "ficc-gsd-11",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -5133,7 +5503,7 @@
       "title": "Pool delivery",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -5182,6 +5552,8 @@
       "shared_signal_fields": {},
       "id": "ficc-mbsd-02",
       "snapshot": "2026-10-26",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -5237,7 +5609,7 @@
       "title": "ACATS account transfers",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -5289,6 +5661,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-08",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -5344,7 +5718,7 @@
       "title": "SFT securities financing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -5398,6 +5772,8 @@
       "shared_signal_fields": {},
       "id": "ecs-nscc-09",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -5453,7 +5829,7 @@
       "title": "MMI commercial-paper settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "DTC"
@@ -5505,6 +5881,8 @@
       "shared_signal_fields": {},
       "id": "ecs-dtc-01",
       "snapshot": "2026-10-26",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -5560,7 +5938,7 @@
       "title": "Treasury volatility and GSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -5662,6 +6040,8 @@
       ],
       "id": "ficc-gsd-01",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -5772,7 +6152,7 @@
       "title": "Repo funding and GSD liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -5932,6 +6312,8 @@
       "related_news": [],
       "id": "ficc-gsd-02",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 5,
       "vulnerability": 4,
       "confidence": "Medium",
@@ -6012,7 +6394,7 @@
       "title": "Clearing mandate and onboarding",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -6197,6 +6579,8 @@
       ],
       "id": "ficc-gsd-03",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": 4,
       "vulnerability": 3,
       "confidence": "Low",
@@ -6371,7 +6755,7 @@
       "title": "MBS and MBSD margin",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -6456,6 +6840,8 @@
       "related_news": [],
       "id": "ficc-mbsd-01",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "shock": 3,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -6536,7 +6922,7 @@
       "title": "NSCC liquidity",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -6797,6 +7183,8 @@
       ],
       "id": "ecs-nscc-liq",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": 5,
       "vulnerability": 3,
       "confidence": "Medium",
@@ -7047,7 +7435,7 @@
       "title": "Volume and settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -7164,6 +7552,8 @@
       ],
       "id": "ecs-nscc-03",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": 5,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -7248,7 +7638,7 @@
       "title": "Settlement cycle and processing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
       "cross_entity": false,
       "entities": [
         "NSCC",
@@ -7304,6 +7694,8 @@
       "related_news": [],
       "id": "ecs-set-01",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Regulatory",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -7359,7 +7751,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -7493,6 +7885,8 @@
       "related_news": [],
       "id": "xe-member-ficc",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 4,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -7569,7 +7963,7 @@
       "title": "Member stress and default",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "GSD",
@@ -7703,6 +8097,8 @@
       "related_news": [],
       "id": "xe-member-ecs",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": 4,
       "vulnerability": 1,
       "confidence": "Medium",
@@ -7779,7 +8175,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -7834,6 +8230,8 @@
       "related_news": [],
       "id": "xe-disrupt-ficc",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -7889,7 +8287,7 @@
       "title": "Market disruption",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -7944,6 +8342,8 @@
       "related_news": [],
       "id": "xe-disrupt-ecs",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 4,
       "confidence": "Low",
@@ -7999,7 +8399,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -8055,6 +8455,8 @@
       "related_news": [],
       "id": "xe-settlebank-ficc",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -8110,7 +8512,7 @@
       "title": "Settling bank",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": true,
       "entities": [
         "NSCC",
@@ -8166,6 +8568,8 @@
       "related_news": [],
       "id": "xe-settlebank-ecs",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 2,
       "confidence": "Low",
@@ -8221,7 +8625,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -8280,6 +8684,8 @@
       "related_news": [],
       "id": "xe-cyber-ficc",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -8335,7 +8741,7 @@
       "title": "Cyber and system events",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Cyber",
+      "risk_family": "Cybersecurity and Information Protection",
       "cross_entity": true,
       "entities": [
         "MBSD",
@@ -8394,6 +8800,8 @@
       "related_news": [],
       "id": "xe-cyber-ecs",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Cyber",
       "shock": null,
       "vulnerability": 5,
       "confidence": "Low",
@@ -8449,7 +8857,7 @@
       "title": "Agent-cleared customer stress",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "GSD"
@@ -8505,6 +8913,8 @@
       "related_news": [],
       "id": "ficc-gsd-11",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -8560,7 +8970,7 @@
       "title": "Pool delivery",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
       "cross_entity": false,
       "entities": [
         "MBSD"
@@ -8611,6 +9021,8 @@
       "related_news": [],
       "id": "ficc-mbsd-02",
       "snapshot": "2026-11-02",
+      "risk_subfamily": null,
+      "risk_category_legacy": "Operational",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -8666,7 +9078,7 @@
       "title": "ACATS account transfers",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Credit",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -8720,6 +9132,8 @@
       "related_news": [],
       "id": "ecs-nscc-08",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Credit",
+      "risk_category_legacy": "Credit",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -8775,7 +9189,7 @@
       "title": "SFT securities financing",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "NSCC"
@@ -8831,6 +9245,8 @@
       "related_news": [],
       "id": "ecs-nscc-09",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",
@@ -8886,7 +9302,7 @@
       "title": "MMI commercial-paper settlement",
       "card_status": "PROPOSED",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
       "cross_entity": false,
       "entities": [
         "DTC"
@@ -8940,6 +9356,8 @@
       "related_news": [],
       "id": "ecs-dtc-01",
       "snapshot": "2026-11-02",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "shock": null,
       "vulnerability": 3,
       "confidence": "Low",

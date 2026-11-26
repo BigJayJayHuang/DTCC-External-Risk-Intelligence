@@ -174,7 +174,7 @@ From `Capstone_Project/`:
 
 ## 11. Open points
 
-1. **`risk_family` and `sub_line` values** in `card_lines.csv`: proposed, to be confirmed by Jay. They are display fields only and do not change S, V or severity.
+1. **`risk_family` and `sub_line` values** in `card_lines.csv`: `risk_family` (with `risk_subfamily`) now follows DTCC's 12-family risk taxonomy (`config/risk_families.csv`; the earlier labels are kept as `risk_category_legacy`), pending confirmation; `sub_line` values are proposed, to be confirmed by Jay. They are display fields only and do not change S, V or severity.
 
 Former points 1, 2, 3, 4 and 6 were decided on 2026-11-05 and are recorded in §4, §6 and §7.
 
