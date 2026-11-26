@@ -134,6 +134,58 @@ def news_display_errors(it):
     return errs
 
 
+MARKET_AGREEMENT = {"agrees", "disagrees", "split", "no_lean", "auto_matched"}
+MARKET_FACTOR_RANGE = (0.75, 1.25)      # prediction_markets/config/topics.json factor_range (hype x market stays in this band)
+
+
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def market_errors(it):
+    """Prediction-market box (market_view, display) and shock_adjusted (export --apply-market-factor only).
+    With the factor off (no market_view, or market_view.applied false) a shock_adjusted that differs from shock is
+    rejected; with it on, shock_adjusted must be min(5, shock x factor) on an event-scored card."""
+    errs, mv, sa = [], it.get("market_view"), it.get("shock_adjusted")
+    if mv is not None:
+        if not isinstance(mv, dict) or not isinstance(mv.get("ok"), bool):
+            return ["market_view must be an object with a boolean ok"]
+        if not isinstance(mv.get("applied", False), bool):
+            errs.append("market_view.applied must be true or false")
+        f = mv.get("factor", 1.0)
+        if not _num(f) or not MARKET_FACTOR_RANGE[0] <= f <= MARKET_FACTOR_RANGE[1]:
+            errs.append(f"market_view.factor must be a number in [{MARKET_FACTOR_RANGE[0]}, {MARKET_FACTOR_RANGE[1]}]")
+        if mv.get("match") == "auto" and f != 1.0:
+            errs.append("market_view: a subject match (match auto) is box only; factor must be 1.0")
+        if mv.get("as_of") and not is_date(mv["as_of"]):
+            errs.append("market_view.as_of is not ISO 8601")
+        if mv["ok"]:
+            if mv.get("agreement") not in MARKET_AGREEMENT:
+                errs.append(f"market_view.agreement '{mv.get('agreement')}' is not one of {sorted(MARKET_AGREEMENT)}")
+            rows = mv.get("rows") if mv.get("rows") else [mv]
+            if not isinstance(rows, list) or not 1 <= len(rows) <= 3:
+                errs.append("market_view.rows must list 1 to 3 markets")
+            else:
+                for k, r in enumerate(rows):
+                    if not isinstance(r, dict) or not r.get("question") or not _num(r.get("p_yes")) or not 0 <= r["p_yes"] <= 1:
+                        errs.append(f"market_view.rows[{k}] needs a question and p_yes in [0, 1]")
+                    elif r.get("url") and not str(r["url"]).startswith(("https://", "http://")):
+                        errs.append(f"market_view.rows[{k}].url must be http(s)")
+    applied = isinstance(mv, dict) and mv.get("applied") is True
+    shock = it.get("shock")
+    if not applied:
+        if sa is not None and sa != shock:
+            errs.append(f"shock_adjusted {sa} differs from shock {shock} but the market factor is not applied")
+    else:
+        if "event" not in (it.get("S_source") or ""):
+            errs.append("market factor applied to a card whose shock does not come from an event")
+        if not _num(shock) or not _num(sa) or not _num(mv.get("factor")):
+            errs.append("market factor applied but shock, shock_adjusted or factor is missing")
+        elif sa != round(min(5.0, shock * mv["factor"]), 1):
+            errs.append(f"shock_adjusted {sa} is not min(5, shock {shock} x factor {mv['factor']})")
+    return errs
+
+
 # Business-line rows per card (scoring v1.3), including the FICC and ECS rows of cross-entity (XE-) cards
 CARD_LINES = Path(__file__).resolve().parents[2] / "Capstone_Project/results/scoring/v1.3_indicator/config/card_lines.csv"
 
@@ -334,6 +386,9 @@ def main(path, playbook_path=None):
             errors.append(f"{tag}: unreviewed AI events {ai_ev} but no 'AI-classified, not reviewed' label")
         errors.extend(f"{tag}: {e}" for e in front_errors(it, playbook))
         errors.extend(f"{tag}: {e}" for e in news_display_errors(it))
+        errors.extend(f"{tag}: {e}" for e in market_errors(it))
+        if isinstance(it.get("market_view"), dict) and it["market_view"].get("applied") is True:
+            warnings.append(f"{tag}: market factor applied (export ran with --apply-market-factor); the score uses shock_adjusted")
         tr = it.get("transmission")
         if tr is not None and not all(k in tr for k in ("event", "mechanism", "dtcc_process")):
             warnings.append(f"{tag}: transmission should have event, mechanism, dtcc_process")
