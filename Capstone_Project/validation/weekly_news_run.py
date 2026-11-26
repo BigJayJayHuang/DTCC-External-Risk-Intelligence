@@ -8,14 +8,14 @@ Steps for one Monday-Sunday week (the week must be over unless --allow-partial-w
      news export (--official; stops if it is missing), optionally Alpha Vantage NEWS_SENTIMENT summaries (--alphavantage;
      off by default because NEWS_SENTIMENT needs a premium key) and the Google items -> inputs/feeds/classifier_input.csv
      (--collect-only stops here; --from-inputs reuses a saved classifier_input.csv and skips steps 1-2)
-  3. Dry run with prompt v1.7 (v1.6 + forward-looking market tags), flat schema, caching (--dry-run stops here). Stops if the cache-aware estimate is above
+  3. Dry run with prompt v1.6 (default; --prompt-version v1.7 adds the forward-looking market tags), flat schema, caching (--dry-run stops here). Stops if the cache-aware estimate is above
      --cap, or if an earlier run of the week left an unresolved cost reservation.
   4. Classify with the same settings, hard budget --cap.
   5. Drop non-US items, apply the FICC-GSD-11 gate (Amendment E), group candidates into proposed events, apply
      Amendment D (market-move news on indicator cards = context).
   6. Write data/events/review/review_<Monday>.csv (never overwritten) and append context rows to
      data/events/context_news.csv.
-  7. Market box: a point-in-time Kalshi snapshot for the week (as of the Sunday close; data/kalshi/<Monday>/) and the
+  7. Market box (only with --prompt-version v1.7; skipped with the default v1.6): a point-in-time Kalshi snapshot for the week (as of the Sunday close; data/kalshi/<Monday>/) and the
      articles the classifier tagged with a forward-looking topic or subject (prompt v1.7) matched to it
      (prediction_markets/attach_market_views.py) -> data/market_views/market_views_<Monday>.json, which the
      export puts on the cards. Public data, no key. A Kalshi failure is logged and never stops the week (--no-market-box
@@ -36,7 +36,7 @@ from . import review_sheet as RS
 
 WEEKLY = C.PROJECT / "data/events/weekly"
 REVIEW_DIR = C.PROJECT / "data/events/review"
-PROMPT_VERSION = "v1.7"     # v1.6 + forward_topic / forward_lean / forward_quote for the market box
+PROMPT_VERSION = "v1.6"     # default; v1.7 (v1.6 + forward_* market tags for step 7) via --prompt-version v1.7
 NARRATIVE_PROMPT_VERSION = "v3.1"     # so_what / so_now_what step after scoring (validation/narratives.py, runbook step 6)
 TIERS = ("required", "auto", "context", "duplicate", "date_review")
 
