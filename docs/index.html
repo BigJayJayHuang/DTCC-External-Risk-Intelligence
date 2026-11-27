@@ -515,7 +515,7 @@ function otherRow(i){
    no card on this line). Monitored tiles set the Risk family filter (click again to clear). Coverage codes stay as in
    risk_families.csv; only the display text below differs. */
 const BAND_ORDER=["High","Medium","Low"], BAND_COLOR={High:"var(--high)",Medium:"var(--med)",Low:"var(--low)"};
-const COVERAGE_TEXT={chain_in_development:"chain planned",not_externally_monitored:"needs internal data"};
+const COVERAGE_TEXT={chain_in_development:"chain planned",not_externally_monitored:"Not applicable"};   /* display text; the codes stay as in risk_families.csv */
 const HIDDEN_ORDER={chain_in_development:0,not_externally_monitored:1,monitored:2};
 let famMoreOpen=false;                                 /* "Show N more families" toggle; kept for the session across re-renders */
 function famStrip(L,inView){

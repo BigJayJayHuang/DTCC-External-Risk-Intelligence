@@ -70,7 +70,7 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 | `shared_signal` | no | string[] | card_ids of other cards whose S comes from the same signal field (e.g. `sofr_effr_adjusted`); shows "Signal shared with …" |
 | `card_id` | no | string | final16 card id; the validator checks each card/business-line pair against `card_lines.csv` |
 | `risk_family` | yes | string | One of DTCC's 12 risk families (exact names): Business Continuity, Cybersecurity and Information Protection, Information Technology, Data Management, Processing and Operations, Clearing and Settlement Financial Risks, Corporate Financial, Model, Legal and Regulatory Compliance, Third Party Risk, Human Capital and People, Strategic. From `card_lines.csv`; display only |
-| `risk_subfamily` | no | string or `null` | Only for Clearing and Settlement Financial Risks: Credit, Liquidity or Margin and Collateral. The card tag reads "<short label> · <sub-family>" |
+| `risk_subfamily` | no | string or `null` | Clearing and Settlement Financial Risks: Credit, Liquidity or Margin and Collateral; Strategic: AI adoption. The card tag reads "<short label> · <sub-family>" |
 | `risk_category_legacy` | no | string | The earlier label (Market, Liquidity, Credit, Regulatory, Operational, Cyber), kept for reference |
 | `sub_line` | no | string | e.g. `NSCC`, `GSD`, `NSCC · DTC` |
 | `region` | no | string | Default `US` |
@@ -114,9 +114,9 @@ The page calculates these itself, so the model should not send them:
 `risk_family`, `risk_subfamily` and `risk_category_legacy` follow DTCC's risk taxonomy. They are display fields only and never change S, V, severity, status or order.
 
 - `Capstone_Project/results/scoring/v1.3_indicator/config/card_lines.csv` gives each card its family (and sub-family). The export reads the families from this file, not from the weekly scoring records, so earlier weeks show the current labels.
-- `Capstone_Project/results/scoring/v1.3_indicator/config/risk_families.csv` (hand-edited) lists the 12 families with `short_label`, `display_order`, `coverage` and a `note`. `coverage` is `monitored` (at least one card), `chain_in_development` (externally observable, no card yet) or `not_externally_monitored`. A family with a card must be `monitored`; the export refuses the file otherwise.
-- The export writes that table as `risk_families`, adding `cards`: the number of cards per week and business line. `events` lists each active register event per week with the cards it is attached to; an event on cards of two families carries both.
-- `validate_output.py` rejects a `risk_family` outside the 12 names, a `risk_subfamily` on any family other than Clearing and Settlement Financial Risks, and a family or sub-family that differs from `card_lines.csv`.
+- `Capstone_Project/results/scoring/v1.3_indicator/config/risk_families.csv` (hand-edited) lists the 12 families with `short_label`, `display_order`, `coverage` and a `note`. `coverage` is `monitored` (at least one card), `chain_in_development` (externally observable, no card yet) or `not_externally_monitored` (shown as "Not applicable"; the code is kept). A family with a card must be `monitored`; the export refuses the file otherwise.
+- The export writes that table as `risk_families`, adding `cards`: the number of cards per week and business line. Families with sub-families also get `subfamilies` (`name`, `planned`, `cards`); a planned one (Strategic › AI adoption) shows "AI adoption · chain planned" until a card carries it. `events` lists each active register event per week with the cards it is attached to; an event on cards of two families carries both.
+- `validate_output.py` rejects a `risk_family` outside the 12 names, a `risk_subfamily` that its family does not allow (Clearing and Settlement Financial Risks: Credit, Liquidity, Margin and Collateral; Strategic: AI adoption), and a family or sub-family that differs from `card_lines.csv`.
 
 ## Card front and detail view
 

@@ -67,11 +67,13 @@ WEEKS = ['2026-10-19', '2026-10-26', '2026-11-02']
 AI_UNREVIEWED_LABEL = 'AI-classified, not reviewed'
 CARD_LINES = V13 / 'config' / 'card_lines.csv'
 RISK_FAMILIES = V13 / 'config' / 'risk_families.csv'
-# DTCC risk taxonomy: the 12 family names, and the only family with sub-families
+# DTCC risk taxonomy: the 12 family names, and the families with sub-families
 FAMILY_NAMES = ['Business Continuity', 'Cybersecurity and Information Protection', 'Information Technology', 'Data Management',
                 'Processing and Operations', 'Clearing and Settlement Financial Risks', 'Corporate Financial', 'Model',
                 'Legal and Regulatory Compliance', 'Third Party Risk', 'Human Capital and People', 'Strategic']
-SUBFAMILIES = {'Clearing and Settlement Financial Risks': ['Credit', 'Liquidity', 'Margin and Collateral']}
+SUBFAMILIES = {'Clearing and Settlement Financial Risks': ['Credit', 'Liquidity', 'Margin and Collateral'],
+               'Strategic': ['AI adoption']}
+PLANNED_SUBFAMILIES = {'Strategic': ['AI adoption']}     # shown as "<sub-family> · chain planned" while no card carries it
 COVERAGE_VALUES = ('monitored', 'chain_in_development', 'not_externally_monitored')
 
 # Real calendar dates only (lines.*.coming).
@@ -243,18 +245,30 @@ def load_card_families(path=CARD_LINES):
     return out
 
 
+def _counts(items, weeks, keep):
+    """{week: {business_line: number of records}} for the items keep() selects (every week listed, empty when none)."""
+    out = {}
+    for w in sorted(weeks):
+        per_line = {}
+        for i in items:
+            if i['snapshot'] == w and keep(i):
+                per_line[i['business_line']] = per_line.get(i['business_line'], 0) + 1
+        out[w] = dict(sorted(per_line.items()))
+    return out
+
+
 def family_table(families, items, weeks):
-    """risk_families.csv rows plus cards[week][business_line] = number of cards (records) of that family."""
+    """risk_families.csv rows plus cards[week][business_line] = number of cards (records) of that family; families with
+    sub-families also list them with their own counts (a planned one shows "chain planned" until a card carries it)."""
     out = []
     for fam in families:
-        cards = {}
-        for w in sorted(weeks):
-            per_line = {}
-            for i in items:
-                if i['snapshot'] == w and i['risk_family'] == fam['family']:
-                    per_line[i['business_line']] = per_line.get(i['business_line'], 0) + 1
-            cards[w] = dict(sorted(per_line.items()))
-        out.append({**fam, 'cards': cards})
+        name = fam['family']
+        entry = {**fam, 'cards': _counts(items, weeks, lambda i: i['risk_family'] == name)}
+        if name in SUBFAMILIES:
+            entry['subfamilies'] = [{'name': s, 'planned': s in PLANNED_SUBFAMILIES.get(name, []),
+                                     'cards': _counts(items, weeks, lambda i, s=s: i['risk_family'] == name and i['risk_subfamily'] == s)}
+                                    for s in SUBFAMILIES[name]]
+        out.append(entry)
     return out
 
 

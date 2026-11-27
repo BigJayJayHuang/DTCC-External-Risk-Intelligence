@@ -113,7 +113,7 @@ class Validator(unittest.TestCase):
         it = next(i for i in PUBLISHED["items"] if i["id"] == "ficc-gsd-03")
         csfr = next(i for i in PUBLISHED["items"] if i["id"] == "ficc-gsd-02")
         for bad, msg in ((dict(it, risk_family="Regulatory"), "not one of the 12"),
-                         (dict(it, risk_subfamily="Credit"), "only allowed for Clearing and Settlement"),
+                         (dict(it, risk_subfamily="Credit"), "is not allowed for Legal and Regulatory Compliance"),
                          (dict(csfr, risk_subfamily="Collateral"), "is not one of"),
                          (dict(csfr, risk_subfamily="Credit"), "card_lines.csv")):
             data = copy.deepcopy(PUBLISHED)
@@ -126,6 +126,15 @@ class Validator(unittest.TestCase):
         res = validate(data)
         self.assertEqual(res.returncode, 1)
         self.assertIn("has cards but coverage", res.stdout)
+
+    def test_strategic_ai_adoption_subfamily(self):
+        VO = module(REPO / "docs/data/validate_output.py", "validate_output_fam")
+        self.assertEqual(VO.family_errors("Strategic", "AI adoption"), [])
+        self.assertTrue(VO.family_errors("Strategic", "Credit"))
+        self.assertTrue(VO.family_errors("Model", "AI adoption"))
+        strategic = next(f for f in EX.build(EX.WEEKS)["risk_families"] if f["family"] == "Strategic")
+        self.assertEqual([(s["name"], s["planned"]) for s in strategic["subfamilies"]], [("AI adoption", True)])
+        self.assertEqual(strategic["coverage"], "chain_in_development")         # "AI adoption · chain planned" until a card exists
 
 
 if __name__ == "__main__":

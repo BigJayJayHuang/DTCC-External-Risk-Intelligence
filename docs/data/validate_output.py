@@ -12,11 +12,12 @@ from datetime import datetime
 from pathlib import Path
 
 LINES = {"FICC", "ECS", "RDS", "WIS", "ITP", "Asset Services", "DAS", "DDA", "Data Services", "Consulting"}
-# DTCC risk taxonomy (display fields only): the 12 families, and the only family with sub-families
+# DTCC risk taxonomy (display fields only): the 12 families, and the families with sub-families
 FAMILIES = ["Business Continuity", "Cybersecurity and Information Protection", "Information Technology", "Data Management",
             "Processing and Operations", "Clearing and Settlement Financial Risks", "Corporate Financial", "Model",
             "Legal and Regulatory Compliance", "Third Party Risk", "Human Capital and People", "Strategic"]
-SUBFAMILIES = {"Clearing and Settlement Financial Risks": {"Credit", "Liquidity", "Margin and Collateral"}}
+SUBFAMILIES = {"Clearing and Settlement Financial Risks": {"Credit", "Liquidity", "Margin and Collateral"},
+               "Strategic": {"AI adoption"}}
 FAMILY_COVERAGE = {"monitored", "chain_in_development", "not_externally_monitored"}
 STATUSES = {"scored", "news_not_scanned", "data_incomplete", "no_relevant_news"}
 UNSCORED = {"news_not_scanned", "data_incomplete", "no_relevant_news"}   # shock may be null only for these
@@ -203,13 +204,14 @@ def load_card_lines():
 
 
 def family_errors(fam, sub):
-    """risk_family must be one of the 12 DTCC families; risk_subfamily only for Clearing and Settlement Financial Risks."""
+    """risk_family must be one of the 12 DTCC families; risk_subfamily only where SUBFAMILIES allows it
+    (Clearing and Settlement Financial Risks: Credit / Liquidity / Margin and Collateral; Strategic: AI adoption)."""
     if fam not in FAMILIES:
         return [f"risk_family '{fam}' is not one of the 12 DTCC risk families"]
     if sub in (None, ""):
         return []
     if fam not in SUBFAMILIES:
-        return [f"risk_subfamily '{sub}' is only allowed for Clearing and Settlement Financial Risks (family is {fam})"]
+        return [f"risk_subfamily '{sub}' is not allowed for {fam} (sub-families exist only for {' and '.join(SUBFAMILIES)})"]
     if sub not in SUBFAMILIES[fam]:
         return [f"risk_subfamily '{sub}' is not one of {sorted(SUBFAMILIES[fam])}"]
     return []
@@ -245,6 +247,9 @@ def family_table_errors(data):
             for i in mine:
                 w = want.setdefault(i.get("snapshot"), {})
                 w[i.get("business_line")] = w.get(i.get("business_line"), 0) + 1
+            for s in r.get("subfamilies") or []:
+                if not isinstance(s, dict) or s.get("name") not in SUBFAMILIES.get(fam, set()):
+                    errs.append(f"risk_families: {fam}: sub-family {s.get('name') if isinstance(s, dict) else s!r} is not allowed")
             got = {w: {l: n for l, n in c.items() if n} for w, c in (r.get("cards") or {}).items()}
             if {w: c for w, c in got.items() if c} != want:
                 warns.append(f"risk_families: {fam}: card counts per week and business line do not match the items")
