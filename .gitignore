@@ -32,6 +32,12 @@ Capstone_Project/data/events/daily_runtime/
 # Illustrative Enterprise-wide mock-up: built locally by frontend_demo/make_mock_enterprise.py, never published
 docs/data/mock_enterprise_output.json
 
+# Review page: local sign-in accounts and the generated review queues (unreviewed AI proposals) stay local
+docs/data/admin_users.local.json
+docs/data/review_queue*.json
+# Decisions downloaded from the review page, if saved inside the repo
+review_decisions_*.json
+
 # Kalshi point-in-time snapshots: only run_log.json and the reduced kalshi_candidates_committed.csv are committed
 # (rows with liquidity_ok == Y or on the watchlist); the full weekly lists stay local
 Capstone_Project/data/kalshi/*/kalshi_candidates.csv

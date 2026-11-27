@@ -40,8 +40,13 @@ a{color:var(--brand-2)}
 .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand h1{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:uppercase;color:var(--brand);margin:0;line-height:1}
 .brand span{color:var(--muted);font-size:14.5px}
-.snap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
+.snap{margin-left:auto;justify-content:flex-end;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
 .snap select{max-width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+.adminbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);color:var(--brand);background:var(--bg);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.adminbtn:hover{background:var(--brand);color:var(--on-brand)}
+.livenote{background:var(--brand-soft);border:1px solid var(--brand-2);color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;margin:0 0 14px}
+.chip.appr{background:var(--brand-soft);border:1px solid var(--brand-2);color:var(--brand);font-weight:700}
+.chip.prev,.tag.prev{background:var(--high-soft);color:var(--high-ink);font-weight:700;white-space:normal}
 .sample{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--note-ink);background:var(--note);border:1px solid var(--note-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 
 /* tabs */
@@ -329,7 +334,7 @@ const phFor=i=>i.analysis==="pending_review"?PH_REVIEW:
   (NARR_START&&i.analysis!=="ai_reviewed"&&i.analysis!=="template"?`<span class="ph">Narrative analysis starts from the week of ${esc(fmtDay(NARR_START))}.</span>`:PH);
 const AI_LABEL="AI-classified, not reviewed";
 const NEWS_NOTE="headline-level news, not scored";
-const LABEL_SUMMARY={"membership/onboarding":(n,i)=>`${n} new ${i.cardId.startsWith("ECS")?"NSCC":"FICC"} member${n===1?"":"s"} this week`};
+const LABEL_SUMMARY={"Analyst-approved":n=>`${n} article${n===1?"":"s"} approved by an analyst in the review queue`,"membership/onboarding":(n,i)=>`${n} new ${i.cardId.startsWith("ECS")?"NSCC":"FICC"} member${n===1?"":"s"} this week`};
 const COLLAPSED={no_relevant_news:1,news_not_scanned:1};   /* unscored cards folded into one block on the list view */
 
 /* All 10 DTCC business lines, always shown as tabs (order = tab order). */
@@ -403,9 +408,12 @@ function norm(raw){
     fStatus:raw.front_status||"none",fHead:raw.front_headline||"",fWhat:raw.front_what_happened||"",fSoWhat:raw.front_so_what||"",
     fNowWhat:raw.front_so_now_what||"",fSources:raw.front_sources_line||"",fAi:asArr(raw.front_ai_fields),fLabel:raw.front_review_label||"",
     fChain:Array.isArray(raw.front_chain_short)&&raw.front_chain_short.length===3?raw.front_chain_short.map(String):null,
-    playbookReviewed:!!raw.playbook_reviewer,illustrative:MOCK&&raw.illustrative===true,daily:asArr(raw.signal&&raw.signal.daily_values).filter(d=>d&&d.date&&isNum(d.value))};
+    playbookReviewed:!!raw.playbook_reviewer,illustrative:MOCK&&raw.illustrative===true,preview:raw._provisional===true,daily:asArr(raw.signal&&raw.signal.daily_values).filter(d=>d&&d.date&&isNum(d.value))};
 }
 const FRONT_LABEL="AI-drafted · analyst-reviewed";
+const PREVIEW="Preview — not the published score";   /* review page "Live view": would-be score from the review queue */
+function approvedChip(i){return (i.raw._approved?`<span class="chip appr">New · analyst-approved</span>`:"")+(i.preview?`<span class="chip prev">${PREVIEW}</span>`:"");}
+const previewTag=i=>i.preview?`<span class="tag prev">${PREVIEW}</span>`:"";
 const frontTitle=i=>i.fHead||i.title;                 /* headline when reviewed; the card name otherwise (and for unscored cards) */
 const fmtVal=v=>Math.abs(v)>=1e6?(v/1e9).toFixed(1)+" bn":String(Number(v.toFixed(4)));
 let FRONT_START=null;
@@ -577,7 +585,7 @@ function summaryCols(L,all){
   const sched=scheduledFor(state.snap).filter(x=>onLine(x,L)), odds=horizonOdds(state.snap,L);
   const s=sched[0], m=odds[0], n=sched.length+odds.length;
   return `<div class="sumgrid">
-    <div class="sumcol"><h3>Top this week</h3>${top.length?top.map(i=>`<button class="topc" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}, severity ${i.score}"><span class="sc ${i.lvl}">${i.score}</span><span class="ttl">${esc(frontTitle(i))}</span></button>`).join("")
+    <div class="sumcol"><h3>Top this week</h3>${top.length?top.map(i=>`<button class="topc" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}, severity ${i.score}"><span class="sc ${i.lvl}">${i.score}</span><span class="ttl">${esc(frontTitle(i))}${i.preview?` ${previewTag(i)}`:""}</span></button>`).join("")
       :`<p class="none">No scored card this week.</p>`}</div>
     <div class="sumcol"><h3>Watch next</h3>${s||m?`<div class="watch">
       ${s?`<span class="wchip"><b>${esc(fmtDay(s.d))}</b><span>${esc(s.title)}</span><span>· ${esc(daysTxt(s.n))}</span></span>`:""}
@@ -667,7 +675,7 @@ function sevBox(i,showChg=true){
   if(i.lvl==="Unscanned") return `<span class="sev Unscanned"><span class="n">News not scanned</span></span>`;
   if(i.lvl==="Incomplete") return `<span class="sev Incomplete"><span class="n">Data incomplete</span></span>`;
   if(i.lvl==="NoNews") return `<span class="sev NoNews" aria-label="No relevant news found (headline-level scan)"><span class="n">No relevant news found</span><span class="q">(headline-level scan)</span></span>`;
-  return `<span class="sev ${i.lvl}">${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${showChg?chgMark(i):""}</span>`;}
+  return `<span class="sev ${i.lvl}"${i.preview?` title="${PREVIEW}"`:""}>${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${i.preview?`<span class="d">PREVIEW</span>`:showChg?chgMark(i):""}</span>`;}
 function vText(i){return `Vulnerability ${i.V??"pending"}${i.vTier?` (${esc(TIER_TEXT[i.vTier]||i.vTier)})`:""}`;}
 function scoreChip(i){return `<span class="chip o">${i.S!=null?`Shock ${i.S} × `:"Shock not scored · "}${vText(i)}</span>`;}
 function reviewChip(i){return i.needsReview?`<span class="chip rev">Pending review</span>`:"";}
@@ -751,7 +759,7 @@ function cardHtml(i){
       <span class="chips">
         ${otherWeek?`<span class="chip wk">Week of ${esc(fmtDay(i.snapDate))}</span>`:""}
         <span class="chip fam">${esc(famLabel(i.family,i.subfamily))}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span>
-        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}${kalshiChip(i,"ktag")}
+        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}${approvedChip(i)}${kalshiChip(i,"ktag")}
       </span>
       ${i.fWhat?`<span class="fwhat"><b>What happened ·</b> ${esc(i.fWhat)}</span>`:""}
       ${scored?frontBoxes(i):""}
@@ -774,8 +782,9 @@ function header(){
 <header class="top">
   <div class="brand"><h1>Risk Horizon</h1><span>External risk brief for the business-line GM</span></div>
   <div class="snap">${badge}${SNAPS.length?`<label for="snap">Snapshot</label>
-  <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}</div>
-</header>`}
+  <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}
+  <a class="adminbtn" href="review.html${PARAMS.get("data")?"?data="+encodeURIComponent(DATA_URL):""}">${ADMIN?"Review queue ›":"Admin login"}</a></div>
+</header>${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (saved in this browser only). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
 function footer(){
   const gen=DATA&&toDate(DATA.generated_at);
   return `<footer class="method">
@@ -807,7 +816,7 @@ function xCards(snap){
 function xCard(i){
   const where=i.lines.includes(ALL_LINES)?"DTCC-wide":i.lines.join(" · ");
   return `<button class="xcard" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}"><span class="sc ${i.lvl}">${i.score??"–"}</span>
-    <span style="min-width:0"><span class="ttl">${esc(frontTitle(i))}</span><span class="sub"><span>${esc(where)}${i.subfamily?" · "+esc(i.subfamily):""}</span>${i.illustrative?`<span class="tag il">Illustrative</span>`:""}</span></span></button>`;}
+    <span style="min-width:0"><span class="ttl">${esc(frontTitle(i))}</span><span class="sub"><span>${esc(where)}${i.subfamily?" · "+esc(i.subfamily):""}</span>${i.illustrative?`<span class="tag il">Illustrative</span>`:""}${previewTag(i)}</span></span></button>`;}
 function renderAcross(){
   state.view="dtcc";
   const snap=state.snap, wa=weekAsOf(snap), s=snapObj(snap);
@@ -912,7 +921,7 @@ function renderDetail(id,snap){
       <span><b>${i.S!=null?`Shock ${i.S}`:"Shock not scored"}</b>${i.shockMethod?" · "+esc(i.shockMethod):""}${i.shockText?(i.S!=null?": ":" · ")+esc(i.shockText):""}</span>
       <span><b>${vText(i)}</b>${i.vulnText?" · "+esc(i.vulnText):i.V==null?" · no vulnerability reading for this card yet":""}</span>
       ${i.mv&&i.mv.factor&&i.mv.factor!==1?`<span><b>Market check ×${Number(i.mv.factor).toFixed(2)}</b> · ${i.Sm!=null?`applied: shock ${i.S} → ${i.Sm}`:/event/.test(i.raw.S_source||"")?"proposed, not applied yet (needs analyst review)":"context only: this card's shock comes from a market indicator, so the factor is not applied"}</span>`:""}
-      <span class="eq">${i.score!=null?`${i.Sm!=null?i.Sm:i.S} × ${i.V} = ${i.score} → ${i.lvl}`:i.lvl==="Unscanned"?"Not scored · news not yet scanned":i.lvl==="NoNews"?"Not scored · no relevant news found (headline-level scan)":i.lvl==="Incomplete"?"Not scored · market data incomplete":`Shock ${i.S??"–"} only · score waits on V`}</span>
+      <span class="eq">${i.score!=null?`${i.Sm!=null?i.Sm:i.S} × ${i.V} = ${i.score} → ${i.lvl}${i.preview?` · ${PREVIEW}`:""}`:i.lvl==="Unscanned"?"Not scored · news not yet scanned":i.lvl==="NoNews"?"Not scored · no relevant news found (headline-level scan)":i.lvl==="Incomplete"?"Not scored · market data incomplete":`Shock ${i.S??"–"} only · score waits on V`}</span>
       ${i.whyLine?`<span style="color:var(--muted);font-size:14px">${esc(i.whyLine)}</span>`:""}</div></div>
     <div class="box"><h3 class="lab">${i.unknowns.length?"Confidence and key unknowns":"Confidence"}</h3><ul><li><b>${esc(i.conf)}</b> confidence</li>${i.unknowns.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div>
   </section>
@@ -949,6 +958,35 @@ function route(){
   renderList();
 }
 
+/* ---------- live view: news an analyst approved on review.html (demo; kept in this browser's localStorage) ----------
+   Each approved article is added to its cards' related news for that week, pinned at the top, and the card gets a
+   "New" chip. Nothing is written to the data file; Export decisions on the review page saves them for the repo. */
+let ADMIN=false; const LIVE={n:0};
+function applyApprovals(){
+  try{ ADMIN=!!sessionStorage.getItem("rh-admin"); }catch(e){}
+  let d={}; try{ d=(JSON.parse(localStorage.getItem("rh-review-v1")||"{}").decisions)||{}; }catch(e){}
+  const items=asArr(DATA.items);
+  Object.entries(d).forEach(([id,x])=>{
+    if(!x||x.decision!=="approved") return;
+    let hit=false;
+    asArr(x.cards).forEach(cid=>items.filter(i=>i.card_id===cid&&i.snapshot===x.week).forEach(it=>{   /* XE cards appear once per line */
+      it.related_news=asArr(it.related_news).slice(); it.related_news_display=asArr(it.related_news_display).slice();
+      const src=asArr(x.sources)[0]||{};
+      const idx=it.related_news.push({title:x.title,outlet:src.outlet||"",url:src.url||"",label:"Analyst-approved"})-1;
+      if(it.related_news_display.length) it.related_news_display.unshift({index:idx,top:true,pinned:false,reason:`Approved by ${x.by||"an analyst"}`});
+      /* a card with no scored news this week goes on the board with the queue's would-be score, labelled "Preview — not the published score" */
+      const V=x.sev&&x.sev[cid]&&isNum(x.sev[cid].V)?x.sev[cid].V:it.vulnerability;
+      if(it.status!=="scored"&&isNum(x.S)&&isNum(V)){
+        Object.assign(it,{status:"scored",shock:x.S,vulnerability:V,_provisional:true,
+          front_what_happened:`${x.title}${src.outlet?` (${src.outlet})`:""}`,
+          status_reason:"Preview — not the published score: the review queue's would-be shock × vulnerability; the weekly scoring run sets the published score."});
+      }
+      it._approved=(it._approved||0)+1; hit=true;
+    }));
+    if(hit) LIVE.n++;
+  });
+}
+
 /* ---------- load ---------- */
 async function load(){
   try{
@@ -961,6 +999,7 @@ async function load(){
     planned:asArr(f.planned_chains).filter(c=>c&&c.label).map(c=>({label:String(c.label),name:String(c.name||c.label)})),
     subs:asArr(f.subfamilies).filter(s=>s&&s.name).map(s=>({name:String(s.name),planned:s.planned===true}))}))
     .sort((a,b)=>a.order-b.order);
+  applyApprovals();                                    /* review page "Live view" (this browser only; preview scores) */
   SNAPS=asArr(DATA.snapshots).map(s=>({id:String(s.id),date:toDate(s.date||s.id),label:s.label||("Week of "+fmtDay(toDate(s.date||s.id)))}))
     .filter(s=>s.date).sort((a,b)=>b.date-a.date);
   /* snapshots referenced by items but not listed are added automatically */
