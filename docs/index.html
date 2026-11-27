@@ -104,7 +104,7 @@ a{color:var(--brand-2)}
 .hzmeta a{font-weight:700}
 .tag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--mint);color:var(--brand-soft-ink);white-space:nowrap}
 .tag.o{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
-.tag.rise{background:var(--high-soft);color:var(--high-ink);font-weight:700}
+.tag.big{background:var(--high-soft);color:var(--high-ink);font-weight:700}
 .tag.far{background:var(--note);color:var(--note-ink)}
 .tag.il{background:var(--note);color:var(--note-ink);border:1px solid var(--note-line)}
 .hzp{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -475,7 +475,7 @@ function scheduledFor(snap){
   Object.entries((DATA&&DATA.lines)||{}).forEach(([L,e])=>asArr(e&&e.coming).forEach(x=>{const d=toDate(x.date); if(!d) return;
     const n=Math.round((d-wa.asOf)/dayMs); if(n>=0) out.push({...x,lines:[L],d,n,far:n>365,risk_family:null,related_card_ids:[]});}));
   return out.sort((a,b)=>a.d-b.d);}
-const byOdds=(a,b)=>(b.rising===true)-(a.rising===true)||b.prob_as_of-a.prob_as_of;
+const byOdds=(a,b)=>(b.big_move===true)-(a.big_move===true)||b.prob_as_of-a.prob_as_of;
 function oddsFor(snap){return asArr(DATA&&DATA.market_odds).filter(r=>r&&r.snapshot===snap&&isNum(r.prob_as_of))
   .map(r=>({...r,lines:asArr(r.business_lines),cards:asArr(r.related_card_ids)})).sort(byOdds);}
 const onLine=(x,L)=>x.lines.includes(ALL_LINES)||x.lines.includes(L);
@@ -495,7 +495,7 @@ function schedRow(x){
 function oddsRow(r,L){
   const cards=r.cards.map(cid=>cardFor(cid,state.snap,L)).filter(Boolean);
   return `<li class="hzrow"><div style="min-width:0"><span class="hzt">${esc(oddsTitle(r))}</span>
-    <span class="hzmeta"><span class="tag">${esc(famLabel(r.risk_family,r.risk_subfamily))}</span><span class="tag o">${esc(linesTxt(r))}</span>${r.rising?`<span class="tag rise">Rising expectation</span>`:""}${r.draft?`<span class="tag far">Draft mapping</span>`:""}</span>
+    <span class="hzmeta"><span class="tag">${esc(famLabel(r.risk_family,r.risk_subfamily))}</span><span class="tag o">${esc(linesTxt(r))}</span>${r.big_move?`<span class="tag big">Big move</span>`:""}${r.draft?`<span class="tag far">Draft mapping</span>`:""}</span>
     <span class="hzmeta">${r.close_time?`<span>closes ${esc(fmtDay(toDate(r.close_time)))}</span>`:""}${httpUrl(r.kalshi_url)?`<a href="${esc(r.kalshi_url)}" target="_blank" rel="noopener">See on Kalshi ›</a>`:""}${cards.map(c=>`<button class="cardlink" data-open="${esc(c.id)}" data-snap="${esc(c.snapshot)}">→ ${esc(frontTitle(c))}</button>`).join("")}</span></div>
     <div class="hzp"><b>${pct(r.prob_as_of)}</b><span class="c">${esc(chgTxt(r))||"&nbsp;"}</span></div></li>`;}
 
@@ -570,7 +570,7 @@ function renderList(){
     const el=document.getElementById("horizon"); if(el){el.scrollIntoView({behavior:"smooth",block:"start"}); const h=document.getElementById("hz-toggle"); if(h) h.focus({preventScroll:true});}};
 }
 /* Summary box, right of the counts: "Top this week" (up to 2 highest-severity scored cards of the selected week) and
-   "Watch next" (the nearest scheduled item and one Kalshi market for this line: rising first, else highest probability). */
+   "Watch next" (the nearest scheduled item and one Kalshi market for this line: big moves first, else highest probability). */
 function summaryCols(L,all){
   const top=all.filter(i=>i.snapshot===state.snap&&i.status==="scored"&&i.score!=null).sort((a,b)=>b.score-a.score).slice(0,2);
   const sched=scheduledFor(state.snap).filter(x=>onLine(x,L)), odds=horizonOdds(state.snap,L);
@@ -580,7 +580,7 @@ function summaryCols(L,all){
       :`<p class="none">No scored card this week.</p>`}</div>
     <div class="sumcol"><h3>Watch next</h3>${s||m?`<div class="watch">
       ${s?`<span class="wchip"><b>${esc(fmtDay(s.d))}</b><span>${esc(s.title)}</span><span>· ${esc(daysTxt(s.n))}</span></span>`:""}
-      ${m?`<span class="wchip"><span>${esc(oddsTitle(m))}</span><b>${pct(m.prob_as_of)}</b>${chgTxt(m)?`<span class="${m.rising?"up":""}">${esc(chgTxt(m))}</span>`:""}<span class="src">KALSHI</span></span>`:""}</div>
+      ${m?`<span class="wchip"><span>${esc(oddsTitle(m))}</span><b>${pct(m.prob_as_of)}</b>${chgTxt(m)?`<span class="${m.big_move?"up":""}">${esc(chgTxt(m))}</span>`:""}<span class="src">KALSHI</span></span>`:""}</div>
       <button class="hzlink" id="hz-jump" aria-controls="horizon">All ${n} on the horizon ›</button>`
       :`<p class="none">Nothing scheduled or market-implied for ${esc(L)} this week.</p>`}</div>
   </div>`;}
@@ -618,7 +618,7 @@ function famChips(all){
     ${famChipsOpen?off.map(offChip).join(""):""}</div>`;}
 /* "On the horizon" (below the cards, collapsed by default; open/closed kept for the session): scheduled items for this
    line (next 12 months first, the rest behind "Show all") and Kalshi watchlist markets placed on the horizon for this
-   line or all lines (rising first, then probability; 4, then "Show all"). Follows the selected week. */
+   line or all lines (big moves first, then probability; 4, then "Show all"). Follows the selected week. */
 let hzOpen=false; try{hzOpen=sessionStorage.getItem("rh-horizon")==="1";}catch(e){}
 const hzMore={sched:false,odds:false};
 function setHorizon(open){hzOpen=open; try{sessionStorage.setItem("rh-horizon",open?"1":"0");}catch(e){}}
@@ -708,7 +708,7 @@ function marketAsOf(m){
 function marketRow(r,detail){
   const y=Math.round(r.p_yes*100), n=100-y;
   const ch=r.change_pp==null||r.p_yes_week_ago==null?"":`${r.change_pp>0?"▲ up":r.change_pp<0?"▼ down":"no change,"} ${Math.abs(Math.round(r.change_pp))} pts in the week before`;
-  const bits=[ch, r.rising?"Rising expectation":"", r.resolves?`resolves ${fmtDay(toDate(r.resolves))}`:""].filter(Boolean).join(" · ");
+  const bits=[ch, r.big_move?"Big move":"", r.resolves?`resolves ${fmtDay(toDate(r.resolves))}`:""].filter(Boolean).join(" · ");
   return `<span class="mrow"><span class="mq">${esc(r.question)}</span>
     <span class="mtop"><span class="my"><b>${y}%</b> YES</span><span class="mn">NO <b>${n}%</b></span></span>
     <span class="mbar" aria-hidden="true"><span class="yes" style="width:${y}%"></span><span class="no" style="width:${n}%"></span></span>
@@ -725,7 +725,7 @@ function marketBox(i,detail){
   return `<span class="mkt${rows.length>1?" multi":""}" role="group" aria-label="What the market expected${asof?" as of "+esc(asof):""}: ${rows.map(r=>`${esc(r.question)} Yes ${Math.round(r.p_yes*100)} percent`).join("; ")}">
     <span class="lab">What the market expects · Kalshi${asof?` · as of ${esc(asof)}`:""}</span>
     ${rows.map(r=>marketRow(r,detail)).join("")}
-    <span class="mf mfoot"><span class="mag ${esc(m.agreement)}">${esc(ag)}</span>${esc(f)}</span>
+    <span class="mf mfoot">${m.analyst_rows&&m.agreement!=="analyst_mapped"?`<span class="mag">${m.analyst_rows===1?"First market analyst-mapped":`First ${m.analyst_rows} markets analyst-mapped`} (context only) · </span>`:""}<span class="mag ${esc(m.agreement)}">${esc(ag)}</span>${esc(f)}</span>
     ${arts.length?`<span class="mf">Article${arts.length>1?"s":""}: ${arts.join(" | ")}</span>`:""}
   </span>`;
 }
@@ -785,8 +785,8 @@ function bindCommon(){
 
 /* ---------- Across DTCC view (#across-dtcc): one section per risk family for the selected week ----------
    Now: scored cards from every line, incl. cross-entity (XE) cards once and DTCC-wide ("All") cards; 2, then "+ N more".
-   Ahead: the family's scheduled items and Kalshi watchlist markets from any line (rising first, then dates, then
-   probability), at most 3. Families are ordered by the highest band in Now; a rising market moves a family up one band.
+   Ahead: the family's scheduled items and Kalshi watchlist markets from any line (big moves first, then dates, then
+   probability), at most 3. Families are ordered by the highest band in Now; a big move in a market moves the family up one band.
    Families with nothing sit behind "Show N more families", "Not applicable" ones last and greyed. */
 const xMore=new Set(); let xFamOpen=false;
 function xCards(snap){
@@ -807,9 +807,9 @@ function renderAcross(){
     const aS=sched.filter(x=>x.risk_family===f.family), aO=odds.filter(r=>r.risk_family===f.family);
     const band=BAND_ORDER.find(b=>now.some(c=>c.lvl===b));
     let rank=band?BAND_ORDER.indexOf(band):BAND_ORDER.length;
-    if(aO.some(r=>r.rising)&&rank>0) rank-=1;              /* a rising market moves the family up one band */
-    const ahead=[...aO.filter(r=>r.rising).map(r=>({k:"o",r})),...aS.map(x=>({k:"s",x})),...aO.filter(r=>!r.rising).map(r=>({k:"o",r}))];
-    return {f,now,ahead,rank,band,rising:aO.some(r=>r.rising),empty:!now.length&&!ahead.length};
+    if(aO.some(r=>r.big_move)&&rank>0) rank-=1;              /* a big move in a market moves the family up one band */
+    const ahead=[...aO.filter(r=>r.big_move).map(r=>({k:"o",r})),...aS.map(x=>({k:"s",x})),...aO.filter(r=>!r.big_move).map(r=>({k:"o",r}))];
+    return {f,now,ahead,rank,band,big:aO.some(r=>r.big_move),empty:!now.length&&!ahead.length};
   });
   const shown=secs.filter(x=>!x.empty).sort((a,b)=>a.rank-b.rank||b.now.length-a.now.length||a.f.order-b.f.order);
   const hidden=secs.filter(x=>x.empty).sort((a,b)=>(a.f.coverage==="not_externally_monitored")-(b.f.coverage==="not_externally_monitored")||a.f.order-b.f.order);
@@ -824,7 +824,7 @@ function renderAcross(){
       return `<p class="xsub">${esc(s.name)}${hasCard?"":` <span>· chain planned</span>`}</p>${rows.length?`<ul class="hzrows">${rows.map(aheadRow).join("")}</ul>`:""}`;}).join("");
     const nowEmpty=na?"Not applicable: not visible in public data.":f.coverage==="chain_in_development"?"No card yet · chain planned.":"No scored card this week.";
     return `<section class="xfam${na?" na":""}" aria-label="${esc(f.family)}">
-      <h3>${esc(f.short)}${x.band?` <span class="tag o"><span class="dot" style="background:${BAND_COLOR[x.band]}"></span> ${x.band}</span>`:""}${x.rising?` <span class="tag rise">Rising expectation</span>`:""}</h3>
+      <h3>${esc(f.short)}${x.band?` <span class="tag o"><span class="dot" style="background:${BAND_COLOR[x.band]}"></span> ${x.band}</span>`:""}${x.big?` <span class="tag big">Big move</span>`:""}</h3>
       <div class="xcols">
         <div class="xcol"><h4 class="lab">Now</h4>${x.now.length?nowList.map(xCard).join("")+(x.now.length>2?`<button class="hzmore" data-xmore="${esc(f.family)}">${open?"Show fewer":`+ ${x.now.length-2} more`}</button>`:""):`<p class="hznote">${nowEmpty}</p>`}</div>
         <div class="xcol"><h4 class="lab">Ahead</h4>${main.length?`<ul class="hzrows">${main.map(aheadRow).join("")}</ul>`:(planned.length&&top3.length?"":`<p class="hznote">Nothing scheduled or market-implied.</p>`)}${subs}

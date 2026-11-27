@@ -167,6 +167,9 @@ def market_errors(it):
             if mv.get("agreement") not in MARKET_AGREEMENT:
                 errs.append(f"market_view.agreement '{mv.get('agreement')}' is not one of {sorted(MARKET_AGREEMENT)}")
             rows = mv.get("rows") if mv.get("rows") else [mv]
+            ar = mv.get("analyst_rows")
+            if ar is not None and not (isinstance(ar, int) and not isinstance(ar, bool) and 0 <= ar <= (len(rows) if isinstance(rows, list) else 0)):
+                errs.append("market_view.analyst_rows must be a whole number no larger than the number of rows")
             if not isinstance(rows, list) or not 1 <= len(rows) <= 3:
                 errs.append("market_view.rows must list 1 to 3 markets")
             else:
@@ -190,7 +193,7 @@ def market_errors(it):
     return errs
 
 
-RISING_PTS = 15.0
+BIG_MOVE_PTS = 15.0
 PLACEMENTS = {"card", "horizon", "both"}
 
 
@@ -198,11 +201,11 @@ def _lines_ok(lines):
     return isinstance(lines, list) and (lines == [ALL_LINES] or (bool(lines) and all(x in LINES for x in lines)))
 
 
-def rising_rule(p, p7, ch):
+def big_move_rule(p, p7, ch):
     """Same rule as prediction_markets/watchlist.py: |7-day change| >= 15 points or the probability crossed 50%."""
     if ch is None and _num(p) and _num(p7):
         ch = (p - p7) * 100
-    if _num(ch) and abs(ch) >= RISING_PTS - 1e-9:
+    if _num(ch) and abs(ch) >= BIG_MOVE_PTS - 1e-9:
         return True
     return _num(p) and _num(p7) and (p >= 0.5) != (p7 >= 0.5)
 
@@ -260,8 +263,8 @@ def horizon_errors(data, snap_ids):
         for k in ("prob_as_of", "prob_7d_before"):
             if r.get(k) is not None and not (_num(r[k]) and 0 <= r[k] <= 1):
                 errs.append(f"{tag}: {k} must be in [0, 1] or null")
-        if r.get("rising") is not bool(rising_rule(r.get("prob_as_of"), r.get("prob_7d_before"), r.get("change_7d_pts"))):
-            errs.append(f"{tag}: rising does not follow the rule (|change| >= 15 pts or crossed 50%)")
+        if r.get("big_move") is not bool(big_move_rule(r.get("prob_as_of"), r.get("prob_7d_before"), r.get("change_7d_pts"))):
+            errs.append(f"{tag}: big_move does not follow the rule (|change| >= 15 pts either way, or crossed 50%)")
         if r.get("kalshi_url") and not str(r["kalshi_url"]).startswith(("https://", "http://")):
             errs.append(f"{tag}: kalshi_url must be http(s)")
         errs.extend(f"{tag}: {e}" for e in family_errors(r.get("risk_family"), r.get("risk_subfamily")))

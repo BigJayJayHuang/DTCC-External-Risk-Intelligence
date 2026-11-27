@@ -47,20 +47,20 @@ class MarketOdds(unittest.TestCase):
         self.assertEqual({w["snapshot"]: w["kalshi_as_of_utc"] for w in DATA["week_as_of"]},
                          {"2026-11-02": "2026-11-09T05:00Z", "2026-10-26": None, "2026-10-19": None})
 
-    def test_row_fields_and_rising(self):
+    def test_row_fields_and_big_move(self):
         rows, _ = EX.market_odds_table(["2026-11-02", "2026-11-09", "2026-11-16"])
         need = {"market_ticker", "event_title", "market_title", "prob_as_of", "prob_7d_before", "change_7d_pts", "close_time",
                 "kalshi_url", "as_of_utc", "result", "settled_at", "risk_family", "risk_subfamily", "business_lines",
-                "related_card_ids", "placement", "why_it_matters", "approved", "added_by", "added_on", "rising"}
+                "related_card_ids", "placement", "why_it_matters", "approved", "added_by", "added_on", "big_move"}
         self.assertTrue(all(need <= set(r) for r in rows))
         self.assertEqual({w: sum(r["snapshot"] == w for r in rows) for w in ("2026-11-02", "2026-11-09", "2026-11-16")},
                          {"2026-11-02": 9, "2026-11-09": 10, "2026-11-16": 10})
         for r in rows:
             ch = r["change_7d_pts"]
             want = (ch is not None and abs(ch) >= 15) or (r["prob_7d_before"] is not None and (r["prob_as_of"] >= .5) != (r["prob_7d_before"] >= .5))
-            self.assertEqual(r["rising"], want, r)
-        rising = {r["market_ticker"] for r in rows if r["snapshot"] == "2026-11-02" and r["rising"]}
-        self.assertEqual(rising, {"KXINXMAXY-01JAN2027-7999.99", "KXNOTE10Y-26DEC31-T4.99"})
+            self.assertEqual(r["big_move"], want, r)
+        big = {r["market_ticker"] for r in rows if r["snapshot"] == "2026-11-02" and r["big_move"]}
+        self.assertEqual(big, {"KXINXMAXY-01JAN2027-7999.99", "KXNOTE10Y-26DEC31-T4.99"})
 
     def test_drafts_only_on_request(self):
         with tempfile.TemporaryDirectory() as d:
@@ -116,6 +116,36 @@ class CardBoxes(unittest.TestCase):
         self.assertEqual(gsd01, sorted(gsd01, key=lambda t: -oi[t]))
         horizon_only = {r["market_ticker"] for r in rows if r["placement"] == "horizon"}
         self.assertFalse(horizon_only & {r["market_ticker"] for v in views.values() for r in v["rows"]})
+
+    def test_watchlist_rows_first_then_classifier_max_3_deduplicated(self):
+        mapped = {"ok": True, "agreement": "analyst_mapped", "factor": 1.0, "applied": False,
+                  "rows": [{"question": "Fed", "market_ticker": "KXFED-H25", "markets": ["KXFED-H25"], "p_yes": 0.77}]}
+        clf = {"ok": True, "agreement": "agrees", "factor": 1.09, "applied": False, "topic": "fed_cut",
+               "rows": [{"question": "Fed (classifier)", "event_ticker": "KXFED", "markets": ["KXFED-H25"], "p_yes": 0.77},
+                        {"question": "A", "markets": ["KXA-1"], "p_yes": 0.1}, {"question": "B", "markets": ["KXB-1"], "p_yes": 0.2},
+                        {"question": "C", "markets": ["KXC-1"], "p_yes": 0.3}]}
+        out = EX.merge_views(clf, mapped)
+        self.assertEqual([r["question"] for r in out["rows"]], ["Fed", "A", "B"])          # duplicate KXFED-H25 dropped, max 3
+        self.assertEqual((out["analyst_rows"], out["agreement"], out["factor"], out["question"]), (1, "agrees", 1.09, "Fed"))
+        self.assertIs(EX.merge_views(None, mapped), mapped)
+        self.assertIs(EX.merge_views(clf, None), clf)
+        self.assertEqual(VO.market_errors({"shock": 3, "S_source": "market", "market_view": out}), [])
+        self.assertTrue(VO.market_errors({"shock": 3, "market_view": dict(out, analyst_rows=5)}))
+
+    def test_merged_box_in_the_export(self):
+        clf = {"ok": True, "topic": "fed_cut", "match": "vetted", "as_of": "2026-11-09T05:00+00:00", "agreement": "agrees",
+               "factor": 1.09, "applied": False, "question": "Will the Fed cut in December?", "p_yes": 0.3, "p_no": 0.7,
+               "rows": [{"question": "Will the Fed cut in December?", "event_ticker": "KXFEDDECISION-26DEC",
+                         "markets": ["KXFEDDECISION-26DEC-C25"], "p_yes": 0.3, "p_no": 0.7}]}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "market_views_2026-11-02.json").write_text(json.dumps({"cards": {"FICC-GSD-02": clf}}))
+            out = EX.build(EX.WEEKS, market_views_dir=Path(d))
+        box = next(i["market_view"] for i in out["items"] if (i["id"], i["snapshot"]) == ("ficc-gsd-02", "2026-11-02"))
+        self.assertEqual([r.get("market_ticker") or r["markets"][0] for r in box["rows"]],
+                         ["KXFEDDECISION-26DEC-H25", "KXFEDDECISION-26DEC-C25"])                 # watchlist row, then classifier row
+        self.assertEqual((box["analyst_rows"], box["agreement"]), (1, "agrees"))
+        self.assertFalse(any("shock_adjusted" in i for i in out["items"]))
+        self.assertEqual([e for i in out["items"] for e in VO.market_errors(i)], [])
 
     def test_analyst_mapped_box_never_scales(self):
         it = next(i for i in DATA["items"] if i.get("market_view"))

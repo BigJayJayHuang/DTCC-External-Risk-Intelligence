@@ -45,10 +45,11 @@ is given; then, for event-scored cards only, shock_adjusted = min(5, shock x fac
 Prediction markets, display only (never used in scoring): market_odds joins each snapshot week's own Kalshi candidate file
 (Capstone_Project/data/kalshi/<week>/kalshi_candidates.csv, else kalshi_candidates_committed.csv; weeks without one get
 nothing, prices are never borrowed from another week) to prediction_markets/config/kalshi_watchlist.csv (approved == Y;
---kalshi-drafts adds the others, marked draft). rising = |change_7d_pts| >= 15 or the probability crossed 50% in the 7
+--kalshi-drafts adds the others, marked draft). big_move ("Big move") = |change_7d_pts| >= 15 or the probability crossed 50% in the 7
 days. result / settled_at are exported for the "expected vs happened" review and never shown on the main page. Cards
 without a classifier market_view get a box from the watchlist (placement card / both, at most 3 markets, highest open
-interest first; agreement analyst_mapped, factor 1.0, box only). scheduled lists config/scheduled_items.csv per week,
+interest first; agreement analyst_mapped, factor 1.0, box only). When a classifier view exists too, the box lists the
+watchlist rows first, then the classifier rows (at most 3, one row per market_ticker) and keeps the classifier's fields. scheduled lists config/scheduled_items.csv per week,
 from that week's as-of date (its Sunday): days_left, items dated before it dropped, beyond_12m when more than 12
 months out; lines.<line>.coming is the same file. week_as_of gives each week's as-of date and Kalshi snapshot time.
 Cards whose business_line is All (DTCC-wide) are exported as usual but get no business-line tab or line summary.
@@ -545,7 +546,7 @@ def market_odds_table(weeks, drafts=False, root=None, watchlist_path=None, card_
                          'business_lines': _split(wr['business_lines']), 'related_card_ids': _split(wr['related_card_ids']),
                          'placement': wr['placement'], 'why_it_matters': wr['why_it_matters'], 'approved': wr['approved'],
                          'added_by': wr['added_by'], 'added_on': wr['added_on'], 'draft': wr['approved'] != 'Y',
-                         'rising': WLM.rising(c.get('prob_as_of'), c.get('prob_7d_before'), c.get('change_7d_pts'))})
+                         'big_move': WLM.big_move(c.get('prob_as_of'), c.get('prob_7d_before'), c.get('change_7d_pts'))})
     return rows, as_of
 
 
@@ -561,12 +562,43 @@ def watchlist_views(odds):
                      'market_ticker': r['market_ticker'], 'p_yes': round(r['prob_as_of'], 3), 'p_no': round(1 - r['prob_as_of'], 3),
                      'p_yes_week_ago': None if r['prob_7d_before'] is None else round(r['prob_7d_before'], 3),
                      'change_pp': r['change_7d_pts'], 'resolves': r['close_time'][:10], 'url': r['kalshi_url'],
-                     'liquidity_ok': r['liquidity_ok'], 'rising': r['rising'], 'draft': r['draft']} for r in mine]
+                     'liquidity_ok': r['liquidity_ok'], 'big_move': r['big_move'], 'draft': r['draft']} for r in mine]
             first = rows[0]
             views[(w, cid)] = {'ok': True, 'topic': 'watchlist', 'lean': None, 'match': 'analyst', 'as_of': mine[0]['as_of_utc'],
                                'agreement': 'analyst_mapped', 'p_article_side': None, 'factor': 1.0, 'applied': False, 'rows': rows,
                                **{k: first[k] for k in ('question', 'p_yes', 'p_no', 'p_yes_week_ago', 'change_pp', 'resolves', 'url')}}
     return views
+
+
+ROW_FIELDS = ('question', 'p_yes', 'p_no', 'p_yes_week_ago', 'change_pp', 'resolves', 'url')
+
+
+def _box_rows(view):
+    return list(view.get('rows') or [{k: view[k] for k in ROW_FIELDS if k in view}])
+
+
+def _row_key(r):
+    return r.get('market_ticker') or (r.get('markets') or [None])[0] or r.get('question')
+
+
+def merge_views(classifier, mapped):
+    """One box per card. Both present: the watchlist (analyst-mapped) rows first, then the classifier rows, at most 3,
+    de-duplicated by market_ticker. The classifier view's own fields (agreement, a proposed factor) are kept;
+    analyst_rows says how many leading rows are analyst-mapped. Only one present: that view unchanged."""
+    if not (classifier and classifier.get('ok')):
+        return mapped or classifier
+    if not mapped:
+        return classifier
+    rows, seen = [], set()
+    for r in _box_rows(mapped) + _box_rows(classifier):
+        k = _row_key(r)
+        if k in seen:
+            continue
+        seen.add(k); rows.append(r)
+        if len(rows) == BOX_MAX:
+            break
+    n = sum(1 for r in rows if any(_row_key(r) == _row_key(m) for m in _box_rows(mapped)))
+    return {**classifier, 'rows': rows, 'analyst_rows': n, **{k: rows[0].get(k) for k in ROW_FIELDS}}
 
 
 def summary(items):
@@ -621,7 +653,7 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
     mapped = watchlist_views(odds)
     views = {d['week']: load_market_views(d['week'], market_views_dir) for d in docs}
     for it in items:                               # prediction-market box (display; factor applied only on request)
-        view = views[it['snapshot']].get(it.get('card_id')) or mapped.get((it['snapshot'], it.get('card_id')))   # classifier view first
+        view = merge_views(views[it['snapshot']].get(it.get('card_id')), mapped.get((it['snapshot'], it.get('card_id'))))
         attach_market_view(it, view, apply_market_factor)
     lines = {}
     for line in sorted(({i['business_line'] for i in items} - {ALL_LINES}) | set(coming)):

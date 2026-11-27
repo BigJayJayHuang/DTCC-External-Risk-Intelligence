@@ -553,9 +553,11 @@
       "business_lines": [
         "ITP"
       ],
-      "risk_family": "Processing and Operations",
+      "risk_family": "Legal and Regulatory Compliance",
       "risk_subfamily": null,
-      "related_card_ids": [],
+      "related_card_ids": [
+        "ECS-SET-01"
+      ],
       "days_left": 351,
       "beyond_12m": false
     },
@@ -615,9 +617,11 @@
       "business_lines": [
         "ITP"
       ],
-      "risk_family": "Processing and Operations",
+      "risk_family": "Legal and Regulatory Compliance",
       "risk_subfamily": null,
-      "related_card_ids": [],
+      "related_card_ids": [
+        "ECS-SET-01"
+      ],
       "days_left": 344,
       "beyond_12m": false
     },
@@ -677,9 +681,11 @@
       "business_lines": [
         "ITP"
       ],
-      "risk_family": "Processing and Operations",
+      "risk_family": "Legal and Regulatory Compliance",
       "risk_subfamily": null,
-      "related_card_ids": [],
+      "related_card_ids": [
+        "ECS-SET-01"
+      ],
       "days_left": 337,
       "beyond_12m": false
     }
@@ -717,7 +723,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -749,7 +755,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -781,7 +787,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -813,7 +819,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": true
+      "big_move": true
     },
     {
       "snapshot": "2026-11-02",
@@ -846,7 +852,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": true
+      "big_move": true
     },
     {
       "snapshot": "2026-11-02",
@@ -876,7 +882,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -906,7 +912,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -938,7 +944,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     },
     {
       "snapshot": "2026-11-02",
@@ -968,7 +974,7 @@
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-26",
       "draft": false,
-      "rising": false
+      "big_move": false
     }
   ],
   "items": [
@@ -6720,7 +6726,7 @@
             "resolves": "2026-12-09",
             "url": "https://kalshi.com/markets/kxfeddecision",
             "liquidity_ok": true,
-            "rising": false,
+            "big_move": false,
             "draft": false
           },
           {
@@ -6737,7 +6743,7 @@
             "resolves": "2027-01-03",
             "url": "https://kalshi.com/markets/kxratehike",
             "liquidity_ok": true,
-            "rising": false,
+            "big_move": false,
             "draft": false
           },
           {
@@ -6754,7 +6760,7 @@
             "resolves": "2026-12-31",
             "url": "https://kalshi.com/markets/kxnote10y",
             "liquidity_ok": true,
-            "rising": true,
+            "big_move": true,
             "draft": false
           }
         ],
@@ -7033,7 +7039,7 @@
             "resolves": "2026-12-09",
             "url": "https://kalshi.com/markets/kxfeddecision",
             "liquidity_ok": true,
-            "rising": false,
+            "big_move": false,
             "draft": false
           }
         ],
@@ -7598,7 +7604,7 @@
             "resolves": "2026-12-31",
             "url": "https://kalshi.com/markets/kxnote10y",
             "liquidity_ok": true,
-            "rising": true,
+            "big_move": true,
             "draft": false
           }
         ],
@@ -8148,7 +8154,7 @@
             "resolves": "2027-01-01",
             "url": "https://kalshi.com/markets/kxinxmaxy",
             "liquidity_ok": true,
-            "rising": true,
+            "big_move": true,
             "draft": false
           }
         ],

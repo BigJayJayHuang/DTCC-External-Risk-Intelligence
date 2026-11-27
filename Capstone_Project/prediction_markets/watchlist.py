@@ -36,7 +36,7 @@ COLUMNS = ["market_ticker", "risk_family", "risk_subfamily", "business_lines", "
            "why_it_matters", "approved", "added_by", "added_on"]
 PLACEMENTS = {"card", "horizon", "both"}
 ALL_LINES = "All"
-RISING_PTS = 15.0            # |7-day change| in percentage points that marks a "rising expectation"
+BIG_MOVE_PTS = 15.0          # |7-day change| in percentage points that marks a "Big move" (either direction)
 
 _spec = importlib.util.spec_from_file_location("validate_output_taxonomy", REPO / "docs" / "data" / "validate_output.py")
 _VO = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_VO)      # one source for families and lines
@@ -122,13 +122,13 @@ def read_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def rising(prob, prob_7d_before, change_pts=None) -> bool:
+def big_move(prob, prob_7d_before, change_pts=None) -> bool:
     """|7-day change| >= 15 points, or the probability crossed 50% within the 7 days (at or above 0.5 counts as above)."""
     p, p7 = to_float(prob), to_float(prob_7d_before)
     ch = to_float(change_pts)
     if ch is None and p is not None and p7 is not None:
         ch = (p - p7) * 100
-    if ch is not None and abs(ch) >= RISING_PTS - 1e-9:
+    if ch is not None and abs(ch) >= BIG_MOVE_PTS - 1e-9:
         return True
     return p is not None and p7 is not None and (p >= 0.5) != (p7 >= 0.5)
 

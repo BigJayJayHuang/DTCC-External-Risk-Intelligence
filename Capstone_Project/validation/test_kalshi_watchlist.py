@@ -1,4 +1,4 @@
-"""Kalshi watchlist (prediction_markets/watchlist.py, watchlist_todo.py): validation rules, the rising rule, the full or
+"""Kalshi watchlist (prediction_markets/watchlist.py, watchlist_todo.py): validation rules, the big-move rule, the full or
 committed weekly file, and the to-do list. Offline, standard library only."""
 import contextlib, csv, importlib.util, io, sys, tempfile, unittest
 from pathlib import Path
@@ -56,17 +56,17 @@ class Rules(unittest.TestCase):
         self.assertTrue(any("listed twice" in e for e in WL.errors([GOOD, GOOD])))
 
 
-class Rising(unittest.TestCase):
+class BigMove(unittest.TestCase):
     def test_rule(self):
-        self.assertTrue(WL.rising("0.40", "0.25", "15.0"))          # exactly 15 points
-        self.assertTrue(WL.rising("0.10", "0.30", "-20.0"))         # falling counts too (the size of the move)
-        self.assertFalse(WL.rising("0.40", "0.26", "14.0"))
-        self.assertTrue(WL.rising("0.52", "0.45", "7.0"))           # crossed 50% upward
-        self.assertTrue(WL.rising("0.48", "0.55", "-7.0"))          # crossed 50% downward
-        self.assertTrue(WL.rising("0.50", "0.49", "1.0"))           # 0.5 counts as above
-        self.assertFalse(WL.rising("0.70", "0.60", "10.0"))
-        self.assertFalse(WL.rising("0.40", "", ""))                 # no price 7 days before: never rising
-        self.assertTrue(WL.rising("0.60", "0.40", ""))              # change computed when the column is blank
+        self.assertTrue(WL.big_move("0.40", "0.25", "15.0"))          # exactly 15 points
+        self.assertTrue(WL.big_move("0.10", "0.30", "-20.0"))         # falling counts too (the size of the move)
+        self.assertFalse(WL.big_move("0.40", "0.26", "14.0"))
+        self.assertTrue(WL.big_move("0.52", "0.45", "7.0"))           # crossed 50% upward
+        self.assertTrue(WL.big_move("0.48", "0.55", "-7.0"))          # crossed 50% downward
+        self.assertTrue(WL.big_move("0.50", "0.49", "1.0"))           # 0.5 counts as above
+        self.assertFalse(WL.big_move("0.70", "0.60", "10.0"))
+        self.assertFalse(WL.big_move("0.40", "", ""))                 # no price 7 days before: never a big move
+        self.assertTrue(WL.big_move("0.60", "0.40", ""))              # change computed when the column is blank
 
 
 class Files(unittest.TestCase):
