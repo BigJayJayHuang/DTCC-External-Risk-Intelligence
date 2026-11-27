@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 LINES = {"FICC", "ECS", "RDS", "WIS", "ITP", "Asset Services", "DAS", "DDA", "Data Services", "Consulting"}
+ALL_LINES = "All"        # business_line of DTCC-wide cards (card_lines.csv): shown only in the Across DTCC view
 # DTCC risk taxonomy (display fields only): the 12 families, and the families with sub-families
 FAMILIES = ["Business Continuity", "Cybersecurity and Information Protection", "Information Technology", "Data Management",
             "Processing and Operations", "Clearing and Settlement Financial Risks", "Corporate Financial", "Model",
@@ -135,7 +136,7 @@ def news_display_errors(it):
     return errs
 
 
-MARKET_AGREEMENT = {"agrees", "disagrees", "split", "no_lean", "auto_matched"}
+MARKET_AGREEMENT = {"agrees", "disagrees", "split", "no_lean", "auto_matched", "analyst_mapped"}
 MARKET_FACTOR_RANGE = (0.75, 1.25)      # prediction_markets/config/topics.json factor_range (hype x market stays in this band)
 
 
@@ -158,6 +159,8 @@ def market_errors(it):
             errs.append(f"market_view.factor must be a number in [{MARKET_FACTOR_RANGE[0]}, {MARKET_FACTOR_RANGE[1]}]")
         if mv.get("match") == "auto" and f != 1.0:
             errs.append("market_view: a subject match (match auto) is box only; factor must be 1.0")
+        if mv.get("agreement") == "analyst_mapped" and (f != 1.0 or mv.get("applied") is not False):
+            errs.append("market_view: an analyst-mapped (watchlist) box is box only; factor must be 1.0 and applied false")
         if mv.get("as_of") and not is_date(mv["as_of"]):
             errs.append("market_view.as_of is not ISO 8601")
         if mv["ok"]:
@@ -184,6 +187,92 @@ def market_errors(it):
             errs.append("market factor applied but shock, shock_adjusted or factor is missing")
         elif sa != round(min(5.0, shock * mv["factor"]), 1):
             errs.append(f"shock_adjusted {sa} is not min(5, shock {shock} x factor {mv['factor']})")
+    return errs
+
+
+RISING_PTS = 15.0
+PLACEMENTS = {"card", "horizon", "both"}
+
+
+def _lines_ok(lines):
+    return isinstance(lines, list) and (lines == [ALL_LINES] or (bool(lines) and all(x in LINES for x in lines)))
+
+
+def rising_rule(p, p7, ch):
+    """Same rule as prediction_markets/watchlist.py: |7-day change| >= 15 points or the probability crossed 50%."""
+    if ch is None and _num(p) and _num(p7):
+        ch = (p - p7) * 100
+    if _num(ch) and abs(ch) >= RISING_PTS - 1e-9:
+        return True
+    return _num(p) and _num(p7) and (p >= 0.5) != (p7 >= 0.5)
+
+
+def horizon_errors(data, snap_ids):
+    """week_as_of, scheduled and market_odds (display only, never used in scoring), when present."""
+    errs = []
+    as_of = {}
+    for r in data.get("week_as_of") or []:
+        as_of[r.get("snapshot")] = r.get("as_of")
+        if r.get("snapshot") not in snap_ids or not is_date(r.get("as_of")):
+            errs.append(f"week_as_of: {r.get('snapshot')}: needs a listed snapshot and an ISO as_of date")
+        elif r.get("kalshi_as_of_utc") and not is_date(r["kalshi_as_of_utc"]):
+            errs.append(f"week_as_of: {r.get('snapshot')}: kalshi_as_of_utc is not ISO 8601")
+    for n, s in enumerate(data.get("scheduled") or []):
+        tag = f"scheduled[{n}] ({s.get('title')})"
+        w = s.get("snapshot")
+        if w not in snap_ids:
+            errs.append(f"{tag}: snapshot {w} is not listed")
+            continue
+        if not is_date(s.get("date")) or not is_date(s.get("as_of")):
+            errs.append(f"{tag}: date and as_of must be ISO dates"); continue
+        d, a = datetime.fromisoformat(s["date"]).date(), datetime.fromisoformat(s["as_of"]).date()
+        if as_of and s["as_of"] != as_of.get(w):
+            errs.append(f"{tag}: as_of differs from week_as_of for {w}")
+        if d < a:
+            errs.append(f"{tag}: dated before the week's as-of date {a} (must be dropped)")
+        if s.get("days_left") != (d - a).days:
+            errs.append(f"{tag}: days_left must be {(d - a).days} (counted from {a})")
+        try:
+            limit = a.replace(year=a.year + 1)
+        except ValueError:
+            limit = a.replace(year=a.year + 1, day=28)
+        if s.get("beyond_12m") is not (d > limit):
+            errs.append(f"{tag}: beyond_12m must be {d > limit}")
+        if not _lines_ok(s.get("business_lines")):
+            errs.append(f"{tag}: business_lines must be [All] or dashboard lines")
+        errs.extend(f"{tag}: {e}" for e in family_errors(s.get("risk_family"), s.get("risk_subfamily")))
+    seen = set()
+    for n, r in enumerate(data.get("market_odds") or []):
+        tag = f"market_odds[{n}] ({r.get('market_ticker')}, {r.get('snapshot')})"
+        w = r.get("snapshot")
+        if w not in snap_ids:
+            errs.append(f"{tag}: snapshot is not listed"); continue
+        if (w, r.get("market_ticker")) in seen:
+            errs.append(f"{tag}: listed twice for the week")
+        seen.add((w, r.get("market_ticker")))
+        if not is_date(r.get("as_of_utc")):
+            errs.append(f"{tag}: as_of_utc is not ISO 8601")
+        else:                                       # the week's own prices: Sunday close of that week, never another week
+            end = datetime.fromisoformat(w).date()
+            got = datetime.fromisoformat(r["as_of_utc"].replace("Z", "+00:00")).date()
+            if not 6 <= (got - end).days <= 7:
+                errs.append(f"{tag}: as_of_utc {r['as_of_utc']} is not the end of the week of {w}")
+        for k in ("prob_as_of", "prob_7d_before"):
+            if r.get(k) is not None and not (_num(r[k]) and 0 <= r[k] <= 1):
+                errs.append(f"{tag}: {k} must be in [0, 1] or null")
+        if r.get("rising") is not bool(rising_rule(r.get("prob_as_of"), r.get("prob_7d_before"), r.get("change_7d_pts"))):
+            errs.append(f"{tag}: rising does not follow the rule (|change| >= 15 pts or crossed 50%)")
+        if r.get("kalshi_url") and not str(r["kalshi_url"]).startswith(("https://", "http://")):
+            errs.append(f"{tag}: kalshi_url must be http(s)")
+        errs.extend(f"{tag}: {e}" for e in family_errors(r.get("risk_family"), r.get("risk_subfamily")))
+        if not _lines_ok(r.get("business_lines")):
+            errs.append(f"{tag}: business_lines must be [All] or dashboard lines")
+        if r.get("placement") not in PLACEMENTS:
+            errs.append(f"{tag}: placement must be one of {sorted(PLACEMENTS)}")
+        elif r["placement"] in ("card", "both") and not r.get("related_card_ids"):
+            errs.append(f"{tag}: placement {r['placement']} needs a related card")
+        if r.get("approved") != "Y" and r.get("draft") is not True:
+            errs.append(f"{tag}: not approved, so it must be marked draft")
     return errs
 
 
@@ -310,8 +399,8 @@ def main(path, playbook_path=None):
                 errors.append(f"{tag}: missing {k}")
         if it.get("snapshot") and it["snapshot"] not in snap_ids:
             warnings.append(f"{tag}: snapshot {it['snapshot']} not listed in snapshots (page will add it)")
-        if it.get("business_line") and it["business_line"] not in LINES:
-            errors.append(f"{tag}: business_line '{it['business_line']}' is not one of the 10 lines")
+        if it.get("business_line") and it["business_line"] not in LINES | {ALL_LINES}:
+            errors.append(f"{tag}: business_line '{it['business_line']}' is not one of the 10 lines or All")
         if it.get("risk_family"):
             errors.extend(f"{tag}: {e}" for e in family_errors(it["risk_family"], it.get("risk_subfamily")))
         status = it.get("status")
@@ -406,6 +495,7 @@ def main(path, playbook_path=None):
                 errors.extend(f"lines.{line}.review[{k}]: {e}" for e in family_errors(r["risk_family"], r.get("risk_subfamily")))
     fe, fw = family_table_errors(data)
     errors.extend(fe); warnings.extend(fw)
+    errors.extend(horizon_errors(data, snap_ids))
 
     for w in warnings:
         print("WARN ", w)

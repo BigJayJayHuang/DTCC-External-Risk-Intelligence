@@ -42,9 +42,19 @@ market_view (display; prediction markets) comes from Capstone_Project/data/marke
 Capstone_Project/prediction_markets/attach_market_views.py from news-classifier prompt v1.7 tags: what Kalshi expects for the
 event, whether it agrees with the article, and a factor in [0.75, 1.25]. The factor changes nothing unless --apply-market-factor
 is given; then, for event-scored cards only, shock_adjusted = min(5, shock x factor) is added and the page uses it.
+Prediction markets, display only (never used in scoring): market_odds joins each snapshot week's own Kalshi candidate file
+(Capstone_Project/data/kalshi/<week>/kalshi_candidates.csv, else kalshi_candidates_committed.csv; weeks without one get
+nothing, prices are never borrowed from another week) to prediction_markets/config/kalshi_watchlist.csv (approved == Y;
+--kalshi-drafts adds the others, marked draft). rising = |change_7d_pts| >= 15 or the probability crossed 50% in the 7
+days. result / settled_at are exported for the "expected vs happened" review and never shown on the main page. Cards
+without a classifier market_view get a box from the watchlist (placement card / both, at most 3 markets, highest open
+interest first; agreement analyst_mapped, factor 1.0, box only). scheduled lists config/scheduled_items.csv per week,
+from that week's as-of date (its Sunday): days_left, items dated before it dropped, beyond_12m when more than 12
+months out; lines.<line>.coming is the same file. week_as_of gives each week's as-of date and Kalshi snapshot time.
+Cards whose business_line is All (DTCC-wide) are exported as usual but get no business-line tab or line summary.
 """
 import argparse, csv, hashlib, importlib.util, json, runpy, urllib.parse
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -63,6 +73,8 @@ _fspec = importlib.util.spec_from_file_location('card_front_checks', CP / 'valid
 FC = importlib.util.module_from_spec(_fspec); _fspec.loader.exec_module(FC)       # standard library only
 _rspec = importlib.util.spec_from_file_location('related_news_rank', CP / 'validation' / 'related_news_rank.py')
 RN = importlib.util.module_from_spec(_rspec); _rspec.loader.exec_module(RN)       # standard library only, display order
+_wspec = importlib.util.spec_from_file_location('kalshi_watchlist', CP / 'prediction_markets' / 'watchlist.py')
+WLM = importlib.util.module_from_spec(_wspec); _wspec.loader.exec_module(WLM)     # standard library only, no network
 WEEKS = ['2026-10-19', '2026-10-26', '2026-11-02']
 AI_UNREVIEWED_LABEL = 'AI-classified, not reviewed'
 CARD_LINES = V13 / 'config' / 'card_lines.csv'
@@ -76,13 +88,10 @@ SUBFAMILIES = {'Clearing and Settlement Financial Risks': ['Credit', 'Liquidity'
 PLANNED_SUBFAMILIES = {'Strategic': ['AI adoption']}     # shown as "<sub-family> · chain planned" while no card carries it
 COVERAGE_VALUES = ('monitored', 'chain_in_development', 'not_externally_monitored')
 
-# Real calendar dates only (lines.*.coming).
-COMING = {
-    'FICC': [{'date': '2026-12-31', 'title': 'Treasury clearing compliance: eligible cash transactions'},
-             {'date': '2027-06-30', 'title': 'Treasury clearing compliance: eligible repo transactions'}],
-    'ECS': [{'date': '2026-12-18', 'title': 'Triple witching'}],
-    'ITP': [{'date': '2027-10-11', 'title': 'EU move to T+1 settlement'}],
-}
+# Real calendar dates only (hand-edited): config/scheduled_items.csv -> lines.*.coming and the per-week scheduled table.
+SCHEDULED_ITEMS = V13 / 'config' / 'scheduled_items.csv'
+ALL_LINES = 'All'                      # business_line of DTCC-wide cards / items: Across DTCC view only, never a line tab
+BOX_MAX = 3                            # markets per card box
 
 # Fixed templates per v1.2 signal field: (label, unit, number format)
 SIGNAL_TEXT = {
@@ -424,6 +433,142 @@ def attach_market_view(it, view, apply_factor=False):
     return it
 
 
+def _split(v):
+    return [x.strip() for x in (v or '').split('|') if x.strip()]
+
+
+def load_scheduled(path=SCHEDULED_ITEMS, card_ids=None):
+    """config/scheduled_items.csv -> rows in file order. Refuses unknown families, sub-families, lines or cards."""
+    with Path(path).open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    out, errors = [], []
+    for n, r in enumerate(rows, start=2):
+        lines, fam, sub = _split(r.get('business_lines')), (r.get('risk_family') or '').strip(), (r.get('risk_subfamily') or '').strip()
+        try:
+            date.fromisoformat(r.get('date') or '')
+        except ValueError:
+            errors.append(f"line {n}: date {r.get('date')!r} is not YYYY-MM-DD")
+        if not (r.get('title') or '').strip():
+            errors.append(f'line {n}: title is empty')
+        if lines != [ALL_LINES] and (not lines or any(x not in WLM.LINES for x in lines)):
+            errors.append(f"line {n}: business_lines {r.get('business_lines')!r} must be All or a |-list of dashboard lines")
+        if fam not in FAMILY_NAMES:
+            errors.append(f'line {n}: risk_family {fam!r} is not one of the 12 DTCC families')
+        elif sub and sub not in SUBFAMILIES.get(fam, []):
+            errors.append(f'line {n}: risk_subfamily {sub!r} is not allowed for {fam}')
+        unknown = [c for c in _split(r.get('related_card_ids')) if card_ids is not None and c not in card_ids]
+        if unknown:
+            errors.append(f'line {n}: unknown related_card_ids {unknown}')
+        out.append({'date': r['date'], 'title': (r.get('title') or '').strip(), 'business_lines': lines, 'risk_family': fam,
+                    'risk_subfamily': sub or None, 'related_card_ids': _split(r.get('related_card_ids'))})
+    if errors:
+        raise ValueError(f'{path}: ' + '; '.join(errors))
+    return out
+
+
+def coming_by_line(scheduled):
+    """lines.<line>.coming = [{date, title}] in file order (items for All lines have no tab)."""
+    out = {}
+    for s in scheduled:
+        for line in s['business_lines']:
+            if line != ALL_LINES:
+                out.setdefault(line, []).append({'date': s['date'], 'title': s['title']})
+    return out
+
+
+def week_as_of(week):
+    """The as-of date of a dashboard week: its Sunday (Kalshi prices are the Sunday close, US Eastern)."""
+    return date.fromisoformat(week) + timedelta(days=6)
+
+
+def _plus_12_months(d):
+    try:
+        return d.replace(year=d.year + 1)
+    except ValueError:                 # Feb 29
+        return d.replace(year=d.year + 1, day=28)
+
+
+def scheduled_table(scheduled, weeks):
+    """Per week: the scheduled items on or after that week's as-of date, days_left counted from it, beyond_12m when the
+    date is more than 12 months out. Items dated before the as-of date are dropped."""
+    out = []
+    for w in sorted(weeks):
+        as_of = week_as_of(w)
+        for s in sorted(scheduled, key=lambda s: s['date']):
+            d = date.fromisoformat(s['date'])
+            if d >= as_of:
+                out.append({'snapshot': w, 'as_of': as_of.isoformat(), **s, 'days_left': (d - as_of).days,
+                            'beyond_12m': d > _plus_12_months(as_of)})
+    return out
+
+
+def short_title(event_title, market_title):
+    """Event plus outcome, e.g. "Fed decision in Dec 2026? · Hike 25bps" (a plain Yes market keeps the event only)."""
+    e, m = (event_title or '').strip(), (market_title or '').strip()
+    return e if not m or m.lower() == 'yes' else f'{e} · {m}'
+
+
+def _num(v):
+    x = WLM.to_float(v)
+    return None if x is None else (int(x) if x.is_integer() and abs(x) >= 1 else x)
+
+
+def market_odds_table(weeks, drafts=False, root=None, watchlist_path=None, card_ids=None):
+    """(market_odds rows, {week: as_of_utc}) from each week's own Kalshi candidate file joined to the watchlist (approved
+    Y; with drafts also the others, marked draft). Weeks without a file get nothing: prices are never borrowed."""
+    watch = WLM.load(watchlist_path or WLM.WATCHLIST)
+    errs = WLM.errors(watch, card_ids)
+    if errs:
+        raise ValueError(f'{watchlist_path or WLM.WATCHLIST}: ' + '; '.join(errs))
+    use = [r for r in watch if r['approved'] == 'Y' or drafts]
+    rows, as_of = [], {}
+    for w in sorted(weeks):
+        path = WLM.candidates_path(w, root or WLM.KALSHI_DIR)
+        if path is None:
+            continue
+        cand = WLM.read_rows(path)
+        if cand:
+            as_of[w] = cand[0].get('as_of_utc', '')
+        by_ticker = {r['market_ticker']: r for r in cand}
+        for wr in use:
+            c = by_ticker.get(wr['market_ticker'])
+            if c is None:
+                continue
+            rows.append({'snapshot': w, 'market_ticker': wr['market_ticker'], 'event_title': c.get('event_title', ''),
+                         'market_title': c.get('market_title', ''), 'short_title': short_title(c.get('event_title'), c.get('market_title')),
+                         'prob_as_of': WLM.to_float(c.get('prob_as_of')), 'prob_7d_before': WLM.to_float(c.get('prob_7d_before')),
+                         'change_7d_pts': WLM.to_float(c.get('change_7d_pts')), 'close_time': c.get('close_time', ''),
+                         'kalshi_url': c.get('kalshi_url', ''), 'as_of_utc': c.get('as_of_utc', ''),
+                         'result': c.get('result', ''), 'settled_at': c.get('settled_at', ''),        # outcome: never shown on the main page
+                         'open_interest': _num(c.get('open_interest')), 'liquidity_ok': c.get('liquidity_ok') == 'Y',
+                         'risk_family': wr['risk_family'], 'risk_subfamily': wr['risk_subfamily'] or None,
+                         'business_lines': _split(wr['business_lines']), 'related_card_ids': _split(wr['related_card_ids']),
+                         'placement': wr['placement'], 'why_it_matters': wr['why_it_matters'], 'approved': wr['approved'],
+                         'added_by': wr['added_by'], 'added_on': wr['added_on'], 'draft': wr['approved'] != 'Y',
+                         'rising': WLM.rising(c.get('prob_as_of'), c.get('prob_7d_before'), c.get('change_7d_pts'))})
+    return rows, as_of
+
+
+def watchlist_views(odds):
+    """{(week, card_id): market_view} for the card boxes: watchlist markets placed on the card (card / both), at most 3,
+    highest open interest first, in the prediction-market box format. Box only: factor 1.0, agreement analyst_mapped."""
+    views = {}
+    for w in sorted({r['snapshot'] for r in odds}):
+        placed = [r for r in odds if r['snapshot'] == w and r['placement'] in ('card', 'both') and r['prob_as_of'] is not None]
+        for cid in sorted({c for r in placed for c in r['related_card_ids']}):
+            mine = sorted((r for r in placed if cid in r['related_card_ids']), key=lambda r: (-(r['open_interest'] or 0), r['market_ticker']))[:BOX_MAX]
+            rows = [{'question': r['short_title'], 'event_ticker': r['market_ticker'].rsplit('-', 1)[0], 'markets': [r['market_ticker']],
+                     'market_ticker': r['market_ticker'], 'p_yes': round(r['prob_as_of'], 3), 'p_no': round(1 - r['prob_as_of'], 3),
+                     'p_yes_week_ago': None if r['prob_7d_before'] is None else round(r['prob_7d_before'], 3),
+                     'change_pp': r['change_7d_pts'], 'resolves': r['close_time'][:10], 'url': r['kalshi_url'],
+                     'liquidity_ok': r['liquidity_ok'], 'rising': r['rising'], 'draft': r['draft']} for r in mine]
+            first = rows[0]
+            views[(w, cid)] = {'ok': True, 'topic': 'watchlist', 'lean': None, 'match': 'analyst', 'as_of': mine[0]['as_of_utc'],
+                               'agreement': 'analyst_mapped', 'p_article_side': None, 'factor': 1.0, 'applied': False, 'rows': rows,
+                               **{k: first[k] for k in ('question', 'p_yes', 'p_no', 'p_yes_week_ago', 'change_pp', 'resolves', 'url')}}
+    return views
+
+
 def summary(items):
     scored = [i for i in items if i['status'] == 'scored']
     main = sum(1 for i in scored if i['show_on_main'])
@@ -443,7 +588,8 @@ def iso(run_utc):
     return run_utc[:-1] + ':00Z' if len(run_utc) == 17 and run_utc.endswith('Z') else run_utc
 
 
-def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor=False):
+def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor=False, kalshi_drafts=False, kalshi_dir=None,
+          watchlist_path=None):
     docs = [json.loads((V13 / f'weekly_scores_v1.3_{w}.json').read_text()) for w in weeks]
     cards = {c['card_id']: c for c in json.loads(CARD_REGISTRY.read_text())}
     chains = {c['chain_id']: c for c in json.loads(CHAIN_REGISTRY.read_text())['chains']}
@@ -468,17 +614,23 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
     items = [item(r, iso(d['run_utc']), cards, chains, proxy, pqd_urls, narratives[d['week']], fronts[d['week']], playbook, ranker(d['week']),
                   card_families)
              for d in docs for r in d['records']]
+    card_ids = {cid for cid in card_families}
+    scheduled = load_scheduled(card_ids=card_ids)
+    coming = coming_by_line(scheduled)
+    odds, kalshi_as_of = market_odds_table(weeks, kalshi_drafts, kalshi_dir, watchlist_path, card_ids)
+    mapped = watchlist_views(odds)
     views = {d['week']: load_market_views(d['week'], market_views_dir) for d in docs}
     for it in items:                               # prediction-market box (display; factor applied only on request)
-        attach_market_view(it, views[it['snapshot']].get(it.get('card_id')), apply_market_factor)
+        view = views[it['snapshot']].get(it.get('card_id')) or mapped.get((it['snapshot'], it.get('card_id')))   # classifier view first
+        attach_market_view(it, view, apply_market_factor)
     lines = {}
-    for line in sorted({i['business_line'] for i in items} | set(COMING)):
+    for line in sorted(({i['business_line'] for i in items} - {ALL_LINES}) | set(coming)):
         entry = {'review': []}
         mine = [i for i in items if i['business_line'] == line]
         if mine:
             entry['summary'] = {w: summary([i for i in mine if i['snapshot'] == w]) for w in weeks}
-        if line in COMING:
-            entry['coming'] = COMING[line]
+        if line in coming:
+            entry['coming'] = coming[line]
         lines[line] = entry
     label = lambda w: 'Week of ' + date.fromisoformat(w).strftime('%b %-d, %Y')
     latest = max(docs, key=lambda d: d['week'])                       # spec metadata of the latest scored week
@@ -494,6 +646,9 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
         'lines': lines,
         'risk_families': family_table(families, items, weeks),                       # display only (coverage strip, filter)
         'events': event_table(items, {f['family']: f['display_order'] for f in families}),
+        'week_as_of': [{'snapshot': w, 'as_of': week_as_of(w).isoformat(), 'kalshi_as_of_utc': kalshi_as_of.get(w)} for w in sorted(weeks, reverse=True)],
+        'scheduled': scheduled_table(scheduled, weeks),                               # display only ("On the horizon", Across DTCC)
+        'market_odds': odds,                                                          # display only; never used in scoring
         'items': items}
 
 
@@ -506,8 +661,10 @@ def main():
     p.add_argument('--market-views-dir', type=Path, help='folder with market_views_<week>.json (default: Capstone_Project/data/market_views)')
     p.add_argument('--apply-market-factor', action='store_true',
                    help='apply the reviewed prediction-market factor to event-scored shocks (adds shock_adjusted); off by default')
+    p.add_argument('--kalshi-drafts', action='store_true',
+                   help='also export watchlist rows that are not approved yet, marked draft (for review; not for publishing)')
     a = p.parse_args()
-    data = build(a.week or WEEKS, a.narratives_dir, a.market_views_dir, a.apply_market_factor)
+    data = build(a.week or WEEKS, a.narratives_dir, a.market_views_dir, a.apply_market_factor, a.kalshi_drafts)
     a.out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f"{a.out}: {len(data['items'])} items, {len(data['snapshots'])} snapshots")
 

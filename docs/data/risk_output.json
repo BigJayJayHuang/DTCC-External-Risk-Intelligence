@@ -224,7 +224,60 @@
           "ECS": 6,
           "FICC": 6
         }
-      }
+      },
+      "subfamilies": [
+        {
+          "name": "Credit",
+          "planned": false,
+          "cards": {
+            "2026-10-19": {
+              "ECS": 3,
+              "FICC": 3
+            },
+            "2026-10-26": {
+              "ECS": 3,
+              "FICC": 3
+            },
+            "2026-11-02": {
+              "ECS": 3,
+              "FICC": 3
+            }
+          }
+        },
+        {
+          "name": "Liquidity",
+          "planned": false,
+          "cards": {
+            "2026-10-19": {
+              "ECS": 3,
+              "FICC": 1
+            },
+            "2026-10-26": {
+              "ECS": 3,
+              "FICC": 1
+            },
+            "2026-11-02": {
+              "ECS": 3,
+              "FICC": 1
+            }
+          }
+        },
+        {
+          "name": "Margin and Collateral",
+          "planned": false,
+          "cards": {
+            "2026-10-19": {
+              "FICC": 2
+            },
+            "2026-10-26": {
+              "FICC": 2
+            },
+            "2026-11-02": {
+              "FICC": 2
+            }
+          }
+        }
+      ]
     },
     {
       "family": "Corporate Financial",
@@ -305,7 +358,18 @@
         "2026-10-19": {},
         "2026-10-26": {},
         "2026-11-02": {}
-      }
+      },
+      "subfamilies": [
+        {
+          "name": "AI adoption",
+          "planned": true,
+          "cards": {
+            "2026-10-19": {},
+            "2026-10-26": {},
+            "2026-11-02": {}
+          }
+        }
+      ]
     }
   ],
   "events": [
@@ -413,6 +477,498 @@
         "Legal and Regulatory Compliance"
       ],
       "risk_subfamilies": []
+    }
+  ],
+  "week_as_of": [
+    {
+      "snapshot": "2026-11-02",
+      "as_of": "2026-11-08",
+      "kalshi_as_of_utc": "2026-11-09T05:00Z"
+    },
+    {
+      "snapshot": "2026-10-26",
+      "as_of": "2026-11-01",
+      "kalshi_as_of_utc": null
+    },
+    {
+      "snapshot": "2026-10-19",
+      "as_of": "2026-10-25",
+      "kalshi_as_of_utc": null
+    }
+  ],
+  "scheduled": [
+    {
+      "snapshot": "2026-10-19",
+      "as_of": "2026-10-25",
+      "date": "2026-12-18",
+      "title": "Triple witching",
+      "business_lines": [
+        "ECS"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "ECS-NSCC-03"
+      ],
+      "days_left": 54,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-19",
+      "as_of": "2026-10-25",
+      "date": "2026-12-31",
+      "title": "Treasury clearing compliance: eligible cash transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 67,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-19",
+      "as_of": "2026-10-25",
+      "date": "2027-06-30",
+      "title": "Treasury clearing compliance: eligible repo transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 248,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-19",
+      "as_of": "2026-10-25",
+      "date": "2027-10-11",
+      "title": "EU move to T+1 settlement",
+      "business_lines": [
+        "ITP"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [],
+      "days_left": 351,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-26",
+      "as_of": "2026-11-01",
+      "date": "2026-12-18",
+      "title": "Triple witching",
+      "business_lines": [
+        "ECS"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "ECS-NSCC-03"
+      ],
+      "days_left": 47,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-26",
+      "as_of": "2026-11-01",
+      "date": "2026-12-31",
+      "title": "Treasury clearing compliance: eligible cash transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 60,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-26",
+      "as_of": "2026-11-01",
+      "date": "2027-06-30",
+      "title": "Treasury clearing compliance: eligible repo transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 241,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-10-26",
+      "as_of": "2026-11-01",
+      "date": "2027-10-11",
+      "title": "EU move to T+1 settlement",
+      "business_lines": [
+        "ITP"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [],
+      "days_left": 344,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "as_of": "2026-11-08",
+      "date": "2026-12-18",
+      "title": "Triple witching",
+      "business_lines": [
+        "ECS"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "ECS-NSCC-03"
+      ],
+      "days_left": 40,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "as_of": "2026-11-08",
+      "date": "2026-12-31",
+      "title": "Treasury clearing compliance: eligible cash transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 53,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "as_of": "2026-11-08",
+      "date": "2027-06-30",
+      "title": "Treasury clearing compliance: eligible repo transactions",
+      "business_lines": [
+        "FICC"
+      ],
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "related_card_ids": [
+        "FICC-GSD-03"
+      ],
+      "days_left": 234,
+      "beyond_12m": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "as_of": "2026-11-08",
+      "date": "2027-10-11",
+      "title": "EU move to T+1 settlement",
+      "business_lines": [
+        "ITP"
+      ],
+      "risk_family": "Processing and Operations",
+      "risk_subfamily": null,
+      "related_card_ids": [],
+      "days_left": 337,
+      "beyond_12m": false
+    }
+  ],
+  "market_odds": [
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXFEDDECISION-26DEC-H25",
+      "event_title": "Fed decision in Dec 2026?",
+      "market_title": "Hike 25bps",
+      "short_title": "Fed decision in Dec 2026? · Hike 25bps",
+      "prob_as_of": 0.77,
+      "prob_7d_before": 0.71,
+      "change_7d_pts": 6.0,
+      "close_time": "2026-12-09T18:59Z",
+      "kalshi_url": "https://kalshi.com/markets/kxfeddecision",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 842162,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Liquidity",
+      "business_lines": [
+        "FICC",
+        "ECS"
+      ],
+      "related_card_ids": [
+        "FICC-GSD-02",
+        "FICC-GSD-01"
+      ],
+      "placement": "both",
+      "why_it_matters": "A December hike would lift repo and funding rates, feeding the repo funding spread and members’ settlement liquidity needs.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXRATEHIKE-2026-2",
+      "event_title": "Number of rate hikes in 2026?",
+      "market_title": "Exactly 2",
+      "short_title": "Number of rate hikes in 2026? · Exactly 2",
+      "prob_as_of": 0.78,
+      "prob_7d_before": 0.71,
+      "change_7d_pts": 7.0,
+      "close_time": "2027-01-03T15:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxratehike",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 41205,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "business_lines": [
+        "FICC"
+      ],
+      "related_card_ids": [
+        "FICC-GSD-01"
+      ],
+      "placement": "card",
+      "why_it_matters": "Markets pricing two hikes in 2026 signals rate repricing that drives Treasury price swings and GSD margin.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXRECSSNBER-27",
+      "event_title": "Recession in 2027?",
+      "market_title": "Yes",
+      "short_title": "Recession in 2027?",
+      "prob_as_of": 0.23,
+      "prob_7d_before": 0.22,
+      "change_7d_pts": 1.0,
+      "close_time": "2028-01-31T13:25Z",
+      "kalshi_url": "https://kalshi.com/markets/kxrecssnber",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 422421,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Credit",
+      "business_lines": [
+        "All"
+      ],
+      "related_card_ids": [
+        "XE-MEMBER"
+      ],
+      "placement": "horizon",
+      "why_it_matters": "Recession odds signal broad member credit stress across DTCC’s clearing agencies.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXINXMAXY-01JAN2027-7999.99",
+      "event_title": "How high will the S&P get this year?",
+      "market_title": "8,000 or above",
+      "short_title": "How high will the S&P get this year? · 8,000 or above",
+      "prob_as_of": 0.196,
+      "prob_7d_before": 0.425,
+      "change_7d_pts": -22.9,
+      "close_time": "2027-01-01T11:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxinxmaxy",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 158833,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "business_lines": [
+        "ECS"
+      ],
+      "related_card_ids": [
+        "ECS-NSCC-LIQ"
+      ],
+      "placement": "card",
+      "why_it_matters": "A sharp drop in the odds of an S&P rally reflects the equity selloff that raises NSCC margin and liquidity needs.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": true
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXNOTE10Y-26DEC31-T4.99",
+      "event_title": "10Y US Treasury yield at year-end?",
+      "market_title": "5% or above",
+      "short_title": "10Y US Treasury yield at year-end? · 5% or above",
+      "prob_as_of": 0.385,
+      "prob_7d_before": 0.55,
+      "change_7d_pts": -16.5,
+      "close_time": "2026-12-31T19:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxnote10y",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 5403,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "business_lines": [
+        "FICC"
+      ],
+      "related_card_ids": [
+        "FICC-GSD-01",
+        "FICC-MBSD-01"
+      ],
+      "placement": "card",
+      "why_it_matters": "Shifting odds of a 5% 10-year yield show expected Treasury and MBS price moves that drive margin at GSD and MBSD.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": true
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXAILEGISLATION-27-JAN01",
+      "event_title": "Will LLM restrictions become law?",
+      "market_title": "Before Jan 1, 2027",
+      "short_title": "Will LLM restrictions become law? · Before Jan 1, 2027",
+      "prob_as_of": 0.022,
+      "prob_7d_before": 0.0505,
+      "change_7d_pts": -2.9,
+      "close_time": "2027-01-02T04:59Z",
+      "kalshi_url": "https://kalshi.com/markets/kxailegislation",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 15781,
+      "liquidity_ok": true,
+      "risk_family": "Strategic",
+      "risk_subfamily": "AI adoption",
+      "business_lines": [
+        "All"
+      ],
+      "related_card_ids": [],
+      "placement": "horizon",
+      "why_it_matters": "AI restrictions becoming law would change how DTCC and its participants can deploy AI.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXCRYPTOSTRUCTURE-27JAN-28",
+      "event_title": "Will the Clarity Act become law?",
+      "market_title": "Before Jan 1, 2028",
+      "short_title": "Will the Clarity Act become law? · Before Jan 1, 2028",
+      "prob_as_of": 0.21,
+      "prob_7d_before": 0.3,
+      "change_7d_pts": -9.0,
+      "close_time": "2028-01-01T15:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxcryptostructure",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 61644,
+      "liquidity_ok": true,
+      "risk_family": "Strategic",
+      "risk_subfamily": null,
+      "business_lines": [
+        "All"
+      ],
+      "related_card_ids": [],
+      "placement": "horizon",
+      "why_it_matters": "Crypto market-structure law would shape tokenized securities and settlement, an area where DTCC competes.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXDEBTLIMITINCREASE-26JUL-27JAN01",
+      "event_title": "When will the debt limit be increased?",
+      "market_title": "Before Jan 1, 2027",
+      "short_title": "When will the debt limit be increased? · Before Jan 1, 2027",
+      "prob_as_of": 0.12,
+      "prob_7d_before": 0.24,
+      "change_7d_pts": -12.0,
+      "close_time": "2027-01-01T15:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxdebtlimitincrease",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 1383,
+      "liquidity_ok": true,
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Liquidity",
+      "business_lines": [
+        "FICC"
+      ],
+      "related_card_ids": [
+        "FICC-GSD-02"
+      ],
+      "placement": "horizon",
+      "why_it_matters": "A debt-limit standoff can disrupt Treasury issuance and settlement, the core of FICC GSD.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
+    },
+    {
+      "snapshot": "2026-11-02",
+      "market_ticker": "KXGOVTSHUTDOWN-26DEC12",
+      "event_title": "Government shutdown on Dec 12, 2026?",
+      "market_title": "Yes",
+      "short_title": "Government shutdown on Dec 12, 2026?",
+      "prob_as_of": 0.36,
+      "prob_7d_before": 0.36,
+      "change_7d_pts": 0.0,
+      "close_time": "2026-12-12T15:00Z",
+      "kalshi_url": "https://kalshi.com/markets/kxgovtshutdown",
+      "as_of_utc": "2026-11-09T05:00Z",
+      "result": "open",
+      "settled_at": "",
+      "open_interest": 116876,
+      "liquidity_ok": true,
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_subfamily": null,
+      "business_lines": [
+        "All"
+      ],
+      "related_card_ids": [],
+      "placement": "horizon",
+      "why_it_matters": "A shutdown would pause SEC and CFTC work, delaying rule approvals and filings that DTCC depends on.",
+      "approved": "Y",
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-26",
+      "draft": false,
+      "rising": false
     }
   ],
   "items": [
@@ -6138,7 +6694,78 @@
           "reason": "excluded from the top: political commentary (“election”); published 2026-11-08"
         }
       ],
-      "shock_method": "Market indicator"
+      "shock_method": "Market indicator",
+      "market_view": {
+        "ok": true,
+        "topic": "watchlist",
+        "lean": null,
+        "match": "analyst",
+        "as_of": "2026-11-09T05:00Z",
+        "agreement": "analyst_mapped",
+        "p_article_side": null,
+        "factor": 1.0,
+        "applied": false,
+        "rows": [
+          {
+            "question": "Fed decision in Dec 2026? · Hike 25bps",
+            "event_ticker": "KXFEDDECISION-26DEC",
+            "markets": [
+              "KXFEDDECISION-26DEC-H25"
+            ],
+            "market_ticker": "KXFEDDECISION-26DEC-H25",
+            "p_yes": 0.77,
+            "p_no": 0.23,
+            "p_yes_week_ago": 0.71,
+            "change_pp": 6.0,
+            "resolves": "2026-12-09",
+            "url": "https://kalshi.com/markets/kxfeddecision",
+            "liquidity_ok": true,
+            "rising": false,
+            "draft": false
+          },
+          {
+            "question": "Number of rate hikes in 2026? · Exactly 2",
+            "event_ticker": "KXRATEHIKE-2026",
+            "markets": [
+              "KXRATEHIKE-2026-2"
+            ],
+            "market_ticker": "KXRATEHIKE-2026-2",
+            "p_yes": 0.78,
+            "p_no": 0.22,
+            "p_yes_week_ago": 0.71,
+            "change_pp": 7.0,
+            "resolves": "2027-01-03",
+            "url": "https://kalshi.com/markets/kxratehike",
+            "liquidity_ok": true,
+            "rising": false,
+            "draft": false
+          },
+          {
+            "question": "10Y US Treasury yield at year-end? · 5% or above",
+            "event_ticker": "KXNOTE10Y-26DEC31",
+            "markets": [
+              "KXNOTE10Y-26DEC31-T4.99"
+            ],
+            "market_ticker": "KXNOTE10Y-26DEC31-T4.99",
+            "p_yes": 0.385,
+            "p_no": 0.615,
+            "p_yes_week_ago": 0.55,
+            "change_pp": -16.5,
+            "resolves": "2026-12-31",
+            "url": "https://kalshi.com/markets/kxnote10y",
+            "liquidity_ok": true,
+            "rising": true,
+            "draft": false
+          }
+        ],
+        "question": "Fed decision in Dec 2026? · Hike 25bps",
+        "p_yes": 0.77,
+        "p_no": 0.23,
+        "p_yes_week_ago": 0.71,
+        "change_pp": 6.0,
+        "resolves": "2026-12-09",
+        "url": "https://kalshi.com/markets/kxfeddecision"
+      }
     },
     {
       "record_id": "ficc-gsd-02",
@@ -6380,7 +7007,44 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Market indicator"
+      "shock_method": "Market indicator",
+      "market_view": {
+        "ok": true,
+        "topic": "watchlist",
+        "lean": null,
+        "match": "analyst",
+        "as_of": "2026-11-09T05:00Z",
+        "agreement": "analyst_mapped",
+        "p_article_side": null,
+        "factor": 1.0,
+        "applied": false,
+        "rows": [
+          {
+            "question": "Fed decision in Dec 2026? · Hike 25bps",
+            "event_ticker": "KXFEDDECISION-26DEC",
+            "markets": [
+              "KXFEDDECISION-26DEC-H25"
+            ],
+            "market_ticker": "KXFEDDECISION-26DEC-H25",
+            "p_yes": 0.77,
+            "p_no": 0.23,
+            "p_yes_week_ago": 0.71,
+            "change_pp": 6.0,
+            "resolves": "2026-12-09",
+            "url": "https://kalshi.com/markets/kxfeddecision",
+            "liquidity_ok": true,
+            "rising": false,
+            "draft": false
+          }
+        ],
+        "question": "Fed decision in Dec 2026? · Hike 25bps",
+        "p_yes": 0.77,
+        "p_no": 0.23,
+        "p_yes_week_ago": 0.71,
+        "change_pp": 6.0,
+        "resolves": "2026-12-09",
+        "url": "https://kalshi.com/markets/kxfeddecision"
+      }
     },
     {
       "record_id": "ficc-gsd-03",
@@ -6908,7 +7572,44 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Market indicator"
+      "shock_method": "Market indicator",
+      "market_view": {
+        "ok": true,
+        "topic": "watchlist",
+        "lean": null,
+        "match": "analyst",
+        "as_of": "2026-11-09T05:00Z",
+        "agreement": "analyst_mapped",
+        "p_article_side": null,
+        "factor": 1.0,
+        "applied": false,
+        "rows": [
+          {
+            "question": "10Y US Treasury yield at year-end? · 5% or above",
+            "event_ticker": "KXNOTE10Y-26DEC31",
+            "markets": [
+              "KXNOTE10Y-26DEC31-T4.99"
+            ],
+            "market_ticker": "KXNOTE10Y-26DEC31-T4.99",
+            "p_yes": 0.385,
+            "p_no": 0.615,
+            "p_yes_week_ago": 0.55,
+            "change_pp": -16.5,
+            "resolves": "2026-12-31",
+            "url": "https://kalshi.com/markets/kxnote10y",
+            "liquidity_ok": true,
+            "rising": true,
+            "draft": false
+          }
+        ],
+        "question": "10Y US Treasury yield at year-end? · 5% or above",
+        "p_yes": 0.385,
+        "p_no": 0.615,
+        "p_yes_week_ago": 0.55,
+        "change_pp": -16.5,
+        "resolves": "2026-12-31",
+        "url": "https://kalshi.com/markets/kxnote10y"
+      }
     },
     {
       "record_id": "ecs-nscc-liq",
@@ -7421,7 +8122,44 @@
           "reason": "excluded from the top: commodity or currency headline (“sterling”); published 2026-11-06"
         }
       ],
-      "shock_method": "Market indicator"
+      "shock_method": "Market indicator",
+      "market_view": {
+        "ok": true,
+        "topic": "watchlist",
+        "lean": null,
+        "match": "analyst",
+        "as_of": "2026-11-09T05:00Z",
+        "agreement": "analyst_mapped",
+        "p_article_side": null,
+        "factor": 1.0,
+        "applied": false,
+        "rows": [
+          {
+            "question": "How high will the S&P get this year? · 8,000 or above",
+            "event_ticker": "KXINXMAXY-01JAN2027",
+            "markets": [
+              "KXINXMAXY-01JAN2027-7999.99"
+            ],
+            "market_ticker": "KXINXMAXY-01JAN2027-7999.99",
+            "p_yes": 0.196,
+            "p_no": 0.804,
+            "p_yes_week_ago": 0.425,
+            "change_pp": -22.9,
+            "resolves": "2027-01-01",
+            "url": "https://kalshi.com/markets/kxinxmaxy",
+            "liquidity_ok": true,
+            "rising": true,
+            "draft": false
+          }
+        ],
+        "question": "How high will the S&P get this year? · 8,000 or above",
+        "p_yes": 0.196,
+        "p_no": 0.804,
+        "p_yes_week_ago": 0.425,
+        "change_pp": -22.9,
+        "resolves": "2027-01-01",
+        "url": "https://kalshi.com/markets/kxinxmaxy"
+      }
     },
     {
       "record_id": "ecs-nscc-03",

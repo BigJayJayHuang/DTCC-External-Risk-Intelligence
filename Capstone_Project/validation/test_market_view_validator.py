@@ -23,8 +23,9 @@ def errs(it):
 
 
 class MarketViewValidator(unittest.TestCase):
-    def test_published_file_has_no_market_fields_and_passes(self):
-        self.assertFalse(any("market_view" in i or "shock_adjusted" in i for i in PUBLISHED["items"]))
+    def test_published_file_has_only_watchlist_boxes_and_passes(self):
+        self.assertFalse(any("shock_adjusted" in i for i in PUBLISHED["items"]))
+        self.assertTrue(all(i["market_view"]["agreement"] == "analyst_mapped" for i in PUBLISHED["items"] if "market_view" in i))
         self.assertEqual([e for i in PUBLISHED["items"] for e in errs(i)], [])
 
     def test_export_output_passes_with_factor_off_and_on(self):

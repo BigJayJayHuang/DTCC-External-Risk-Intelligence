@@ -31,12 +31,13 @@ class MarketViewExport(unittest.TestCase):
     def test_export_unchanged_without_views_and_box_with_views(self):
         with tempfile.TemporaryDirectory() as d:
             plain = X.build(X.WEEKS, market_views_dir=Path(d))
-            self.assertFalse(any("market_view" in i for i in plain["items"]))
+            classifier = lambda items: [i for i in items if "market_view" in i and i["market_view"]["agreement"] != "analyst_mapped"]
+            self.assertEqual(classifier(plain["items"]), [])            # without views only the watchlist boxes (box only)
             card = next(i["card_id"] for i in plain["items"] if i["snapshot"] == "2026-11-02")
             (Path(d) / "market_views_2026-11-02.json").write_text(json.dumps({"cards": {card: VIEW}}))
             out = X.build(X.WEEKS, market_views_dir=Path(d))
-            hit = [i for i in out["items"] if "market_view" in i]
-            self.assertTrue(hit and all(i["card_id"] == card and i["snapshot"] == "2026-11-02" for i in hit))
+            hit = classifier(out["items"])
+            self.assertTrue(hit and all(i["card_id"] == card and i["snapshot"] == "2026-11-02" for i in hit))   # classifier view first
 
 
 if __name__ == "__main__":
