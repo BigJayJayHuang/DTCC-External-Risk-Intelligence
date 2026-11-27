@@ -80,7 +80,7 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 | `id` | yes | string | Stable across weeks for the same risk, e.g. `ecs-volatility` |
 | `snapshot` | yes | string | Must match a `snapshots[].id` |
 | `business_line` | yes | string | One of: `FICC`, `ECS`, `RDS`, `WIS`, `ITP`, `Asset Services`, `DAS`, `DDA`, `Data Services`, `Consulting`, or `All` for a DTCC-wide card (shown only in the Across DTCC view, never under a line tab) |
-| `market_view` | no | object | The card's "What the market expects" box: a classifier match (prompt v1.7, `market_views_<week>.json`) or, otherwise, up to 3 watchlist markets placed on the card (`agreement` `analyst_mapped`, `factor` 1.0, box only). Never changes the score unless the export runs with `--apply-market-factor` (classifier views on event-scored cards only) |
+| `market_view` | no | object | The card's "What the market expects" box, shown in the card's Details (the card front shows only a "Kalshi · Big move ▲/▼ <pts> ›" chip, the largest move, when a market has `big_move`): a classifier match (prompt v1.7, `market_views_<week>.json`) or, otherwise, up to 3 watchlist markets placed on the card (`agreement` `analyst_mapped`, `factor` 1.0, box only). Never changes the score unless the export runs with `--apply-market-factor` (classifier views on event-scored cards only) |
 | `title` | yes | string | Card headline |
 | `shock` | yes | int 1–5, or `null` when `status` is `news_not_scanned`, `no_relevant_news` or `data_incomplete` | External score S |
 | `vulnerability` | no | int 1–5 or `null` | Internal score V from PQD or a public proxy (`V_tier`). `null` shows "V pending" with no score. Never use 0. |

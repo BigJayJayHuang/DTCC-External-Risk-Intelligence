@@ -27,7 +27,9 @@ class Rules(unittest.TestCase):
         rows = WL.load()
         self.assertEqual(WL.errors(rows), [])
         self.assertEqual(len(rows), 10)
-        self.assertTrue(all(r["approved"] == "Y" and r["added_by"] == "Wenqi Cai" and r["added_on"] == "2026-11-26" for r in rows))
+        self.assertTrue(all(r["approved"] == "Y" and r["added_by"] == "Wenqi Cai" and r["added_on"] in ("2026-11-26", "2026-11-27") for r in rows))
+        fed = next(r for r in rows if r["market_ticker"] == "KXFEDDECISION-26DEC-H25")
+        self.assertEqual((fed["related_card_ids"], fed["added_on"]), ("FICC-GSD-02", "2026-11-27"))
         self.assertEqual(len({r["market_ticker"] for r in rows}), len(rows))
 
     def test_each_rule(self):

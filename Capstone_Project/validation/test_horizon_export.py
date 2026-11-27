@@ -101,7 +101,9 @@ class CardBoxes(unittest.TestCase):
             self.assertEqual((v["agreement"], v["factor"], v["applied"], v["match"]), ("analyst_mapped", 1.0, False, "analyst"))
             self.assertLessEqual(len(v["rows"]), 3)
             self.assertNotIn("result", v["rows"][0])                 # outcomes never reach the card
-        self.assertEqual(len(boxes[("2026-11-02", "ficc-gsd-01")]["rows"]), 3)
+        self.assertEqual([r["market_ticker"] for r in boxes[("2026-11-02", "ficc-gsd-01")]["rows"]],
+                         ["KXRATEHIKE-2026-2", "KXNOTE10Y-26DEC31-T4.99"])           # the Fed market is on FICC-GSD-02 only
+        self.assertEqual([r["market_ticker"] for r in boxes[("2026-11-02", "ficc-gsd-02")]["rows"]], ["KXFEDDECISION-26DEC-H25"])
         self.assertEqual([VO.market_errors(i) for i in DATA["items"] if "market_view" in i], [[]] * len(boxes))
 
     def test_open_interest_order_and_jensen_huang_on_ecs_liquidity(self):

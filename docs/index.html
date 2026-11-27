@@ -232,8 +232,10 @@ details.json pre{overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line
 .fbox .box{display:block;padding:10px 12px;font-size:14.5px;line-height:1.45}
 .fbox .lab{display:block;margin:0 0 4px}
 .fbox .ph{display:block;border:0;background:none;padding:0;font-size:14px}
-.fbox.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)}
-.fbox .mkt{margin:0}
+.sevcol{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+.chip.kchip{background:var(--note);color:var(--note-ink);border:1px solid var(--note-line);font-weight:700}
+.chip.kside{display:none;white-space:normal;text-align:center;font-size:11px;line-height:1.25;padding:3px 4px;border-radius:8px}
+.mktsec .mkt{max-width:720px}
 .srcline{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .srcline b{color:var(--ink);font-weight:600}
 .flabel{font-size:12px;font-weight:600;color:var(--note-ink);background:var(--note);border:1px solid var(--note-line);border-radius:4px;padding:0 6px;white-space:nowrap}
@@ -280,11 +282,10 @@ details.morenews ul{margin-top:6px}
 .mkt a{font-weight:700}
 .mkt .mrow{display:block}.mkt .mrow+.mrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .mkt.multi .mq{font-size:13.5px}.mkt.multi .mtop b{font-size:16px}.mkt .mfoot{margin-top:6px}
-@media (max-width:900px){.fbox.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbox.three .mkt{grid-column:1/-1}}
 @media (max-width:640px){
   .wrap{padding-inline:16px}
   .fbox{grid-template-columns:minmax(0,1fr)}
-  .fbox.three{grid-template-columns:minmax(0,1fr)}
+  .chip.ktag{display:none}.chip.kside{display:block}
   .card{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:14px}
   .sev{height:58px}.sev .n{font-size:24px}.sev .l{font-size:10px}.sev.Pending .n{font-size:18px}.sev.Unscanned .n,.sev.Incomplete .n{font-size:12px}
   .sev.NoNews{height:auto;min-height:58px;padding:5px 3px}.sev.NoNews .n{font-size:10.5px}.sev.NoNews .q{font-size:9px}
@@ -693,11 +694,21 @@ function sharedNote(i){
   const names=i.shared.map(cid=>{const o=ALL().find(x=>x.cardId===cid&&x.snapshot===i.snapshot); return o?`${o.title} (${cid})`:cid;});
   return `<span class="shared">Signal shared with ${esc(names.join(", "))}</span>`;}
 /* So what / So now what boxes of the card front (reviewed front text, or a placeholder; the detailed narrative is in the analyst view) */
-function frontBoxes(i,detail){
-  const m=marketBox(i,!!detail);
-  return `<span class="fbox ${m?"three":"two"}">
+function frontBoxes(i){
+  return `<span class="fbox two">
     <span class="box"><span class="lab">So what</span>${i.fSoWhat?esc(i.fSoWhat):frontPh(i)}</span>
-    <span class="box now"><span class="lab">So now what</span>${i.fNowWhat?esc(i.fNowWhat):frontPh(i)}</span>${m}</span>`;}
+    <span class="box now"><span class="lab">So now what</span>${i.fNowWhat?esc(i.fNowWhat):frontPh(i)}</span></span>`;}
+/* Card-front hint: when one of the card's Kalshi markets made a big move (|7-day change| >= 15 pts or crossed 50%), one
+   small chip "Kalshi · Big move ▲/▼ <pts> ›" (the largest move) at the end of the tag row; the card opens Details,
+   where the markets are listed in full. On a phone the tag row already wraps, so the chip sits under the score box. */
+function bigMove(i){
+  const rows=i.mv&&Array.isArray(i.mv.rows)?i.mv.rows.filter(r=>r&&r.big_move===true&&isNum(r.change_pp)):[];
+  if(!rows.length) return null;
+  const r=rows.reduce((a,b)=>Math.abs(b.change_pp)>Math.abs(a.change_pp)?b:a);
+  return {arrow:r.change_pp>0?"▲":r.change_pp<0?"▼":"",pts:Math.round(Math.abs(r.change_pp)),q:r.question||""};}
+function kalshiChip(i,cls){
+  const b=bigMove(i); if(!b) return "";
+  return `<span class="chip kchip ${cls}" title="${esc(b.q)}: big move in the week before; see Details">Kalshi · Big move ${b.arrow} ${ptsTxt(b.pts)} ›</span>`;}
 /* "What the market expects": up to 3 markets, each with YES left, NO right, a bar in the middle and the values on top.
    Prices are point in time (as of the end of the card's week). Links only in the detail view (cards are buttons).
    Sits as a third column next to So what / So now what on scored cards. Vetted topics may show a proposed factor;
@@ -734,16 +745,16 @@ function cardHtml(i){
   const otherWeek=state.range!=="week"&&i.snapshot!==state.snap;
   const scored=i.status==="scored";
   return `<button class="card" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}">
-    ${sevBox(i,!otherWeek)}
+    <span class="sevcol">${sevBox(i,!otherWeek)}${kalshiChip(i,"kside")}</span>
     <span style="min-width:0;display:block">
       <span class="ctitle" style="display:block">${esc(frontTitle(i))}</span>
       <span class="chips">
         ${otherWeek?`<span class="chip wk">Week of ${esc(fmtDay(i.snapDate))}</span>`:""}
         <span class="chip fam">${esc(famLabel(i.family,i.subfamily))}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span>
-        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}
+        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}${kalshiChip(i,"ktag")}
       </span>
       ${i.fWhat?`<span class="fwhat"><b>What happened ·</b> ${esc(i.fWhat)}</span>`:""}
-      ${scored?frontBoxes(i):marketBox(i,false)}
+      ${scored?frontBoxes(i):""}
       ${scored&&i.fSources?`<span class="srcline"><b>Sources</b> · ${esc(i.fSources)}</span>`:""}
       <span class="cfoot"><span>${frontLabel(i)}</span><span class="more">Details ›</span></span>
     </span>
@@ -878,9 +889,10 @@ function renderDetail(id,snap){
     </div>`):""}
     ${i.fChain&&(i.playbookReviewed||i.illustrative)?`<div class="stamp">Short chain: <span class="flabel">${i.illustrative?"Illustrative":FRONT_LABEL}</span></div>`:""}
   </section>
-  ${i.status==="scored"?`<section class="sec">${frontBoxes(i,true)}
+  ${i.status==="scored"?`<section class="sec">${frontBoxes(i)}
     ${i.fSources?`<span class="srcline"><b>Sources</b> · ${esc(i.fSources)}</span>`:""}
     ${frontLabel(i)?`<div style="margin-top:6px">${frontLabel(i)}</div>`:""}</section>`:""}
+  ${i.mv?`<section class="sec mktsec">${marketBox(i,true)}</section>`:""}
   <section class="analyst" aria-label="Analyst view">
   <h2>Analyst view</h2>
   <p class="sub">Scores, data and the detailed narrative behind the card.</p>

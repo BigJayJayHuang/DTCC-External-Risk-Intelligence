@@ -714,14 +714,13 @@
         "ECS"
       ],
       "related_card_ids": [
-        "FICC-GSD-02",
-        "FICC-GSD-01"
+        "FICC-GSD-02"
       ],
       "placement": "both",
       "why_it_matters": "A December hike would lift repo and funding rates, feeding the repo funding spread and members’ settlement liquidity needs.",
       "approved": "Y",
       "added_by": "Wenqi Cai",
-      "added_on": "2026-11-26",
+      "added_on": "2026-11-27",
       "draft": false,
       "big_move": false
     },
@@ -6713,23 +6712,6 @@
         "applied": false,
         "rows": [
           {
-            "question": "Fed decision in Dec 2026? · Hike 25bps",
-            "event_ticker": "KXFEDDECISION-26DEC",
-            "markets": [
-              "KXFEDDECISION-26DEC-H25"
-            ],
-            "market_ticker": "KXFEDDECISION-26DEC-H25",
-            "p_yes": 0.77,
-            "p_no": 0.23,
-            "p_yes_week_ago": 0.71,
-            "change_pp": 6.0,
-            "resolves": "2026-12-09",
-            "url": "https://kalshi.com/markets/kxfeddecision",
-            "liquidity_ok": true,
-            "big_move": false,
-            "draft": false
-          },
-          {
             "question": "Number of rate hikes in 2026? · Exactly 2",
             "event_ticker": "KXRATEHIKE-2026",
             "markets": [
@@ -6764,13 +6746,13 @@
             "draft": false
           }
         ],
-        "question": "Fed decision in Dec 2026? · Hike 25bps",
-        "p_yes": 0.77,
-        "p_no": 0.23,
+        "question": "Number of rate hikes in 2026? · Exactly 2",
+        "p_yes": 0.78,
+        "p_no": 0.22,
         "p_yes_week_ago": 0.71,
-        "change_pp": 6.0,
-        "resolves": "2026-12-09",
-        "url": "https://kalshi.com/markets/kxfeddecision"
+        "change_pp": 7.0,
+        "resolves": "2027-01-03",
+        "url": "https://kalshi.com/markets/kxratehike"
       }
     },
     {

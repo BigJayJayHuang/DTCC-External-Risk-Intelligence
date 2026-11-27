@@ -53,7 +53,7 @@ Left to the team so this folder doesn't clash with `validation/` or `docs/data/e
 
 ## Market box on the card (v0.3, point in time)
 
-When a news article is about a future event, the card shows **What the market expects**, next to So what / So now what: up to 3 markets, each with YES % on the left, NO % on the right and a bar in the middle, **as of the end of the card's week** (Sunday close, US Eastern). Past weeks never use today's prices.
+When a news article is about a future event, the card's Details show **What the market expects** (the card front shows only a small "Kalshi · Big move" chip when one of its markets moved 15 pts or more, or crossed 50%, in the week): up to 3 markets, each with YES % on the left, NO % on the right and a bar in the middle, **as of the end of the card's week** (Sunday close, US Eastern). Past weeks never use today's prices.
 
 1. **Tag (AI, prompt v1.7):** `forward_topic` (fed_cut, government_shutdown, debt_limit_breach, recession, **other**, none), `forward_lean` (yes / no / neutral), `forward_quote` (checked verbatim) and `forward_subject` (for `other`: a short search phrase such as "Jensen Huang return as Nvidia CEO"; at least half its words must be in the article).
 2. **Snapshot (code):** `kalshi_candidates.py` builds that week's point-in-time list, `data/kalshi/<Monday>/kalshi_candidates.csv`, with the articles' subjects added to the search.
@@ -71,7 +71,7 @@ python3 Capstone_Project/prediction_markets/run_once.py --week 2026-11-02 --offl
 python3 Capstone_Project/prediction_markets/run_once.py --week 2026-11-09              # back-fill a past week: v1.7 on its saved news -> point-in-time Kalshi -> export
 ```
 
-It checks Kalshi, runs the classifier with prompt v1.7 into `data/market_views/classifier_runs/` (the team's `data/events` files are not touched), writes `data/market_views/market_views_<week>.json`, and exports to `docs/data/risk_output_kalshi.json` (the live `risk_output.json` is not touched). Open `docs/index.html?data=data/risk_output_kalshi.json` to see the boxes next to So what / So now what. Use `--candidates <csv>` to skip the classifier, `--max-articles` / `--budget` to cap Bedrock cost, and `--apply-market-factor` only after an analyst has reviewed the boxes. The `--week` must be a snapshot week the export knows.
+It checks Kalshi, runs the classifier with prompt v1.7 into `data/market_views/classifier_runs/` (the team's `data/events` files are not touched), writes `data/market_views/market_views_<week>.json`, and exports to `docs/data/risk_output_kalshi.json` (the live `risk_output.json` is not touched). Open `docs/index.html?data=data/risk_output_kalshi.json` to see the boxes in each card's Details. Use `--candidates <csv>` to skip the classifier, `--max-articles` / `--budget` to cap Bedrock cost, and `--apply-market-factor` only after an analyst has reviewed the boxes. The `--week` must be a snapshot week the export knows.
 
 ## Weekly candidate list (kalshi_candidates.py, point in time)
 
