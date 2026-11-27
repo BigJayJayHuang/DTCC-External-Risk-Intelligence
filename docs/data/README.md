@@ -33,7 +33,7 @@ To publish a new week:
     "ECS": {
       "summary": {"2026-10-26": "One-paragraph brief for the week"},  // or a plain string
       "summary_ai": false,                                             // true adds an AI-WRITTEN tag to the summary
-      "coming":  [{"date": "2026-12-18", "title": "Triple witching"}],  // latest week: days from the viewer's today; older weeks: from that Friday ("as of"); past dates hidden
+      "coming":  [{"date": "2026-12-18", "title": "Triple witching"}],  // from config/scheduled_items.csv; older files only (the page prefers "scheduled")
       "review":  [{"title": "...", "risk_family": "Strategic", "reason": "why not scored", "snapshot": "2026-10-26"}]
     }
   },
@@ -47,9 +47,29 @@ To publish a new week:
      "risk_families": ["Legal and Regulatory Compliance"], "risk_subfamilies": []}
   ],
 
+  "week_as_of": [                                 // optional; each week's as-of date (its Sunday) and Kalshi snapshot time (null: no Kalshi file)
+    {"snapshot": "2026-11-02", "as_of": "2026-11-08", "kalshi_as_of_utc": "2026-11-09T05:00Z"}
+  ],
+  "scheduled": [                                  // optional; dated items per week (config/scheduled_items.csv), display only
+    {"snapshot": "2026-11-02", "as_of": "2026-11-08", "date": "2026-12-18", "title": "Triple witching", "business_lines": ["ECS"],
+     "risk_family": "Processing and Operations", "risk_subfamily": null, "related_card_ids": ["ECS-NSCC-03"],
+     "days_left": 40, "beyond_12m": false}       // days from the week's as-of date; items before it are dropped
+  ],
+  "market_odds": [                                // optional; the week's own Kalshi prices for the approved watchlist, display only
+    {"snapshot": "2026-11-02", "market_ticker": "KXGOVTSHUTDOWN-26DEC12", "event_title": "...", "market_title": "Yes", "short_title": "...",
+     "prob_as_of": 0.36, "prob_7d_before": 0.36, "change_7d_pts": 0.0, "close_time": "2026-12-12T15:00Z", "kalshi_url": "https://kalshi.com/markets/...",
+     "as_of_utc": "2026-11-09T05:00Z", "result": "", "settled_at": "",          // outcome fields: never shown on the main page
+     "open_interest": 12345, "liquidity_ok": true,
+     "risk_family": "Legal and Regulatory Compliance", "risk_subfamily": null, "business_lines": ["All"], "related_card_ids": [],
+     "placement": "horizon", "why_it_matters": "...", "approved": "Y", "added_by": "...", "added_on": "2026-11-26",
+     "draft": false, "rising": false}            // rising: |change_7d_pts| >= 15 or the probability crossed 50% in the 7 days
+  ],
+
   "items": [ /* one record per risk card per snapshot (see below) */ ]
 }
 ```
+
+Weeks without their own Kalshi file (`Capstone_Project/data/kalshi/<week>/`) get no `market_odds`; prices are never borrowed from another week. The watchlist is `Capstone_Project/prediction_markets/config/kalshi_watchlist.csv` (one row per market; `approved` = Y to publish; `python3 Capstone_Project/prediction_markets/watchlist.py check` validates it; `watchlist_todo.py --week <Monday>` lists liquid markets of the same series that are not on it). `export_risk_output.py --kalshi-drafts` also exports unapproved rows, marked `draft`, for review only.
 
 ### One item = one card
 
@@ -59,7 +79,8 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 |---|---|---|---|
 | `id` | yes | string | Stable across weeks for the same risk, e.g. `ecs-volatility` |
 | `snapshot` | yes | string | Must match a `snapshots[].id` |
-| `business_line` | yes | string | One of: `FICC`, `ECS`, `RDS`, `WIS`, `ITP`, `Asset Services`, `DAS`, `DDA`, `Data Services`, `Consulting` |
+| `business_line` | yes | string | One of: `FICC`, `ECS`, `RDS`, `WIS`, `ITP`, `Asset Services`, `DAS`, `DDA`, `Data Services`, `Consulting`, or `All` for a DTCC-wide card (shown only in the Across DTCC view, never under a line tab) |
+| `market_view` | no | object | The card's "What the market expects" box: a classifier match (prompt v1.7, `market_views_<week>.json`) or, otherwise, up to 3 watchlist markets placed on the card (`agreement` `analyst_mapped`, `factor` 1.0, box only). Never changes the score unless the export runs with `--apply-market-factor` (classifier views on event-scored cards only) |
 | `title` | yes | string | Card headline |
 | `shock` | yes | int 1–5, or `null` when `status` is `news_not_scanned`, `no_relevant_news` or `data_incomplete` | External score S |
 | `vulnerability` | no | int 1–5 or `null` | Internal score V from PQD or a public proxy (`V_tier`). `null` shows "V pending" with no score. Never use 0. |
@@ -132,8 +153,10 @@ The page calculates these itself, so the model should not send them:
   - "Selected week" shows only that run.
   - "Last 30 days", "Last 90 days" and "All time" show the latest version of each item within that window, counting back from the selected week. Older items get a "Week of …" chip.
 - **Sort:** score high→low (default), score low→high, newest first, oldest first. "Newest" uses `updated_at`. Items with V pending sort last when sorting by score. Unscored cards ("News not scanned", "Data incomplete") always sort last.
-- **Filters:** severity, risk family and region. The risk family filter lists all 12 families in `display_order`; families with no card in the current view are listed but disabled.
-- **Risk family strip** (in the summary box), for the selected business line and week, 4 columns (2 on a phone): one tile per family with at least one card, showing the card count and the highest severity band ("no signal this week" when none of its cards is scored), sorted by band (High → Medium → Low → no signal), then card count. The other families sit behind one toggle, "Show N more families" / "Hide" (collapsed by default, remembered while the page is open): `chain_in_development` tiles first, muted ("chain planned"), then `not_externally_monitored` tiles, grey ("needs internal data"), then monitored families with no card on this line. The coverage codes in `risk_families.csv` are unchanged; only the display text differs. Clicking a monitored tile sets the risk family filter; clicking it again clears it. A business line with no cards in the selected week shows no tiles and no toggle, only the muted line "This prototype covers FICC and ECS; other business lines are not yet covered."
+- **View:** "By business line | Across DTCC" above the tabs (`#across-dtcc` in the URL). Across DTCC has one section per risk family for the selected week: *Now* = scored cards from every line (cross-entity cards once, DTCC-wide cards as "DTCC-wide"; 2, then "+ N more"), *Ahead* = that family's scheduled items and watchlist markets from any line (rising first, at most 3). Families are ordered by their highest band; a rising market moves a family up one band. Families with nothing sit behind "Show N more families", "Not applicable" ones last and greyed. Strategic shows "AI adoption" as a sub-heading ("chain planned" until a card exists).
+- **Summary box** (per line): the coloured counts; "Top this week" (up to 2 highest-severity scored cards; click opens the card); "Watch next" (the nearest scheduled item with days left, and one Kalshi market for the line, rising first, else the highest probability), then "All N on the horizon ›", which opens and scrolls to the panel below the cards.
+- **Filters:** severity and region; then one row of risk-family chips ("<short label> · <cards> · <band>", "All" selected by default). Families without a card in the current view (and planned sub-families such as Strategic › AI adoption) sit behind "+N" with their coverage text ("chain planned", "Not applicable"). A chip sets the family filter; click it again to clear.
+- **On the horizon** (below the cards; collapsed by default, open/closed kept for the session): "Scheduled" (next 12 months first, the rest behind "Show all") and "Market-implied (Kalshi)" (watchlist markets placed `horizon` or `both` for this line or all lines; rising first, then probability; 4, then "Show all"). Each market row shows the short title, family and line tags, probability, 7-day change, close date, a Kalshi link and "→ card" links. Follows the selected week; "as of" is the week's Sunday. Kalshi prices are market-implied probabilities, not a DTCC assessment, and are never used in scoring.
 - **Tabs:** all 10 business lines are always shown, each with its item count.
 - **Related news:** in the detail view's analyst view: one summary line per label (e.g. "7 new FICC members this week"), the top 5 items by `related_news_display`, and every item under "Show all N". It is not shown on the card front.
 

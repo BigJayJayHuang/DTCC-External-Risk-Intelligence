@@ -167,6 +167,9 @@ def build():
     out['snapshots'] = [s for s in real['snapshots'] if s['id'] == WEEK]
     out['items'] = [i for i in real['items'] if i['snapshot'] == WEEK] + mock_items
     out['events'] = [e for e in real.get('events', []) if e['snapshot'] == WEEK]
+    for k in ('week_as_of', 'scheduled', 'market_odds'):          # horizon tables (display only): the mock week's rows only
+        if k in out:
+            out[k] = [r for r in out[k] if r.get('snapshot') == WEEK]
     for entry in out['lines'].values():
         if isinstance(entry.get('summary'), dict):
             entry['summary'] = {w: t for w, t in entry['summary'].items() if w == WEEK}

@@ -98,3 +98,15 @@ Tests: `python3 -m unittest test_kalshi_candidates test_market_view -v`.
 - Check Kalshi's terms before any commercial use of the data; for the capstone it is read-only research use.
 - The certainty thresholds and the 20 pp "jump" flag are proposals: freeze them with the team before testing.
 - Kalshi's KX-prefixed series may not cover the 2024 windows; if not, Test 1 reports INCONCLUSIVE.
+
+## Watchlist (what the dashboard shows)
+
+The dashboard shows only analyst-approved markets from `config/kalshi_watchlist.csv`: one row per `market_ticker` with `risk_family`, `risk_subfamily`, `business_lines` (All or `FICC|ECS`…), `related_card_ids`, `placement` (`card`: the card's market box; `horizon`: the "On the horizon" panel; `both`), `why_it_matters`, `approved` (Y or blank), `added_by`, `added_on`. The mapping columns in the weekly candidate CSVs are reference only.
+
+```bash
+python3 Capstone_Project/prediction_markets/watchlist.py check                        # validate the watchlist
+python3 Capstone_Project/prediction_markets/watchlist_todo.py --week 2026-11-16       # same-series liquid markets not on it (read only)
+python3 Capstone_Project/prediction_markets/watchlist.py reduce --week 2026-11-16     # rewrite the committed subset after a new snapshot
+```
+
+Only `run_log.json` and `kalshi_candidates_committed.csv` (rows with `liquidity_ok` = Y or on the watchlist) are committed per week; the full `kalshi_candidates.csv` stays local. The export uses the full file when present, else the committed one, and only the week's own file (never another week's prices). Kalshi prices are display only and never used in scoring.
