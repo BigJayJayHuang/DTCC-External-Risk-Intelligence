@@ -32,7 +32,9 @@ Capstone_Project/data/events/daily_runtime/
 # Illustrative Enterprise-wide mock-up: built locally by frontend_demo/make_mock_enterprise.py, never published
 docs/data/mock_enterprise_output.json
 
-# Kalshi point-in-time snapshots: only kalshi_candidates.csv and run_log.json are committed
+# Kalshi point-in-time snapshots: only run_log.json and the reduced kalshi_candidates_committed.csv are committed
+# (rows with liquidity_ok == Y or on the watchlist); the full weekly lists stay local
+Capstone_Project/data/kalshi/*/kalshi_candidates.csv
 Capstone_Project/data/kalshi/**/raw/
 Capstone_Project/data/kalshi/_offline_demo/
 Capstone_Project/data/kalshi/_mapping_backup_*.csv
