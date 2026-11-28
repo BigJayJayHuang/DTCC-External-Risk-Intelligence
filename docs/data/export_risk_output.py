@@ -53,6 +53,10 @@ watchlist rows first, then the classifier rows (at most 3, one row per market_ti
 from that week's as-of date (its Sunday): days_left, items dated before it dropped, beyond_12m when more than 12
 months out; lines.<line>.coming is the same file. week_as_of gives each week's as-of date and Kalshi snapshot time.
 Cards whose business_line is All (DTCC-wide) are exported as usual but get no business-line tab or line summary.
+Register events (display only): event_sources lists each source of the card's active events (reviewed events from the
+review sheet's per-source list by proposal_id; hand-entered rows from their joined fields), ranked by source tier, one per
+URL, a resolved publisher URL preferred over a Google News redirect; event_signal and what_happened say "Reviewed event"
+or "Hand-entered event" with the top outlets and no raw URLs; shock_method names the reviewed or hand-entered register.
 """
 import argparse, csv, hashlib, importlib.util, json, runpy, urllib.parse
 from datetime import date, timedelta
@@ -108,8 +112,16 @@ SERIES_SOURCE = {
 }
 SIGNAL_SERIES = {'ust10_abs_change': ['DGS10'], 'sofr_effr_adjusted': ['SOFR', 'EFFR'], 'baa_widen20': ['BAA10Y'],
                  'vix_jump': ['VIXCLS'], 'mbs_spread_abs_wchg': ['MORTGAGE30US', 'DGS10'], 'consolidated_shares': ['CBOE_CONSOLIDATED']}
-SHOCK_METHOD = {'market': 'Market indicator', 'event_manual': 'Event rubric (hand-entered register)',
-                'market+event_manual': 'Market indicator and event rubric (equal)'}
+SHOCK_METHOD = {'market': 'Market indicator', 'event_manual': 'Event rubric ({register})',
+                'market+event_manual': 'Market indicator and event rubric ({register}, equal)'}
+# Register events: provenance wording and per-source lists (display only)
+REGISTER = CP / 'data' / 'events' / 'event_register.csv'
+REVIEW_DIR = CP / 'data' / 'events' / 'review'
+WEEKLY_DIR = CP / 'data' / 'events' / 'weekly'
+TIER_RANK = {'regulator': 0, 'dtcc': 0, 'official': 0, 'issuer_filing': 0, 'major_media': 1, 'other': 2}
+EVENT_KIND = {'reviewed': ('Reviewed event', 'reviewed register'), 'hand': ('Hand-entered event', 'hand-entered register'),
+              'llm': ('AI-classified event (not reviewed)', 'AI-classified register, not reviewed')}
+TOP_SOURCES = 3
 TIER_TEXT = {'pqd': 'DTCC public quantitative disclosure (PQD)', 'public_proxy': 'public proxy series, not DTCC data'}
 NOT_SCORED = {
     'news_not_scanned': 'Not scored: no market indicator for this card and no active hand-entered event; news is not yet scanned.',
@@ -130,9 +142,99 @@ def market_text(sig):
     return f"{label} {fmt.format(sig['value'])}{unit}, {ordinal(round(sig['percentile'] * 100))} percentile of {sig['prior_weeks']} prior weeks"
 
 
-def event_text(e):
-    url = (e.get('source_urls') or [''])[0]
-    return f"Hand-entered event {e['event_id']}: {e['title']}, effective {e['effect_date']}, source {e.get('outlet') or 'register'}: {url}"
+def _host(u):
+    return (urllib.parse.urlparse(u or '').hostname or '').removeprefix('www.')
+
+
+def load_register_meta(path=REGISTER):
+    """event_id -> register provenance (entered_by, review_status, proposal_id)."""
+    with Path(path).open(encoding='utf-8', newline='') as f:
+        return {r['event_id']: {k: (r.get(k) or '').strip() for k in ('entered_by', 'review_status', 'proposal_id')}
+                for r in csv.DictReader(f)}
+
+
+def load_proposal_sources(review_dir=REVIEW_DIR):
+    """proposal_id -> the review sheet's per-source list (outlet, headline, url, source_tier), from the row that was decided
+    (approve / edit; an edit with corrected_sources uses those, as promote_reviewed does); else the first sheet listing it."""
+    found = {}
+    for p in sorted(Path(review_dir).glob('review_*.csv')):
+        with p.open(encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                pid, d = r.get('proposed_event_id', ''), (r.get('decision') or '').strip().lower()
+                try:
+                    src = json.loads(r['corrected_sources']) if d == 'edit' and (r.get('corrected_sources') or '').strip() else json.loads(r.get('sources') or '[]')
+                except ValueError:
+                    continue
+                if pid and (pid not in found or (d in ('approve', 'edit') and not found[pid][0])):
+                    found[pid] = (d in ('approve', 'edit'), src)
+    return {pid: src for pid, (_, src) in found.items()}
+
+
+def load_publisher_urls(weekly_dir=WEEKLY_DIR):
+    """Google News redirect -> resolved publisher URL, where a weekly run stored one (inputs/google/google_news.csv)."""
+    out = {}
+    for p in Path(weekly_dir).glob('*/*/inputs/google/google_news.csv'):
+        with p.open(encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if (r.get('publisher_url') or '').startswith(('https://', 'http://')) and r.get('google_link'):
+                    out[r['google_link']] = r['publisher_url']
+    return out
+
+
+def event_kind(e, meta):
+    """reviewed: entered through promote_reviewed by a reviewer; hand: manual register row; llm: AI-classified, not reviewed."""
+    m = meta.get(e['event_id'], {})
+    if m.get('entered_by') == 'llm-auto':
+        return 'llm'
+    return 'reviewed' if m.get('review_status') == 'reviewed' and m.get('proposal_id') else 'hand'
+
+
+def event_sources(e, meta, proposals, publisher):
+    """Ranked per-source list for one register event: regulator / dtcc / official / issuer filing first, then major media,
+    then other; within a tier the review sheet's order; one entry per URL. Reviewed rows read the review sheet's list;
+    hand-entered rows split the joined outlet / URL fields (each link labelled with its domain when the counts differ)."""
+    pid = meta.get(e['event_id'], {}).get('proposal_id')
+    if pid and pid in proposals:
+        raw = [{'outlet': (s.get('outlet') or '').strip() or _host(s.get('url')), 'headline': (s.get('headline') or '').strip(),
+                'url': s.get('url') or '', 'tier': s.get('source_tier') or ''} for s in proposals[pid]]
+    else:
+        urls = list(e.get('source_urls') or [])
+        outlets = [o.strip() for o in (e.get('outlet') or '').split(';') if o.strip()]
+        raw = [{'outlet': outlets[k] if len(outlets) == len(urls) else _host(u), 'headline': '', 'url': u,
+                'tier': e.get('source_tier') or ''} for k, u in enumerate(urls)]
+    out, seen = [], set()
+    for _, s in sorted(enumerate(raw), key=lambda x: (TIER_RANK.get(x[1]['tier'], 2), x[0])):
+        url = publisher.get(s['url'], s['url'])
+        if not url.startswith(('https://', 'http://')) or url in seen:
+            continue
+        seen.add(url)
+        out.append({'event_id': e['event_id'], 'outlet': s['outlet'], 'headline': s['headline'], 'url': url, 'tier': s['tier'],
+                    'redirect': _host(url) == 'news.google.com'})
+    return out
+
+
+def _fmt_day(iso_date):
+    try:
+        return date.fromisoformat(str(iso_date)[:10]).strftime('%b %-d, %Y')
+    except ValueError:
+        return str(iso_date)
+
+
+def event_signal(e, srcs, kind):
+    """Structured "Signal this week" line for the driving event (the page links the title to the top-ranked source)."""
+    outlets = list(dict.fromkeys(s['outlet'] for s in srcs if s['outlet']))
+    return {'kind': EVENT_KIND[kind][0], 'event_id': e['event_id'], 'title': e['title'], 'effective': e['effect_date'],
+            'url': srcs[0]['url'] if srcs else '', 'outlets': len(outlets), 'top_outlets': outlets[:TOP_SOURCES],
+            'more_outlets': max(0, len(outlets) - TOP_SOURCES)}
+
+
+def event_text(sig):
+    """Plain text of the event line, no URLs: '<kind> EV0015: <title> (effective <date>) · 15 outlets: A, B, C +12 more'."""
+    text = f"{sig['kind']} {sig['event_id']}: {sig['title']} (effective {_fmt_day(sig['effective'])})"
+    if sig['outlets']:
+        text += (f" · {sig['outlets']} outlet{'s' if sig['outlets'] != 1 else ''}: {', '.join(sig['top_outlets'])}"
+                 + (f" +{sig['more_outlets']} more" if sig['more_outlets'] else ''))
+    return text
 
 
 def rubric_text(e):
@@ -145,8 +247,8 @@ def driving_event(r):
     return next((e for e in r['event_manual']['events'] if ids and e['event_id'] == ids[0]), None)
 
 
-def texts(r):
-    """(what_happened, shock_basis) from fixed templates."""
+def texts(r, ev_sig=None):
+    """(what_happened, shock_basis) from fixed templates; ev_sig is the driving event's event_signal()."""
     if r['status'] != 'scored':
         t = NOT_SCORED[r['status']].format(reason=r.get('status_reason') or '')
         return t, t
@@ -154,9 +256,9 @@ def texts(r):
     if r['S_source'] == 'market':
         return market_text(sig), market_text(sig)
     if r['S_source'] == 'market+event_manual':
-        return f"{market_text(sig)}; {event_text(e)}", f"{market_text(sig)}; {rubric_text(e)}"
+        return f"{market_text(sig)}; {event_text(ev_sig)}", f"{market_text(sig)}; {rubric_text(e)}"
     suffix = ' (market data incomplete this week)' if r.get('status_reason') == 'market_data_incomplete' else ''
-    return event_text(e) + suffix, rubric_text(e) + suffix
+    return event_text(ev_sig) + suffix, rubric_text(e) + suffix
 
 
 def transmission(r, cards, chains):
@@ -176,14 +278,7 @@ def sources(r, proxy, pqd_urls):
         for s in SIGNAL_SERIES[mc['field']]:
             name, url = SERIES_SOURCE.get(s, (f'FRED: {s}', f'https://fred.stlouisfed.org/series/{s}'))
             out.append({'name': name, 'url': url})
-    by_url = {}
-    for e in r['event_manual']['events']:
-        for u in e.get('source_urls') or []:
-            by_url.setdefault(u, [e.get('outlet') or 'Source', []])[1].append(e['event_id'])
-    multi = {i for e in r['event_manual']['events'] if len(e.get('source_urls') or []) > 1 for i in [e['event_id']]}
-    host = lambda u: (urllib.parse.urlparse(u).hostname or '').removeprefix('www.')
-    out += [{'name': f"{outlet} ({', '.join(ids)})" + (f" · {host(u)}" if multi.intersection(ids) else ''), 'url': u}
-            for u, (outlet, ids) in by_url.items()]
+    # register-event sources are listed separately, one per source (event_sources)
     if r['V_tier'] == 'pqd':
         period = r['V_quarter'][:4] + ' Q' + r['V_quarter'][-1]
         out.append({'name': f'DTCC CPMI-IOSCO public quantitative disclosure, {period}', 'url': pqd_urls.get(period, '')})
@@ -383,8 +478,26 @@ def front_fields(r, rows, playbook):
     return out
 
 
-def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows=None, playbook=None, news_rank=None, families=None):
-    what, basis = texts(r)
+def card_event_sources(r, meta, proposals, publisher):
+    """(ranked sources of every active event on the card, driving event first, one per URL; the driving event's signal)."""
+    d = driving_event(r)
+    events = sorted(r['event_manual']['events'], key=lambda e: e is not d)
+    out, seen, sig = [], set(), None
+    for e in events:
+        srcs = event_sources(e, meta, proposals, publisher)
+        if e is d:
+            sig = event_signal(e, srcs, event_kind(e, meta))
+        for s in srcs:
+            if s['url'] not in seen:
+                seen.add(s['url']); out.append(s)
+    return out, sig
+
+
+def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows=None, playbook=None, news_rank=None, families=None,
+         provenance=None):
+    meta, proposals, publisher = provenance or ({}, {}, {})
+    ev_sources, ev_sig = card_event_sources(r, meta, proposals, publisher)
+    what, basis = texts(r, ev_sig)
     tchain, tr = transmission(r, cards, chains)
     it = dict(r)                                   # every v1.3 field is kept
     fam = (families or {}).get(r['card_id']) or {'risk_family': r['risk_family'], 'risk_subfamily': None, 'risk_category_legacy': None}
@@ -396,7 +509,7 @@ def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows
         'vulnerability_basis': (f"{r['V_driver']}; {r['V_quarter']}; {TIER_TEXT.get(r['V_tier'], r['V_tier'])}"
                                 if r['V'] is not None else (r.get('V_null_reason') or '')),
         'transmission': tr, 'transmission_chain_id': tchain,
-        'sources': sources(r, proxy, pqd_urls), 'ai_generated_fields': [],
+        'sources': sources(r, proxy, pqd_urls), 'event_sources': ev_sources, 'ai_generated_fields': [],
         'so_what': None, 'so_now_what': None, 'analysis_status': 'pending_llm',   # slots reserved for the LLM step
         'related_news': r.get('related_news') or [], 'ai_unreviewed_events': ai_unreviewed_events(r)})
     # display label: also when an unreviewed AI event is active on the card without setting S (event_review_label is kept as scored)
@@ -409,7 +522,10 @@ def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows
     if news_rank is not None:                      # display order of related_news (top 5 + "Show all")
         it['related_news_display'] = news_rank(r, cited)
     if r['S_source']:
-        it['shock_method'] = SHOCK_METHOD[r['S_source']]
+        d = driving_event(r)
+        it['shock_method'] = SHOCK_METHOD[r['S_source']].format(register=EVENT_KIND[event_kind(d, meta)][1] if d else '')
+    if ev_sig and r['status'] == 'scored' and 'event' in (r['S_source'] or ''):
+        it['event_signal'] = {**ev_sig, 'market_text': market_text(r['signal']) if r['S_source'] == 'market+event_manual' else None}
     rs = review_status(r)
     if rs:
         it['review_status'] = rs
@@ -643,8 +759,9 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
                     if coverage[v['risk_family']] != 'monitored'})
     if wrong:
         raise ValueError(f'{RISK_FAMILIES}: a family with a card must have coverage monitored: {wrong}')
+    provenance = (load_register_meta(), load_proposal_sources(), load_publisher_urls())
     items = [item(r, iso(d['run_utc']), cards, chains, proxy, pqd_urls, narratives[d['week']], fronts[d['week']], playbook, ranker(d['week']),
-                  card_families)
+                  card_families, provenance)
              for d in docs for r in d['records']]
     card_ids = {cid for cid in card_families}
     scheduled = load_scheduled(card_ids=card_ids)

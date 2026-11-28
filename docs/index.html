@@ -199,6 +199,8 @@ a{color:var(--brand-2)}
 .dhead h2{font-size:22px;line-height:1.25;margin:0 0 9px;text-wrap:balance}
 .stamp{font-size:13.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 .calc span,.srcs li,.related li,.cnews{overflow-wrap:anywhere}   /* long source URLs (e.g. Google News links) must not widen the page */
+.analyst,.analyst *,.dhead,.dhead *,.sec p{overflow-wrap:anywhere;word-break:normal}   /* long URLs and words wrap everywhere in the detail view */
+details.allsrc{margin-top:2px}details.allsrc>summary{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14px}details.allsrc ul{margin-top:4px}
 .sec{margin-bottom:18px}
 .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--note-ink);margin:0 0 8px}
 .sec p{margin:0;max-width:72ch}
@@ -401,6 +403,8 @@ function norm(raw){
     shockMethod:raw.shock_method||"",shockText:raw.shock_basis||"",vulnText:raw.vulnerability_basis||"",
     whyLine:raw.why_this_line||"",unknowns:asArr(raw.key_unknowns),stand:raw.where_we_stand||"",share:raw.shareable_line||"",
     sources:asArr(raw.sources).map(s=>typeof s==="string"?{name:s,url:""}:{name:s.name||s.url||"Source",url:s.url||""}),
+    evSources:asArr(raw.event_sources).filter(s=>s&&httpUrl(s.url)).map(s=>({eventId:String(s.event_id||""),outlet:String(s.outlet||"Source"),headline:String(s.headline||""),url:String(s.url)})),
+    evSignal:raw.event_signal&&raw.event_signal.event_id?raw.event_signal:null,
     analysis:raw.analysis_status||"",reviewLabel:raw.narrative_review_label||"",
     aiFields:asArr(raw.ai_generated_fields),related:relatedNews(raw.related_news),newsDisplay:asArr(raw.related_news_display).filter(e=>e&&Number.isInteger(e.index)),aiEvents:asArr(raw.ai_unreviewed_events).map(String),
     aiLabel:raw.ai_review_label||raw.event_review_label||(asArr(raw.ai_unreviewed_events).length?AI_LABEL:""),
@@ -676,6 +680,20 @@ function sevBox(i,showChg=true){
   if(i.lvl==="Incomplete") return `<span class="sev Incomplete"><span class="n">Data incomplete</span></span>`;
   if(i.lvl==="NoNews") return `<span class="sev NoNews" aria-label="No relevant news found (headline-level scan)"><span class="n">No relevant news found</span><span class="q">(headline-level scan)</span></span>`;
   return `<span class="sev ${i.lvl}"${i.preview?` title="${PREVIEW}"`:""}>${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${i.preview?`<span class="d">PREVIEW</span>`:showChg?chgMark(i):""}</span>`;}
+/* Register-event sources: "<Outlet> — <headline>" links, one per source, never a raw URL or the joined outlet string.
+   The export ranks them (regulator / DTCC / official / issuer filing, then major media, then other) and gives one per URL. */
+const TOP_SOURCES=3;
+function evSourceLink(s,i){
+  const multi=new Set(i.evSources.map(x=>x.eventId)).size>1;
+  const label=s.outlet+(s.headline?" — "+s.headline:"");
+  return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
+/* "Signal this week" for an event-scored card: "<kind> EV0015: <title> (effective <date>) · N outlets: A, B, C +k more",
+   with the title linked to the top-ranked source. */
+function signalLine(i){
+  const s=i.evSignal, eff=fmtDay(toDate(s.effective));
+  const title=httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title);
+  const outl=s.outlets?` · ${s.outlets} outlet${s.outlets===1?"":"s"}: ${esc(asArr(s.top_outlets).join(", "))}${s.more_outlets?` +${s.more_outlets} more`:""}`:"";
+  return `${s.market_text?esc(s.market_text)+"; ":""}${esc(s.kind)} ${esc(s.event_id)}: ${title} (effective ${esc(eff)})${outl}`;}
 function vText(i){return `Vulnerability ${i.V??"pending"}${i.vTier?` (${esc(TIER_TEXT[i.vTier]||i.vTier)})`:""}`;}
 function scoreChip(i){return `<span class="chip o">${i.S!=null?`Shock ${i.S} × `:"Shock not scored · "}${vText(i)}</span>`;}
 function reviewChip(i){return i.needsReview?`<span class="chip rev">Pending review</span>`:"";}
@@ -908,7 +926,7 @@ function renderDetail(id,snap){
   <div class="chips">${scoreChip(i)}${i.chg?`<span class="chip ${i.chg.k}">${esc(i.chg.t)}</span>`:""}</div>
   ${sharedNote(i)}
   ${aiNote(i)}
-  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${esc(i.what)}</p>
+  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${i.evSignal?signalLine(i):esc(i.what)}</p>
     ${i.daily.length?`<div class="daily" aria-label="Daily values">${i.daily.map(d=>`<span>${esc(fmtDay(toDate(d.date)).replace(/, \d{4}$/,""))}: ${esc(fmtVal(d.value))}</span>`).join("")}</div>`:""}</section>`:""}
   <section class="sec two">
     <div class="box"><h3 class="lab">So what · detailed${i.sowhat?tagFor(i,"so_what"):""}</h3>${i.sowhat?`<p>${esc(i.sowhat)}</p>`:phFor(i)}</div>
@@ -929,7 +947,8 @@ function renderDetail(id,snap){
   ${i.share?`<section class="sec share"><div style="min-width:0"><h3 class="lab" style="margin-bottom:4px">Shareable line${ai("shareable_line")}</h3><q id="shareText">${esc(i.share)}</q></div><button class="copy" id="copy">Copy line</button></section>`:""}
   ${relatedSection(i)}
   <section class="srcs"><h3 class="lab" style="margin:0">Sources</h3>
-    ${i.sources.length?`<ul>${i.sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</li>`).join("")}</ul>`:`<span class="rv">No sources listed.</span>`}
+    ${i.evSources.length||i.sources.length?`<ul>${i.evSources.slice(0,TOP_SOURCES).map(s=>`<li>${evSourceLink(s,i)}</li>`).join("")}${i.sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</li>`).join("")}</ul>`:`<span class="rv">No sources listed.</span>`}
+    ${i.evSources.length>TOP_SOURCES?`<details class="allsrc"><summary>All sources (${i.evSources.length})</summary><ul>${i.evSources.map(s=>`<li>${evSourceLink(s,i)}</li>`).join("")}</ul></details>`:""}
     <span class="rv">Week of ${esc(fmtDay(i.snapDate))}${i.upd?" · updated "+esc(fmtStamp(i.upd)):""}${i.review?" · Review: "+esc(i.review):""}</span></section>
   <details class="json"><summary>Structured record behind this card</summary><pre>${esc(JSON.stringify(i.raw,null,2))}</pre></details>
   </section>

@@ -193,6 +193,35 @@ def market_errors(it):
     return errs
 
 
+EVENT_KINDS = {"Reviewed event", "Hand-entered event", "AI-classified event (not reviewed)"}
+
+
+def event_source_errors(it):
+    """Register-event sources (one per source, http(s) links, an outlet label) and the "Signal this week" event line
+    (no raw URLs in the text, a known event kind)."""
+    errs, seen = [], set()
+    srcs = it.get("event_sources")
+    if srcs is not None:
+        if not isinstance(srcs, list):
+            return ["event_sources must be a list"]
+        for k, s in enumerate(srcs):
+            if not isinstance(s, dict) or not str(s.get("outlet") or "").strip() or not str(s.get("url", "")).startswith(("https://", "http://")):
+                errs.append(f"event_sources[{k}] needs an outlet and an http(s) url")
+            elif s["url"] in seen:
+                errs.append(f"event_sources[{k}]: url listed twice")
+            elif ";" in s["outlet"]:
+                errs.append(f"event_sources[{k}]: outlet is a joined list ('{s['outlet'][:40]}')")
+            else:
+                seen.add(s["url"])
+    sig = it.get("event_signal")
+    if sig is not None:
+        if not isinstance(sig, dict) or sig.get("kind") not in EVENT_KINDS or not sig.get("event_id"):
+            errs.append(f"event_signal needs a kind in {sorted(EVENT_KINDS)} and an event_id")
+        if "http://" in (it.get("what_happened") or "") or "https://" in (it.get("what_happened") or ""):
+            errs.append("what_happened contains a raw URL")
+    return errs
+
+
 BIG_MOVE_PTS = 15.0
 PLACEMENTS = {"card", "horizon", "both"}
 
@@ -484,6 +513,7 @@ def main(path, playbook_path=None):
         errors.extend(f"{tag}: {e}" for e in front_errors(it, playbook))
         errors.extend(f"{tag}: {e}" for e in news_display_errors(it))
         errors.extend(f"{tag}: {e}" for e in market_errors(it))
+        errors.extend(f"{tag}: {e}" for e in event_source_errors(it))
         if isinstance(it.get("market_view"), dict) and it["market_view"].get("applied") is True:
             warnings.append(f"{tag}: market factor applied (export ran with --apply-market-factor); the score uses shock_adjusted")
         tr = it.get("transmission")

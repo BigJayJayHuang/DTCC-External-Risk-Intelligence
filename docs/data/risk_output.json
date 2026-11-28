@@ -2217,6 +2217,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -2441,6 +2442,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -2579,7 +2581,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-05T05:16:00Z",
-      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions, effective 2026-12-31, source Federal Register (SEC): https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions (effective Dec 31, 2026) · 1 outlet: Federal Register (SEC)",
       "shock_basis": "Event EV0006: certainty 2 + reach 2 + timing 1 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "PQD top5_client_share (GSD); 2026Q2; DTCC public quantitative disclosure (PQD)",
       "transmission": {
@@ -2590,12 +2592,18 @@
       "transmission_chain_id": "FICC-GSD-03",
       "sources": [
         {
-          "name": "Federal Register (SEC) (EV0006, EV0007)",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0006",
+          "outlet": "Federal Register (SEC)",
+          "headline": "",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "tier": "regulator",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [],
@@ -2622,6 +2630,19 @@
       "front_sources_line": "Federal Register (SEC) · DTCC quarterly disclosures",
       "related_news_display": [],
       "shock_method": "Event rubric (hand-entered register)",
+      "event_signal": {
+        "kind": "Hand-entered event",
+        "event_id": "EV0006",
+        "title": "Treasury clearing compliance date: eligible cash transactions",
+        "effective": "2026-12-31",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+        "outlets": 1,
+        "top_outlets": [
+          "Federal Register (SEC)"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0006 signed off by Wenqi Cai 2026-11-05T04:45Z"
     },
     {
@@ -2748,6 +2769,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -2971,6 +2993,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3111,6 +3134,7 @@
           "url": "https://www.cboe.com/us/equities/market_statistics/historical_market_volume/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3223,6 +3247,7 @@
           "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3416,6 +3441,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3610,6 +3636,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3721,6 +3748,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3831,6 +3859,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -3942,6 +3971,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4053,6 +4083,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4167,6 +4198,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4281,6 +4313,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4392,6 +4425,7 @@
           "url": "https://www.financialresearch.gov/hedge-fund-monitor/api/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4498,6 +4532,7 @@
           "url": "https://www.newyorkfed.org/microeconomics/hhdc"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4607,6 +4642,7 @@
           "url": "https://finance.yahoo.com/quote/%5EXBD/history/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4718,6 +4754,7 @@
           "url": "https://markets.newyorkfed.org/static/docs/markets-api.html"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4827,6 +4864,7 @@
           "url": "https://www.federalreserve.gov/releases/cp/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -4966,6 +5004,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -5190,6 +5229,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -5328,7 +5368,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-05T05:16:00Z",
-      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions, effective 2026-12-31, source Federal Register (SEC): https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions (effective Dec 31, 2026) · 1 outlet: Federal Register (SEC)",
       "shock_basis": "Event EV0006: certainty 2 + reach 2 + timing 1 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "PQD top5_client_share (GSD); 2026Q2; DTCC public quantitative disclosure (PQD)",
       "transmission": {
@@ -5339,12 +5379,18 @@
       "transmission_chain_id": "FICC-GSD-03",
       "sources": [
         {
-          "name": "Federal Register (SEC) (EV0006, EV0007)",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0006",
+          "outlet": "Federal Register (SEC)",
+          "headline": "",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "tier": "regulator",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [],
@@ -5371,6 +5417,19 @@
       "front_sources_line": "Federal Register (SEC) · DTCC quarterly disclosures",
       "related_news_display": [],
       "shock_method": "Event rubric (hand-entered register)",
+      "event_signal": {
+        "kind": "Hand-entered event",
+        "event_id": "EV0006",
+        "title": "Treasury clearing compliance date: eligible cash transactions",
+        "effective": "2026-12-31",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+        "outlets": 1,
+        "top_outlets": [
+          "Federal Register (SEC)"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0006 signed off by Wenqi Cai 2026-11-05T04:45Z"
     },
     {
@@ -5534,6 +5593,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -5779,6 +5839,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -5919,6 +5980,7 @@
           "url": "https://www.cboe.com/us/equities/market_statistics/historical_market_volume/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6031,6 +6093,7 @@
           "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6177,6 +6240,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6324,6 +6388,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6435,6 +6500,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6545,6 +6611,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6656,6 +6723,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6767,6 +6835,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6881,6 +6950,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -6995,6 +7065,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7106,6 +7177,7 @@
           "url": "https://www.financialresearch.gov/hedge-fund-monitor/api/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7212,6 +7284,7 @@
           "url": "https://www.newyorkfed.org/microeconomics/hhdc"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7321,6 +7394,7 @@
           "url": "https://finance.yahoo.com/quote/%5EXBD/history/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7432,6 +7506,7 @@
           "url": "https://markets.newyorkfed.org/static/docs/markets-api.html"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7541,6 +7616,7 @@
           "url": "https://www.federalreserve.gov/releases/cp/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": null,
       "so_now_what": null,
@@ -7704,6 +7780,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -8034,6 +8111,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -8315,7 +8393,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-10T04:06:00Z",
-      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions, effective 2026-12-31, source Federal Register (SEC): https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions (effective Dec 31, 2026) · 1 outlet: Federal Register (SEC)",
       "shock_basis": "Event EV0006: certainty 2 + reach 2 + timing 1 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "PQD top5_client_share (GSD); 2026Q2; DTCC public quantitative disclosure (PQD)",
       "transmission": {
@@ -8326,20 +8404,34 @@
       "transmission_chain_id": "FICC-GSD-03",
       "sources": [
         {
-          "name": "Federal Register (SEC) (EV0006, EV0007)",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · sec.gov",
-          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · federalregister.gov",
-          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0006",
+          "outlet": "Federal Register (SEC)",
+          "headline": "",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "SEC",
+          "headline": "",
+          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "Federal Register",
+          "headline": "",
+          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of",
+          "tier": "official",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -8471,6 +8563,19 @@
         }
       ],
       "shock_method": "Event rubric (hand-entered register)",
+      "event_signal": {
+        "kind": "Hand-entered event",
+        "event_id": "EV0006",
+        "title": "Treasury clearing compliance date: eligible cash transactions",
+        "effective": "2026-12-31",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+        "outlets": 1,
+        "top_outlets": [
+          "Federal Register (SEC)"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0006 signed off by Wenqi Cai 2026-11-05T04:45Z"
     },
     {
@@ -8599,6 +8704,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -8983,6 +9089,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -9377,6 +9484,7 @@
           "url": "https://www.cboe.com/us/equities/market_statistics/historical_market_volume/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -9519,6 +9627,7 @@
           "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -9714,6 +9823,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -9926,6 +10036,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -10055,6 +10166,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10167,6 +10279,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10280,6 +10393,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10393,6 +10507,7 @@
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10509,6 +10624,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10625,6 +10741,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10738,6 +10855,7 @@
           "url": "https://www.financialresearch.gov/hedge-fund-monitor/api/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10846,6 +10964,7 @@
           "url": "https://www.newyorkfed.org/microeconomics/hhdc"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -10957,6 +11076,7 @@
           "url": "https://finance.yahoo.com/quote/%5EXBD/history/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -11070,6 +11190,7 @@
           "url": "https://markets.newyorkfed.org/static/docs/markets-api.html"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -11181,6 +11302,7 @@
           "url": "https://www.federalreserve.gov/releases/cp/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -11522,12 +11644,18 @@
           "url": "https://fred.stlouisfed.org/series/DGS10"
         },
         {
-          "name": "Federal Register (EV0013)",
-          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0013",
+          "outlet": "Federal Register",
+          "headline": "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Order Instituting Proceedings To Determine Whether To Approve or Disapprove a Proposed Rule Change, as Modified by Partial Amendment No. 1, To Establish a Guaranty Fund at the Government Securities Division",
+          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+          "tier": "official",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -11986,6 +12114,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -12365,7 +12494,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions, effective 2026-12-31, source Federal Register (SEC): https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions (effective Dec 31, 2026) · 1 outlet: Federal Register (SEC)",
       "shock_basis": "Event EV0006: certainty 2 + reach 2 + timing 1 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "PQD top5_client_share (GSD); 2026Q2; DTCC public quantitative disclosure (PQD)",
       "transmission": {
@@ -12376,24 +12505,42 @@
       "transmission_chain_id": "FICC-GSD-03",
       "sources": [
         {
-          "name": "Federal Register (SEC) (EV0006, EV0007)",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
-        },
-        {
-          "name": "Federal Register (EV0013)",
-          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · sec.gov",
-          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · federalregister.gov",
-          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0006",
+          "outlet": "Federal Register (SEC)",
+          "headline": "",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0013",
+          "outlet": "Federal Register",
+          "headline": "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Order Instituting Proceedings To Determine Whether To Approve or Disapprove a Proposed Rule Change, as Modified by Partial Amendment No. 1, To Establish a Guaranty Fund at the Government Securities Division",
+          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+          "tier": "official",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "SEC",
+          "headline": "",
+          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "Federal Register",
+          "headline": "",
+          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of",
+          "tier": "official",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -12613,6 +12760,19 @@
         }
       ],
       "shock_method": "Event rubric (hand-entered register)",
+      "event_signal": {
+        "kind": "Hand-entered event",
+        "event_id": "EV0006",
+        "title": "Treasury clearing compliance date: eligible cash transactions",
+        "effective": "2026-12-31",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+        "outlets": 1,
+        "top_outlets": [
+          "Federal Register (SEC)"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0006 signed off by Wenqi Cai 2026-11-05T04:45Z"
     },
     {
@@ -12838,6 +12998,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -13198,6 +13359,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -13455,6 +13617,7 @@
           "url": "https://www.cboe.com/us/equities/market_statistics/historical_market_volume/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -13600,6 +13763,7 @@
           "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -13810,6 +13974,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -14014,6 +14179,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -14143,6 +14309,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -14255,6 +14422,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -14377,7 +14545,7 @@
       "vulnerability": 2,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0012: BPCE commercial paper maturity payments refused at DTC, effective 2026-11-09, source DTCC: https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+      "what_happened": "Reviewed event EV0012: BPCE commercial paper maturity payments refused at DTC (effective Nov 9, 2026) · 1 outlet: DTCC",
       "shock_basis": "Event EV0012: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -14388,12 +14556,18 @@
       "transmission_chain_id": "FICC-GSD-08",
       "sources": [
         {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Nasdaq index historical data API",
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -14435,7 +14609,20 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0012",
+        "title": "BPCE commercial paper maturity payments refused at DTC",
+        "effective": "2026-11-09",
+        "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+        "outlets": 1,
+        "top_outlets": [
+          "DTCC"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0012 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -14536,7 +14723,7 @@
       "vulnerability": 2,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0012: BPCE commercial paper maturity payments refused at DTC, effective 2026-11-09, source DTCC: https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+      "what_happened": "Reviewed event EV0012: BPCE commercial paper maturity payments refused at DTC (effective Nov 9, 2026) · 1 outlet: DTCC",
       "shock_basis": "Event EV0012: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -14547,12 +14734,18 @@
       "transmission_chain_id": "ECS-NSCC-07",
       "sources": [
         {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Nasdaq index historical data API",
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -14594,7 +14787,20 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0012",
+        "title": "BPCE commercial paper maturity payments refused at DTC",
+        "effective": "2026-11-09",
+        "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+        "outlets": 1,
+        "top_outlets": [
+          "DTCC"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0012 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -14689,6 +14895,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -14805,6 +15012,7 @@
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -14918,6 +15126,7 @@
           "url": "https://www.financialresearch.gov/hedge-fund-monitor/api/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -15026,6 +15235,7 @@
           "url": "https://www.newyorkfed.org/microeconomics/hhdc"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -15137,6 +15347,7 @@
           "url": "https://finance.yahoo.com/quote/%5EXBD/history/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -15250,6 +15461,7 @@
           "url": "https://markets.newyorkfed.org/static/docs/markets-api.html"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -15370,7 +15582,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0012: BPCE commercial paper maturity payments refused at DTC, effective 2026-11-09, source DTCC: https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+      "what_happened": "Reviewed event EV0012: BPCE commercial paper maturity payments refused at DTC (effective Nov 9, 2026) · 1 outlet: DTCC",
       "shock_basis": "Event EV0012: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "Commercial paper outstanding, seasonally adjusted, USD mn, quarterly mean of weekly values; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -15381,12 +15593,18 @@
       "transmission_chain_id": "ECS-DTC-01",
       "sources": [
         {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Federal Reserve Board CP release, series DTBSPCK.WW (source of FRED COMPOUT)",
           "url": "https://www.federalreserve.gov/releases/cp/"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -15428,7 +15646,20 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0012",
+        "title": "BPCE commercial paper maturity payments refused at DTC",
+        "effective": "2026-11-09",
+        "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+        "outlets": 1,
+        "top_outlets": [
+          "DTCC"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0012 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -15644,12 +15875,18 @@
           "url": "https://fred.stlouisfed.org/series/DGS10"
         },
         {
-          "name": "Federal Register (EV0013)",
-          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0013",
+          "outlet": "Federal Register",
+          "headline": "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Order Instituting Proceedings To Determine Whether To Approve or Disapprove a Proposed Rule Change, as Modified by Partial Amendment No. 1, To Establish a Guaranty Fund at the Government Securities Division",
+          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+          "tier": "official",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -16001,6 +16238,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -16292,7 +16530,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions, effective 2026-12-31, source Federal Register (SEC): https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+      "what_happened": "Hand-entered event EV0006: Treasury clearing compliance date: eligible cash transactions (effective Dec 31, 2026) · 1 outlet: Federal Register (SEC)",
       "shock_basis": "Event EV0006: certainty 2 + reach 2 + timing 1 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "PQD top5_client_share (GSD); 2026Q2; DTCC public quantitative disclosure (PQD)",
       "transmission": {
@@ -16303,24 +16541,42 @@
       "transmission_chain_id": "FICC-GSD-03",
       "sources": [
         {
-          "name": "Federal Register (SEC) (EV0006, EV0007)",
-          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
-        },
-        {
-          "name": "Federal Register (EV0013)",
-          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · sec.gov",
-          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf"
-        },
-        {
-          "name": "SEC; Federal Register (EV0011) · federalregister.gov",
-          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of"
-        },
-        {
           "name": "DTCC CPMI-IOSCO public quantitative disclosure, 2026 Q2",
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0006",
+          "outlet": "Federal Register (SEC)",
+          "headline": "",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0013",
+          "outlet": "Federal Register",
+          "headline": "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Order Instituting Proceedings To Determine Whether To Approve or Disapprove a Proposed Rule Change, as Modified by Partial Amendment No. 1, To Establish a Guaranty Fund at the Government Securities Division",
+          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+          "tier": "official",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "SEC",
+          "headline": "",
+          "url": "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf",
+          "tier": "regulator",
+          "redirect": false
+        },
+        {
+          "event_id": "EV0011",
+          "outlet": "Federal Register",
+          "headline": "",
+          "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of",
+          "tier": "official",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -16419,6 +16675,19 @@
         }
       ],
       "shock_method": "Event rubric (hand-entered register)",
+      "event_signal": {
+        "kind": "Hand-entered event",
+        "event_id": "EV0006",
+        "title": "Treasury clearing compliance date: eligible cash transactions",
+        "effective": "2026-12-31",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm",
+        "outlets": 1,
+        "top_outlets": [
+          "Federal Register (SEC)"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0006 signed off by Wenqi Cai 2026-11-05T04:45Z"
     },
     {
@@ -16634,6 +16903,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -17096,6 +17366,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -17499,6 +17770,7 @@
           "url": "https://www.cboe.com/us/equities/market_statistics/historical_market_volume/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -17629,6 +17901,7 @@
           "url": "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -17832,6 +18105,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -18064,6 +18338,7 @@
           "url": "https://files.dtcc.com/download/assets/DTCC-PQD-2026Q2.xlsx/b6842b5aa85d11f18303c6529a108655"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [
         "so_what",
         "so_now_what"
@@ -18205,6 +18480,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -18317,6 +18593,7 @@
           "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -18465,7 +18742,7 @@
       "vulnerability": 2,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0014: Chase Bank software bug disrupts and then resumes transactions, effective 2026-11-16, source The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living: https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+      "what_happened": "Reviewed event EV0014: Chase Bank software bug disrupts and then resumes transactions (effective Nov 16, 2026) · 6 outlets: The New York Times, Reuters, FinanceX Magazine +3 more",
       "shock_basis": "Event EV0014: certainty 2 + reach 2 + timing 2 = 6 → S 5 (rubric v1.2)",
       "vulnerability_basis": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -18476,36 +18753,66 @@
       "transmission_chain_id": "FICC-GSD-08",
       "sources": [
         {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5"
-        },
-        {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Nasdaq index historical data API",
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0014",
+          "outlet": "The New York Times",
+          "headline": "Chase Bank Resumes Normal Operations After ‘Software Bug’ Disrupted Transactions",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Reuters",
+          "headline": "JPMorgan says software bug slows its transactions",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "FinanceX Magazine",
+          "headline": "US Bank Outage: JPMorgan Bug Delays Payments at Rival Banks",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "KuCoin",
+          "headline": "JPMorgan Chase Outage Delays Payments as Major US Bank Customers Report Issues",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Gulf Business",
+          "headline": "US bank outage: JPMorgan software glitch disrupts payments across major lenders",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Brewtiful Living",
+          "headline": "Chase Outage Explained: Why Zelle Payments Were Delayed Even If You Don’t Bank at Chase",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -18547,7 +18854,22 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0014",
+        "title": "Chase Bank software bug disrupts and then resumes transactions",
+        "effective": "2026-11-16",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+        "outlets": 6,
+        "top_outlets": [
+          "The New York Times",
+          "Reuters",
+          "FinanceX Magazine"
+        ],
+        "more_outlets": 3,
+        "market_text": null
+      },
       "review_status": "Event EV0014 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -18674,7 +18996,7 @@
       "vulnerability": 2,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0014: Chase Bank software bug disrupts and then resumes transactions, effective 2026-11-16, source The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living: https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+      "what_happened": "Reviewed event EV0014: Chase Bank software bug disrupts and then resumes transactions (effective Nov 16, 2026) · 6 outlets: The New York Times, Reuters, FinanceX Magazine +3 more",
       "shock_basis": "Event EV0014: certainty 2 + reach 2 + timing 2 = 6 → S 5 (rubric v1.2)",
       "vulnerability_basis": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -18685,36 +19007,66 @@
       "transmission_chain_id": "ECS-NSCC-07",
       "sources": [
         {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5"
-        },
-        {
-          "name": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living (EV0014) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5"
-        },
-        {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Nasdaq index historical data API",
           "url": "https://www.nasdaq.com/market-activity/index/bkx/historical"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0014",
+          "outlet": "The New York Times",
+          "headline": "Chase Bank Resumes Normal Operations After ‘Software Bug’ Disrupted Transactions",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Reuters",
+          "headline": "JPMorgan says software bug slows its transactions",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "FinanceX Magazine",
+          "headline": "US Bank Outage: JPMorgan Bug Delays Payments at Rival Banks",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "KuCoin",
+          "headline": "JPMorgan Chase Outage Delays Payments as Major US Bank Customers Report Issues",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Gulf Business",
+          "headline": "US bank outage: JPMorgan software glitch disrupts payments across major lenders",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0014",
+          "outlet": "Brewtiful Living",
+          "headline": "Chase Outage Explained: Why Zelle Payments Were Delayed Even If You Don’t Bank at Chase",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -18756,7 +19108,22 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0014",
+        "title": "Chase Bank software bug disrupts and then resumes transactions",
+        "effective": "2026-11-16",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+        "outlets": 6,
+        "top_outlets": [
+          "The New York Times",
+          "Reuters",
+          "FinanceX Magazine"
+        ],
+        "more_outlets": 3,
+        "market_text": null
+      },
       "review_status": "Event EV0014 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -18876,7 +19243,7 @@
       "vulnerability": 5,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0015: Chase Bank hit by cyberattack affecting marketing data, effective 2026-11-19, source KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+      "what_happened": "Reviewed event EV0015: Chase Bank hit by cyberattack affecting marketing data (effective Nov 19, 2026) · 15 outlets: WSJ, The Washington Post, KQ2 +12 more",
       "shock_basis": "Event EV0015: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "NVD published CVEs, quarterly count; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -18887,76 +19254,146 @@
       "transmission_chain_id": "FICC-MBSD-05",
       "sources": [
         {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5"
-        },
-        {
           "name": "NIST National Vulnerability Database CVE API 2.0",
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0015",
+          "outlet": "WSJ",
+          "headline": "Visa, Mastercard and JPMorgan Customer Data Leaked by Hackers",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "The Washington Post",
+          "headline": "Cyberattack may have exposed Chase Bank and Mastercard customer data",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KQ2",
+          "headline": "Chase Bank says marketing data, not banking services, hit in cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC 5 Chicago",
+          "headline": "Chase Bank warns customer data may have been exposed after third-party cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Inshorts",
+          "headline": "Cyberattack hits US' largest bank JPMorgan's vendors",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Nine.com.au",
+          "headline": "Thousands of customers have data leaked after cyberattack at Visa, Mastercard and US banking giant",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Click2Houston",
+          "headline": "Chase Bank says cyberattack on third party vendors may have exposed customer information",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "WVIR",
+          "headline": "Chase Bank announces cyberattack, says hackers may have obtained customers’ personal information",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC10 Philadelphia",
+          "headline": "Chase third-party vendors targeted in cyberattack, bank says",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "12News",
+          "headline": "Chase Bank contacting customers after cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KOLD",
+          "headline": "Chase Bank says cyberattack compromised some customer information",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KTEN",
+          "headline": "Chase now blames cyberattack for Monday banking outage",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC 5 Chicago",
+          "headline": "Chase Bank warns customers of cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Yahoo",
+          "headline": "Chase bank issues warning to customers of cyberattack, data breach",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "WFSB",
+          "headline": "MORNING BUSINESS REPORT: Mortgage rates rising again, cyberattack targeting Chase Bank",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Quantisnow",
+          "headline": "Bank of Marin downgraded by DA Davidson with a new price target",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Quantisnow",
+          "headline": "National Bank downgraded by DA Davidson with a new price target",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5",
+          "tier": "other",
+          "redirect": true
         }
       ],
       "ai_generated_fields": [
@@ -18998,7 +19435,22 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0015",
+        "title": "Chase Bank hit by cyberattack affecting marketing data",
+        "effective": "2026-11-19",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+        "outlets": 15,
+        "top_outlets": [
+          "WSJ",
+          "The Washington Post",
+          "KQ2"
+        ],
+        "more_outlets": 12,
+        "market_text": null
+      },
       "review_status": "Event EV0015 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -19118,7 +19570,7 @@
       "vulnerability": 5,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0015: Chase Bank hit by cyberattack affecting marketing data, effective 2026-11-19, source KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow: https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+      "what_happened": "Reviewed event EV0015: Chase Bank hit by cyberattack affecting marketing data (effective Nov 19, 2026) · 15 outlets: WSJ, The Washington Post, KQ2 +12 more",
       "shock_basis": "Event EV0015: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "NVD published CVEs, quarterly count; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -19129,76 +19581,146 @@
       "transmission_chain_id": "ECS-DTC-05",
       "sources": [
         {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5"
-        },
-        {
-          "name": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow (EV0015) · news.google.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5"
-        },
-        {
           "name": "NIST National Vulnerability Database CVE API 2.0",
           "url": "https://nvd.nist.gov/developers/vulnerabilities"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0015",
+          "outlet": "WSJ",
+          "headline": "Visa, Mastercard and JPMorgan Customer Data Leaked by Hackers",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "The Washington Post",
+          "headline": "Cyberattack may have exposed Chase Bank and Mastercard customer data",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5",
+          "tier": "major_media",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KQ2",
+          "headline": "Chase Bank says marketing data, not banking services, hit in cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC 5 Chicago",
+          "headline": "Chase Bank warns customer data may have been exposed after third-party cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Inshorts",
+          "headline": "Cyberattack hits US' largest bank JPMorgan's vendors",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Nine.com.au",
+          "headline": "Thousands of customers have data leaked after cyberattack at Visa, Mastercard and US banking giant",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Click2Houston",
+          "headline": "Chase Bank says cyberattack on third party vendors may have exposed customer information",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "WVIR",
+          "headline": "Chase Bank announces cyberattack, says hackers may have obtained customers’ personal information",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC10 Philadelphia",
+          "headline": "Chase third-party vendors targeted in cyberattack, bank says",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "12News",
+          "headline": "Chase Bank contacting customers after cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KOLD",
+          "headline": "Chase Bank says cyberattack compromised some customer information",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "KTEN",
+          "headline": "Chase now blames cyberattack for Monday banking outage",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "NBC 5 Chicago",
+          "headline": "Chase Bank warns customers of cyberattack",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Yahoo",
+          "headline": "Chase bank issues warning to customers of cyberattack, data breach",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "WFSB",
+          "headline": "MORNING BUSINESS REPORT: Mortgage rates rising again, cyberattack targeting Chase Bank",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Quantisnow",
+          "headline": "Bank of Marin downgraded by DA Davidson with a new price target",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5",
+          "tier": "other",
+          "redirect": true
+        },
+        {
+          "event_id": "EV0015",
+          "outlet": "Quantisnow",
+          "headline": "National Bank downgraded by DA Davidson with a new price target",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5",
+          "tier": "other",
+          "redirect": true
         }
       ],
       "ai_generated_fields": [
@@ -19240,7 +19762,22 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0015",
+        "title": "Chase Bank hit by cyberattack affecting marketing data",
+        "effective": "2026-11-19",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+        "outlets": 15,
+        "top_outlets": [
+          "WSJ",
+          "The Washington Post",
+          "KQ2"
+        ],
+        "more_outlets": 12,
+        "market_text": null
+      },
       "review_status": "Event EV0015 signed off by Wenqi Cai 2026-11-27T09:40Z"
     },
     {
@@ -19332,6 +19869,7 @@
           "url": "https://www.financialresearch.gov/hedge-fund-monitor/api/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -19440,6 +19978,7 @@
           "url": "https://www.newyorkfed.org/microeconomics/hhdc"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -19551,6 +20090,7 @@
           "url": "https://finance.yahoo.com/quote/%5EXBD/history/"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -19664,6 +20204,7 @@
           "url": "https://markets.newyorkfed.org/static/docs/markets-api.html"
         }
       ],
+      "event_sources": [],
       "ai_generated_fields": [],
       "so_what": "No scored shock this week.",
       "so_now_what": "See the transmission chain for what would trigger a score.",
@@ -19784,7 +20325,7 @@
       "vulnerability": 3,
       "confidence": "Low",
       "updated_at": "2026-11-27T09:44:00Z",
-      "what_happened": "Hand-entered event EV0012: BPCE commercial paper maturity payments refused at DTC, effective 2026-11-09, source DTCC: https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+      "what_happened": "Reviewed event EV0012: BPCE commercial paper maturity payments refused at DTC (effective Nov 9, 2026) · 1 outlet: DTCC",
       "shock_basis": "Event EV0012: certainty 2 + reach 1 + timing 2 = 5 → S 4 (rubric v1.2)",
       "vulnerability_basis": "Commercial paper outstanding, seasonally adjusted, USD mn, quarterly mean of weekly values; 2026Q2; public proxy series, not DTCC data",
       "transmission": {
@@ -19795,12 +20336,18 @@
       "transmission_chain_id": "ECS-DTC-01",
       "sources": [
         {
-          "name": "DTCC (EV0012)",
-          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
-        },
-        {
           "name": "Federal Reserve Board CP release, series DTBSPCK.WW (source of FRED COMPOUT)",
           "url": "https://www.federalreserve.gov/releases/cp/"
+        }
+      ],
+      "event_sources": [
+        {
+          "event_id": "EV0012",
+          "outlet": "DTCC",
+          "headline": "25242-26",
+          "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+          "tier": "dtcc",
+          "redirect": false
         }
       ],
       "ai_generated_fields": [
@@ -19842,7 +20389,20 @@
       "front_prompt_version": "card-front-prompt-v1:71cf3db75c34",
       "front_model": "us.anthropic.claude-sonnet-4-6",
       "related_news_display": [],
-      "shock_method": "Event rubric (hand-entered register)",
+      "shock_method": "Event rubric (reviewed register)",
+      "event_signal": {
+        "kind": "Reviewed event",
+        "event_id": "EV0012",
+        "title": "BPCE commercial paper maturity payments refused at DTC",
+        "effective": "2026-11-09",
+        "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+        "outlets": 1,
+        "top_outlets": [
+          "DTCC"
+        ],
+        "more_outlets": 0,
+        "market_text": null
+      },
       "review_status": "Event EV0012 signed off by Wenqi Cai 2026-11-27T09:40Z"
     }
   ]
