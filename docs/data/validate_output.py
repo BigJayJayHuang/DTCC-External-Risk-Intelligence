@@ -219,6 +219,8 @@ def event_source_errors(it):
             errs.append(f"event_signal needs a kind in {sorted(EVENT_KINDS)} and an event_id")
         if "http://" in (it.get("what_happened") or "") or "https://" in (it.get("what_happened") or ""):
             errs.append("what_happened contains a raw URL")
+    if ";" in (it.get("front_sources_line") or ""):
+        errs.append("front_sources_line contains a joined outlet list (';')")
     return errs
 
 

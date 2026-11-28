@@ -85,6 +85,26 @@ class Wording(unittest.TestCase):
         key = lambda d: [(i["id"], i["snapshot"], i["shock"], i["vulnerability"], i["status"], i["show_on_main"]) for i in d["items"]]
         self.assertEqual(key(DATA), key(published))
 
+    def test_front_sources_line_short_form(self):
+        self.assertEqual(item("2026-11-16", "xe-cyber-ficc")["front_sources_line"], "WSJ, The Washington Post +13 more · NIST vulnerability database")
+        self.assertEqual(item("2026-11-16", "xe-settlebank-ecs")["front_sources_line"], "The New York Times, Reuters +4 more · Nasdaq index data")
+        self.assertFalse([i["id"] for i in DATA["items"] if ";" in (i.get("front_sources_line") or "")])
+        sig = {"all_outlets": ["A", "B", "C"]}
+        self.assertEqual(EX.short_front_sources("A; B; C · FRED (VIX) · B", sig, {"outlet": "A; B; C"}), "A, B +1 more · FRED (VIX)")
+        self.assertEqual(EX.short_front_sources("Federal Register (SEC) · PQD", {"all_outlets": ["Federal Register (SEC)"]},
+                                                {"outlet": "Federal Register (SEC)"}), "Federal Register (SEC) · PQD")   # single outlet: unchanged
+
+    def test_federal_register_prefix_stripped(self):
+        heads = {s["headline"] for i in DATA["items"] for s in i.get("event_sources", []) if s["outlet"] == "Federal Register"}
+        self.assertTrue(heads and not any(h.startswith("Self-Regulatory Organizations") for h in heads))
+        self.assertTrue(any(h.startswith("Order Instituting Proceedings") for h in heads))
+        self.assertEqual(EX.FR_PREFIX.sub("", "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Notice of X"), "Notice of X")
+
+    def test_page_truncates_long_labels_with_a_tooltip(self):
+        page = (REPO / "docs/index.html").read_text()
+        self.assertIn("LABEL_MAX=100", page)
+        self.assertIn('title="${esc(label)}"', page)
+
     def test_validator_rules(self):
         it = copy.deepcopy(item("2026-11-16", "xe-cyber-ficc"))
         self.assertEqual(VO.event_source_errors(it), [])
@@ -92,6 +112,8 @@ class Wording(unittest.TestCase):
         self.assertTrue(any("joined list" in e for e in VO.event_source_errors(bad)))
         bad = copy.deepcopy(it); bad["what_happened"] += " https://news.google.com/x"
         self.assertTrue(any("raw URL" in e for e in VO.event_source_errors(bad)))
+        bad = copy.deepcopy(it); bad["front_sources_line"] = "KQ2; NBC 5 Chicago · NIST"
+        self.assertTrue(any("joined outlet list" in e for e in VO.event_source_errors(bad)))
         bad = copy.deepcopy(it); bad["event_sources"].append(dict(bad["event_sources"][0]))
         self.assertTrue(any("listed twice" in e for e in VO.event_source_errors(bad)))
 

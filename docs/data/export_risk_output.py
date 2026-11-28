@@ -58,7 +58,7 @@ review sheet's per-source list by proposal_id; hand-entered rows from their join
 URL, a resolved publisher URL preferred over a Google News redirect; event_signal and what_happened say "Reviewed event"
 or "Hand-entered event" with the top outlets and no raw URLs; shock_method names the reviewed or hand-entered register.
 """
-import argparse, csv, hashlib, importlib.util, json, runpy, urllib.parse
+import argparse, csv, hashlib, importlib.util, json, re, runpy, urllib.parse
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -122,6 +122,8 @@ TIER_RANK = {'regulator': 0, 'dtcc': 0, 'official': 0, 'issuer_filing': 0, 'majo
 EVENT_KIND = {'reviewed': ('Reviewed event', 'reviewed register'), 'hand': ('Hand-entered event', 'hand-entered register'),
               'llm': ('AI-classified event (not reviewed)', 'AI-classified register, not reviewed')}
 TOP_SOURCES = 3
+FRONT_OUTLETS = 2                      # card-front sources line: "<top 2 outlets> +<N-2> more · <other data sources>"
+FR_PREFIX = re.compile(r"^\s*Self-Regulatory Organizations;\s*[^;]+;\s*", re.I)   # Federal Register SRO notice titles
 TIER_TEXT = {'pqd': 'DTCC public quantitative disclosure (PQD)', 'public_proxy': 'public proxy series, not DTCC data'}
 NOT_SCORED = {
     'news_not_scanned': 'Not scored: no market indicator for this card and no active hand-entered event; news is not yet scanned.',
@@ -195,7 +197,7 @@ def event_sources(e, meta, proposals, publisher):
     hand-entered rows split the joined outlet / URL fields (each link labelled with its domain when the counts differ)."""
     pid = meta.get(e['event_id'], {}).get('proposal_id')
     if pid and pid in proposals:
-        raw = [{'outlet': (s.get('outlet') or '').strip() or _host(s.get('url')), 'headline': (s.get('headline') or '').strip(),
+        raw = [{'outlet': (s.get('outlet') or '').strip() or _host(s.get('url')), 'headline': FR_PREFIX.sub('', (s.get('headline') or '').strip()),
                 'url': s.get('url') or '', 'tier': s.get('source_tier') or ''} for s in proposals[pid]]
     else:
         urls = list(e.get('source_urls') or [])
@@ -220,12 +222,29 @@ def _fmt_day(iso_date):
         return str(iso_date)
 
 
+def short_front_sources(line, ev_sig, driving):
+    """Card-front sources line (display only): the driving event's joined outlet string becomes
+    "<top 2 outlets> +<N-2> more"; the other data sources stay, in order, and an outlet named twice is shown once."""
+    joined = (driving or {}).get('outlet') or ''
+    if not line or not ev_sig or not ev_sig.get('all_outlets') or ';' not in joined:
+        return line
+    outlets = ev_sig['all_outlets']
+    short = ', '.join(outlets[:FRONT_OUTLETS]) + (f" +{len(outlets) - FRONT_OUTLETS} more" if len(outlets) > FRONT_OUTLETS else '')
+    out = []
+    for part in line.split(' · '):
+        part = short if part == joined else part
+        if part in outlets[:FRONT_OUTLETS] or part in out:    # already named in the short form, or a repeat
+            continue
+        out.append(part)
+    return ' · '.join(out)
+
+
 def event_signal(e, srcs, kind):
     """Structured "Signal this week" line for the driving event (the page links the title to the top-ranked source)."""
     outlets = list(dict.fromkeys(s['outlet'] for s in srcs if s['outlet']))
     return {'kind': EVENT_KIND[kind][0], 'event_id': e['event_id'], 'title': e['title'], 'effective': e['effect_date'],
             'url': srcs[0]['url'] if srcs else '', 'outlets': len(outlets), 'top_outlets': outlets[:TOP_SOURCES],
-            'more_outlets': max(0, len(outlets) - TOP_SOURCES)}
+            'more_outlets': max(0, len(outlets) - TOP_SOURCES), 'all_outlets': outlets}
 
 
 def event_text(sig):
@@ -517,6 +536,7 @@ def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows
     if narratives is not None:                     # this week has a narrative review sheet
         it.update(narrative_fields(r['record_id'], narratives.get(r['record_id'])))
     front = front_fields(r, front_rows, playbook or {})
+    front['front_sources_line'] = short_front_sources(front.get('front_sources_line'), ev_sig, driving_event(r))
     cited = front.pop('_cited_news', [])            # items the reviewed card front cites: pinned at the top of related news
     it.update(front)
     if news_rank is not None:                      # display order of related_news (top 5 + "Show all")
@@ -525,7 +545,8 @@ def item(r, run_utc, cards, chains, proxy, pqd_urls, narratives=None, front_rows
         d = driving_event(r)
         it['shock_method'] = SHOCK_METHOD[r['S_source']].format(register=EVENT_KIND[event_kind(d, meta)][1] if d else '')
     if ev_sig and r['status'] == 'scored' and 'event' in (r['S_source'] or ''):
-        it['event_signal'] = {**ev_sig, 'market_text': market_text(r['signal']) if r['S_source'] == 'market+event_manual' else None}
+        it['event_signal'] = {**{k: v for k, v in ev_sig.items() if k != 'all_outlets'},
+                              'market_text': market_text(r['signal']) if r['S_source'] == 'market+event_manual' else None}
     rs = review_status(r)
     if rs:
         it['review_status'] = rs

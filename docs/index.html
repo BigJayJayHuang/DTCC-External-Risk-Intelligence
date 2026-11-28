@@ -682,11 +682,12 @@ function sevBox(i,showChg=true){
   return `<span class="sev ${i.lvl}"${i.preview?` title="${PREVIEW}"`:""}>${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${i.preview?`<span class="d">PREVIEW</span>`:showChg?chgMark(i):""}</span>`;}
 /* Register-event sources: "<Outlet> — <headline>" links, one per source, never a raw URL or the joined outlet string.
    The export ranks them (regulator / DTCC / official / issuer filing, then major media, then other) and gives one per URL. */
-const TOP_SOURCES=3;
+const TOP_SOURCES=3, LABEL_MAX=100;
 function evSourceLink(s,i){
   const multi=new Set(i.evSources.map(x=>x.eventId)).size>1;
-  const label=s.outlet+(s.headline?" — "+s.headline:"");
-  return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
+  const label=s.outlet+(s.headline?" — "+s.headline:""), long=label.length>LABEL_MAX;
+  const shown=long?label.slice(0,LABEL_MAX-1).replace(/[\s,;:—-]+\S*$/,"")+"…":label;     /* cut at a word, full label in the tooltip */
+  return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${long?` title="${esc(label)}"`:""}>${esc(shown)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
 /* "Signal this week" for an event-scored card: "<kind> EV0015: <title> (effective <date>) · N outlets: A, B, C +k more",
    with the title linked to the top-ranked source. */
 function signalLine(i){
