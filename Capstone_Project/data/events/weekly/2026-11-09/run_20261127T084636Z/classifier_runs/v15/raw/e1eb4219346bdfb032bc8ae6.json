@@ -1,0 +1,61 @@
+{
+  "document_id": "62129b4872f6a65306e7c841d65786ab9e4ab1573733c46d2cae0e12255f6397",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPakFPZlVwd2pvZDUwU0IzS3I3bHNNTlJOV3JRUXpyTEstS0FRN2JHeDE1R2J6cWxBU3o4SWI2SWhLNTdmdDZzTl9Na3lSLVdqcDd1c0RtSHllU3dSRk04aGNqWmZnbVQxdVVDRmhzcmlJU2tHUnJWQ1JNNzhmNXZITHJmdFpOZWdrWWdvam95YWpvd1ZxWDlROG5Za185MW1fWjFqb05QYmhzRDhpY0NHT3dMeWQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d6833f2595c59ef1717a59e2897d71cc2e7173e8bc7efb3a470698d4aabe9599",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_uFDUmv0kbK3sLZW53R6xJd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Bond yields spike most since tariff meltdown on rate-hike bets",
+              "summary": "US bond yields surged sharply — the largest spike since the tariff-driven market meltdown — driven by rate-hike expectations, signalling significant Treasury market stress that could affect GSD margin requirements.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPakFPZlVwd2pvZDUwU0IzS3I3bHNNTlJOV3JRUXpyTEstS0FRN2JHeDE1R2J6cWxBU3o4SWI2SWhLNTdmdDZzTl9Na3lSLVdqcDd1c0RtSHllU3dSRk04aGNqWmZnbVQxdVVDRmhzcmlJU2tHUnJWQ1JNNzhmNXZITHJmdFpOZWdrWWdvam95YWpvd1ZxWDlROG5Za185MW1fWjFqb05QYmhzRDhpY0NHT3dMeWQ?oc=5",
+              "evidence_quotes": [
+                "Bond Yields Spike Most Since Tariff Meltdown on Rate-Hike Bets"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The headline states a concrete market-wide Treasury yield spike — the largest since the tariff meltdown — which directly maps to FICC-GSD-01 (sharp yield swings driving GSD margin requirements). No magnitude, no named firms, no further detail available. Effect date set to announced date per headline-only convention."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2067,
+    "outputTokens": 818,
+    "totalTokens": 7258,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5260
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

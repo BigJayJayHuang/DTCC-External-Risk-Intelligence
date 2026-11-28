@@ -1,0 +1,57 @@
+{
+  "document_id": "30e606c77248282fd3aa958cf9afbfe40d0a9f900d0c1f8930d1f263e0de3323",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22852/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "bfc86710980357667710f14f755cfc9205fc8f8920a8517da337c9db0b427773",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iOJqhuKAGCkmhMkNgrGTDN",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine exchange fee amendment (transaction fees for 24X National Exchange members). No market disruption, member stress, settlement cycle change, or other catalog-type event described. Not relevant to any DTCC process card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1920,
+    "outputTokens": 444,
+    "totalTokens": 6737,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2967
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

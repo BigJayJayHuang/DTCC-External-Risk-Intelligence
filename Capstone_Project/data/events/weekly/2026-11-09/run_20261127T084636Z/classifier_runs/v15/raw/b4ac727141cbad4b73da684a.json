@@ -1,0 +1,57 @@
+{
+  "document_id": "2aab0ca7fe48914056a1b863905b14b05d1a749f0c976dcee764072c9df34f42",
+  "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBkcGFVZ2xJQnlzZzRyY1N6QklCT05RTEw2Q01HZkZ3c1JMWU5RN040bmxiZ2J0emR3OUl2UURUUDdOeUp4M2pNcVgwb3FHcm8wTzFRa0xGbw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1f72dbacb0e774d66187e3d054763900fc518afd17a37cfc972de59138846ab7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2yS01EPY2aVgVy2AUaiket",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US firm (French bank Crédit Mutuel Arkéa) with no stated link to US markets, DTCC participants, or US market infrastructure. XE-CYBER requires a cyberattack at a large US market participant, a DTCC vendor, or US market infrastructure; this event does not meet that criterion.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1948,
+    "outputTokens": 471,
+    "totalTokens": 6792,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3432
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

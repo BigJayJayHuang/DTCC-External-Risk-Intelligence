@@ -1,0 +1,57 @@
+{
+  "document_id": "0f61dea8837b34a0b0c0107100c5a5c886498bea1efa811a6a6b30624f4a9125",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23103/self-regulatory-organizations-cboe-edgx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5f13e384c3e506d7d5f82a86d6b7db08e4f59d41b4dfa752314869ef6cd9a83b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_lqMr1K6bnxUxxN4nhGV7G3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative rule change amending the description of a market data feed (Cboe One) in an exchange rulebook. No market event, no settlement cycle change, no DTCC process touched. Does not match any catalog card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1994,
+    "outputTokens": 449,
+    "totalTokens": 6816,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3240
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "7c1ae369f38aca8a12cb48d3685b542682f86477b274d6159284d9fac03e475c",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRFJZalpNQTJpd2wxWHAtLXRDeEs4ZUlnak9sVEVEN0NIVTQtTTdISjk1WnloQU9PNHNfa1k3MURHQURoc3dSU3dKVmF6X0VtRThHWG4xeGdJRGFvU0xGaEt1RXJSeXZ0NkFXR2xwS2ZzblNZcmNYV3pJa205X1VwdlhPYTFMZndDQzVwMzFScjlaMHpjWEVwSUxsbVRkMnhuX2JIdnJMd0NWNC05aEZiRA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9381dc1b800f7a781ee5762b5fcace44d94ff151cd4ce827fd140d3c8943fdb6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_81Iq05urOvJI0r03c0ETdq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Paraguay sovereign/bank) with no stated link to US markets, DTCC participants, or any catalog card. Headline-only; no US nexus mentioned.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2039,
+    "outputTokens": 437,
+    "totalTokens": 6849,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3152
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

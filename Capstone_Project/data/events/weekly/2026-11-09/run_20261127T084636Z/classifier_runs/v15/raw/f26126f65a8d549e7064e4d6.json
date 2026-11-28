@@ -1,0 +1,57 @@
+{
+  "document_id": "521707f532b93ca9d925a734101869374835b77974253332871b68cee56f9e22",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcXdCQnRsOVMxLTNhdDdtbERoeGlFTEtKd1FJNVVOVGwxRExibFEtQ0lqMkFrQ0JjZ193dWZsaW10VW1WVUlpWGRkTDV6cExsNHh4R2FWYVZMemNyVHZLRlY4ZDFxeVBFYUxZNjkzMU5jbUZiRUw4eUQxMDZoUWxpdHlhYnNCQk9HVU1Ucm5hb3ZRRnJERnhIWnI0T2g?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b6e6bc4084742cd566f6a29e74182990ab01f5667e080db9fccf975626e1047e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_V8AmStG53zUgoN3MXGW6Br",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes a cyberattack on a French bank with no stated link to US markets, US firms, or DTCC participants. Geography is non-US with no US link mentioned in the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2023,
+    "outputTokens": 441,
+    "totalTokens": 6837,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3267
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "8d014ae3036ffe85f11487d5dadeaebc106f93bd94e2602f5b9c63e3ca0fa8f9",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVzdQTDN5ZU1mWmN6LTlVbzZOS04yc2VGaXBDcWw2S0w4NWs1aG9aR3F2aVdpaFFHMmZJRzBXdHJ5RnpPbENKTFNtbVBsQm1IcFlxbk9HWjdYQXJrTVBwZmpJZFE2M09tdXZSOWp2a2xWamkyRnl5bTRoRFpXZGFxem1XRVU0dkxqTzlCaGVOWU9Vc1kyVFFxdV9hbk13dms?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "edbedbc31dd60603e15bd89aa53963c4042802f83758173255c974fe9faca0c6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_oDLgQcChky2aDrGCNGf5F3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "CTSH (Cognizant Technology Solutions) is a non-financial IT services firm, not a DTCC member or major participant. A Deutsche Bank analyst downgrade with a price target change on a technology company does not match any card's Step 1 event type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2037,
+    "outputTokens": 456,
+    "totalTokens": 6866,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3547
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

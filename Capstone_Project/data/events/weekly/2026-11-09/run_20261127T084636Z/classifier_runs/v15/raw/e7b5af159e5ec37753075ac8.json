@@ -1,0 +1,57 @@
+{
+  "document_id": "269fc8827e7498f7060338625d009dc928385817fdad65793036646af51f96af",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBxZ2xPU0ZQUHRTTnpiYzZXVkNRRktjdE1YdHd1RjAtYjFSdUhzOUNhdW5CTkZsbml6SDBBbHZILVkySm9IaXVwOW5IY1dYamZnVGpQS05sZ1BZYVF4Sl84VEtyaC1xNDh1TGRuaWpkbVNYQndz?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9df58ceda40cca87411c9836de3b58ba196ec0e8a82c184af3dfe3b1010f4f26",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ovNIMqt29nl4oySx6DROPj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "OKX is a crypto exchange and ICE's tokenized stock trading is a crypto/blockchain product; the article describes no change to the US cash equity settlement cycle at NSCC/DTC, no DTCC process, and no link to any catalog card. Tokenized stocks on a crypto venue are out of scope per the catalog scope note.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1977,
+    "outputTokens": 472,
+    "totalTokens": 6822,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3538
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

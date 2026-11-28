@@ -1,0 +1,57 @@
+{
+  "document_id": "f55ae102aa7e554a4d29db471f9a0c16f5aed8153fbe2c6f49b847e4d0bc2cfa",
+  "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeWVjODM2Um9zT082Skh0czVFemdnQWpITWwwcC1xTkNqcWsybkVHMTVjWGNkU0htNTNJaVh5bVBPQzNsYjdYc2xEcUlPbDlXN1RtWjRiNlVjQ2ZTWlBBNjM4dEpqWkVScEEtSWdBcVQyRGZMMTRzaGZCY2tGbnQzZkNoYUNWSWlIM2VQVHRxdVhxdGhVWTNGang0Q2hrczBNVk4tUjJSWUFyaWpnQ1htOHBoYS04VUVvMU1STHhocGZpc05PZFVTOEFJUlZOSlV4WlU3TnNPejhfeWlaVEE0S1poc3RxVFHSAewBQVVfeXFMT1c3aVVOTkZ0VVF2VWt1VlNWQWJWZTdXcWJFdjIzdmRmdjVjOE9rd21paVl4R3R2bDN0U3lEWWZtOTh1UlFBWlJmbnp5YW5qXzVzY2g1N3Z3VGd4SGFQbFVwNUJhRFQ0OG5iSkxkZFVjZldfdkZ0LTI5b1k1Ul9yd1dkVDBGV3czV3VZeEpFbENIR0RtU3NZakU5Rm9SbVB2RXV2WnRfUkV6RzBkRGR4SmdnblRKMTh2czJmdmozWVk0ZEVXUUxJd3BQaXMwMkZyOXRaQmxRV0xDYndJeWR5dHZXZldXeERkaHFoT0E?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5494aea23bba820874b74d0298ae9e051720027582860ed32d009a7bb001e4e6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_VEq7uf1nlrzFdplLsHmExx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack is in Navi Mumbai, India, targeting a non-US bank's customer data. No stated link to US markets, DTCC participants, or US market infrastructure. Non-US event with no US link mentioned.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2450,
+    "outputTokens": 449,
+    "totalTokens": 7272,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3205
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

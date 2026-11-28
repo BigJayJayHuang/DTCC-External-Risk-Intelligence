@@ -1,0 +1,46 @@
+{
+  "card_id": "FICC-MBSD-01",
+  "request_sha256": "609424b531176b263190837ea7a92af1fa2474548a134890603b4af63dcaeff1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Fy9iwGiDElV7cTuFz6I23c",
+            "name": "submit_narrative",
+            "input": {
+              "so_what": "The weekly change in the 30-year mortgage rate minus 10-year Treasury yield spread reached the 98th percentile of 461 prior weeks; TBA price swings change marked-to-market positions and affect variation margin and margin requirements; V 1 of 5 (low vs own history).",
+              "so_now_what": "Watch the spread (33.0 bp as of Nov 12, 2026) via the 30-year mortgage rate (Freddie Mac survey, via FRED) and 10-year Treasury yield (FRED), and the next quarterly PQD release.",
+              "facts_used": [
+                "S_set_by",
+                "signal.percentile",
+                "signal.prior_weeks",
+                "signal.daily_values",
+                "transmission_chain.mechanism",
+                "V_short",
+                "V_tier",
+                "latest_available_pqd_quarter",
+                "watch_sources"
+              ],
+              "caveats": [
+                "chain_confidence is Medium",
+                "headline-level news only, not scored"
+              ]
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1548,
+    "outputTokens": 291,
+    "totalTokens": 4166,
+    "cacheReadInputTokens": 2327,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.01067781"
+}

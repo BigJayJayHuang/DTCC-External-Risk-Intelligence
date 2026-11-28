@@ -1,0 +1,57 @@
+{
+  "document_id": "35e0baba7362e96bbdfbcaa169a3fbd4c3ee63fd0dc33a19ef9f3f250a9c2a5d",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23096/self-regulatory-organizations-new-york-stock-exchange-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fb2dcdcd18bcbf2018617e4be6435aa26065158ce5c1b317502eff701c6fe30c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_rd6Jvrmw0MMTnMg0Cq5hjX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "NYSE connectivity fee schedule amendment — a routine exchange fee filing with no market disruption, settlement cycle change, volume event, or other Step 1 trigger matching any catalog card. Not relevant to DTCC processes.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1934,
+    "outputTokens": 442,
+    "totalTokens": 6749,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2996
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

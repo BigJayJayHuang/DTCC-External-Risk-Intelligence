@@ -1,0 +1,57 @@
+{
+  "document_id": "143fa95ffee257667018681b85e70dc9732b3ce887f530cb664440daec960886",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22845/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "bf4705fb95595a3cf20270ddc163143da922cda83c62e333228f753eef86e7dd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_CYtMM3qr7IHujPug7s0gy5",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative rule change by IEX to align its gratuities/gifts rule with FINRA under a 17d-2 agreement. No market event, no settlement or clearing process touched, no card match.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2002,
+    "outputTokens": 443,
+    "totalTokens": 6818,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3235
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

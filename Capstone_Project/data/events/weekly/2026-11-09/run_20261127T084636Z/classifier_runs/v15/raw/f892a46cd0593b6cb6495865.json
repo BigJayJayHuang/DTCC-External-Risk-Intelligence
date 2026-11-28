@@ -1,0 +1,57 @@
+{
+  "document_id": "6616ab7402aa31c7af93f5b7e908f1c7e228ab2fb4b6cc6908fae785aec4d299",
+  "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPV0MxU1lzcXNFYUV0QzRkeG45dTZUMU9SZGFIUWNFa3A0a0syZXdXMFVSZzY4QUU3NU5namZub3VwUXdvRF9KQWRJZUJDbHl5QVNaendlZTlkOWczYWw5ZGRvbk1vaHRoV2V2Y0xBd3M4TDluTWo5cVNsUWptSlZERU92T21kSVhKQWx1allEVnVrRVBsTHcyb3hBLWlYRnljUGM0SVBGbnpIaUNpUzZhM2QyUUMycTIyVmt2VkxiSDZzajZDRWhKZENZTlZrbW9UbUJpSWtR?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1d4cd853333888fd4c89eeafc39d57f561b04d430933a9a6d89940ccb8ac48fb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_jHNCGlISZb3nz0vVZh0acF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US cyberattack (French bank Crédit Mutuel Arkéa) with no stated link to US markets, US firms, or DTCC participants. XE-CYBER requires a cyberattack at a large US market participant, a DTCC vendor, or US market infrastructure.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2120,
+    "outputTokens": 465,
+    "totalTokens": 6958,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3437
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,68 @@
+{
+  "document_id": "f5c67387821e97f9f4c35290291fc0d62fcbd8e24bbd9f4a607a4600bdaffb71",
+  "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e9674afa0e5f989ad803815da76ff61c399efe215c1e3933aaa78d1ca95672fc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_UZoNIZjjekxkX8twkMOMV8",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "BPCE commercial paper maturity payments refused at DTC",
+              "summary": "Deutsche Bank Trust Company Americas (DTC #1503), acting as Issuing Paying Agent for BPCE (NXY4), has refused to pay maturity and interest presentments for BPCE's Corporate Commercial Paper due on 11/09/26 through DTC. In accordance with DTC rules, the issuer's maturity and interest presentments will not be completed on that date.",
+              "card_ids": [
+                "ECS-DTC-01",
+                "XE-MEMBER",
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "BPCE",
+                "Deutsche Bank Trust Company Americas"
+              ],
+              "announced_date": "2026-11-09",
+              "effect_date": "2026-11-09",
+              "stage": 1,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad",
+              "evidence_quotes": [
+                "#1503 has refused to pay maturity and interest presentments for this Issuer's Corporate Commercial Paper that are due and payable on 11/09/26 through DTC",
+                "this issuer's maturity and interest presentments will not be completed today",
+                "DTC has received notification from Deutsche Bank Trust Company Americas, DTC #1503 the Issuing Paying Agent for BPCE (NXY4)"
+              ],
+              "confidence": 0.9,
+              "notes": "Official DTC MMI notice. BPCE is a French bank (non-US issuer) but the event occurs through DTC's MMI settlement process, directly touching ECS-DTC-01. Deutsche Bank Trust Company Americas is the IPA and refused payment, implicating XE-SETTLEBANK. BPCE as a commercial paper issuer failing to pay also raises XE-MEMBER stress signals. Stage set to 1 (stress signal / payment failure) for XE-MEMBER. Reach set to 1 (group) as it affects holders of this specific issuer's CP, not market-wide."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2075,
+    "outputTokens": 821,
+    "totalTokens": 7269,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6010
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

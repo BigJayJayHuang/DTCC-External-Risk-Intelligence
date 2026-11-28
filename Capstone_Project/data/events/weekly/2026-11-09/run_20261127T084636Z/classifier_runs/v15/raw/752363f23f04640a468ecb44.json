@@ -1,0 +1,57 @@
+{
+  "document_id": "46b967fc64e6aa91f30a7bb0c11eaf3ee3cf761b76216410e4eb46dd24befa1b",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22890/agency-information-collection-activities-notice-of-intent-to-extend-collection-3038-0015-copies-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f9507d52f1e132083502c8ce1d34da3cce3fffbd27a66f964d80db6ed494cf38",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ODM7pfIAV0uXwiuYAgyQan",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "CFTC administrative notice soliciting public comment on renewal of a paperwork collection (crop and market information reports). No financial market event, no DTCC-relevant process touched; entirely outside the card catalog scope.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2085,
+    "outputTokens": 443,
+    "totalTokens": 6901,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3226
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

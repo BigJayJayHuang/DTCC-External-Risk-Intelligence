@@ -1,0 +1,57 @@
+{
+  "document_id": "5f9f87848e000776cf1a6164a1c9460b1952b56dc3483be42d8cdc27ab9bc6c5",
+  "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNQnpqUC1LMlNMNjk3QWh3d0pUa1RBQ0RuaWRhRUFmNTRBREtONjRNa1VqUjNNNjBMOTZvY3JjaGdCaDU1b3ptZEpGQk1CRm1KSHBsYVVoMEc1aDh0U2NHYkUzSUhXVEsydnpYWnRTaFNzTHR1Y21LNWRaMkhWOHpwWHdxeWVWWWxidlhRY2RQNjYyVXdRRFJxQS0xZlBZQm94VDFINHBBRmpUZVJQblctLTlFb3dwY0ZwSXVQdzM4d181NHd1VXBiVFBFZnFOTy1Td0VuZ2dkV1RheFU?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5f6d3357d4781f851e6a9053b663005aee95851d40df4416ab16583355efc65f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ewAlvkn88P78JjPtDmAzvo",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US cyberattack targeting Indonesian banks with no stated link to US markets, US firms, or DTCC participants. XE-CYBER requires a cyberattack at a large US market participant, a DTCC vendor, or US market infrastructure.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2122,
+    "outputTokens": 454,
+    "totalTokens": 6949,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3416
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

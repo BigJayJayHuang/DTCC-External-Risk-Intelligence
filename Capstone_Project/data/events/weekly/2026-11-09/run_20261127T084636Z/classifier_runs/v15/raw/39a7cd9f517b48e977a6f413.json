@@ -1,0 +1,57 @@
+{
+  "document_id": "afbb551d543a3926338829cddf160b506431c57b815559c797f19cf795b46793",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22759/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8147b7968ccaef1785cc7d74f3d4ff88f14e65e2cb52adef877db494b0537634",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_OZe7sA2QUqDdBHtY7dxtam",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq fee-setting rule change for market data products (TotalView Plus, Basic Plus). This is a routine exchange fee filing with no risk angle and no link to any card's Step 1 event type (no market move, clearing mandate, member stress, settlement disruption, cyber incident, etc.).",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1964,
+    "outputTokens": 463,
+    "totalTokens": 6800,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3493
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

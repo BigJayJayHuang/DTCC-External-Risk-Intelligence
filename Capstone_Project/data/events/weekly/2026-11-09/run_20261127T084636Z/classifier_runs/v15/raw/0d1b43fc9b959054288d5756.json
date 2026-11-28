@@ -1,0 +1,57 @@
+{
+  "document_id": "f474ad941eb17884ced66d47940d2f989ed6b036170257245d09ad6a5db3794e",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22754/self-regulatory-organizations-miax-sapphire-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8023c88185550bc35d95c93525dabe0349637c6260ef4cf651bb0cda79b2a698",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_XM1KGVvLTluNoSA7YkYWQq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "MIAX Sapphire fee amendment for Floor Market Maker and Floor Broker Breakup Credits on options (non-penny classes) — an options exchange fee rule with no link to DTCC, FICC, NSCC, or DTC processes. Options clear elsewhere and no DTCC link is stated.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1995,
+    "outputTokens": 467,
+    "totalTokens": 6835,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3439
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

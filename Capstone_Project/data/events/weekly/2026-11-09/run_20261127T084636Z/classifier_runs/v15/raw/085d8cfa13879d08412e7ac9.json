@@ -1,0 +1,57 @@
+{
+  "document_id": "9eef648dce84bc2cf8e736576c2b15d2b90fad0b4a913df2ff324afb988dbad3",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdUhVRHpwMFp5SzF0dDRpUHhQVzJiaEFPc0JlcUQtbk1DMUp3N05QZ1hMcHhZS2lraDQ3UDVDQ1FvcVhEZUQzUWhsN21RbEdqVGlManRpc3dWLUtob21lV0dpVVVHMGJpS3c1c0NuOGpXcWFwVy1LWmxmWmI0ejY5OTRoS1hUYXkyWi1fa3Z5cW1aMWF6?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0dd376e67159273af3d93cb2ec3d6802a2b48288019e3a9f72722fecc346100e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zIUmOggZQJlVpcgE9lEvzg",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Victoria's Secret is a retail apparel company, not a US bank, broker-dealer, or DTCC member/major participant. A stock downgrade on valuation concerns at a non-financial firm does not match any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2013,
+    "outputTokens": 450,
+    "totalTokens": 6836,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3130
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

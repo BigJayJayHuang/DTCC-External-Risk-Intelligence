@@ -1,0 +1,57 @@
+{
+  "document_id": "f82a486bc9f4a0792434062e7a6c6feff02ba74e308b5bfd95ebfc5dc9c2c05b",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22751/self-regulatory-organizations-cboe-exchange-inc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a43e919f323c6e4834fe3b7eedad0b05d8343762addfc7684e5db73d0d163ae4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5s2IdiqAY0s3T1BvNS96p4",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Cboe Exchange amending its own internal definition of \"Clearing Corporation\" is an options-exchange housekeeping rule change. It does not describe a market move, member stress, cyber event, settlement disruption, or Treasury/MBS clearing milestone that maps to any catalog card. Futures and options clear outside DTCC scope, and no link to FICC, NSCC, or DTC is stated.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1947,
+    "outputTokens": 486,
+    "totalTokens": 6806,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3770
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

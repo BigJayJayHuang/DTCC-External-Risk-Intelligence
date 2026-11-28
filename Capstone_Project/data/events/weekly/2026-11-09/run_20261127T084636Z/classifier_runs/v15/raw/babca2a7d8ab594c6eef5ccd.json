@@ -1,0 +1,57 @@
+{
+  "document_id": "3b6255961531f8ec109a2967fc3351a199b2005d3be0bbce3b9d5b4deadf3359",
+  "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0R6QkF4YnBQdzVJREhicW5RcXZpTV80elAyZ1ZLYURhcDBtWmwyMERVU1JGeF9rdTNyWDEzOGRHLUZoWS02UmlERjBZSUc4N25lRE5nXzZINnBtcV9QVjFGWkVRSnRPVzRuNkdyQmtCcEc0ZVR1SEFxb2JFWl9TZi1BQ3I1M0JsNS1wX1lLdG9JSXphS2k2aGU0WFRncERKVzNURXA5bk55NmRqQXpaZnZndGlFT01ic3pydVFB?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "acb73bc9f3dbfafc3a7cfd9b9d923ab4fe50609190bb8b902296a605b65ecac0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_C6pIpHusFAv9BE3BM0eqfF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Paraguay sovereign downgrade watch after a local bank collapse) with no stated link to US markets, DTCC participants, or any covered card. Not a US bank/broker-dealer member.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2055,
+    "outputTokens": 442,
+    "totalTokens": 6870,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3337
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

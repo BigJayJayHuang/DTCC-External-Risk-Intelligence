@@ -1,0 +1,61 @@
+{
+  "document_id": "357e0cf20bbd1813e04a4bbc3c17bd8a668d26d2bb1ea57cd0add2079e2faf85",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhQW9mOGNhejlQRzV4eHJYMDhYVXVSNFI4RWZ1NWtrUGp5ZXJXN1Zwd0JqbTFZUkV1SklCRzRjSEY4NlNUMWxTc2oyc3djWEJ5QWhORGZobTBNU1BUQ1BNbkd2UGI1eUJIUDY1X216TVFrZXZmVnc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fd21b7685f77cb010a05a4a14562ac44f2fdcd97b39aefcf68c2958b1ddd6913",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qU6AzlYfIYAVQw13ZiKQ3h",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury Yields Plunge 50 Basis Points After Election",
+              "summary": "Following a Democratic Party congressional victory, US Treasury yields dropped 50 basis points. Strategists indicate two key data points will determine the next direction.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-09",
+              "effect_date": "2026-11-09",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhQW9mOGNhejlQRzV4eHJYMDhYVXVSNFI4RWZ1NWtrUGp5ZXJXN1Zwd0JqbTFZUkV1SklCRzRjSEY4NlNUMWxTc2oyc3djWEJ5QWhORGZobTBNU1BUQ1BNbkd2UGI1eUJIUDY1X216TVFrZXZmVnc?oc=5",
+              "evidence_quotes": [
+                "U.S. Treasury Yields Plunge 50 Basis Points"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; 50bp yield plunge is a sharp move consistent with FICC-GSD-01 (Treasury yield swings affecting GSD margin requirements). Effect date set to announced date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2024,
+    "outputTokens": 703,
+    "totalTokens": 7100,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4477
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

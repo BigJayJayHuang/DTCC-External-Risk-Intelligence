@@ -1,0 +1,57 @@
+{
+  "document_id": "021aaf4b449bc97c03323266a77bbaf4d1bccc6e1fd82700e9bf78d4d0b290f8",
+  "url": "https://www.cftc.gov/PressRoom/PressReleases/9325-26",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9202d07d0fea550cc1717c9d8fc0db9bd2328d9da7da184a6177477e95dc1a0b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_EjYGS1z0ZE6pEChsyKWbJH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Article concerns a CFTC lawsuit against Arkansas over jurisdiction on prediction markets (event contracts on Kalshi, a CFTC-designated contract market). This involves futures/event contracts regulated under the Commodity Exchange Act, not US cash securities, Treasuries, equities, MBS or money-market instruments. No link to DTCC, FICC, NSCC or DTC is stated. No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2162,
+    "outputTokens": 490,
+    "totalTokens": 7025,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3888
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "8c9085e6654a84ec3e56126a2386c4400cf2e848672c98a813d7142cadc0ab2d",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQS0NWNlc0cVI1RmFEMnlNX0FnT2dwNTVvbVRaYUYwMVQwcXFnanl1ZkR1VXRlWDJVWWZETEJHaFpYeXZZUXVJcVRlZnJ2YVFuRG9odkhRbVZVMUw4OEJ4S3JwTnM1WWtFbmV3S0tJeEQ4aWNnelh4SE9ISnNZNVFGNjVkZzVuejcxcVBmeg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "99cd2a6a88d58ea1958347c8cc7f3d4ec9b634a311180a8d04fabb5bdcb0b972",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_sRpivcxVe4saErMzK1osYR",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only item reporting daily consumer mortgage rate snapshot. A 5/1 ARM rate move is a retail mortgage product update, not a TBA/MBS market stress event, spread widening, or heavy pipeline event that would touch MBSD margin. No concrete event matching any card's Step 1 is described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2036,
+    "outputTokens": 467,
+    "totalTokens": 6876,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3807
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

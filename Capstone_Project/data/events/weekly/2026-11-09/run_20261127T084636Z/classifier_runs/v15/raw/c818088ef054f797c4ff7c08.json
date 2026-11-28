@@ -1,0 +1,57 @@
+{
+  "document_id": "7f8ff4d5e14b57143567f3613893af57ea32b4194a29b0976a8b9643e3f845cb",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23088/self-regulatory-organizations-nasdaq-gemx-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5f9c66375ba4840138ead569ba1284db57a04036f94e434e6328e422cacb7454",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_aRLVC0nSw7BGl9FgJtf9Xl",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options regulatory fee change at Nasdaq GEMX (an options exchange) does not touch any DTCC process in the catalog. Options clear outside DTCC scope, and no link to FICC, NSCC, or DTC is stated.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1917,
+    "outputTokens": 451,
+    "totalTokens": 6741,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3534
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

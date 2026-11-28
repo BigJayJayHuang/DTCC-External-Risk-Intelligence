@@ -1,0 +1,57 @@
+{
+  "document_id": "3b0cdeb2b967a34958deb79ec145897b03998ea77e5929565ddf50139ea20189",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23097/self-regulatory-organizations-cboe-bzx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e3e16ceb269cd96d780d2f7204adc980c5badd429e7c2c7b41bce86ffd357253",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_3Ksmxrsh4tgK8gw7WusUJ5",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Cboe BZX rule change amends only the description of the Cboe One market data feed (Rule 11.22); this is an internal exchange housekeeping/product description update with no risk angle touching any DTCC process in the catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1982,
+    "outputTokens": 453,
+    "totalTokens": 6808,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3314
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

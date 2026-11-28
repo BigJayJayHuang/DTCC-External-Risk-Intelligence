@@ -1,0 +1,57 @@
+{
+  "document_id": "ef71b02849e983ba5327935939a2d93486d39c989d67646fdd963d31f0569d8b",
+  "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNblowZllnVkx1TGt5X091Y2NxTUlpc3FGMFdfdDhtVkpJZVZNZl9OQ0dxU2ZwdmstMDRkWWltTUtSRE8xU254cmlTc25oM2c0MHYzbFRlNDV5bGhKd0otcmp0eGFnRnU3OGl1a1YxTWxwQ0p2WTFBbHV0OWF5amFuMXdZVUN1U1V4N0QzMDRETU1KY054S0dEbVo3SVc1bXA5dVZ6OGJQRFVIVC1CNHhiVV9oY1hqemI3VDZGRHk1RHlhQWZ0OTE3TlplSEdTdXNTTVM4Z1h5SQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3a5e4fb6a64f569c1fb6bba1c565dac08a5b720e1ab13267e7f79c1cf01acf56",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_SmNEAZcYyf37u0QAv1kjjt",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Single non-financial technology stock underperformance; no market-wide move, no DTCC member stress, no catalog event described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2090,
+    "outputTokens": 427,
+    "totalTokens": 6890,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3185
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

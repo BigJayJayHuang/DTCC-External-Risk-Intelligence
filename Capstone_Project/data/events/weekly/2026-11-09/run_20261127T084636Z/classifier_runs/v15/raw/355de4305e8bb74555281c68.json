@@ -1,0 +1,57 @@
+{
+  "document_id": "249376b276e4d0d6c27126bff7cfaa8a17e45b54aa2fc887ba32a1303f3aca33",
+  "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSlNkWVBlcl9iaWRGOU9uaFVGdFlUWGs1VUN6MXF4NFdDMUFmZkdRclRlZG1MXzZFbVpSblFhWXdCQzdlRndWcmtnNWUyaS05S2FZQmRNNDdLam8tdWZybjVodWtpQTVfOG5YZ0E5aGhUeGxxTHVQSFZ1TzFzUk9vSEF2VHNFcjdkMkpzZXNiZUNjOXpOUlV5T04zUzZZZDFxOE9GMDVnSDR4VTN0c1hsSlFrSWU0ZTA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0402e47f7727989bdf4dd37da195799226c244db0a1b0dd5adecefe1c9707d7e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_VN02GmgGkKsPPFKw4tu0Gr",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Paraguay) with no stated link to US markets, DTCC participants, or any catalog card type. Headline-only about a foreign bank scandal with no US nexus mentioned.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2052,
+    "outputTokens": 440,
+    "totalTokens": 6865,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3117
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

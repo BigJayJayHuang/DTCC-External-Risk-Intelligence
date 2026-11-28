@@ -1,0 +1,61 @@
+{
+  "document_id": "1f8fa56546da410b359478a44446ab70042da8e8c61d263ea348d816b9b1097a",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdUZxa3hUQnZocTljMEFidmJheXdlMVpXbnc5TEx2M1pBQ2VacWVDQU81REoyV0RjTmhaMFlMdkxPdnpkMVNOeGpfUGRpVUE5ejY3Y18xdFlHdXUtbEIwOXlkTmp2UkFsbTZhYUd4UUFSME93ckFtMkVIUHJfUFc0alhCUzdCbkRndTRfdFk5Y2lUZkpuTmZBLWpHOVV1clFvTzl4eUZFVWrSAa4BQVVfeXFMT09VYnp4X1hJS2xCVmh6VHZTaTNHTHJDbURSR0VqRXlzbUR0SlRlM0lmcHdKOFRmZk53emNncEN0Z290ZkZkZ2VlQ1Q5Wkpmd2VkVl9ZZ0FzRVd5V0RBeFlfUm9jd0x5UzAwSFRTSUlTd0VobkotQzU3YWIwTjZGbXZVNENyRTFrU0lNZjQxbjloWFhGMnVDelZBazJtcVh6Z0NjSU9uRjRtTnVfZUp3?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f3fa2c3d8ff617593fe66c723cbb9d3f2d03fefc60cbbc8d79a6bd43e955dd3f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Vy0L4gt30KRDAqOg5yte2f",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates jump sharply after four weeks of easing",
+              "summary": "US mortgage rates rose sharply after declining for four consecutive weeks. A sharp jump in mortgage rates can widen MBS spreads and increase MBSD margin requirements.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "CNBC",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdUZxa3hUQnZocTljMEFidmJheXdlMVpXbnc5TEx2M1pBQ2VacWVDQU81REoyV0RjTmhaMFlMdkxPdnpkMVNOeGpfUGRpVUE5ejY3Y18xdFlHdXUtbEIwOXlkTmp2UkFsbTZhYUd4UUFSME93ckFtMkVIUHJfUFc0alhCUzdCbkRndTRfdFk5Y2lUZkpuTmZBLWpHOVV1clFvTzl4eUZFVWrSAa4BQVVfeXFMT09VYnp4X1hJS2xCVmh6VHZTaTNHTHJDbURSR0VqRXlzbUR0SlRlM0lmcHdKOFRmZk53emNncEN0Z290ZkZkZ2VlQ1Q5Wkpmd2VkVl9ZZ0FzRVd5V0RBeFlfUm9jd0x5UzAwSFRTSUlTd0VobkotQzU3YWIwTjZGbXZVNENyRTFrU0lNZjQxbjloWFhGMnVDelZBazJtcVh6Z0NjSU9uRjRtTnVfZUp3?oc=5",
+              "evidence_quotes": [
+                "Mortgage rates jump sharply higher, after easing for four straight weeks"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude, spread data, or TBA pipeline detail provided. Effect date set to announced date as no separate event date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2250,
+    "outputTokens": 945,
+    "totalTokens": 7568,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5221
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

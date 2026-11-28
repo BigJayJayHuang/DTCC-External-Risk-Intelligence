@@ -1,0 +1,57 @@
+{
+  "document_id": "7f32a9127a31d748bc38e56d136a1bd92805223188c7b891014d24718f057dd0",
+  "url": "https://files.dtcc.com/download/assets/a9852/8c57ea42dc6f11f1bf6ec63f45f1f1c2",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "42f5f4797d407a7d35eea6459cb1f4c0ab8529333805db11dd9948e6aecaad47",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_RgEAhkmnCtNKXyASk1xX7W",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine DTCC operational notice confirming a standard Bank Holiday Charge figure for Veterans Day 2026. This is an internal DTCC administrative/product notice with no outside risk event; no card Step 1 is triggered.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1929,
+    "outputTokens": 447,
+    "totalTokens": 6749,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3014
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

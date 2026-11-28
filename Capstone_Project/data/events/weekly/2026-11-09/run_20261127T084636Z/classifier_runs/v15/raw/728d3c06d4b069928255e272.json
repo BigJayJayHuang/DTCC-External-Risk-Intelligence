@@ -1,0 +1,57 @@
+{
+  "document_id": "aea0aba77bfab9c668af6d26557a8a0a0fbf12c185ba2909de97deafcb253557",
+  "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTzhWbnJQbUxiSm1rdU1hVlhtWXdlMEZWalcyZG1TV3UtT2thX0x1bkw5eklwTWc1V3I1U1lzTkJfSnNWanlNYjRnbE1SY1BYSnlfUGl5RzVRNFdCdFl6Q1FPdjk5bTNTS3ZHTV9HaTFoZkdzY3BqdzdJbDZ5MnZhYm5UQl9ydjJpbWtMeUtuaklDYXFUeUpyWjdpbXZYOWRNU3RrTXdqLW1Mc2tGQ0VyT2NHNmpFS3dKSFlMUWlOTGxOSTVfamtyM0VOSmZGWnZnSk1rRjdDZV95TDhX?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a366b26a91bc5eeafa74dcd7b8045ef6b675332833625d807a9db9b0d0094513",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TTOEMpT4fXwrDEi6AGlK5y",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Downgrade of Alexandria Real Estate Equities (a REIT, not a DTCC member or financial market participant). Single non-financial issuer stock downgrade; no link to any catalog card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2105,
+    "outputTokens": 446,
+    "totalTokens": 6924,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3279
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

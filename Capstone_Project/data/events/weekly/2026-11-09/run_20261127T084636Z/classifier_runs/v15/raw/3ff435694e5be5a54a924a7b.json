@@ -1,0 +1,57 @@
+{
+  "document_id": "11b637bed2a5fbd2bbb7bdc58657cebbb90b59acef273d42e1ce465ad8b23b88",
+  "url": "https://files.dtcc.com/download/assets/25245-26/bb427c1cdd1b11f1a5fc86a449729e81",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "bdeede353720f6fa881263c8dabfcfce3cd389695e862f83b52ffaee79647256",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iNzzyV5WMIcZEKOvAFw5T6",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative DTCC notice of an account name change for a single participant (BNY Mellon Account 31). This is a routine internal housekeeping update with no risk event, market move, regulatory action, or operational stress described. No card Step 1 is triggered.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1927,
+    "outputTokens": 457,
+    "totalTokens": 6757,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3206
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

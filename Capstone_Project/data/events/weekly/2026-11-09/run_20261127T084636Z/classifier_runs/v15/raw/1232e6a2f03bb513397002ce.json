@@ -1,0 +1,57 @@
+{
+  "document_id": "932dd990f1252c86c810fab2706865e6dd7d5d3ba27192be8525358f94e99f71",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23092/self-regulatory-organizations-nasdaq-phlx-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "cdd82acefa8793b4c3cd471facac60eceda5ff30de3fa045a570c3ec87b8ced9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NDrgjuOfLFeOmPMHygJPrJ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq PHLX fee change for options regulatory fee (ORF) — options clear outside DTCC scope; no link to FICC, NSCC, DTC or any catalog card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1914,
+    "outputTokens": 442,
+    "totalTokens": 6729,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2899
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "6cbb3d1b43f90d189631b943949530e025a89dd70443836ffccccab32ff733da",
+  "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQX1U5Tm5NV1BiaThiaG5fdy1GU2x3bjBCZ2h5bkE2N0dwclRyWHBWM21LQXpvamJTLVdKQ2hNajdkYS1ZUzkxeFpOcVl3OFhBbjcxS3h0bHZWcmJ1QUVtNDg1S0hZYW41N1poZVB3c2RCWGFLSy03MlhYck92REh4b181Z2pRQ0ZrYWVwd1k1MHRvSFlfODJJaXA1TkZSSGdtcEVNeFpIVk9Fd2stS0U4WFFiak5iaFZQVGFnYmwydVpmbUMzLWdqcUpiTE80VUxnSTZzTTV5c3NGY3RoSTF3STFHWk1Rb0pWM3ZXWTdSNktyU3YtTS14X9IB_gFBVV95cUxOQ0NwSldDdnFtOXhQZjNRRFFydnQxbkJDVkFDb2otTkpCckYxTkgzLUdEUERraTBHVjVCTXk0WlVFa3BjMDFkcWJDUHZtY2I1VFhSRUFkdG0wQ1U2OC1lQUJiZmhWWGM1Q2VENHBlNHJjRm5yclB3TVUwRUJWU1RpYldHYUp1RTFBZUUwbjdOVU9tZXFYeFNwMlo0dHJqRVg4VjJDaU9odHNnYUY3MUFZVkFOSVVUU3JWSHdGbXFKUXhnS3ZVWWRtTVV0RGtPSFdsdS1kdEhQRkdMTFZIdGZZajd0UGVFa3Npb09BcmFKeTBJbkVvRld0R04xWGZaQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3cb5921c647657587b2a0e9602a48d6988d2a564af6153acfc5369e51e5abe36",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_QTonBiVVa1WVqITo8KEB9V",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack on a nationalised bank in Belapur (India) with no stated link to US markets, DTCC participants, or US market infrastructure. Non-US event with no US link mentioned.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2462,
+    "outputTokens": 444,
+    "totalTokens": 7279,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3586
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "1d8002d930d4bc20d8ea2aef15872b63f66e99b0d16fc6293655bffb5ba61b76",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUnEwbjczUU8xcmNFNzgtbkgzQ25rSHM1eTNndGRWb2Vid0ZuQXZqRlZVNUV3cGE1MEdtNkx5bFA1SU1Qc0RCX2RqZ2QtTXAwOWYtYzlvZ0hUQ1ZPR052Q2g3OTFuUU15ZUtNdEtiWklJVmtHN1BLUDBDdnUtekc0UHdNUlJvWWFSdExRY2NWTll3XzdiU1pjTDVES0JIU1E1d3Vfb1hWTDF2ZHlOU2c?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3b5d3041137bff6ef3bd6b034123de588c55c0f8924b303e28fc20e771dfcbe7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_3mGZBLaPNuvurOJWu1oZD8",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only explainer/analysis piece about historical S&P 500 forward returns after VIX spikes. No concrete new market event described — it is a generic analytical observation, not a report of an actual selloff, market disruption, or any other Step 1 event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2059,
+    "outputTokens": 460,
+    "totalTokens": 6892,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3383
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

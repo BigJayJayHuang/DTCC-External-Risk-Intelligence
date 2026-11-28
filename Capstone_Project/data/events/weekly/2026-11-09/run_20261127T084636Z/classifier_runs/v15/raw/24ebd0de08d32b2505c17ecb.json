@@ -1,0 +1,61 @@
+{
+  "document_id": "6e56e443112ba8762ba4ce83d9fead78e9e55f3a48f6ea4b2e4004e2e5cfcf5c",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZUVGSGdqXzYza1BUTzJJa1YwODNyVFJ6Q1FRZjdzT0tVTFlvTzR2aUsweEdLZUJCX3VXQlBab3ZDak5yRTRyTTNvZjA2SmZKc3Azd1BETHdqMEFqb2o4ZHpJaUMtbVZxYnZ1ZmpxbUQtaC1RU3ZEQlJpcXZ2ZlJ5ZGtkUTZOYlF2Sy1VeTM5QjYybnVlWFpycjllajR0OFBTOXE0RDZ3Y09xdw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d72fbf208a04fad38bfc4b3e5f4f3eef5195553e2883d23db7261eea27e405aa",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Aj0FrvyKbyYrkgc8HTqPKb",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff triggers liquidity pressure, gold falls",
+              "summary": "A stock market selloff has driven gold below $4,000 and is creating liquidity pressure, according to a headline-only article dated 2026-11-12.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "www.equiti.com",
+              "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZUVGSGdqXzYza1BUTzJJa1YwODNyVFJ6Q1FRZjdzT0tVTFlvTzR2aUsweEdLZUJCX3VXQlBab3ZDak5yRTRyTTNvZjA2SmZKc3Azd1BETHdqMEFqb2o4ZHpJaUMtbVZxYnZ1ZmpxbUQtaC1RU3ZEQlJpcXZ2ZlJ5ZGtkUTZOYlF2Sy1VeTM5QjYybnVlWFpycjllajR0OFBTOXE0RDZ3Y09xdw?oc=5",
+              "evidence_quotes": [
+                "stock market selloff triggers liquidity pressure"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The headline states a market-wide equity selloff with liquidity pressure, which maps to ECS-NSCC-LIQ. Gold price detail is incidental. No magnitude or named participants provided. Effect date set to announced date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2058,
+    "outputTokens": 770,
+    "totalTokens": 7201,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4822
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "2924e770a607ce6710bb49cf836d82140bdc7ceb2322eed82718058fed82f875",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPT2FMRGxJUVY5cTZnUGh3UUUwQTc0aXkwSlRJZzh5SjdLVnVObXFxZGJlRXRodzZmSHNzdkE4WG5SVVBIRGpkc1NPZzh5RGl3S19WUHpxS3ZjTWtHZU45ZUZRMGJXeWJaNzN2dWI1T1pacm1vMlRQWUJNUklrZFEzRUxaR3E4QmJ0NmRSd2dLRTJZdlZaU01fRjF1SDd2TmPSAaQBQVVfeXFMTlV6eEp6Vk96SV92bDJkLTA1RE1QX0ppRzc3NWJHYi1Xb2Vkd1ZZVmRFTGxhbVZKRWJXTnhxOXdmQWRCZ3docWZreEVHNE1OLXNSdHpTYkJSYW1md1J4alVPaHJteUFKMTN4LUZSQ296Z1plemZZSktfWDltQ0dmSjdtTjd1MUJEa2JCZE1sVU5iU1dhcXMwc2VLdXFEZ0VYZEpJT3k?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1ece950893a5d045af0273d24a12d6107e69be09c7efee8fd71f658e3176c9ad",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_LcoPpTRuXnkCY6tyE40AwX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US regulator (Indonesia's OJK) issuing a general advisory to banks about cyberattacks. No US market, US firm, or DTCC participant link stated in the text. Does not match XE-CYBER or any other card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2234,
+    "outputTokens": 454,
+    "totalTokens": 7061,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3335
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

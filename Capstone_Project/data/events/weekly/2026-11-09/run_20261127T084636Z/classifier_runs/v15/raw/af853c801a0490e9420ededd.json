@@ -1,0 +1,63 @@
+{
+  "document_id": "225ee436b3264a0b10d61f24a7b3f61e94126a3b610e598fbb126ada1e03b154",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23184/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e814ebc1c82f01525b94151f2dd0d0d2b4f096dccb25dc170110ed89863dc914",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_7kYcIb2DJrZU0iCpYBzknz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "24X Exchange amends rules for 23/5 overnight trading bands",
+              "summary": "24X National Exchange LLC filed a rule change (immediately effective) to amend Rule 11.14 following the SEC's approval of overnight protected bands for 23/5 trading, extending US equity trading hours beyond standard sessions.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "24X National Exchange LLC"
+              ],
+              "announced_date": "2026-11-13",
+              "effect_date": "2026-11-13",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23184/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend Rule 11.14 in Light of the Commission's Approval of Overnight Protected Bands for 23/5 Trading"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. 23/5 overnight trading on a US equity exchange is directly relevant to ECS-SET-01 (changes to trading hours for US cash equities that settle at NSCC/DTC). The rule change is immediately effective (certainty 2). Reach set to 1 (business_line) rather than 2 because this is a single exchange's rule amendment; market-wide impact on settlement is plausible but not confirmed from headline alone. Related to EV0003 (NSCC 24x5 clearing go-live) but this is a distinct exchange (24X, not NSCC) and a distinct rule action, so same_as_event_id left null."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1969,
+    "outputTokens": 739,
+    "totalTokens": 7081,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5444
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

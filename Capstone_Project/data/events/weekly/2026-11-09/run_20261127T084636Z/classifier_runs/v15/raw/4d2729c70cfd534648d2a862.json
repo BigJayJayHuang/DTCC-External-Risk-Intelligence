@@ -1,0 +1,61 @@
+{
+  "document_id": "fcf52d4e96f0fe839253576d2c2be6e6bf1cc9cfafbd33d455008526a49f8914",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRWJQTHVKLV9XamlSNGVOZWhpSk9laFVVblVTSl9uRkZxNWpBT2Z1VTU0VVlsbm9La280NG00UUlCZVFMaExGNmY0ZFMxQ055c0t0eVNLNThaVWZaYmdIazRIMDJhWkhKRGx5NWw3M0xkQ016dW1nTk8wQ2JvbC0xTHVXdXJIVVFJMDNFR3pmdDFoNUpWX0ZtaHlSYUp5dnViOXJsckU5OFd2VDM2dEgwTTdTSlEwU2VHa2xWT0d4UQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6065447736bbf497e40911f8d161d9004fdffb977d948f8043512ff67e48892f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ElLArqAnU0b310xkyYIMvx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates jump sharply after latest CPI report",
+              "summary": "Mortgage rates rose sharply following the latest CPI report, according to a CNBC headline. No magnitude or specific rate level is provided.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "CNBC",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRWJQTHVKLV9XamlSNGVOZWhpSk9laFVVblVTSl9uRkZxNWpBT2Z1VTU0VVlsbm9La280NG00UUlCZVFMaExGNmY0ZFMxQ055c0t0eVNLNThaVWZaYmdIazRIMDJhWkhKRGx5NWw3M0xkQ016dW1nTk8wQ2JvbC0xTHVXdXJIVVFJMDNFR3pmdDFoNUpWX0ZtaHlSYUp5dnViOXJsckU5OFd2VDM2dEgwTTdTSlEwU2VHa2xWT0d4UQ",
+              "evidence_quotes": [
+                "Mortgage rates jump sharply after latest CPI report"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or specific rate level provided; effect_date set to announced_date as no separate date given; reach set to 1 (business_line) rather than 2 as no indication of extreme spread widening or heavy TBA pipeline stress."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2074,
+    "outputTokens": 779,
+    "totalTokens": 7226,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4572
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

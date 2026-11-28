@@ -1,0 +1,61 @@
+{
+  "document_id": "c8ea6f43cf4a7d5b7de219f370dff1e1a1f515ea4077e735fc2982d44abdd707",
+  "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNV0ZUT3ZwdVFTb2xZTmJxSjV5UTBGel9jWUtZazd1NzRCV1QzLXZqMzdQTFMzWjU3QkxoR1VzbEZXRTJ6ZUxhY1d2VzRQa0FjTDVXUjh3ajBzYTd1cWZkQno4Rnc4aUNQdFM4ZlFWMzg2WWkyR29raHh0U2xjRkNiaVlsd0s1R1B2VG5IMVRIc2JBb2RoR2k0ZmFGcl95d1I5LVlHRTVYWjJQSC0yMTFHQktfUU9RZzVVVnItaDg5amRlNkx4OV9SallVanlxa0NJZmJtdTV4RVV3LVZQN1pxRWNLUmJyMEQ30gHvAUFVX3lxTE9QUm5rdjZfYWhUemdWRHpYVGZtenZia2pQTG93OGlsamJidXVXcjdFLTZhYXpNX3Ezbnhvbk1haGRGWFBTWDg1aG9tYXVyZ2RzT3kwTm54N1hqLXRqckZfdlVjTHpkUVJldDRscGJ5YWVkaHNmaEg5d2lKaXFkNlJ1b0VXN2ZlNGNMYTFUS1ViS2syUDJqNWF1dWItYXl6dFRJcmZsRTVSWURobnBONzJaSms1Tl9QTHprX3o2VlZpYnpFOFh2NXYwWDlYSWQ1VmFhemlkZm5XSFdHcUN3MlVuV094WERtSUtmbTdDbXhF?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "813d4a5cb9a11d3a8e38d445955b033e65df810841df1f8c0e8038bebaf63adf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_cfdFLoMUxvhi87CtyW6pPA",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury yields surge on inflation beat; Fed hike bets rise",
+              "summary": "US Treasury yields surged after inflation data beat forecasts, with traders pricing in a larger Federal Reserve rate hike. Sharp yield swings in Treasuries can affect GSD margin requirements.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Financial Express",
+              "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNV0ZUT3ZwdVFTb2xZTmJxSjV5UTBGel9jWUtZazd1NzRCV1QzLXZqMzdQTFMzWjU3QkxoR1VzbEZXRTJ6ZUxhY1d2VzRQa0FjTDVXUjh3ajBzYTd1cWZkQno4Rnc4aUNQdFM4ZlFWMzg2WWkyR29raHh0U2xjRkNiaVlsd0s1R1B2VG5IMVRIc2JBb2RoR2k0ZmFGcl95d1I5LVlHRTVYWjJQSC0yMTFHQktfUU9RZzVVVnItaDg5amRlNkx4OV9SallVanlxa0NJZmJtdTV4RVV3LVZQN1pxRWNLUmJyMEQ30gHvAUFVX3lxTE9QUm5rdjZfYWhUemdWRHpYVGZtenZia2pQTG93OGlsamJidXVXcjdFLTZhYXpNX3Ezbnhvbk1haGRGWFBTWDg1aG9tYXVyZ2RzT3kwTm54N1hqLXRqckZfdlVjTHpkUVJldDRscGJ5YWVkaHNmaEg5d2lKaXFkNlJ1b0VXN2ZlNGNMYTFUS1ViS2syUDJqNWF1dWItYXl6dFRJcmZsRTVSWURobnBONzJaSms1Tl9QTHprX3o2VlZpYnpFOFh2NXYwWDlYSWQ1VmFhemlkZm5XSFdHcUN3MlVuV094WERtSUtmbTdDbXhF?oc=5",
+              "evidence_quotes": [
+                "US Treasury yields surge as inflation beats forecasts; traders bet on bigger Fed rate hike"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; no magnitude or specific yield levels given; effect_date set to announced_date as no separate date provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2412,
+    "outputTokens": 1110,
+    "totalTokens": 7895,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5774
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

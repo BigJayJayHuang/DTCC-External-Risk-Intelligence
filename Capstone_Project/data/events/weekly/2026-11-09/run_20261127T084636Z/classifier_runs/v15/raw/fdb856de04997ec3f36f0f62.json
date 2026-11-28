@@ -1,0 +1,57 @@
+{
+  "document_id": "099a3464169a211c95805a0eefe1319051acf869e1479d481d65cd0dc4060be4",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11SUpIN2lQSDduNHA3Nm0wSDY0ZjZmeXREb2xtaWZxYTZrMHFlX2NsNV9TckZXazN0VE9Qam9jb0JQZGVjOHpTRkFtWFlEYktyc041VDdKSGpWRk5IdVVTNEFLMA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ab7f04fb2f747b6079c7e3da5266c3178cd3a221a534adaece6392b22e37a1a1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_epl1bWwcyr2fk14k0kneuH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only: \"Microsoft Exchange Outage\" names a generic email/messaging product outage with no stated link to a US market participant, DTCC vendor, or financial market infrastructure. XE-CYBER requires a cyberattack or major outage at a large US market participant, a DTCC vendor, or US market infrastructure; the text does not establish any such link. Irrelevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1925,
+    "outputTokens": 486,
+    "totalTokens": 6784,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3713
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

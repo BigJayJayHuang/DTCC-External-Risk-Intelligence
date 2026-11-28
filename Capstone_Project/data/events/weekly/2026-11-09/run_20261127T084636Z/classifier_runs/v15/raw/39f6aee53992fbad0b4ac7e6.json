@@ -1,0 +1,57 @@
+{
+  "document_id": "17bb429325fc1e687797a88c38e76f586545fb20152568c803f186f40ea0d540",
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONUpZX08wc0l2M09xZjJIMEp0MkJHbTBsSFB0bkE5Y2hudy1LV3BQX3BhZ0o3Mk5pWVFYYkVUN181N2tiR18yTUJDRDNSSjljaDY1Vm1xWFFZT19VbWxvMGd2TU9kNElLdWNTcEFuN2VfQnRYLXU2ck9vNGJCbC1mOGh4eVNfbURkQUxlVG5tc2dVYmF3a3YxWA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8eb0626f8fbb4773f5adb73e018e4d538759efbd494fd5c719d60fa2f236b4cc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_WlrHJ8hwzEFGb0z8rQ5wNt",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Microsoft 365 outage affects general productivity software (Outlook, Exchange Online, Teams). The article does not state any link to US financial market infrastructure, DTCC participants, clearing/settlement systems, or any entity covered by the card catalog. A generic cloud productivity outage at Microsoft does not match XE-CYBER or XE-DISRUPT without a stated connection to a major US market participant or DTCC vendor.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2014,
+    "outputTokens": 488,
+    "totalTokens": 6875,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3771
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

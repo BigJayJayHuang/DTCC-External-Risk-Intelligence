@@ -1,0 +1,57 @@
+{
+  "document_id": "62faa78868f971506b8f8d5ffedbb3794b9e53b7a03f1593b195c13c81b50594",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRjU2RVFodzBwcnJyMHd1OVFtNk5pTFY2Ym9paGlmSFBvSGJYMjlVcmplRXJOYUdUeGdOeENtbVZkVEpLeE1xREtocFBFb3F1RXl6d0JFOU1COU9CeU85SUhUbkU4WjNyUzdGMzlnMzYwc29rZ2ZtejFKY09EVzJBV0dJTW9WaFk5b1I2SzkwZUtQZWlIejF3NVNhTUs?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6ad1fb05113a4df7faf7e28564f93094e553d0c8b4163800e044002ceca95890",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_v2jFh4ZX0YXTzI7ANBIpev",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "iHeartMedia is a media company, not a financial firm or DTCC member. A price target cut on a non-financial issuer does not match any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2026,
+    "outputTokens": 438,
+    "totalTokens": 6837,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2822
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

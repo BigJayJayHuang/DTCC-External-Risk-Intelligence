@@ -1,0 +1,57 @@
+{
+  "document_id": "6fb5786d2f05501da375739859714a79dd6e5dea513d26585ca5ab2fc12da6b4",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc0xhZEIyaEMyemlGeTFDT2QxMFRsZHdTZmVrOWstUExDSXQzcDZ2akQwRjlTVlVRTVNlNjZ2bTR3NERrX2ZHcFlmYWRiZWtIVy0wQTdLLWszcElFeXBlX1NNbEdGVlpjV1pfVzNZMFJHNlExNU56VlRTcHJZdzFtcmUtamRaQ29OdlFXenZTNmFIRUJKSnlsV0Y3dGNYVEt5a3IwS1pna2NzVDFQbjNlbDJ5Qms?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7b7d829e1dd67e66dc62d03eba9e0019e2c2453e7bd83d4c03ca3efc2eac685b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_mwADbMQehMDjQQcFvnAPy1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Kenya/CBK) involving Kenyan banks and a Kenyan capital requirement. No stated link to US markets, DTCC participants, or any covered card. Not relevant.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2067,
+    "outputTokens": 441,
+    "totalTokens": 6881,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3257
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

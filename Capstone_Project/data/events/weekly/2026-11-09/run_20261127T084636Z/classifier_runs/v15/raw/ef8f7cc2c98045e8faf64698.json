@@ -1,0 +1,57 @@
+{
+  "document_id": "5bde56f77b02a5af3d79bca4d04ec8155e03aab6d3fd5eddc25a0de8d8049c2f",
+  "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQzBmb0t6NDZ6MjExcW9Hdk9DZUltRm5XNFdQWDAtdDJ6cWpwZVRseHVWM1RSbFZsMzV5X2xKM3cwREVnSm9rYWVCQVlaMHhOVGVzaGlTdWVzM2VDOHFuM3lIRGtqUzdjOFY5U3F2amZQOE52UEk0ZTFTYi1RbnVLU3I5VjRpckxnaFV1UEVEclJ3QnMtbkIyeFhnTWhobkE1bFpKYU5fRlByQ3M4VmZSdVZSMHhRNzBJS3d3aTJsYV9nbGxlWW1lcjVRdTI5Qk1RRGc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ccf979ed9c1f5ba0c17ca6d4c8b3c53d486c1a2990d45507a10f042aaad4c2ba",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_tYmyuNwKzpxka4N1Mi3Lzx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline references a bond market selloff only in passing as context for TSX futures and CoreWeave outlook. The article is about Canadian equity futures (TSX) and a single tech company (CoreWeave), not a US Treasury selloff or any other DTCC-relevant event. No concrete event matching any card's Step 1 is described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2101,
+    "outputTokens": 472,
+    "totalTokens": 6946,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3597
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

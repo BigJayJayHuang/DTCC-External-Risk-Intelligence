@@ -1,0 +1,57 @@
+{
+  "document_id": "9c72a7800e2fe6bbd1d49b54bedb770aa73ab017baad65c0fb4c0aa28a33c892",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23188/self-regulatory-organizations-mx2-llc-notice-of-filing-and-immediate-effectiveness-of-a-proposed",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f16a963b29ef20aa242535cd1c2271541ad7be220bc62afc10df591971a927d1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_uC9xzTWNkquLBZWdjYRkCS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Exchange fee schedule amendment by MX2 LLC (an SRO not identified as a DTCC member or major participant); routine fee change with no stated link to any DTCC process, market disruption, settlement cycle, or other catalog Step 1 event. No card fits.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1903,
+    "outputTokens": 459,
+    "totalTokens": 6735,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3159
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

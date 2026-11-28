@@ -1,0 +1,57 @@
+{
+  "document_id": "10aa64e1c4aa64954e17745f3add5c1b42524d2870baee11861c6d71bcd14ba8",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23182/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "33ebb38bb4de3faf40a52700376c6385f68356e21deb04fd04d9a34a5d0360b5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Xv9oHByOk3KzQcGAr9KurO",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Headline-only. The title references a Nasdaq rule change to Equity 7 Section 115 (a fee/pricing rule), but provides no substantive detail about the nature of the amendment. Equity 7 Section 115 governs Nasdaq trading fees; a routine fee rule change does not describe any event matching a card's Step 1 (no market move, no settlement cycle change, no clearing mandate, no member stress, no cyber/operational incident). Insufficient information to map to any catalog card."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1968,
+    "outputTokens": 509,
+    "totalTokens": 6850,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3999
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

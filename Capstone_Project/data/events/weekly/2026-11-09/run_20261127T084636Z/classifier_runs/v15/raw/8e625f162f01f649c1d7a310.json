@@ -1,0 +1,57 @@
+{
+  "document_id": "3e9dee59e462d296f53883491d8980fbbc570068523c8052bf891acf6bc67bb5",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQV8tTkJ4RkprWW5waUVIeW1BeUl6bXlmOGxONDdaZUxJcllTdmtURGNNN1U5Z2Z1b282ZGRYYUhGTTluRF9xdmFyekE0NFd5VFVNaVFjc2FVYlBjNDFWQWdXMGJkOGVwbHo4WVFHejdGaXN1aHZoM0hncHJDT1ZKdWdEbmRGakNjbk9lZWxuQ1c4ZXVkN1FkU1VMcGhXbFc0a2R5SUlhbjNoU0Q4Zkp6d2Vma001YnhmdjN1dw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "803455c4bc69b20d984787ff39954835cc20d520e073c379bbfdbf737540ce29",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zccoZ834AvXzjPDqbiOk54",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US market event (Indian BSE Sensex/Diwali closure) with no stated link to US markets, DTCC participants, or any covered process. Out of scope.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2074,
+    "outputTokens": 439,
+    "totalTokens": 6886,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3178
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

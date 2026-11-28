@@ -1,0 +1,61 @@
+{
+  "document_id": "e231bb2c443862af4187f847d34cd202cff451ada2ca7b67cb5c72717cc694db",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdFNtM1hVNFFnWHhKRS1wOVlHQ3BQbXZlS2ZoVFNUXzZuSHhJdFdVNE9oRThkZXhYaXRhQjFQU2tnbXZfV1RvOVB6OTRXajZ3ZzBKTWM4ZFhTbGpKVHBDcWNlQmRick5mV28yeEdIa2twbjFGVVlzZFV5ZXVRZnRFcHozbFl2VlR3Qm1rNFg4ZW5uUmRDZjJqSS1jOUl2S21mOEgzaVVCOUpWZGFGMGJrZVlkOHZ0QQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "96ccc12fe7a34ae44815cb5571cee79f6bef128de89dc06f6ca0a5232e718e5d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iQqftcN2iE0M1Me75lnsPt",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates jump after October inflation data",
+              "summary": "Mortgage rates rose following October inflation data, interrupting a four-week declining trend. The move in rates is consistent with widening MBS spreads and increased MBSD margin pressure.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Nacionale",
+              "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdFNtM1hVNFFnWHhKRS1wOVlHQ3BQbXZlS2ZoVFNUXzZuSHhJdFdVNE9oRThkZXhYaXRhQjFQU2tnbXZfV1RvOVB6OTRXajZ3ZzBKTWM4ZFhTbGpKVHBDcWNlQmRick5mV28yeEdIa2twbjFGVVlzZFV5ZXVRZnRFcHozbFl2VlR3Qm1rNFg4ZW5uUmRDZjJqSS1jOUl2S21mOEgzaVVCOUpWZGFGMGJrZVlkOHZ0QQ?oc=5",
+              "evidence_quotes": [
+                "Mortgage rates jump after October inflation data, interrupting a four-week slide"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or spread data provided; reach set to 1 (business_line) rather than 2 as the headline does not indicate a severe or market-wide dislocation; effect_date set to announced_date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2063,
+    "outputTokens": 797,
+    "totalTokens": 7233,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4857
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

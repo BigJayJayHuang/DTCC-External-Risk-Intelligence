@@ -1,0 +1,67 @@
+{
+  "document_id": "079157ed7c1b5d1b28f0ed76e8020a476f0c961732ad90da90d179dfca6b10a5",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22755/self-regulatory-organizations-fixed-income-clearing-corporation-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "cb27eaca32f4c061a2fe98a6ac82daa715468550aa7e4b4a0397b4a614c32c94",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_xG766DexgHoml9p4kmK7a3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "FICC removes sponsoring member event-reporting requirement",
+              "summary": "FICC filed a proposed rule change, immediately effective, to remove a requirement that Sponsoring Members report certain events impacting their Sponsored Members. This affects the GSD Sponsored Service and onboarding obligations.",
+              "card_ids": [
+                "FICC-GSD-03"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-09",
+              "effect_date": "2026-11-09",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22755/self-regulatory-organizations-fixed-income-clearing-corporation-notice-of-filing-and-immediate",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Remove a Requirement That Sponsoring Members Report Certain Events Impacting Their Sponsored Members"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Immediate effectiveness means certainty=2. Rule change touches GSD Sponsored Service membership/reporting obligations, relevant to FICC-GSD-03 (GSD onboarding and Sponsored volume). Reach set to 1 (business_line) as it affects only Sponsoring Members within GSD, not the full market. Effect date set to announced_date as no separate effective date is stated in the headline."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1930,
+    "outputTokens": 654,
+    "totalTokens": 6957,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 4373,
+    "cacheDetails": [
+      {
+        "ttl": "5m",
+        "inputTokens": 4373
+      }
+    ]
+  },
+  "metrics": {
+    "latencyMs": 4977
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

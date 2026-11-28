@@ -1,0 +1,61 @@
+{
+  "document_id": "be3042cffbc0b1f1a042b5c53721de795c3c7010b54f71a488625f0ddd7bcd3c",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGUHE0Rm9vaWlFcGp5QlExY3ktLTV1Wng4N3ZQRkdHdnJlazFmc1NXbUJzMWpOaVphUERxS0FfcXBVT2YzNDVxbDJTSG1DYW9vSnV4aHU2WjVqWFZDRzhHbWxHanFWenUzTTN5TVBOc2JRNVZxSXc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fb0b874fdd1be9ae62f08cbbed173193ce21b783c0f0f3e371490c03ce3ec8ca",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_rcAXtUrJSLjNdqP5QJ9TmW",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury yields surge past 5%",
+              "summary": "US Treasury yields have surged past 5%, drawing Wall Street attention to Federal Reserve remarks and meeting minutes. The sharp yield move raises margin pressure concerns at FICC GSD.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-15",
+              "effect_date": "2026-11-15",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGUHE0Rm9vaWlFcGp5QlExY3ktLTV1Wng4N3ZQRkdHdnJlazFmc1NXbUJzMWpOaVphUERxS0FfcXBVT2YzNDVxbDJTSG1DYW9vSnV4aHU2WjVqWFZDRzhHbWxHanFWenUzTTN5TVBOc2JRNVZxSXc?oc=5",
+              "evidence_quotes": [
+                "US Treasury Yields Surge Past 5%"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; yield level (5%) is stated explicitly, confirming a sharp move; no magnitude of daily swing or specific margin impact detail provided. Effect date set to announced date as no separate event date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2011,
+    "outputTokens": 688,
+    "totalTokens": 7072,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4902
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

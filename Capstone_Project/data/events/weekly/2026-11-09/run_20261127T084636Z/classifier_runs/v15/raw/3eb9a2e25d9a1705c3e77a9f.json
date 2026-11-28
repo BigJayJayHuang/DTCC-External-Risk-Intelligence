@@ -1,0 +1,62 @@
+{
+  "document_id": "81c24f8a0113696ee0514582f29ceb0de4937201b9fa60280caac868005add09",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNakZfWUc1TWpnWGg2NEE1Zzc3MGRJWUpCZDVCaEFvZ05nX1dVcWZhd2VVNC1iLWhiSUcwcWFKb3ZveDJLUEszUDdPOEF0WTVWRk4yMEowbjdTVTR1R1ZnSEp5Y3dBUF9XajhUcC1XTTFsd3JWUGJreU93dUZNSGI1UF9WS1U4bmJXcGZsMXZNUlZmbVJyQTdYWWhfdXZhUE5mYmpSVE9Mcld6cGg0c2txZFNRdVdseGFLcDVmQmFrbjZFd1V0WUZRa3ZmejQ1QQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c1a45c8d17183c97f001817c05fac6da193f4aa2b476ed7a51d744e71e68544d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NIs4pQikQLyCS4k1wMBOJq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates near 7.50% as 10-year yield posts biggest weekly jump in a year",
+              "summary": "Mortgage rates climbed back toward 7.50% as the 10-year Treasury yield recorded its largest weekly increase in over a year, signaling sharp upward pressure on MBS-related margins.",
+              "card_ids": [
+                "FICC-MBSD-01",
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-13",
+              "effect_date": "2026-11-13",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Truth About Mortgage",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNakZfWUc1TWpnWGg2NEE1Zzc3MGRJWUpCZDVCaEFvZ05nX1dVcWZhd2VVNC1iLWhiSUcwcWFKb3ZveDJLUEszUDdPOEF0WTVWRk4yMEowbjdTVTR1R1ZnSEp5Y3dBUF9XajhUcC1XTTFsd3JWUGJreU93dUZNSGI1UF9WS1U4bmJXcGZsMXZNUlZmbVJyQTdYWWhfdXZhUE5mYmpSVE9Mcld6cGg0c2txZFNRdVdseGFLcDVmQmFrbjZFd1V0WUZRa3ZmejQ1QQ?oc=5",
+              "evidence_quotes": [
+                "Mortgage Rates Climb Back Toward 7.50% as 10-Year Yield Sees Biggest Weekly Jump in Over a Year"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Headline states a concrete market-move event: mortgage rates approaching 7.50% and the 10-year Treasury yield posting its largest weekly rise in over a year. Both FICC-MBSD-01 (mortgage rates jump, MBS spreads widen) and FICC-GSD-01 (sharp yield swings) are triggered. No magnitude detail beyond the headline; effect_date set to announced_date per rules."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2116,
+    "outputTokens": 904,
+    "totalTokens": 7393,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5474
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

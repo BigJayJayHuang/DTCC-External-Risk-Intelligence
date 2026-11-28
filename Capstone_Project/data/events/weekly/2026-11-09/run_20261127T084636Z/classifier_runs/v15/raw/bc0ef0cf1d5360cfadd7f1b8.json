@@ -1,0 +1,62 @@
+{
+  "document_id": "f69841c0aac17cc142eeeeb8c3e4bdc62d043eb02f31fe6e808d8224c469ce48",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQ29MM3lYY2FBM29LcmtuMllJdmpCQ0Z6WkZDcFlEZXJ4WUFSdTl4dmtCaTNzOUlrMW9aYTBOMG9pdmEyZ0tSc3REUlNtcE9uUDFtblpXbC1RbW5YUDVIOHQ1MEhYbm9FUTc4eFlabVVIQjhQem5PWDB2X0o4cFFsWUtIaTFtbFFIN1RQa0hQenZudk5Ib3JGeG10UERMSnVnQkUwcnN3?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2e820471a1abf0d9122f3456b8697e25af5e4d43546170eaacfcb87f6b489573",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_LxVKZTxuqUEa5jzlqYR9A0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Bond yields jump above 5.10%, adding pressure on mortgage rates",
+              "summary": "Bond yields have risen back above 5.10%, causing further pain for mortgage rates. This signals widening MBS spreads and a heavier TBA pipeline, touching MBSD margin processes.",
+              "card_ids": [
+                "FICC-MBSD-01",
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Truth About Mortgage",
+              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQ29MM3lYY2FBM29LcmtuMllJdmpCQ0Z6WkZDcFlEZXJ4WUFSdTl4dmtCaTNzOUlrMW9aYTBOMG9pdmEyZ0tSc3REUlNtcE9uUDFtblpXbC1RbW5YUDVIOHQ1MEhYbm9FUTc4eFlabVVIQjhQem5PWDB2X0o4cFFsWUtIaTFtbFFIN1RQa0hQenZudk5Ib3JGeG10UERMSnVnQkUwcnN3?oc=5",
+              "evidence_quotes": [
+                "More Pain for Mortgage Rates as Bond Yields Jump Back Above 5.10%"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Bond yields above 5.10% directly imply mortgage rate stress (FICC-MBSD-01) and sharp Treasury yield swings (FICC-GSD-01). No magnitude detail on MBS spreads or TBA pipeline beyond the headline. Reach set to 1 (business_line) rather than 2 as no market-wide equity or systemic disruption is described. Effect_date set to announced_date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2037,
+    "outputTokens": 830,
+    "totalTokens": 7240,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5530
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

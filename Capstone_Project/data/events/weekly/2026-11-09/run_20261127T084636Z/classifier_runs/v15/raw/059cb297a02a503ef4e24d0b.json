@@ -1,0 +1,62 @@
+{
+  "document_id": "6a729ac1222666e7534a568dc97ac85b6027e61aca075593ed8fb51b701cc8f3",
+  "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE40RG1FSzRVLW1DYzhQN1JOSDlPR0E4N2ItSWJPOFRPN3o3MTUwc3haWmRVcjdGcGdjeGRPQnA4RzNNNmFYNVVRVl93OHA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8869594e8534f1fd6872fbfa6614a4ad20711b92e720926c2bba9afb64ca26a1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_lacmJskQK8wKjCfWrfoquj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury yields surge on inflation surprise, Wall Street falls",
+              "summary": "US Treasury yields surged and Wall Street fell following an inflation surprise, indicating sharp yield swings that could affect GSD margin requirements and broad equity market stress.",
+              "card_ids": [
+                "FICC-GSD-01",
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "سانا",
+              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE40RG1FSzRVLW1DYzhQN1JOSDlPR0E4N2ItSWJPOFRPN3o3MTUwc3haWmRVcjdGcGdjeGRPQnA4RzNNNmFYNVVRVl93OHA?oc=5",
+              "evidence_quotes": [
+                "US Treasury yields surge, Wall Street falls on inflation surprise"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; no magnitude or specific figures provided. Both FICC-GSD-01 (Treasury yield surge → GSD margin) and ECS-NSCC-LIQ (Wall Street broad selloff → NSCC liquidity/variation margin) are triggered by the headline. Effect date set to announced date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1915,
+    "outputTokens": 676,
+    "totalTokens": 6964,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4865
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

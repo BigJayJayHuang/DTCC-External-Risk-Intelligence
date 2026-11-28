@@ -1,0 +1,57 @@
+{
+  "document_id": "0417d36705a75acc99a3e020bf070189d9ba844bac8311e30d4ded849bb402a3",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22849/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3fe41f36d96724120780ba23b023fbb12105795f705869649ab0ada89d7af425",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ylNyoFEXYvtJXZrud2YMvj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative rule change by Texas Stock Exchange amending listing tier election and fee structure for ETPs. No market disruption, settlement cycle change, member stress, or other catalog-type event described. Not relevant to any DTCC process card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2004,
+    "outputTokens": 447,
+    "totalTokens": 6824,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3303
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

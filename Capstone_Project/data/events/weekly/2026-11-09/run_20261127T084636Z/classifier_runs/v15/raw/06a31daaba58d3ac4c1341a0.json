@@ -1,0 +1,57 @@
+{
+  "document_id": "f04b1266ae0b5c07879deaca6aa4d6a060b7e5772c52ff72393c549deec6426e",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZkRnZHpXc1pSbVNwSm5wZ3RiSzBfTGpmMlBuSHRoRzJzZ2xfaFZCWndJOHZ1TmpWSEdVY2hVRVhlQnRCd1N1RUk1Y25EZ3hHVjVtNXJrTDdkWERvelVBemdWRmZkeldDeDg5cTFiU0FYbzlhNkROQ1NhcHBzUGR3c3h5c1FKZm1ZdzR5bE9HWUV4ZXdTdF9V?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "eb36ae3ab11bea721bba21a75c49792217c57dbb45f76f91ece86ea71cf4ce3a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_8TO5NLuc86cb0iOiOy9idO",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Microsoft Exchange is an email/productivity platform, not US market infrastructure or a DTCC participant/vendor. The outage described stalls offices generally and has no stated link to financial market infrastructure, DTCC processes, or any catalog card's Step 1 trigger. The eBay item is also unrelated to financial markets.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2023,
+    "outputTokens": 467,
+    "totalTokens": 6863,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3690
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

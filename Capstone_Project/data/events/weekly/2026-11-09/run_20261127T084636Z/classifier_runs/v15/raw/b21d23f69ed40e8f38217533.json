@@ -1,0 +1,62 @@
+{
+  "document_id": "74f26dff8418f6b7178b6a53b1a1f8d019d8e1a5297520f50e9f01e1478353f1",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTXo5UzFWVEh5WllQOHNxS1Q2cERxOEM0X1QyN1dPX0R4XzdfT1BpajYxdi0xOEltNWh6cE15Z2ZvZ2dXV0Vwb3NkbWZ1VGQ2M2tvVVVSaWd6clhPcS1XUEU2QXE3c0tlLUhPX0c2emRnWVpwOGtoajlnSS1VRXRNZXFaNEpyVlVwcFVIOUdkT18yQ2t6a1psZGVlOFpiZl90QnVhcmxqQzNxNnlNSEdXcWpjcUdzYUNJSi1hcnl6ZEpUSUU?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2b6fc2fec4066d37b5a601719133e3838a913066cc9c4d9528d99a0af4c6fe1a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HsjVIQc8BwkkiRsBRq6gzH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Fed officials signal faster rate hikes as inflation worsens",
+              "summary": "Federal Reserve officials have signaled openness to a quicker pace of rate hikes amid worsening inflation. Rising rates would pressure mortgage rates and MBS spreads, and could also drive Treasury yield swings affecting GSD margin.",
+              "card_ids": [
+                "FICC-MBSD-01",
+                "FICC-GSD-01"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTXo5UzFWVEh5WllQOHNxS1Q2cERxOEM0X1QyN1dPX0R4XzdfT1BpajYxdi0xOEltNWh6cE15Z2ZvZ2dXV0Vwb3NkbWZ1VGQ2M2tvVVVSaWd6clhPcS1XUEU2QXE3c0tlLUhPX0c2emRnWVpwOGtoajlnSS1VRXRNZXFaNEpyVlVwcFVIOUdkT18yQ2t6a1psZGVlOFpiZl90QnVhcmxqQzNxNnlNSEdXcWpjcUdzYUNJSi1hcnl6ZEpUSUU",
+              "evidence_quotes": [
+                "Fed officials open door to a quicker round of rate hikes as inflation worsens"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; rate hike signals are relevant to FICC-MBSD-01 (mortgage rates/MBS spreads) and FICC-GSD-01 (Treasury yield swings/margin). Certainty set to 1 as officials are signaling intent, not a confirmed action. Effect_date set to announced_date as no specific date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2085,
+    "outputTokens": 847,
+    "totalTokens": 7305,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5106
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

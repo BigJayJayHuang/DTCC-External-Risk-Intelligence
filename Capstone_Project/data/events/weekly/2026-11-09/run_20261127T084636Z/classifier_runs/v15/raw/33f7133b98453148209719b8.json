@@ -1,0 +1,57 @@
+{
+  "document_id": "256d9505fb01062a43babb09542bee1914885541d889d636be768924334e6781",
+  "url": "https://files.dtcc.com/download/assets/a9857/3ee94fd8dfaa11f1a6879e2674317629",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b419b1a2aa0006c1f74685e0a4f8372f6e7fcb36625dbb54f64d8e583296b3c9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_gNgtOaNGZwOJUfN2qIys0C",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Generic DTCC participant-list update notice (a9857) with no named firm, no stress signal, no regulatory action, and no concrete event matching any card's Step 1. The text is a boilerplate administrative summary only."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1873,
+    "outputTokens": 448,
+    "totalTokens": 6694,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2807
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

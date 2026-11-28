@@ -1,0 +1,57 @@
+{
+  "document_id": "9f241cfd1c9070890ccf63f242687409b6ca32ca938fd493741941e5c3dfae84",
+  "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOGFHd0ZnSWpJdkt0YkpWRExXckI1eDB2WUFibUR2Z09WRnBFUHRRLUw3U3JiTVlDekpzRmdIUU13VDJHeUdLcGRyN2ItdnFrSFNLT0VLbDFDWFdEUVhGSzRxTWJfQUVyU3NORmFSOFBnbVhDekIyZzlXVlh2MEF1Xw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1d05a4fd10ca25ee18ab34d225b466fd98ea059ef25b36460a33ce6c4d652cfb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zSaPoqbgbmZ5LyruKsDNEn",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattacks on Nigerian banks only; no stated link to US markets, US firms, or DTCC participants. Non-US event with no US link per article text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1985,
+    "outputTokens": 436,
+    "totalTokens": 6794,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3098
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

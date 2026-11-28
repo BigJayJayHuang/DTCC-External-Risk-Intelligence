@@ -1,0 +1,57 @@
+{
+  "document_id": "d005115dd6c95985527b04f80e3d178eba2e4962cd81cf6df1b6c64b69e7d051",
+  "url": "https://www.sec.gov/newsroom/press-releases/2026-114-sec-proposes-executive-director-compensation-disclosure-reforms",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "df14ff6ff0dd3fadf28248fc5985144ccb8cba1f3e709762c0af1a7122a6f092",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HD23h0zPmicfO4Xe1QV7EB",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "SEC proposal concerns executive and director compensation disclosure reforms — a corporate governance/disclosure rule with no connection to any card's Step 1 (clearing, settlement, margin, member stress, cyber, or market disruption). No card match.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1913,
+    "outputTokens": 446,
+    "totalTokens": 6732,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3220
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

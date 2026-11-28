@@ -1,0 +1,57 @@
+{
+  "document_id": "9c1b9a4083577197635cede52cadd05dcdc1cafb7c8e172cc5b4418c1f6ff1d4",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOa0hsbGNZb2xTVDcyWmlFa1BuLUFMdU1xSEVRdXRxaThsbmZWcmhtaHdRTm1tYTY0alJIQ09VNm8zMWpYa2p0MENzQ1FobEZOT3o0RHJhaGlHZ1pYa3AtWkI2RG1KSS0xdjZiOUY3SDZRRzUzSmtQMTBVc20xeHpnWWhBeUhhOXZ6NkFYOWVBaWJpcUxiYk9kUThzZ2g?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7a7fd6ef8f954700f8a301921648ceeba0c634cc0ea9d06a4afbe2966aa3c680",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_1yk9xPxcZkIW385LGI2EzP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about FPCCI (Federation of Pakistan Chambers of Commerce and Industry) urging the Pakistani government to review an early market closure policy based on an IPSOS study. This is a non-US market policy discussion with no stated link to US markets or DTCC participants. No card matches.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2031,
+    "outputTokens": 461,
+    "totalTokens": 6865,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3368
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

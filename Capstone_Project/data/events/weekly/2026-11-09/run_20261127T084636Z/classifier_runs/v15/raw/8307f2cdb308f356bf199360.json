@@ -1,0 +1,57 @@
+{
+  "document_id": "e4c6f8b5364763b3ed9a1efa4387b8c2afe5f122a10cffdfdc8d8284dc308a07",
+  "url": "https://files.dtcc.com/download/assets/25244-26/fe10c482dc8411f1ad50928ccac84228",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9a4f94e697fd0e968439fcc321e0686c8d612eb49664dff72ed2033c4c9471ac",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_wIoAFvtICh1jkjVyDS6tgh",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC internal administrative notice publishing the 2027 US holiday schedule for DTC Asset Services. This is a routine operational calendar notice with no outside risk event; no card Step 1 is triggered.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1944,
+    "outputTokens": 441,
+    "totalTokens": 6758,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2936
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

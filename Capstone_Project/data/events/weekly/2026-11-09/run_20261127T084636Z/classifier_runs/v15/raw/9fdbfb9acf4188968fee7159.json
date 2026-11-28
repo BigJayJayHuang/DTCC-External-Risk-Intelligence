@@ -1,0 +1,57 @@
+{
+  "document_id": "469a6d9d602067e0bf9a870f4dd8b1bc131a0a4ede13143f1e26554f24919d31",
+  "url": "https://www.federalregister.gov/documents/2026/11/12/2026-22959/self-regulatory-organizations-nasdaq-phlx-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1ddc0b38569423b699bf1dbc73caa68af4e805423eddcecafdb99dae192cc3f8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zta9Dfvt76ZqSinIjdEsOV",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq PHLX transaction fee amendment (Equity 7, Section 3) — a routine options exchange fee filing with no link to DTCC clearing processes, settlement cycles, member stress, or any other catalog card Step 1. Not relevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1929,
+    "outputTokens": 452,
+    "totalTokens": 6754,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3274
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

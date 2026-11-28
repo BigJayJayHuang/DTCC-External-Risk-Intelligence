@@ -1,0 +1,57 @@
+{
+  "document_id": "b2d4048af8d6ce3763345441773ca4876b0414ae91092a643ede9025b159507c",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPT0ZsQ05oU1RQNUF1Y25OMEctVm9fd0NJRmxCMk5FRHdQRDN6UXNyMzhPUy0zWG1OTm9QMi1OSnByWTBoWEZMTzNISnpaX3FhN2stRGlWU2lOQ1VyRDhMR1paTGIzeVhPX1BtRlc1T3Z4RkEtaGR3dnBzZldUOUtqVUhWNXZaUXQ3WFQ5WmJ1SjhKUVlScUxBZXNaNTE5Z28?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a6c3ba5234fd3163026d54b1e559391c16f33e61ba8113e93adb6cb471ecf58c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FNCogfwtR6yu0ibhWSk0Sd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about brokerage stocks benefiting from Nvidia options trading volume. This is a stock-picking/opinion piece about non-DTCC-scope instruments (options) with no concrete event matching any card's Step 1. Options clear elsewhere and no link to DTCC, FICC, NSCC or DTC is stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2025,
+    "outputTokens": 474,
+    "totalTokens": 6872,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3771
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

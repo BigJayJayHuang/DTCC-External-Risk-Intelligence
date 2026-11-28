@@ -1,0 +1,36 @@
+{
+  "key": "XE-SETTLEBANK",
+  "request_sha256": "c7119e64b497daa659c83cffdc027f44d7cea155797a5ce594b618f34e82952f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ubPsFGFq7YvbWQ5G7IV6oa",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "BPCE paper payments refused: GSD and NSCC settlement at risk",
+              "headline_source": "driving_event",
+              "what_happened": "BPCE commercial paper maturity payments were refused at DTC, effective Nov 9.",
+              "so_what_front": "A settling bank operational problem can prevent Fedwire payments and deliveries from completing, disrupting GSD and NSCC settlement.",
+              "action_id": "XE-SETTLEBANK.a2",
+              "so_now_what_front": "Verify with GSD and NSCC settlement operations that contingency procedures are ready to activate.",
+              "action_reason": "S is elevated at 4 from a live payment refusal event; confirming contingency readiness is the most direct response before disruption spreads."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1289,
+    "outputTokens": 272,
+    "totalTokens": 3049,
+    "cacheReadInputTokens": 1488,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.00923274"
+}

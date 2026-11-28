@@ -1,0 +1,57 @@
+{
+  "document_id": "7d06a0d9c51a6039b943197ee0bf583db3fc360c84d111e61f3a4f9f4a04da21",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ2FMUEpwRTd1Rkp3a0JjVF8xZ2RMUEprZm41Q0UwT1hVS19relRPdTFQRmhxbHEwTENnRERwdC1RNzNzXzl0VWhfaVBXN1dkV2ZWa1FkcHZjNXh2VGhOU253a1FnZzVUZlRUOUVISWZZOENaa3RqRjhzMmwzLUxfLXN2RkFFR2xQZjB4N0hQTmdSa3JRNXVKRExBVEtqRmpOMVVKQlYzSl9jTm82aXZFMUNKQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "79392b4b859b43a64b32e23bd53f21bcb63ece21216994cd3e7e86f89cecbc99",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HHcFDcc1VYnfcPUnwQK2AZ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes a Russian state action against a UK brokerage — a non-US event with no stated link to US markets, DTCC participants, or any catalog card. The query hint card ECS-NSCC-08 covers a US retail broker failing or exiting abruptly; a sanctioned Russian bank seizing UK brokerage assets does not match that or any other card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2061,
+    "outputTokens": 486,
+    "totalTokens": 6920,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3970
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

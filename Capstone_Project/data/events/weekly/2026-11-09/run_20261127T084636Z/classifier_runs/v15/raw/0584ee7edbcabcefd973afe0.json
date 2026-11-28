@@ -1,0 +1,57 @@
+{
+  "document_id": "88dac2d97c0840a119b258e91443bd9ab806bb1749b111daf41092fb722a003c",
+  "url": "https://files.dtcc.com/download/assets/a9854/78ba7964dc7e11f1aaaf3a4dd749b5ad",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "606e4a8d2cc00024ba2a9fc501986cb859c7295b8bb807c340f189cf39213650",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_oAzBjIHbcGf3UoDUc1MieY",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine DTCC administrative notice publishing the 2027 holiday schedule for NSCC Equity Clearing Services. No outside event, market move, regulatory action, or risk trigger described; this is an internal operational calendar notice with no Step 1 match in the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1939,
+    "outputTokens": 457,
+    "totalTokens": 6769,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 8381
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

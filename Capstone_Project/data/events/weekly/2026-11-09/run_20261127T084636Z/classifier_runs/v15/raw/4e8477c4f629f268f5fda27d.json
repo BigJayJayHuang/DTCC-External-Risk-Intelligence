@@ -1,0 +1,57 @@
+{
+  "document_id": "77430dc5bbad7eb5dd9baa378926711333d6069f8a458de4eac6a3bfee0f1d36",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZ3dOM0RZSDhCN3I1SmEwYW8zb2dleGxMUjh5THI0WkRYcFV4WHdvc2x3UHU5dGtIMHR4ajBLbW5MN2lmNzBlLTEyOTVZTlBOM3ZGTlJpaUlIdDVCU0tQVzhQVVBxMmpTdTEzZk1JblN4QUpKeXp0SHZsa1dWOXpLWkRtUVdkSHJPb0JNTmNRVlNzYXdnb2NHc0xudmFISndYT1NYY0g1bS0xM0loNUJSWVBvSTEyVk1QN0E?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "255569de042662721e607e53c2818bbb597fa49c409aeb30871ccead5be0381a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_8NpC4qWkxhsGy4olVhCPp1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Deutsche Bank downgrading Essential Properties Realty Trust (a REIT) to Hold is a sell-side analyst rating change on a non-financial issuer. It does not describe stress, downgrade, or default at a DTCC member or major participant, nor any other catalog event type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2051,
+    "outputTokens": 461,
+    "totalTokens": 6885,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3762
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

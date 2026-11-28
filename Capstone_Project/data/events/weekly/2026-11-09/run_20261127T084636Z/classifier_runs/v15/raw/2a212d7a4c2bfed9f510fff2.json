@@ -1,0 +1,63 @@
+{
+  "document_id": "fd1966cd91c8974e565a621357856c5d99b2a3fa17b4524573343d7bb1a49e55",
+  "url": "https://www.federalregister.gov/documents/2026/11/12/2026-22956/self-regulatory-organizations-new-york-stock-exchange-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "72f95a53e3cf0f50d5cbd3319e1cd7b0e94bb0399f3c5726597651ed66242a0e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_JrtKhmIWWu2z15lPTDuOiA",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "NYSE proposes rule change to amend auction rules 7.35 and 7.35A",
+              "summary": "The NYSE filed a proposed rule change with immediate effectiveness to amend Rules 7.35 and 7.35A, which govern NYSE's opening, closing, and other auction processes for US equities. The specific amendments are not described in the headline-only text.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "New York Stock Exchange LLC"
+              ],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/12/2026-22956/self-regulatory-organizations-new-york-stock-exchange-llc-notice-of-filing-and-immediate",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend Rules 7.35 and 7.35A"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. NYSE Rules 7.35 and 7.35A govern auction mechanisms (opening, closing, and other auctions) for US equities traded on NYSE. Changes to auction rules can affect trading hours or settlement timing for US cash equities, touching NSCC/DTC settlement (ECS-SET-01). However, the specific nature of the amendments is unknown from the headline alone; reach and certainty are set conservatively. \"Immediate effectiveness\" indicates the rule change is already in effect (certainty 2), but scope is unclear so reach is set to 1 (business_line). Effect date set to announced_date per notes."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1940,
+    "outputTokens": 722,
+    "totalTokens": 7035,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5440
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

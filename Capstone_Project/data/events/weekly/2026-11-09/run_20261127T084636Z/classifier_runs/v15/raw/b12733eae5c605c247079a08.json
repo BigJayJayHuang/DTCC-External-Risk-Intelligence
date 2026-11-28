@@ -1,0 +1,64 @@
+{
+  "document_id": "5b1fc1c946228b119fa2d3bcd8fda136c9a9a6e2b5d5af45ff3f93543b000640",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22752/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b42064389c6b91a92e00a757714bf80ce835bfe6c045b01729df78a1dd96a868",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_W7YAO35tKZHUgmmILm5E1n",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "IEX amends rule on Level 3 circuit breaker trading resumption",
+              "summary": "Investors Exchange LLC (IEX) filed a proposed rule change, effective immediately, to amend Rule 11.271 governing the resumption of trading following a Level 3 market-wide circuit breaker halt. A Level 3 circuit breaker represents a full market halt, and changes to resumption procedures could affect settlement timeframes at NSCC/DTC.",
+              "card_ids": [
+                "XE-DISRUPT",
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "Investors Exchange LLC"
+              ],
+              "announced_date": "2026-11-09",
+              "effect_date": "2026-11-09",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22752/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend Rule 11.271 Regarding the Resumption of Trading Following a Level 3 Market-Wide Circuit Breaker Halt"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. The rule change is immediately effective (certainty 2). A Level 3 circuit breaker is a full market halt; changes to resumption procedures are relevant to XE-DISRUPT (exchange halt / unscheduled market closure) and ECS-SET-01 (settlement timeframes under disruption). IEX is one exchange among several, so reach is 1 (business_line) rather than market_wide. No further detail available from headline alone; confidence capped at 0.5."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2013,
+    "outputTokens": 739,
+    "totalTokens": 7125,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5372
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "0a14b1cbd0f604fdf11dde8ce03161973f38d2797bdea84f67be87670a9694d2",
+  "url": "https://www.cftc.gov/PressRoom/PressReleases/9326-26",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ba054ff0c6ee2ca5a6f0fbbf6ac63642bdea90d33294b02b06602f14ef0f30e2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TA3JbE1xKPLHysE4cWzbes",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "CFTC lawsuit concerns CFTC-regulated derivatives (event contracts/prediction markets, futures, DCOs) and Louisiana state court jurisdiction — entirely outside the catalog scope of US cash securities cleared at DTCC (FICC, NSCC, DTC). No link to any card's Step 1 event. XE-DISRUPT requires an exchange halt or declared market closure affecting DTCC settlement; a state court order targeting CFTC-regulated derivatives exchanges does not meet that threshold."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2104,
+    "outputTokens": 506,
+    "totalTokens": 6983,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4192
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}
