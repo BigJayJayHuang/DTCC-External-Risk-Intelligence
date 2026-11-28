@@ -124,7 +124,12 @@ class Pinned(unittest.TestCase):
     def test_published_pins(self):
         disp = item("ecs-nscc-liq")["related_news_display"]
         self.assertEqual([(e["index"], e["pinned"]) for e in disp[:3]], [(0, True), (1, True), (8, False)])      # 8: Benzinga, first unpinned
-        self.assertFalse(any(e["pinned"] for i in PUBLISHED["items"] if i["id"] != "ecs-nscc-liq" for e in i["related_news_display"]))
+        pinned = {(i["snapshot"], i["id"]): [e["index"] for e in i["related_news_display"] if e["pinned"]]
+                  for i in PUBLISHED["items"] if any(e["pinned"] for e in i.get("related_news_display") or [])}
+        self.assertEqual(pinned, {(WEEK, "ecs-nscc-liq"): [0, 1],                         # only the news a reviewed front cites
+                                  ("2026-11-09", "ficc-gsd-01"): [3], ("2026-11-09", "ecs-nscc-liq"): [3],
+                                  ("2026-11-16", "ficc-gsd-01"): [0], ("2026-11-16", "ficc-mbsd-01"): [0],
+                                  ("2026-11-16", "ecs-nscc-liq"): [0]})
 
 
 class Labels(unittest.TestCase):

@@ -42,10 +42,12 @@ class Scores(unittest.TestCase):
 class MarketOdds(unittest.TestCase):
     def test_only_weeks_with_their_own_file(self):
         weeks = {r["snapshot"] for r in DATA["market_odds"]}
-        self.assertEqual(weeks, {"2026-11-02"})                    # Oct 19 / Oct 26 have no Kalshi file: no odds, never borrowed
-        self.assertTrue(all(r["as_of_utc"].startswith("2026-11-09T05:00") for r in DATA["market_odds"]))
+        self.assertEqual(weeks, {"2026-11-02", "2026-11-09", "2026-11-16"})   # Oct 19 / Oct 26 have no Kalshi file: no odds, never borrowed
+        sunday_close = {"2026-11-02": "2026-11-09T05:00", "2026-11-09": "2026-11-16T05:00", "2026-11-16": "2026-11-23T05:00"}
+        self.assertTrue(all(r["as_of_utc"].startswith(sunday_close[r["snapshot"]]) for r in DATA["market_odds"]))   # each week's own prices
         self.assertEqual({w["snapshot"]: w["kalshi_as_of_utc"] for w in DATA["week_as_of"]},
-                         {"2026-11-02": "2026-11-09T05:00Z", "2026-10-26": None, "2026-10-19": None})
+                         {"2026-11-16": "2026-11-23T05:00Z", "2026-11-09": "2026-11-16T05:00Z", "2026-11-02": "2026-11-09T05:00Z",
+                          "2026-10-26": None, "2026-10-19": None})
 
     def test_row_fields_and_big_move(self):
         rows, _ = EX.market_odds_table(["2026-11-02", "2026-11-09", "2026-11-16"])
@@ -94,7 +96,7 @@ class MarketOdds(unittest.TestCase):
 
 class CardBoxes(unittest.TestCase):
     def test_nov2_boxes_from_the_watchlist(self):
-        boxes = {(i["snapshot"], i["id"]): i["market_view"] for i in DATA["items"] if "market_view" in i}
+        boxes = {(i["snapshot"], i["id"]): i["market_view"] for i in DATA["items"] if "market_view" in i and i["snapshot"] == "2026-11-02"}
         self.assertEqual(sorted(boxes), [("2026-11-02", "ecs-nscc-liq"), ("2026-11-02", "ficc-gsd-01"),
                                          ("2026-11-02", "ficc-gsd-02"), ("2026-11-02", "ficc-mbsd-01")])
         for v in boxes.values():
@@ -104,7 +106,7 @@ class CardBoxes(unittest.TestCase):
         self.assertEqual([r["market_ticker"] for r in boxes[("2026-11-02", "ficc-gsd-01")]["rows"]],
                          ["KXRATEHIKE-2026-2", "KXNOTE10Y-26DEC31-T4.99"])           # the Fed market is on FICC-GSD-02 only
         self.assertEqual([r["market_ticker"] for r in boxes[("2026-11-02", "ficc-gsd-02")]["rows"]], ["KXFEDDECISION-26DEC-H25"])
-        self.assertEqual([VO.market_errors(i) for i in DATA["items"] if "market_view" in i], [[]] * len(boxes))
+        self.assertEqual([e for i in DATA["items"] if "market_view" in i for e in VO.market_errors(i)], [])   # every week's boxes are valid
 
     def test_open_interest_order_and_jensen_huang_on_ecs_liquidity(self):
         rows, _ = EX.market_odds_table(["2026-11-02", "2026-11-09", "2026-11-16"])
