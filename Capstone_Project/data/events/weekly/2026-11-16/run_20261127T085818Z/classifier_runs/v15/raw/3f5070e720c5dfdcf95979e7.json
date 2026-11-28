@@ -1,0 +1,57 @@
+{
+  "document_id": "0a070562210eb71d768d2367786d2f6eebfe582ab2e54174b434c10ac28e40ab",
+  "url": "https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "69b8085924d1f0dc19a9807d102dee494e268e7be986feb2625f9c3b01cd18c2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TtA3pMcjIJqLRApI8XQzxK",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "SEC enforcement action against fake crypto trading platforms defrauding retail investors; no link to DTCC processes, US cash securities markets, or any catalog card. Crypto is out of scope unless a DTCC/FICC/NSCC/DTC link is stated, and none is.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1991,
+    "outputTokens": 461,
+    "totalTokens": 6825,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4061
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

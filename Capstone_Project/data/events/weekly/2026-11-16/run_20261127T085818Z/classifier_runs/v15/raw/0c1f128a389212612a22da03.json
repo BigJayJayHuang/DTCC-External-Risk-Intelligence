@@ -1,0 +1,62 @@
+{
+  "document_id": "2e78c8f4a822eed7e9bcd2b8a87550acb7a9fc605cbafae0c0c5bba0f2466bd8",
+  "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbmhGb01pLV9WSVVxMTYtN29mVDFOaElvZzBFUXJIU3Q4N1h3NjdjTUZuUEU1dEZSR1BPcGFVeXFHZzdKeGhoRVdmVHFydTktb3ZsUjZ1UzVoX1hZZFpvdTk2T1B6SHFqaktFRDE1WDhiSGVlQlhKazJxWTBDR0ZXaU5pODM2dHNMUHRkOTFFc1NNMU5nSW54Ni1mTW5XSlNxcWhsdG9jR01tVXpLenVSSWNVMUN4RWFmTi1VejFtb0xXMlE2aklVcl9EZlowQmU5REstMnhDMXgwbmlzb0xhXw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c8e56a8e205dd739ef0a1dfcd69998bfe802524a814a5468483ad4d67cf81dc5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_R9Eg390famiShQy0ZczXdb",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "non_us_with_us_link",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff deepens, Canadian dollar falls third week",
+              "summary": "A broad stock market selloff is deepening, contributing to a third consecutive weekly decline in the Canadian dollar. The headline implies a market-wide equity selloff that could affect NSCC liquidity and margin processes.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "TradingView",
+              "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbmhGb01pLV9WSVVxMTYtN29mVDFOaElvZzBFUXJIU3Q4N1h3NjdjTUZuUEU1dEZSR1BPcGFVeXFHZzdKeGhoRVdmVHFydTktb3ZsUjZ1UzVoX1hZZFpvdTk2T1B6SHFqaktFRDE1WDhiSGVlQlhKazJxWTBDR0ZXaU5pODM2dHNMUHRkOTFFc1NNMU5nSW54Ni1mTW5XSlNxcWhsdG9jR01tVXpLenVSSWNVMUN4RWFmTi1VejFtb0xXMlE2aklVcl9EZlowQmU5REstMnhDMXgwbmlzb0xhXw?oc=5",
+              "evidence_quotes": [
+                "stock market selloff deepens",
+                "Canadian dollar falls for third straight week"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. The headline references a deepening stock market selloff which maps to ECS-NSCC-LIQ, but no magnitude, US-specific detail, or named participants are provided. The Canadian dollar angle suggests a non-US primary focus; however, \"stock market selloff deepens\" implies broader market context with a plausible US link. Reach set to 1 (not 2) due to lack of evidence of US market-wide severity. Geography set to non_us_with_us_link cautiously given the selloff language, but confidence is low. Effect_date set to announced_date as no separate date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2114,
+    "outputTokens": 938,
+    "totalTokens": 7425,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6460
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

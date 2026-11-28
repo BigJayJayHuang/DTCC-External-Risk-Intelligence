@@ -1,0 +1,57 @@
+{
+  "document_id": "b3ebe3c9c7bc6109197d2d5b5321da3442638810c5a9e40d73a1be3a08aa2a88",
+  "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNbnVVN0duTFZaam1zaWhTRGtHVnl5Rmp0VzZLNHY1alk4b2ZSMV9iMlBiSFN6TFBSZ2JWT1dqVm1JSXkwY1RPOWk0SDN4cGJzakxkVjg4X01tLUlyZWgwbXlvQm5JQ05GQkpYUEwzbE9KU21pb1VJdll5SjRLanIteFZNSUhDUklhdDF6Y1pkN1BldG9rVWxBN1c4WHVVNjFvWHhUUlJFNzY3MmMxMEpWdGNONDluUkZVOUk3YXc0UF9NSm9YNHY2XzBlR0JHWmZHM1lBa2hfeEozZXQwVjlHUUNqTGcxTk9wZm9JTUhDQ28?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a08c0cba02cb1abc0a0e6c4898f8afd52a3161abde32000d9dc1af63d54b8a0b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_O6hiE4eopQnutGVAf93zoN",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Analyst opinion piece on a single non-financial issuer (GameStop) with no market-wide event, no DTCC process touched, and no concrete event matching any catalog card. The meme-stock angle is speculative/opinion with no new trading volume or stress event described.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2170,
+    "outputTokens": 458,
+    "totalTokens": 7001,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3672
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "286da5838a10a7bdcf5a883c39d5beabc9a848abf3d46f8df43001030375b72b",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNFF6TXJtSVMxNUdZbUVINGZua0d4blhCQkVjS2pJd2pGd3ZzZGs1TWUxRjBQWUlXRENoUnU2dmZpeGpWaE1rU28xYS1HZ1Fpcm51dFVIRmJvN1RjbXZsZ2tCRTltR3Nrc3liOThjOTBrRGhzZ21qM1M4OGlNX2JRcE1GSkkxWWJjSWhqTFJOZFp6NkpHel9aSGhUQjVJNEU?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e63bb542ca7886b5a7ae0888033f39142a20b525f4b45591c857223e1b945250",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Xdl8CGTf9UIHl43IrWuSIH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about a Thai restaurant announcing a new location after a grocery market closure. Entirely unrelated to financial markets, DTCC processes, or any catalog card type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2020,
+    "outputTokens": 433,
+    "totalTokens": 6826,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3542
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

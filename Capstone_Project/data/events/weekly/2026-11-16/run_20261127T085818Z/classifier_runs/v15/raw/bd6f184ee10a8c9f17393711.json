@@ -1,0 +1,63 @@
+{
+  "document_id": "e83e437fede6218a8966dc94fdaf3fae63b12f21699dd10f1e9f2c38ff72d390",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVmhhR21ucDk2clg5c2NvaHJLWVlnb012anZEQ2lsT3pySlJLM2x0MUp4Q0FZbmVBX1hKV0ExZ0ZUcHFZYVVxQk9SVVJZSWI2Y1Ywd0tOLTRMcmZ1Q2I4Q2lzcmpkbFVVZUxBcjYybVltd29EZE9adVpDNUxTZUdKOFh6Y3U?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e33a44109b5cd975b85ff343a1a23d13f5bcc75f9ed504266a4267a132673c2d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Y3CklbTqdTGaz4JEzggVJP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank outage disrupts customer payments",
+              "summary": "A Chase Bank outage is reported, with an expert advising customers on what to do if they owe payments. The nature and scope of the outage are not described beyond the headline.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "AOL.com",
+              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVmhhR21ucDk2clg5c2NvaHJLWVlnb012anZEQ2lsT3pySlJLM2x0MUp4Q0FZbmVBX1hKV0ExZ0ZUcHFZYVVxQk9SVVJZSWI2Y1Ywd0tOLTRMcmZ1Q2I4Q2lzcmpkbFVVZUxBcjYybVltd29EZE9adVpDNUxTZUdKOFh6Y3U?oc=5",
+              "evidence_quotes": [
+                "Chase Bank Outage: Expert discusses what to do if you owe payments"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. Chase (JPMorgan Chase) is a major settling bank used in DTCC money settlement. The headline confirms an outage occurred but provides no detail on scope, duration, or whether clearing/settlement systems were affected. Reach set to 1 (business_line) rather than 2 because the headline does not indicate market-wide settlement disruption; however, Chase is a major participant so reach_basis is major_participant. Confidence is low due to headline-only content and lack of operational detail."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1994,
+    "outputTokens": 777,
+    "totalTokens": 7144,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5667
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

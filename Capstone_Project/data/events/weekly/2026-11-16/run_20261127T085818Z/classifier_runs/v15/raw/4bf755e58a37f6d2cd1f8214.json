@@ -1,0 +1,57 @@
+{
+  "document_id": "7c3689095981e13e27946df01d06696855b34f9c51776387f45c55b10eb29468",
+  "url": "https://files.dtcc.com/download/assets/a9861/d6e1f24ae51d11f18733aa0a35d89959",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c01f1216f336a681d2dc6c2b8d705e5a5157a42042328faf29304bc405b70305",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_MFSJZPMzNMaDtd3k1Pghgj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC administrative notice (a9861) announcing generic updates/changes to participant/member lists with no specific firm named, no stress event, no regulatory action, and no concrete detail that matches any card's Step 1 trigger. The text is a boilerplate summary with no actionable event content.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1880,
+    "outputTokens": 462,
+    "totalTokens": 6715,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3294
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "79c9224eaa178aee53ab3cb9f6b642c9f233c5642af19f486f34d629a4cb08d3",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBIcEpQWXlNZDNkdzk3SmRFYUJqdHNNUXNoWWJaODRGR1VXZDhYbnp6WXc2OUUzRlAtbWhsd2doUlo5Rjd0N2JwTFJxR1lpM2pUbld5ZTQ1OVhBSjZ2M0xfV0x4Sl9nWU5P?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4b5a408205c1d7be9e3be06c2b862f68a9623bf08c71ad795a14b0504de3519e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_g2lkf9z2qaKcAysjteYdnT",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only article listing ETF holdings/exposure for the Roundhill Meme Stock ETF (MEME). This is a data/informational piece about an ETF's portfolio composition, not a concrete event matching any catalog card's Step 1 (no market stress, no trading volume spike, no regulatory action, no member stress, etc.).",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1972,
+    "outputTokens": 475,
+    "totalTokens": 6820,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3798
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

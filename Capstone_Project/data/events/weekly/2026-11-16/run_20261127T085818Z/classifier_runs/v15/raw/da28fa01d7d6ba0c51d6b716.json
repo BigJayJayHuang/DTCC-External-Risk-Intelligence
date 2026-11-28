@@ -1,0 +1,61 @@
+{
+  "document_id": "1a72ec897852e7af857236aa8171f9b9822bdee7e919b91c20a029c6ee7a1606",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdTluUnRGTXpCS2thU05IM1ZDQjhSN1FzbUJRZU1feWJpWl82WWNYQXVIeXNjc1NlRkdQM09KZ1RnUUF0NzdFcGpIUXdDaXZUZzJDX0RvRzNOeDJWd054N2VVcExGbDV6Y045bkN4SWJWbHAwUC1HTm9lOWM5bXItQi13Q1hBM2dCdDZLRE5MRDhwNVdRLThCTklsMGt4ZnlEWUhJ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d769a5b93ab1cec12654a82889bc4132505a4b96455509a248d11ecd04fbf33c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_clhBfMhGtRlBMpw68XK2bs",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff hits every sector, consumer stocks lead",
+              "summary": "A broad US equity selloff hit every sector, with consumer stocks leading declines. No magnitude or specific firm details are provided in the headline-only article.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "TipRanks",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdTluUnRGTXpCS2thU05IM1ZDQjhSN1FzbUJRZU1feWJpWl82WWNYQXVIeXNjc1NlRkdQM09KZ1RnUUF0NzdFcGpIUXdDaXZUZzJDX0RvRzNOeDJWd054N2VVcExGbDV6Y045bkN4SWJWbHAwUC1HTm9lOWM5bXItQi13Q1hBM2dCdDZLRE5MRDhwNVdRLThCTklsMGt4ZnlEWUhJ?oc=5",
+              "evidence_quotes": [
+                "Stock Market Selloff Hits Every Sector as Consumer Stocks Lead Declines"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; market-wide selloff across all sectors supports ECS-NSCC-LIQ (NSCC variation margin and liquidity); no magnitude or named participants provided; effect_date set to announced_date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2037,
+    "outputTokens": 756,
+    "totalTokens": 7166,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4966
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

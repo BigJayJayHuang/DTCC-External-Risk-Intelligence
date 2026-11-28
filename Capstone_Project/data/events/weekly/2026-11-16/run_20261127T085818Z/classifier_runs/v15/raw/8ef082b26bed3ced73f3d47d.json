@@ -1,0 +1,64 @@
+{
+  "document_id": "3841bc4197b12ceefad799194b59e40bb3d39f0d6420d5ca82eb5c5b2c0d17f8",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZVU2UlBscVZndm1uN3ExemQ5SzZyQVFveHVnZ0VWN3ltRzVWSE9nRVlmakVJOEhoZnZuRmVpVFZ1QXlsSjR2ajUtaUV3ZzRMVlZUM3ZfQTg4bDJpZ3RsV05MaEdUSDVxSVNpSjUxMEhVcW9wOWhOT1ExRlNkTzRnM3FERnpqdl9TWWhfaDVnUGRrN0JMb0VaUDh0aldfbXJ4RXBuMWZHcXJWNXN1UnFLb1F5UQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "10b54f7fb427b9f15d74c3f5dfea7a10d4df514b507a5312d0c455670e0e3090",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iB0lIcZnTN1mmd49NuHhIi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "BankWeaver cyberattack targets digital banking middleware via Temenos",
+              "summary": "A cyberattack named \"BankWeaver\" targeted digital banking middleware through Temenos Quantum Fabric. The article is headline-only; no details on affected institutions or US market links are provided.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "BankWeaver",
+                "Temenos"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "FF News",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZVU2UlBscVZndm1uN3ExemQ5SzZyQVFveHVnZ0VWN3ltRzVWSE9nRVlmakVJOEhoZnZuRmVpVFZ1QXlsSjR2ajUtaUV3ZzRMVlZUM3ZfQTg4bDJpZ3RsV05MaEdUSDVxSVNpSjUxMEhVcW9wOWhOT1ExRlNkTzRnM3FERnpqdl9TWWhfaDVnUGRrN0JMb0VaUDh0aldfbXJ4RXBuMWZHcXJWNXN1UnFLb1F5UQ?oc=5",
+              "evidence_quotes": [
+                "BankWeaver Cyberattack Targets Digital Banking Middleware via Temenos Quantum Fabric"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. Temenos is a major banking software/middleware vendor used by financial institutions globally; a cyberattack on its Quantum Fabric platform could affect DTCC participants. However, no US-specific link or DTCC participant impact is stated in the text. Reach set to 1 (group) as the attack targets a vendor platform used by multiple banks, but US nexus is unconfirmed. Certainty 2 as the attack is reported as having occurred."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2063,
+    "outputTokens": 848,
+    "totalTokens": 7284,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5433
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

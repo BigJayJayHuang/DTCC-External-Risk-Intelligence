@@ -1,0 +1,61 @@
+{
+  "document_id": "e21d49e57e66178e1ee480d0bc10a2da41c1d4b365790c39d80dd95ba7fcfc4a",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOWs5YnN0UEdmcnlXTFBuRDR6dFpwN2NYS2hpV2YzSGVyZXFJdWhIZ3BrTW9TdXI3cmk3YlE1VmVUb2loYmhic2lZdEV2V3RwSzV3b25HUHF6VkQ4UWx2dTYwNFMybEltVTl4M00yZmhWRTByZnRqQjRwTkg5cTR0Z0taNGhGTjQ5QW01ZW1hWS1RUQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ce0ba2bec6a92e7d421324a9e17efcc41dda8664d18481e1c6772a9d4f2b44b0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vnd3UbA6ELXZZPQDZ5rfQf",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates post notable single-day jump",
+              "summary": "Mortgage rates rose significantly on November 19, 2026, described as \"kind of a big jump.\" A sharp rise in mortgage rates can widen MBS spreads and increase MBSD margin requirements.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "NerdWallet",
+              "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOWs5YnN0UEdmcnlXTFBuRDR6dFpwN2NYS2hpV2YzSGVyZXFJdWhIZ3BrTW9TdXI3cmk3YlE1VmVUb2loYmhic2lZdEV2V3RwSzV3b25HUHF6VkQ4UWx2dTYwNFMybEltVTl4M00yZmhWRTByZnRqQjRwTkg5cTR0Z0taNGhGTjQ5QW01ZW1hWS1RUQ?oc=5",
+              "evidence_quotes": [
+                "Mortgage Rates Today, Thursday, November 19: Kind of a Big Jump"
+              ],
+              "confidence": 0.35,
+              "notes": "headline_only. No magnitude given; \"kind of a big jump\" is vague. Reach set to 1 (business_line) rather than 2 because no indication of extreme spread widening or heavy TBA pipeline stress. Confidence is low due to headline-only content and consumer-focused outlet (NerdWallet), which typically reports retail mortgage rates rather than MBS market dynamics directly relevant to MBSD."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2024,
+    "outputTokens": 788,
+    "totalTokens": 7185,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5891
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

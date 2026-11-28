@@ -1,0 +1,64 @@
+{
+  "document_id": "9943926153384911840edf1056ef9b1d9ee672973af5964c87f7fe061724dd7b",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "122e7709a7114dfadd231b1383598a60585bdb0e2893e7ae01e6dca3dbaf3e88",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_B1B3HReljqrgiOvBuXdHfm",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan bug causes payment delays at rival banks",
+              "summary": "A bug at JPMorgan caused payment delays affecting rival banks, constituting an operational outage at a major US bank with potential knock-on effects on money settlement.",
+              "card_ids": [
+                "XE-SETTLEBANK",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "FinanceX Magazine",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+              "evidence_quotes": [
+                "JPMorgan Bug Delays Payments at Rival Banks"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. JPMorgan is a major participant and settling bank. The headline states a confirmed bug causing payment delays at multiple banks, matching XE-SETTLEBANK (operational/credit problem at a clearing/settling bank) and XE-MEMBER (major participant under operational stress). Stage set to 1 (stress signal) for XE-MEMBER. No magnitude or duration details available. Effect date set to announced date per notes."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2026,
+    "outputTokens": 796,
+    "totalTokens": 7195,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5738
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

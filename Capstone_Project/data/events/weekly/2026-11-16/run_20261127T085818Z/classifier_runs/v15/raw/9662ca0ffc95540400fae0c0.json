@@ -1,0 +1,57 @@
+{
+  "document_id": "ca197d7b74316a4a41349c7d1f5f270823dc65071284d599e6cf3a0d42521308",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23648/self-regulatory-organizations-municipal-securities-rulemaking-board-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "06e8da7b6ef49c3ce130d0ed664cba3bffc905ef37fa4ad084156954b4f95b69",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_gbKZgTnsIIstRb3TJ606v8",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "MSRB Rule G-3 amendment concerns professional qualification exam waiting periods for municipal securities brokers/dealers and advisors. This is an administrative/HR-type regulatory change with no connection to any DTCC clearing or settlement process described in the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2048,
+    "outputTokens": 453,
+    "totalTokens": 6874,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3349
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

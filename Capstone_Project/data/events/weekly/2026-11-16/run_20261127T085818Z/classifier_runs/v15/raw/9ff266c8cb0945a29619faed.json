@@ -1,0 +1,61 @@
+{
+  "document_id": "ae1c82f5b2ded8e0142b4179859ff495540237e7a31af20b75168db6f3529fea",
+  "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV1U4dnBGMkhzWi1Rb29JRUtmWWgxYktRY2FsWE1HUzJPZUgzaGlUT0w1YnJQOFlOZjQtZ2FKdTVHTl9oUzJObXJ6NERDbG1mVG10R1JWR1YzdFVOaEt4SXVUU3RFVlcydHFrNVRZVjBKYkFaNWlpWXZHa2FqWnh0Zzlmcy1MRjZGZEtzX2IycC1ZSnJVYVZqYlZYak9xQlNCcW1j?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d70e6a00b599d99e005da52ec4d7cc7a60cf6eb7c4b7a1a266b496c51df79463",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qniDDvA3wWXkselTLimkGq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff may constrain Fed rate hikes",
+              "summary": "A stock market selloff is reported, with the headline suggesting it could influence Federal Reserve rate hike decisions. No magnitude, named firms, or specific dates are provided.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-21",
+              "effect_date": "2026-11-21",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "24/7 Wall St.",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV1U4dnBGMkhzWi1Rb29JRUtmWWgxYktRY2FsWE1HUzJPZUgzaGlUT0w1YnJQOFlOZjQtZ2FKdTVHTl9oUzJObXJ6NERDbG1mVG10R1JWR1YzdFVOaEt4SXVUU3RFVlcydHFrNVRZVjBKYkFaNWlpWXZHa2FqWnh0Zzlmcy1MRjZGZEtzX2IycC1ZSnJVYVZqYlZYak9xQlNCcW1j?oc=5",
+              "evidence_quotes": [
+                "This Stock Market Selloff Could Block the Fed's Rate Hikes"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; no magnitude, no named firms, no specific date for the selloff. Certainty set to 2 as the headline treats the selloff as an ongoing/confirmed event. Reach set to market_wide given \"stock market\" language, but confidence is low due to lack of detail."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2036,
+    "outputTokens": 770,
+    "totalTokens": 7179,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4789
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

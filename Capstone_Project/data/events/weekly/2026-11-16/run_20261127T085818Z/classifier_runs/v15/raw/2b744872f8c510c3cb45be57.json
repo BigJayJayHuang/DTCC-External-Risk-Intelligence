@@ -1,0 +1,57 @@
+{
+  "document_id": "8ec68def278ab6fa966233b02179c89be3952449e30cf2f44874998580d327ab",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23340/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2715609a6cce676a6bd5ec27c7f1645fb4c3c09db65ea178b6d624200156a5f3",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_PKm11UfcVr567kVmwx0xcf",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq fee rule change for interfirm cabinet connectivity is an internal exchange administrative/fee matter with no link to any DTCC clearing or settlement process described in the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1975,
+    "outputTokens": 435,
+    "totalTokens": 6783,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3326
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

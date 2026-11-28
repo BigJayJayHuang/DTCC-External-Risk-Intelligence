@@ -1,0 +1,57 @@
+{
+  "document_id": "091252d99030ccc7291d308856bc685badf5837357cad87ba703821886b0ee7c",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23552/self-regulatory-organizations-ice-clear-credit-llc-notice-of-filing-of-proposed-rule-change-relating",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9d4a47c16ff94191d33f74f47b498e49ece080cf95d95054e74e0d76f79a3ac5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_bTlwBl9AdBQVLiNjbGh8QL",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "ICE Clear Credit LLC is a CDS central counterparty, not a DTCC/FICC/NSCC/DTC entity. The filing concerns ICE Clear Credit's own Treasury Clearing Service margin model and guaranty fund rules — an internal rule change at a non-DTCC CCP. No card in the catalog covers rule changes at non-DTCC CCPs, and the text states no link to DTCC processes or DTCC members under stress.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2034,
+    "outputTokens": 501,
+    "totalTokens": 6908,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4472
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

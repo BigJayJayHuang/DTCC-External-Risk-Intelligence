@@ -1,0 +1,57 @@
+{
+  "document_id": "ae683e3501c6a9de66a8388ca1867ff684ad84a19fcb0a20e4204be082decad9",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23333/self-regulatory-organizations-miax-sapphire-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3c72248a6f15881869706b2774b12bfd4a0630e894830fe3bd91c7fd1e466fc7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2KsBF1XRvVPNcixzJUjpNw",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options exchange fee schedule amendment (MIAX Sapphire) covering extended trading hours volume exclusions. Options clear outside DTCC scope; no stated link to FICC, NSCC, DTC or any catalog card. Not relevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2009,
+    "outputTokens": 450,
+    "totalTokens": 6832,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3483
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

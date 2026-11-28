@@ -1,0 +1,63 @@
+{
+  "document_id": "77b782155b3e0e0fe8c8f332c18aa2668733e001bb9bfa1a7a9790f063391a89",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23554/self-regulatory-organizations-the-depository-trust-company-notice-of-designation-of-longer-period",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "20050d6607771c5f5698ae7e0a307e822412089c0314b0de0f8e700f3d0bd1c7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6Ffioh2YKNMI16b50i9vuB",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "SEC extends review period for DTC eligibility rule change",
+              "summary": "The SEC has designated a longer period for Commission action on a proposed rule change by the Depository Trust Company to amend its Operational Arrangements governing securities eligibility for DTC services. The article is headline-only with no further detail on the substance of the proposed amendment.",
+              "card_ids": [
+                "ECS-DTC-01"
+              ],
+              "certainty": 1,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "The Depository Trust Company"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23554/self-regulatory-organizations-the-depository-trust-company-notice-of-designation-of-longer-period",
+              "evidence_quotes": [
+                "Notice of Designation of Longer Period for Commission Action on Proposed Rule Change To Amend the DTC Operational Arrangements (Necessary for Securities To Become and Remain Eligible for DTC Services)"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. The article describes a procedural SEC notice extending its review window for a DTC proposed rule change affecting securities eligibility for DTC services. No substantive details of the amendment are provided. ECS-DTC-01 is the closest card (DTC settlement/eligibility), though the hint cards (ECS-NSCC-09, FICC-MBSD-01) do not fit as well. Certainty set to 1 (proposed/pending rule). Reach set to 1 (business_line) as the scope of the eligibility change is unknown. Effect_date set to announced_date per notes as no separate effective date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1957,
+    "outputTokens": 737,
+    "totalTokens": 7067,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5722
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

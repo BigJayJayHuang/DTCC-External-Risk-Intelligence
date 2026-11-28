@@ -1,0 +1,63 @@
+{
+  "document_id": "64738079463e8cff1da1c060102c7c9337d1c2d108c4523933267537700f1465",
+  "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "254f882b1521a8d058a53ff5feaec3d670d5bfffd0ed4c7fd5766bab48373c63",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_P60MyDZQJS1UkknzDMB20N",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Visa, Mastercard and JPMorgan customer data leaked by hackers",
+              "summary": "Hackers leaked customer data from Visa, Mastercard, and JPMorgan. JPMorgan is a major US financial institution and DTCC participant; a cyberattack affecting it could disrupt participant systems and EPN messaging.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "WSJ",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+              "evidence_quotes": [
+                "Visa, Mastercard and JPMorgan Customer Data Leaked by Hackers"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. JPMorgan is a major DTCC participant; the headline confirms a data leak by hackers affecting it. No operational disruption to clearing/settlement systems is stated, only a data leak. Visa and Mastercard are payment networks, not DTCC members, but JPMorgan's involvement is sufficient for XE-CYBER. Certainty set to 2 as the headline states the leak as a confirmed fact. Confidence lowered due to headline-only content and no detail on operational impact."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2038,
+    "outputTokens": 847,
+    "totalTokens": 7258,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6166
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

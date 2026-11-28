@@ -1,0 +1,64 @@
+{
+  "document_id": "4549e795923679b8ebfa91c97b99397b58dead6198a646285ab7a86be5b2cb94",
+  "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "85adad093c97ed311c2a51eb7a4ad3e770aace4f4bd35bc5e882c1f9f53d68bc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_1WMA1Pm71GxmZCHHkGpdim",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cyberattack at Visa, Mastercard and US bank leaks customer data",
+              "summary": "A cyberattack at Visa, Mastercard, and an unnamed US banking giant resulted in thousands of customers having their data leaked. The incident involves major US financial market participants.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Visa",
+                "Mastercard"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Nine.com.au",
+              "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4",
+              "evidence_quotes": [
+                "Thousands of customers have data leaked after cyberattack at Visa, Mastercard and US banking giant"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Visa and Mastercard are major financial participants. The unnamed \"US banking giant\" is unidentified. The article confirms a cyberattack with confirmed data leakage (certainty 2), but no details on operational disruption to DTCC processes are available. Confidence is limited by headline-only content and uncertainty about whether these firms are DTCC members or participants in a way that would disrupt EPN messaging or participant systems."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2124,
+    "outputTokens": 900,
+    "totalTokens": 7397,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6302
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

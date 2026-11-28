@@ -1,0 +1,2494 @@
+{
+  "spec": "results/scoring/v1.3_indicator/SCORING_SPEC_v1.3.md",
+  "spec_status": "**APPROVED** (Wenqi Cai, 2026-11-05T04:45Z)",
+  "spec_amendments": [
+    {
+      "amendment": "A",
+      "approved": "Wenqi Cai, 2026-11-05T04:55Z"
+    },
+    {
+      "amendment": "B",
+      "approved": "Wenqi Cai, 2026-11-05T05:15Z"
+    },
+    {
+      "amendment": "C",
+      "approved": "Wenqi Cai, 2026-11-08T01:10Z"
+    },
+    {
+      "amendment": "D",
+      "approved": "Wenqi Cai, 2026-11-08T01:10Z"
+    },
+    {
+      "amendment": "E",
+      "approved": "Wenqi Cai, 2026-11-09T21:12Z"
+    },
+    {
+      "amendment": "F",
+      "approved": "Wenqi Cai, 2026-11-09T21:30Z"
+    },
+    {
+      "amendment": "G",
+      "approved": "Wenqi Cai, 2026-11-10T03:52Z"
+    },
+    {
+      "amendment": "H",
+      "approved": "Wenqi Cai, 2026-11-10T04:06Z"
+    }
+  ],
+  "spec_version": "v1.3-indicator",
+  "rubric_version": "event-rubric-v1.2",
+  "week": "2026-11-16",
+  "week_end": "2026-11-20",
+  "run_utc": "2026-11-27T09:44Z",
+  "news_coverage": "headline_level_ai_screen",
+  "records": [
+    {
+      "record_id": "ficc-gsd-01",
+      "business_line": "FICC",
+      "sub_line": "GSD",
+      "card_id": "FICC-GSD-01",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Treasury volatility and GSD margin",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "GSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-GSD-01"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": 4,
+      "signal": {
+        "name": "ust10_abs_change",
+        "description": "|ΔDGS10| daily, bp (FRED)",
+        "chain_id": "FICC-GSD-01",
+        "value": 12.00000000000001,
+        "percentile": 0.8488120950323974,
+        "prior_weeks": 463,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 3.000000000000025
+          },
+          {
+            "date": "2026-11-17",
+            "value": 2.000000000000046
+          },
+          {
+            "date": "2026-11-18",
+            "value": 2.999999999999936
+          },
+          {
+            "date": "2026-11-19",
+            "value": 3.000000000000025
+          },
+          {
+            "date": "2026-11-20",
+            "value": 12.00000000000001
+          }
+        ],
+        "daily_inputs": {
+          "DGS10": [
+            {
+              "date": "2026-11-16",
+              "value": 5.12
+            },
+            {
+              "date": "2026-11-17",
+              "value": 5.1
+            },
+            {
+              "date": "2026-11-18",
+              "value": 5.07
+            },
+            {
+              "date": "2026-11-19",
+              "value": 5.04
+            },
+            {
+              "date": "2026-11-20",
+              "value": 4.92
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "FICC-GSD-01",
+          "field": "ust10_abs_change",
+          "description": "|ΔDGS10| daily, bp (FRED)",
+          "S": 5,
+          "weekly_peak": 12.00000000000001,
+          "percentile": 0.8488120950323974,
+          "prior_weeks": 463,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "DGS10": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 1,
+        "driving_event_ids": [
+          "EV0013"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0013",
+            "title": "SEC proceedings on FICC GSD Guaranty Fund rule change",
+            "S": 4,
+            "certainty": 1,
+            "reach": 2,
+            "timing": 2,
+            "effect_date": "2026-11-10",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "Federal Register",
+            "source_tier": "official",
+            "source_urls": [
+              "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 1,
+      "V_base": 1,
+      "V_tier": "pqd",
+      "V_driver": "PQD stress_loss_to_im (GSD)",
+      "V_metric": "stress_loss_to_im",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 5,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "FICC-GSD-01",
+        "chains": {
+          "FICC-GSD-01": "Medium"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": [
+        {
+          "title": "US Treasury yields surge above 5%: Why borrowers face higher costs while investors get better returns",
+          "outlet": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQdjZDNWkweklTRHU2Z3JLSHcyUDlEWU85emIyZWVBS0lLNzlCUk5tQzJoV2FSaVdSM2hhb19xSDJKamVNSVVtY0pMeGlFd3NxMkhFdlJpLUtHUFB4T2ZrSGpwQ2w0ckF3R0I0Zl9uQXF0VVBYRzhVNmdXa2NzcDNrSE1lUE4tcl9PdFJiY2lCZktvMnl1Q2YxMnp0UUN3MEU2V1EwN1JGZkFNTVpEaWFHTWlCMmp0dDdLTFdEaHFCdU91dHBjejVJRHhXRXZFTG9nSVFyN3hLUEdiVFR2NHlDYU1NR1NBZzMtS1QtRjdGRkFNUG1uSi1octIB_gFBVV95cUxPT3htMFBIUUpHTjJQVVJDU1czNS1QMXptXzZqRWlGd3Y3S0JQSkFBVG1mMXhGVlFwMENTR2lBSWY1SHloLUlPVE9kRG05aHlzenhXV3JBa3NYVGJaWmJsa3JrbEJZcmI1N0JXN2s2WHdpR2tTRWJ1UWRENl91SWdPLVpXNVRGYWtPTzlPWU1WQ0NqTnd5cU0yUUVFeDJWTjJkcFUwN202RkR4V2RyMWRJRGx3QmdwZzFYSWtDUVVaX2x2RFMwMFg0SnFDd1BYaXBzQUlRVnE2M01Cam1rSHUwRElMd190RVo4aFFpRUMyVl9laVFtTi10MUM1b0Fkdw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-60f38648"
+        },
+        {
+          "title": "US Equity Indexes Drop as Anthropic Leads Big-Tech Plunge Amid Sliding Treasury Yields",
+          "outlet": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbEdMYllxbThONXlBdzI3RlJkSTBJbFo1bngyVTJwM1p6d1ljMGhaMHhQSzRkbThFMTNkUjRJdExCTUlIc2dYbzdNdDVDNzI0WXdqbEtQNTR4SUNYbVE2MGhleDBOUVZPbG9vaFZVVmVTS1BsYlF4Z1BHNnIxT2N5cFllRUFQWTFTU0ZvTjdCeXlIb2FQZkVtUURTTHJZVF8zRDR2cWlvODRsSnROVUxTNTRlV2E2NmlnVFYwb3I3YnE1UE9BRlhnTHpKMlJOUGY4OHNjcXpR?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-60f38648"
+        },
+        {
+          "title": "U.S. Treasury yields and global bond yields plunge as traders flee AI rout",
+          "outlet": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaG1hYkEwVnlMLUFmcEFxZXEtSjlPTmo5RzJENUZtcFlUeFliUU1oQTNtZW5Kdm1BTXhodW8tU3ktazdiQnM5V3FsSnY2X3YtVFF6cVI0SjU5SHB0SWhYR1l4VkFEWk9JYVZTUjZLUFV2dWc2WGswXy1sM3NPQWNhWnUyVUxObDc2am5qOGRwNldLVUExTXNMTXh1TkZMVW1EMmlIQjFhSkREczhocmprYmxn?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-60f38648"
+        },
+        {
+          "title": "Gold Prices Plunge to $3,830 as Rising Treasury Yields and Strong Dollar Intensify Sell-Off",
+          "outlet": "Tekedia",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQTlxNFMtVHlxbTk4eE1YdkJuRUJIVUVTTm11WTFaR1pmTkI0Zmo2dWpSRnFSOEprOVlYeC1WRExaVkhVcTJRNzNzUkp3aTdkZ0gyYUgyNnhNMWJBYjdhdGdaZmFyNHZITkYxS2xIXzdNRGlTYW8wNEc5eUx0ZUlUNmtoZjVGLUJhUHNySjlZSVVTZVpEVmVneXp2REJZZmxjWjFkWEdCYnJsUVl0UjRmZ1NjdUk?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-60f38648"
+        }
+      ]
+    },
+    {
+      "record_id": "ficc-gsd-02",
+      "business_line": "FICC",
+      "sub_line": "GSD",
+      "card_id": "FICC-GSD-02",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Repo funding and GSD liquidity",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "GSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-GSD-02"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": null,
+      "signal": {
+        "name": "sofr_effr_adjusted",
+        "description": "SOFR−EFFR quarter-end adjusted, bp",
+        "chain_id": "FICC-GSD-02",
+        "value": 4.000000000000048,
+        "percentile": 0.8018867924528302,
+        "prior_weeks": 424,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 4.000000000000048
+          },
+          {
+            "date": "2026-11-17",
+            "value": 3.000000000000025
+          },
+          {
+            "date": "2026-11-18",
+            "value": 1.000000000000023
+          },
+          {
+            "date": "2026-11-19",
+            "value": 2.000000000000046
+          },
+          {
+            "date": "2026-11-20",
+            "value": 3.000000000000025
+          }
+        ],
+        "daily_inputs": {
+          "SOFR": [
+            {
+              "date": "2026-11-16",
+              "value": 3.93
+            },
+            {
+              "date": "2026-11-17",
+              "value": 3.92
+            },
+            {
+              "date": "2026-11-18",
+              "value": 3.9
+            },
+            {
+              "date": "2026-11-19",
+              "value": 3.91
+            },
+            {
+              "date": "2026-11-20",
+              "value": 3.92
+            }
+          ],
+          "EFFR": [
+            {
+              "date": "2026-11-16",
+              "value": 3.88
+            },
+            {
+              "date": "2026-11-17",
+              "value": 3.88
+            },
+            {
+              "date": "2026-11-18",
+              "value": 3.88
+            },
+            {
+              "date": "2026-11-19",
+              "value": 3.88
+            },
+            {
+              "date": "2026-11-20",
+              "value": 3.88
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "FICC-GSD-02",
+          "field": "sofr_effr_adjusted",
+          "description": "SOFR−EFFR quarter-end adjusted, bp",
+          "S": 5,
+          "weekly_peak": 4.000000000000048,
+          "percentile": 0.8018867924528302,
+          "prior_weeks": 424,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "SOFR": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        },
+        "EFFR": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 4,
+      "V_base": 4,
+      "V_tier": "pqd",
+      "V_driver": "PQD payment_to_qlr (GSD)",
+      "V_metric": "payment_to_qlr",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 20,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "FICC-GSD-02",
+        "chains": {
+          "FICC-GSD-02": "Medium"
+        }
+      },
+      "shared_signal": [
+        "ECS-NSCC-LIQ"
+      ],
+      "shared_signal_fields": {
+        "ECS-NSCC-LIQ": [
+          "sofr_effr_adjusted"
+        ]
+      },
+      "related_news": [
+        {
+          "title": "US Treasury yields surge above 5%: Why borrowers face higher costs while investors get better returns",
+          "outlet": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQdjZDNWkweklTRHU2Z3JLSHcyUDlEWU85emIyZWVBS0lLNzlCUk5tQzJoV2FSaVdSM2hhb19xSDJKamVNSVVtY0pMeGlFd3NxMkhFdlJpLUtHUFB4T2ZrSGpwQ2w0ckF3R0I0Zl9uQXF0VVBYRzhVNmdXa2NzcDNrSE1lUE4tcl9PdFJiY2lCZktvMnl1Q2YxMnp0UUN3MEU2V1EwN1JGZkFNTVpEaWFHTWlCMmp0dDdLTFdEaHFCdU91dHBjejVJRHhXRXZFTG9nSVFyN3hLUEdiVFR2NHlDYU1NR1NBZzMtS1QtRjdGRkFNUG1uSi1octIB_gFBVV95cUxPT3htMFBIUUpHTjJQVVJDU1czNS1QMXptXzZqRWlGd3Y3S0JQSkFBVG1mMXhGVlFwMENTR2lBSWY1SHloLUlPVE9kRG05aHlzenhXV3JBa3NYVGJaWmJsa3JrbEJZcmI1N0JXN2s2WHdpR2tTRWJ1UWRENl91SWdPLVpXNVRGYWtPTzlPWU1WQ0NqTnd5cU0yUUVFeDJWTjJkcFUwN202RkR4V2RyMWRJRGx3QmdwZzFYSWtDUVVaX2x2RFMwMFg0SnFDd1BYaXBzQUlRVnE2M01Cam1rSHUwRElMd190RVo4aFFpRUMyVl9laVFtTi10MUM1b0Fkdw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-11289510"
+        }
+      ]
+    },
+    {
+      "record_id": "ficc-gsd-03",
+      "business_line": "FICC",
+      "sub_line": "GSD",
+      "card_id": "FICC-GSD-03",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Clearing mandate and onboarding",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Legal and Regulatory Compliance",
+      "cross_entity": false,
+      "entities": [
+        "GSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-GSD-03"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 4,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 4,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 4,
+        "driving_event_ids": [
+          "EV0006"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0006",
+            "title": "Treasury clearing compliance date: eligible cash transactions",
+            "S": 4,
+            "certainty": 2,
+            "reach": 2,
+            "timing": 1,
+            "effect_date": "2026-12-31",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-05T04:45Z",
+            "outlet": "Federal Register (SEC)",
+            "source_tier": "regulator",
+            "source_urls": [
+              "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
+            ],
+            "entered_by": "human",
+            "review_status": ""
+          },
+          {
+            "event_id": "EV0013",
+            "title": "SEC proceedings on FICC GSD Guaranty Fund rule change",
+            "S": 4,
+            "certainty": 1,
+            "reach": 2,
+            "timing": 2,
+            "effect_date": "2026-11-10",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "Federal Register",
+            "source_tier": "official",
+            "source_urls": [
+              "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          },
+          {
+            "event_id": "EV0011",
+            "title": "SEC exempts certain non-US and affiliated repo transactions from the Treasury clearing requirement (Release 34-106789)",
+            "S": 2,
+            "certainty": 2,
+            "reach": 2,
+            "timing": 0,
+            "effect_date": "2027-06-30",
+            "needs_review": false,
+            "review_reasons": [],
+            "signed_off_by": null,
+            "outlet": "SEC; Federal Register",
+            "source_tier": "regulator",
+            "source_urls": [
+              "https://www.sec.gov/files/rules/exorders/2026/34-106789.pdf",
+              "https://www.federalregister.gov/documents/2026/11/04/2026-22493/order-granting-exemptive-relief-pursuant-to-sections-17a-and-36a-of-the-securities-exchange-act-of"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          },
+          {
+            "event_id": "EV0007",
+            "title": "Treasury clearing compliance date: eligible repo transactions",
+            "S": 2,
+            "certainty": 2,
+            "reach": 2,
+            "timing": 0,
+            "effect_date": "2027-06-30",
+            "needs_review": false,
+            "review_reasons": [],
+            "signed_off_by": null,
+            "outlet": "Federal Register (SEC)",
+            "source_tier": "regulator",
+            "source_urls": [
+              "https://www.govinfo.gov/content/pkg/FR-2025-03-04/html/2025-03351.htm"
+            ],
+            "entered_by": "human",
+            "review_status": ""
+          }
+        ]
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "pqd",
+      "V_driver": "PQD top5_client_share (GSD)",
+      "V_metric": "top5_client_share",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [
+        "V5_share_gt_0.5",
+        "history_lt_8_quarters"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 12,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "driving_event_chain",
+        "chain_id": "FICC-GSD-03",
+        "chains": {
+          "FICC-GSD-03": "Low"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": [
+        {
+          "title": "New Participant in the Netting System of the Government Securities Division of FICC: UMB Bank, National Association – GSD #94JH",
+          "outlet": "DTCC",
+          "url": "https://files.dtcc.com/download/assets/GOV2307-26/b58fecf2e1ec11f1ae280668ae3a8f7e",
+          "event_type": "regulatory",
+          "proposed_event_id": "",
+          "label": "membership/onboarding"
+        },
+        {
+          "title": "New Agent Clearing Member of the Government Securities Division of FICC: Nomura Securities International, Inc. / ACM Omnibus – GSD Member #94JI",
+          "outlet": "DTCC",
+          "url": "https://files.dtcc.com/download/assets/GOV2308-26/aaf9e14ce2a711f1aa56a6a5b5f93680",
+          "event_type": "regulatory",
+          "proposed_event_id": "",
+          "label": "membership/onboarding"
+        },
+        {
+          "title": "New Participant in the Netting System of the Government Securities Division of FICC: Cetera Investment Services LLC – GSD #94JV",
+          "outlet": "DTCC",
+          "url": "https://files.dtcc.com/download/assets/GOV2309-26/b1b54da2e38611f1acff3ef3b180e80f",
+          "event_type": "regulatory",
+          "proposed_event_id": "",
+          "label": "membership/onboarding"
+        },
+        {
+          "title": "New Participant in the Netting System of the Government Securities Division of FICC: Mizuho Bank, LTD., New York Branch / TKY Account – GSD #94JQ",
+          "outlet": "DTCC",
+          "url": "https://files.dtcc.com/download/assets/GOV2310-26/428c6990e45a11f19bf062d403932447",
+          "event_type": "regulatory",
+          "proposed_event_id": "",
+          "label": "membership/onboarding"
+        },
+        {
+          "title": "New Participant in the Netting System of the Government Securities Division of FICC: Alpaca Securities LLC – GSD #9630",
+          "outlet": "DTCC",
+          "url": "https://files.dtcc.com/download/assets/GOV2311-26/577ef154e50111f191293670d1994349",
+          "event_type": "regulatory",
+          "proposed_event_id": "",
+          "label": "membership/onboarding"
+        }
+      ]
+    },
+    {
+      "record_id": "ficc-mbsd-01",
+      "business_line": "FICC",
+      "sub_line": "MBSD",
+      "card_id": "FICC-MBSD-01",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "MBS and MBSD margin",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "MBSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-MBSD-01"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": null,
+      "signal": {
+        "name": "mbs_spread_abs_wchg",
+        "description": "|Δ(MORTGAGE30US − DGS10)| weekly, bp",
+        "chain_id": "FICC-MBSD-01",
+        "value": 22.99999999999997,
+        "percentile": 0.9177489177489178,
+        "prior_weeks": 462,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-19",
+            "value": 22.99999999999997
+          }
+        ],
+        "daily_inputs": {
+          "MORTGAGE30US": [
+            {
+              "date": "2026-11-19",
+              "value": 7.28
+            }
+          ],
+          "DGS10": [
+            {
+              "date": "2026-11-16",
+              "value": 5.12
+            },
+            {
+              "date": "2026-11-17",
+              "value": 5.1
+            },
+            {
+              "date": "2026-11-18",
+              "value": 5.07
+            },
+            {
+              "date": "2026-11-19",
+              "value": 5.04
+            },
+            {
+              "date": "2026-11-20",
+              "value": 4.92
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "FICC-MBSD-01",
+          "field": "mbs_spread_abs_wchg",
+          "description": "|Δ(MORTGAGE30US − DGS10)| weekly, bp",
+          "S": 5,
+          "weekly_peak": 22.99999999999997,
+          "percentile": 0.9177489177489178,
+          "prior_weeks": 462,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "MORTGAGE30US": {
+          "last_date": "2026-11-25",
+          "required_date": "2026-11-19",
+          "ok": true
+        },
+        "DGS10": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 1,
+      "V_base": 1,
+      "V_tier": "pqd",
+      "V_driver": "PQD stress_loss_to_im (MBSD)",
+      "V_metric": "stress_loss_to_im",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 5,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "FICC-MBSD-01",
+        "chains": {
+          "FICC-MBSD-01": "Medium"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": [
+        {
+          "title": "Mortgage Rates Jump To 7.28%, Highest Level In More Than A Year",
+          "outlet": "CU Today",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRmpMazF5SDVSQ1pZSHdzRktFZWl5QXQ1S29VbWFqY1hlZ0s1QlRXY2hzVExoZExHcnpBOWd2QnZOeGZXcjNQa2hCVmxiSHY5cWZJVTUzeWthbWVQV3JORTRaT0hvekxwN2M4dFlxWkRJYXBKcDFlc0RJSDFUMVJfdE1sMHFUal9rNEtMQ2dhUU5iQ2t6QVlpR0pFVHVwOFk?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "Mortgage rates jump, weighing on application activity",
+          "outlet": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNlVSTzduOUR0eTE3bkthZmpOSzdYVjNtQnF2VjFTTzRpWXJUTDd3YlVNVXVQU3JXOENVRVhBTWlicE5ZblhxTVpDMno0LVpiQ0I0SWswQVl5NkhiX1FYbzRQYlRtLWNUdHg5UUY3bW1CdV9qX2puVTJfd1ZrNDBkekc0REV4c1prTklLMkFEM1R2dk9OUlh5aWd2ZER2Y3FSWURQYjZVRVdSSjNibDJ1OHBlXzRqQ21qS29ScEtvWVpUQzJHZjVEQ2FVYUt2X2c?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "Mortgage rates jump, weighing on application activity (XLRE:NYSEARCA)",
+          "outlet": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVFo0bWh2dDhiZFZvdlRfSzhKNEkybFNSQUMxTVhreWYtNjdXSGpBckdTRUl0ZVBhcXNPS3RSaVhpbE56cXdkWUl0eTNhVndOZE1uUU9vQ1FJbzFjYmV3UGhvb0dJaGJ5b2FFNm1YajM3SHFTbUh6YmwwMVc3QUIyUEJqTmFvYW9OTmFISWtPY29NdFpt?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "The average US 30-year mortgage rate rises to 7.28% this week, ending a four-week slide",
+          "outlet": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbU5VcjZtVGoycThWMjhJUWhyM1B2cWYxckh1LWpod1JrU1VhZWQwOUhVa2lCRTI5SVY4UVNGTHN6LXF2aXFZZnJtcVlSSGt3ejBjZTFjRWFOSExNZENqN2xBU040WlBBM1AzUkVIUUFVNjA4QjJ5R2F5TlhmTkFuTm9SMzAzUVE2d0RFdnQzSUY1RjJQMTlvU2VkY0JpRDd2UEZYczNUYTJocTF5Vmpz?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "Stock market selloff pushes mortgage rates down",
+          "outlet": "RealEstateNews.com",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObkx0Ui1ETVZ4bWFDSFFjckd6Y1l3LWxkWHdGNUZmVFdXMUVVN0pQc0loVlBXTnlMUUtJY2xWalhvenhwckQySldVV2xTRlhQRDJqckRRdGlOOWFXTXVIa0RBNUl0bWxFOEt5MmItRHY1MGZEMTg2dWJ5QVJlQTVJR2YtTm1fcmZEUXk4Z0pTODZQZGs?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "Mortgage Rates Have Jumped More Than 1 Point Since February. Home Depot and Lowe’s Shareholders Are Feeling the Pain.",
+          "outlet": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNTW8tVnhiLUZsWGxFQlk3aF96NGwwNEFiWWpHS1BaUXhrX2ZxMmpvTF8yYVh5MzJfcGFUSTVFNVFLc2hEaDY5cjl6ZU9qWDA5ZmZvUjlFcWRINzRLejdXQTZPaGFjcTAwWnBpTFJKQVBuWTVvRm1GcnZTb2lNNmctV3pManNJT3NPZjFTT0VlWjNvNlNSYktQellmR040SUVDZW9jdVdNdlIwTXJPenF0TERRaHJNTjJHVG45TlVqcW1JVWRlN3MyQ3NBOWRzX0dEcTdWYUlxSDJ1Q3lCcmxBaUNKTHpza0l3bXlncGE4ZklOMUY3bURNMnJHYU54TW84S0U3SHpaODY5MTlvQ3ZnR0MwOEdPZW9PaTZlaUQ5U1QyTjA?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        },
+        {
+          "title": "Mortgage Rates Today, Thursday, November 19: Kind of a Big Jump",
+          "outlet": "NerdWallet",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOWs5YnN0UEdmcnlXTFBuRDR6dFpwN2NYS2hpV2YzSGVyZXFJdWhIZ3BrTW9TdXI3cmk3YlE1VmVUb2loYmhic2lZdEV2V3RwSzV3b25HUHF6VkQ4UWx2dTYwNFMybEltVTl4M00yZmhWRTByZnRqQjRwTkg5cTR0Z0taNGhGTjQ5QW01ZW1hWS1RUQ?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-959dbd17"
+        }
+      ]
+    },
+    {
+      "record_id": "ecs-nscc-liq",
+      "business_line": "ECS",
+      "sub_line": "NSCC",
+      "card_id": "ECS-NSCC-LIQ",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "NSCC liquidity",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "NSCC"
+      ],
+      "legacy_v12_cards": [
+        "NSCC liquidity"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": null,
+      "signal": {
+        "name": "vix_jump",
+        "description": "VIX ÷ 20-day average",
+        "chain_id": "ECS-NSCC-01",
+        "value": 1.6539932715793353,
+        "percentile": 0.9760348583877996,
+        "prior_weeks": 459,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 1.168579444019383
+          },
+          {
+            "date": "2026-11-17",
+            "value": 1.2722048719550283
+          },
+          {
+            "date": "2026-11-18",
+            "value": 1.2035380883542008
+          },
+          {
+            "date": "2026-11-19",
+            "value": 1.3622646932030462
+          },
+          {
+            "date": "2026-11-20",
+            "value": 1.6539932715793353
+          }
+        ],
+        "daily_inputs": {
+          "VIXCLS": [
+            {
+              "date": "2026-11-16",
+              "value": 22.91
+            },
+            {
+              "date": "2026-11-17",
+              "value": 25.46
+            },
+            {
+              "date": "2026-11-18",
+              "value": 24.56
+            },
+            {
+              "date": "2026-11-19",
+              "value": 28.44
+            },
+            {
+              "date": "2026-11-20",
+              "value": 35.89
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "ECS-NSCC-01",
+          "field": "vix_jump",
+          "description": "VIX ÷ 20-day average",
+          "S": 5,
+          "weekly_peak": 1.6539932715793353,
+          "percentile": 0.9760348583877996,
+          "prior_weeks": 459,
+          "method": "percentile",
+          "reason": null
+        },
+        {
+          "chain_id": "ECS-NSCC-02",
+          "field": "sofr_effr_adjusted",
+          "description": "SOFR−EFFR quarter-end adjusted, bp",
+          "S": 5,
+          "weekly_peak": 4.000000000000048,
+          "percentile": 0.8018867924528302,
+          "prior_weeks": 424,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "VIXCLS": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        },
+        "SOFR": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        },
+        "EFFR": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "pqd",
+      "V_driver": "PQD payment_to_qlr (NSCC)",
+      "V_metric": "payment_to_qlr",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 15,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "ECS-NSCC-01",
+        "chains": {
+          "ECS-NSCC-01": "Medium",
+          "ECS-NSCC-02": "Medium"
+        }
+      },
+      "shared_signal": [
+        "FICC-GSD-02"
+      ],
+      "shared_signal_fields": {
+        "FICC-GSD-02": [
+          "sofr_effr_adjusted"
+        ]
+      },
+      "related_news": [
+        {
+          "title": "Dow Drops Nearly 860 Points as Stock Market Selloff Deepens Ahead of Nvidia Earnings",
+          "outlet": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWxuNVljeVdmZFRJbXl1eS1meXhwNWNUbHRldmIxRW4wVGN0UE5fb0YzdWNnbUFodzc3TXB0LUlxeXEwdHFaQ0VlX3VBd2hoMkZsVU9mSTktb3RDbEpFMWJsUjJWaXE0ai1fcFY5T1N4RWIxVHVIVk94X0I4QXQwTGpsQ2xOSFVHaElqTzFQNWhSNzktVzZN?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Wall Street's fear gauge is surging again and this time it's not just about AI jitters",
+          "outlet": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQ0c5VUVjU2N0a1MyREZJUHFkRExDRUtvNTlFLTFTUGRmb2VIdTA0eERyQm00VGo1RHY3ak0yR01WZXpCWVJBaVVvZVoyVkJkWlk3NVpucXhSeEhWTmUxU055WXUwSXBic3lqN2Q0ZjczTHBiTUpZYmpsbzJzWmFZbTdkNWQzcURaVklyN2JFUkxtRFF5dlc3TFJyS0RaaHkxWHduMjdCN1BIcFBzaW5vS0JOcmNBUVBONmZUc3lB0gHDAUFVX3lxTE44RE1sYUpxRFNTQUhuSk9rZm1iczZBeTY3RFBkbkJoQ0phSlp3RmhVcXZGSklsN0RHV2RPWGt1S1dFUWh6eC13cHVBMkJZc19TY3RGdmhBZ21FZEJ1WWJrZmp3bjFyZEZsa1RzRjM4ay1DMEEwbHJRU3BvOUk1MVBDU2c5bWd6d3BpNU9SamJuZW9kR21KcnNyUHR0STdfaUtCUlRXRjlTeTN2QmVrOFdZcXhXNXhOdGhyeWNJN2NoV3JVYw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Stock Market Selloff Hits Every Sector as Consumer Stocks Lead Declines",
+          "outlet": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdTluUnRGTXpCS2thU05IM1ZDQjhSN1FzbUJRZU1feWJpWl82WWNYQXVIeXNjc1NlRkdQM09KZ1RnUUF0NzdFcGpIUXdDaXZUZzJDX0RvRzNOeDJWd054N2VVcExGbDV6Y045bkN4SWJWbHAwUC1HTm9lOWM5bXItQi13Q1hBM2dCdDZLRE5MRDhwNVdRLThCTklsMGt4ZnlEWUhJ?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Stock Market Selloff: Why Stocks, Bitcoin And Gold Are Falling Together",
+          "outlet": "Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOd2V2QVpqNS1RQ3BvdjRCaHB0emNSTmhSLXJCRnY4Z3ljd3pTVllGeXJsaGxkZHRyRFpUYUNjWkFLVlBkTVFnam10UWdZczM3Vjc3LWFPZFJFSGtTM25HWXZXWllpQ1VhV0hERkRNZUxpamkxTDhqS3lfNDRiVVppRERDbUQzOGlSNFJ6X2tXTTZ6MGpxQTVZMFFjR0NzOUQwUERRb3FvdWRraVk2aXc?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "US Equity Indexes Drop as Anthropic Leads Big-Tech Plunge Amid Sliding Treasury Yields",
+          "outlet": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbEdMYllxbThONXlBdzI3RlJkSTBJbFo1bngyVTJwM1p6d1ljMGhaMHhQSzRkbThFMTNkUjRJdExCTUlIc2dYbzdNdDVDNzI0WXdqbEtQNTR4SUNYbVE2MGhleDBOUVZPbG9vaFZVVmVTS1BsYlF4Z1BHNnIxT2N5cFllRUFQWTFTU0ZvTjdCeXlIb2FQZkVtUURTTHJZVF8zRDR2cWlvODRsSnROVUxTNTRlV2E2NmlnVFYwb3I3YnE1UE9BRlhnTHpKMlJOUGY4OHNjcXpR?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Gold price falls below $4,000 as stock market selloff triggers liquidity pressure",
+          "outlet": "Equiti Global",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa2swWWdnalhUelF5Yl95R1AzMTF4eU5STTJFcEZRVmNmbnIxZFZmSl9XZWkxTXNhdlFERDU5bnVIUW1DVmVzdkQtOEQ5V084UG1XdWR0WTdjSzl5TXVvNXFtLWF2cEZ0ZVRJZkVQd3RxcU1BYVYxdFRVOVppQ19oLXpGZ2R6M1h3SDJrcmNHcGdyc3dxajVscDRaSUVLdXA2WnZ2R19ndGs?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Nasdaq Turns Red For The Year",
+          "outlet": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5RaUhWLVdDQi05aHVLU1hiMkdFRnIyYmNObm9fNV93R3Z5ZEt1b0QzTHdUSmVJOWZaNGlheDdnckJWNWNKcW5zNkMtOUJHWmg3Q1hNUkFyTUwxSFNlMUVacV95dGllbkM1MlUxV2FlUVl3YmRMdXpjdWxWemV1Zw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "U.S. Treasury yields and global bond yields plunge as traders flee AI rout",
+          "outlet": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaG1hYkEwVnlMLUFmcEFxZXEtSjlPTmo5RzJENUZtcFlUeFliUU1oQTNtZW5Kdm1BTXhodW8tU3ktazdiQnM5V3FsSnY2X3YtVFF6cVI0SjU5SHB0SWhYR1l4VkFEWk9JYVZTUjZLUFV2dWc2WGswXy1sM3NPQWNhWnUyVUxObDc2am5qOGRwNldLVUExTXNMTXh1TkZMVW1EMmlIQjFhSkREczhocmprYmxn?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Correction or deeper reckoning? Investors seek signs US stock selling will abate",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSFRxak5ZYUFPNWxVbzlJdy1Mcm9xMTRVZ0ctY205NFVGVEFtcDdFNG1Iem05TjVBcnYzWUVUeXcyWndZNlpnR25GMW5GdkJ2blJjeUdXdlhvZ1VqNWpVSGdYX1RsQ1F3eUhkRUFaX0lxQTNnVFNySmphdG1KM2Y0NTZrdGRoTWxEaE0ybmVSUnBtdDB2VW9tWGtrYkZfUmZUaUdxWDUyUEZGZ2tSajBqSTJydzNhb2xwaTctX21xQmxmXzFyZ1BIWE80ZF8?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "VIX Above 35: What the Fear Gauge Spike Means for Stocks",
+          "outlet": "Intellectia AI",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMEtQaC1FWTlaWkJuQloxY2c0aWRpaTR0WHUzbHVRVldrc1Vna21BNXZCSHNMOXVUcmJINHNpUXpmckU0Ykl5eW10Tk9FcS14SXJkM0Vvc0dEZzFxeHd1Rldua0RncDhzdW92MTc3bHZIQk9MRG5vY09UcV9QTFltcXpvd3k0WXduUTljdHZsVWdpRHFIV3c?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Canadian dollar falls for third straight week as stock market selloff deepens",
+          "outlet": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQbmhGb01pLV9WSVVxMTYtN29mVDFOaElvZzBFUXJIU3Q4N1h3NjdjTUZuUEU1dEZSR1BPcGFVeXFHZzdKeGhoRVdmVHFydTktb3ZsUjZ1UzVoX1hZZFpvdTk2T1B6SHFqaktFRDE1WDhiSGVlQlhKazJxWTBDR0ZXaU5pODM2dHNMUHRkOTFFc1NNMU5nSW54Ni1mTW5XSlNxcWhsdG9jR01tVXpLenVSSWNVMUN4RWFmTi1VejFtb0xXMlE2aklVcl9EZlowQmU5REstMnhDMXgwbmlzb0xhXw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Big U.S. Bank Stocks Slide After Cyberattack Fears and AI Trade Reversal",
+          "outlet": "Briefs Finance",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVlDQWpYVURfVUhXZTlBS1lGRy1LSzFvaHd2Q3g3aGQwYlJQNnZWdHhiY3NyZnFsaDFBOURkZGNzUmN1dHd5VkNRcWtsVzNPbmt3UldOWXJtYnAyMkJNeVZKcnUtaXF5U2xsRS04MExzYWc4T0d5OFZlVjVzRmstcUoyUFhYNjFKdUNfMEN1MVBXZw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Stock market selloff pushes mortgage rates down",
+          "outlet": "RealEstateNews.com",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObkx0Ui1ETVZ4bWFDSFFjckd6Y1l3LWxkWHdGNUZmVFdXMUVVN0pQc0loVlBXTnlMUUtJY2xWalhvenhwckQySldVV2xTRlhQRDJqckRRdGlOOWFXTXVIa0RBNUl0bWxFOEt5MmItRHY1MGZEMTg2dWJ5QVJlQTVJR2YtTm1fcmZEUXk4Z0pTODZQZGs?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "Steve Burns: Questions ranking of Friday stock market selloff by percentage for QQQ and SPY",
+          "outlet": "Traders Union",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdUdxb3lrRDBzSkVNOERuQndLRlRGS09ncm5HY2t3eW83dVk0VmlYbk5jRjh6NTB0ZWE5VmwyRTd0dmhGZzYzMG1XcVpraS1XTTV3elZ6bWRHY2tzc0tZVXJkWW0tVnkwbDBEa0wyV0duQWlLbVlncFhfdHJDVnZxNDFVQ09tVWZnNV80Sm83b0IyQQ?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        },
+        {
+          "title": "This Stock Market Selloff Could Block the Fed’s Rate Hikes",
+          "outlet": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV1U4dnBGMkhzWi1Rb29JRUtmWWgxYktRY2FsWE1HUzJPZUgzaGlUT0w1YnJQOFlOZjQtZ2FKdTVHTl9oUzJObXJ6NERDbG1mVG10R1JWR1YzdFVOaEt4SXVUU3RFVlcydHFrNVRZVjBKYkFaNWlpWXZHa2FqWnh0Zzlmcy1MRjZGZEtzX2IycC1ZSnJVYVZqYlZYak9xQlNCcW1j?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-96d76f99"
+        }
+      ]
+    },
+    {
+      "record_id": "ecs-nscc-03",
+      "business_line": "ECS",
+      "sub_line": "NSCC",
+      "card_id": "ECS-NSCC-03",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Volume and settlement",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Processing and Operations",
+      "cross_entity": false,
+      "entities": [
+        "NSCC"
+      ],
+      "legacy_v12_cards": [
+        "ECS-NSCC-03"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 4,
+      "S_source": "market",
+      "S_market": 4,
+      "S_event": null,
+      "signal": {
+        "name": "consolidated_shares",
+        "description": "US consolidated equity volume, shares (Cboe, all venues incl. TRFs)",
+        "chain_id": "ECS-NSCC-03",
+        "value": 1.2513290632749252,
+        "percentile": 0.7639902676399026,
+        "prior_weeks": 411,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 18562215290.365974
+          },
+          {
+            "date": "2026-11-17",
+            "value": 19768270566.723007
+          },
+          {
+            "date": "2026-11-18",
+            "value": 17992382975.749706
+          },
+          {
+            "date": "2026-11-19",
+            "value": 21411126846.044483
+          },
+          {
+            "date": "2026-11-20",
+            "value": 25831786950.35874
+          }
+        ],
+        "daily_inputs": {},
+        "ratio_denominator": 20643480366.98907,
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "ECS-NSCC-03",
+          "field": "consolidated_shares",
+          "description": "US consolidated equity volume, shares (Cboe, all venues incl. TRFs)",
+          "S": 4,
+          "weekly_peak": 1.2513290632749252,
+          "percentile": 0.7639902676399026,
+          "prior_weeks": 411,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "CBOE_CONSOLIDATED": {
+          "last_date": "2026-11-25",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 1,
+      "V_base": 1,
+      "V_tier": "public_proxy",
+      "V_driver": "Off-exchange (TRF) share of consolidated equity volume, quarterly mean of daily share",
+      "V_metric": "cboe_trf_share",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 4,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "ECS-NSCC-03",
+        "chains": {
+          "ECS-NSCC-03": "Medium"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ecs-set-01",
+      "business_line": "ECS",
+      "sub_line": "NSCC · DTC",
+      "card_id": "ECS-SET-01",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Settlement cycle and processing",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Legal and Regulatory Compliance",
+      "cross_entity": false,
+      "entities": [
+        "NSCC",
+        "DTC"
+      ],
+      "legacy_v12_cards": [
+        "ECS-SET-01"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 5,
+      "V_base": 5,
+      "V_tier": "public_proxy",
+      "V_driver": "SEC CNS fails-to-deliver stock, quarterly mean of daily USD value",
+      "V_metric": "sec_cns_ftd_value",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-08-14",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "lowest_tested_chain (S null)",
+        "chain_id": "ECS-SET-01",
+        "chains": {
+          "ECS-SET-01": "Low"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-member-ficc",
+      "business_line": "FICC",
+      "sub_line": "GSD · MBSD",
+      "card_id": "XE-MEMBER",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Member stress and default",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": true,
+      "entities": [
+        "GSD",
+        "NSCC",
+        "MBSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-GSD-04",
+        "ECS-NSCC-04"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": null,
+      "signal": {
+        "name": "baa_widen20",
+        "description": "Baa−10Y 20-day widening, bp",
+        "chain_id": "FICC-GSD-04",
+        "value": 15.000000000000014,
+        "percentile": 0.8398692810457516,
+        "prior_weeks": 459,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 4.0000000000000036
+          },
+          {
+            "date": "2026-11-17",
+            "value": 7.000000000000006
+          },
+          {
+            "date": "2026-11-18",
+            "value": 8.000000000000007
+          },
+          {
+            "date": "2026-11-19",
+            "value": 12.00000000000001
+          },
+          {
+            "date": "2026-11-20",
+            "value": 15.000000000000014
+          }
+        ],
+        "daily_inputs": {
+          "BAA10Y": [
+            {
+              "date": "2026-11-16",
+              "value": 1.5
+            },
+            {
+              "date": "2026-11-17",
+              "value": 1.53
+            },
+            {
+              "date": "2026-11-18",
+              "value": 1.52
+            },
+            {
+              "date": "2026-11-19",
+              "value": 1.56
+            },
+            {
+              "date": "2026-11-20",
+              "value": 1.61
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "FICC-GSD-04",
+          "field": "baa_widen20",
+          "description": "Baa−10Y 20-day widening, bp",
+          "S": 5,
+          "weekly_peak": 15.000000000000014,
+          "percentile": 0.8398692810457516,
+          "prior_weeks": 459,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "BAA10Y": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 1,
+      "V_base": 1,
+      "V_tier": "pqd",
+      "V_driver": "PQD 18.2.2 top-five open-position share: max(GSD, NSCC) percentile series, ranked on its own history",
+      "V_metric": "max(GSD, NSCC) PQD 18.2.2 percentile",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [
+        "V5_share_gt_0.5"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 5,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "FICC-GSD-04",
+        "chains": {
+          "FICC-GSD-04": "Medium",
+          "ECS-NSCC-04": "Low"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": [
+        {
+          "title": "Big U.S. Bank Stocks Slide After Cyberattack Fears and AI Trade Reversal",
+          "outlet": "Briefs Finance",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVlDQWpYVURfVUhXZTlBS1lGRy1LSzFvaHd2Q3g3aGQwYlJQNnZWdHhiY3NyZnFsaDFBOURkZGNzUmN1dHd5VkNRcWtsVzNPbmt3UldOWXJtYnAyMkJNeVZKcnUtaXF5U2xsRS04MExzYWc4T0d5OFZlVjVzRmstcUoyUFhYNjFKdUNfMEN1MVBXZw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-b00e682b"
+        }
+      ]
+    },
+    {
+      "record_id": "xe-member-ecs",
+      "business_line": "ECS",
+      "sub_line": "NSCC",
+      "card_id": "XE-MEMBER",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Member stress and default",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": true,
+      "entities": [
+        "GSD",
+        "NSCC",
+        "MBSD"
+      ],
+      "legacy_v12_cards": [
+        "FICC-GSD-04",
+        "ECS-NSCC-04"
+      ],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "market",
+      "S_market": 5,
+      "S_event": null,
+      "signal": {
+        "name": "baa_widen20",
+        "description": "Baa−10Y 20-day widening, bp",
+        "chain_id": "FICC-GSD-04",
+        "value": 15.000000000000014,
+        "percentile": 0.8398692810457516,
+        "prior_weeks": 459,
+        "method": "percentile",
+        "daily_values": [
+          {
+            "date": "2026-11-16",
+            "value": 4.0000000000000036
+          },
+          {
+            "date": "2026-11-17",
+            "value": 7.000000000000006
+          },
+          {
+            "date": "2026-11-18",
+            "value": 8.000000000000007
+          },
+          {
+            "date": "2026-11-19",
+            "value": 12.00000000000001
+          },
+          {
+            "date": "2026-11-20",
+            "value": 15.000000000000014
+          }
+        ],
+        "daily_inputs": {
+          "BAA10Y": [
+            {
+              "date": "2026-11-16",
+              "value": 1.5
+            },
+            {
+              "date": "2026-11-17",
+              "value": 1.53
+            },
+            {
+              "date": "2026-11-18",
+              "value": 1.52
+            },
+            {
+              "date": "2026-11-19",
+              "value": 1.56
+            },
+            {
+              "date": "2026-11-20",
+              "value": 1.61
+            }
+          ]
+        },
+        "peak_check": true
+      },
+      "market_chains": [
+        {
+          "chain_id": "FICC-GSD-04",
+          "field": "baa_widen20",
+          "description": "Baa−10Y 20-day widening, bp",
+          "S": 5,
+          "weekly_peak": 15.000000000000014,
+          "percentile": 0.8398692810457516,
+          "prior_weeks": 459,
+          "method": "percentile",
+          "reason": null
+        }
+      ],
+      "data_coverage": {
+        "BAA10Y": {
+          "last_date": "2026-11-24",
+          "required_date": "2026-11-20",
+          "ok": true
+        }
+      },
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 1,
+      "V_base": 1,
+      "V_tier": "pqd",
+      "V_driver": "PQD 18.2.2 top-five open-position share: max(GSD, NSCC) percentile series, ranked on its own history",
+      "V_metric": "max(GSD, NSCC) PQD 18.2.2 percentile",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-09-01",
+      "V_flags": [
+        "V5_share_gt_0.5"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 5,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Medium",
+        "rule": "signal_chain",
+        "chain_id": "FICC-GSD-04",
+        "chains": {
+          "FICC-GSD-04": "Medium",
+          "ECS-NSCC-04": "Low"
+        }
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": [
+        {
+          "title": "Big U.S. Bank Stocks Slide After Cyberattack Fears and AI Trade Reversal",
+          "outlet": "Briefs Finance",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVlDQWpYVURfVUhXZTlBS1lGRy1LSzFvaHd2Q3g3aGQwYlJQNnZWdHhiY3NyZnFsaDFBOURkZGNzUmN1dHd5VkNRcWtsVzNPbmt3UldOWXJtYnAyMkJNeVZKcnUtaXF5U2xsRS04MExzYWc4T0d5OFZlVjVzRmstcUoyUFhYNjFKdUNfMEN1MVBXZw?oc=5",
+          "event_type": "market_move",
+          "proposed_event_id": "PE-2026-11-16-b00e682b"
+        }
+      ]
+    },
+    {
+      "record_id": "xe-disrupt-ficc",
+      "business_line": "FICC",
+      "sub_line": "MBSD",
+      "card_id": "XE-DISRUPT",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Market disruption",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Business Continuity",
+      "cross_entity": true,
+      "entities": [
+        "MBSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 4,
+      "V_base": 4,
+      "V_tier": "public_proxy",
+      "V_driver": "US trading halts incl. LULD pauses reported by Nasdaq Trader, quarterly count",
+      "V_metric": "nasdaq_trading_halts",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-disrupt-ecs",
+      "business_line": "ECS",
+      "sub_line": "DTC",
+      "card_id": "XE-DISRUPT",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Market disruption",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Business Continuity",
+      "cross_entity": true,
+      "entities": [
+        "MBSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 4,
+      "V_base": 4,
+      "V_tier": "public_proxy",
+      "V_driver": "US trading halts incl. LULD pauses reported by Nasdaq Trader, quarterly count",
+      "V_metric": "nasdaq_trading_halts",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-settlebank-ficc",
+      "business_line": "FICC",
+      "sub_line": "GSD",
+      "card_id": "XE-SETTLEBANK",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Settling bank",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": true,
+      "entities": [
+        "NSCC",
+        "GSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 5,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 2,
+        "driving_event_ids": [
+          "EV0014"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0014",
+            "title": "Chase Bank software bug disrupts and then resumes transactions",
+            "S": 5,
+            "certainty": 2,
+            "reach": 2,
+            "timing": 2,
+            "effect_date": "2026-11-16",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living",
+            "source_tier": "major_media",
+            "source_urls": [
+              "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+              "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+              "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+              "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+              "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+              "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          },
+          {
+            "event_id": "EV0012",
+            "title": "BPCE commercial paper maturity payments refused at DTC",
+            "S": 4,
+            "certainty": 2,
+            "reach": 1,
+            "timing": 2,
+            "effect_date": "2026-11-09",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "DTCC",
+            "source_tier": "dtcc",
+            "source_urls": [
+              "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 2,
+      "V_base": 2,
+      "V_tier": "public_proxy",
+      "V_driver": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max",
+      "V_metric": "kbw_bank_drawdown",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "corr_gt_0.7_with_S"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "V driver correlates |r|>0.7 with an S signal; S×V may double-count.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 10,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-settlebank-ecs",
+      "business_line": "ECS",
+      "sub_line": "NSCC · DTC",
+      "card_id": "XE-SETTLEBANK",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Settling bank",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": true,
+      "entities": [
+        "NSCC",
+        "GSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 5,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 5,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 2,
+        "driving_event_ids": [
+          "EV0014"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0014",
+            "title": "Chase Bank software bug disrupts and then resumes transactions",
+            "S": 5,
+            "certainty": 2,
+            "reach": 2,
+            "timing": 2,
+            "effect_date": "2026-11-16",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "The New York Times; FinanceX Magazine; KuCoin; Gulf Business; Reuters; Brewtiful Living",
+            "source_tier": "major_media",
+            "source_urls": [
+              "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+              "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQkx1QWp5eXg0SkFfc0oydTRwWkc1alg5NU5UZl8wdXFFdTRrTXpTMEVTeGY4aTFIVDRHSUIyZWlTYm5VLThfRFpnUHVvZThWT0tRY0FSSmc4VTYzRUk2WnpjeWk5dWVSOUt5MFdGMW9SSy1DRGdNblZYUUtLYTFZQUNNakloaFBLaXQ4eWRTOFA0T1ZpSktpZF9rZWk?oc=5",
+              "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+              "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+              "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+              "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          },
+          {
+            "event_id": "EV0012",
+            "title": "BPCE commercial paper maturity payments refused at DTC",
+            "S": 4,
+            "certainty": 2,
+            "reach": 1,
+            "timing": 2,
+            "effect_date": "2026-11-09",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "DTCC",
+            "source_tier": "dtcc",
+            "source_urls": [
+              "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 2,
+      "V_base": 2,
+      "V_tier": "public_proxy",
+      "V_driver": "KBW Nasdaq Bank Index (BKX) drawdown from trailing 52-week high, quarterly max",
+      "V_metric": "kbw_bank_drawdown",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "corr_gt_0.7_with_S"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "V driver correlates |r|>0.7 with an S signal; S×V may double-count.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 10,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-cyber-ficc",
+      "business_line": "FICC",
+      "sub_line": "MBSD",
+      "card_id": "XE-CYBER",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Cyber and system events",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Cybersecurity and Information Protection",
+      "cross_entity": true,
+      "entities": [
+        "MBSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 4,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 4,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 1,
+        "driving_event_ids": [
+          "EV0015"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0015",
+            "title": "Chase Bank hit by cyberattack affecting marketing data",
+            "S": 4,
+            "certainty": 2,
+            "reach": 1,
+            "timing": 2,
+            "effect_date": "2026-11-19",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow",
+            "source_tier": "major_media",
+            "source_urls": [
+              "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5",
+              "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+              "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5",
+              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+              "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+              "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5",
+              "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+              "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5",
+              "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5",
+              "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+              "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5",
+              "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+              "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+              "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5",
+              "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 5,
+      "V_base": 5,
+      "V_tier": "public_proxy",
+      "V_driver": "NVD published CVEs, quarterly count",
+      "V_metric": "nvd_published_cves",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "V5_share_gt_0.5",
+        "weak_proxy",
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Weak proxy: counts all published CVEs, not DTCC-specific exposure.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 20,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "xe-cyber-ecs",
+      "business_line": "ECS",
+      "sub_line": "DTC",
+      "card_id": "XE-CYBER",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Cyber and system events",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Cybersecurity and Information Protection",
+      "cross_entity": true,
+      "entities": [
+        "MBSD",
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 4,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 4,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 1,
+        "driving_event_ids": [
+          "EV0015"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0015",
+            "title": "Chase Bank hit by cyberattack affecting marketing data",
+            "S": 4,
+            "certainty": 2,
+            "reach": 1,
+            "timing": 2,
+            "effect_date": "2026-11-19",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "KQ2; NBC 5 Chicago; Inshorts; Nine.com.au; Click2Houston; WSJ; WVIR; NBC10 Philadelphia; 12News; KOLD; The Washington Post; KTEN; Yahoo; WFSB; Quantisnow",
+            "source_tier": "major_media",
+            "source_urls": [
+              "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZ1Zwbm9ELXpMakZjRXZPYnd1YnRuRUVkajczaXhtT0Q5dER4Sl9PYk1tU2N2NzM2anpqdk1sZGxhNGpEOGlZLU03Q2RMY1U4YXFMTDN5MFA1TnByNllzYTljbkk4bGdoR2VpMlFicGR5bDl2c19rUVJfdjlIM2t6Vkpvck1iMmpQdjFSV1ozck1ONzd5QVRvYWM5cldkem1oWk5MV21zdHRBeEJzazlHOVJ6ck1xOUFuczlpSmF1N05hSjFNelV6cNIB0AFBVV95cUxQajRZdmNCdWw1UXJmQ0pLTDNpcnlsUVdrV3lKaUlfbTNGaXk4NHlLVHhQTnYwc2ZPNVJnVXpabzlodGZRSHVTNDZGVUV2VXRqQjZSclcwMXFNZERhN0JGSXU3WWZxSW9ubml6SU5ERkFfeWRzRWVndFVkbXdselFGaFhDWFV5MmlPcUlzWGlpaEI1ck5IS0VtTnpXQUJXaWE5LWx6R2pqQ0IzNnNWSHo4cDFRZDZWZmdfQWlvd1lvc3BnZ0dYVld2TUdUVzRvUm1f?oc=5",
+              "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+              "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOX3d4ajVGSjB1ZFJKQmZTd1BmODVSbEhoOEFTVUZtVHVGRUJQYkhEVlhnX01mdWRHa2tINWpoOWNUSWlxNFhsUWdHb1lYRVdqZThoV19hMG55ZmZyM0dFUlp3Z1dpYUlpUUtwaTRzRElGQ1Zod0RGUmZzV0drcXBlTGI2ZlRWLWJBQUJjQ0dGbkZVUDExclNpUDRQdmZZYVV2RE1kMjc3WnczcFgtRGNxVGtZdGljQWU5UjdTNTcyc3RIWm9sQ0Nmall1NUhDeWk5SVV1YnBGRXhXakxPRTYydjE4OFFTUDd4?oc=5",
+              "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+              "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTy1UWkp5QmtjYW0wNmgzMm04Y295STZlSUdvQ3FwYzhoV01XY3R4S04xLUFPbnFpU0c1SU9iekhxNXlMZE4tS1FRSnRkeDBmSlVRcGZwc2FEOU80US1hZzZ5M2UyalFjZEE0Zmd6cjc3U1MxTzJfdFFtaXJEa1M3UnZJU1V3aVh6YXF0c3BVVkxDMmZtb1lPaHBNM0NIY2g0OUpOQW9tcW0?oc=5",
+              "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+              "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5",
+              "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+              "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcmhjTWNfZlpPSk9PR2ZkdktZYVBoS2N5ZUctV1cwd2ZiWTFJdTFUUWNTUHY3c2daaG1PWkYwTlpfMjkzUGdQNUhjZ2ZTWWM1cmVZX1NibmF2eUs3Tzg3YjB0YlphbUEwWHNibjFFZzhFei1LeE5ZRWVUUjdQSXQ2OG91U1I2T2trSnlfbzdZc240WUVNMWpFRXB0eXhDeUXSAbMBQVVfeXFMTjl6TnBFUlJLeGQzVkFBbm5ZeGgtUWU3TWlJdnBPMVVWR3Z0MjQxalJ6dFZzMVFvM0pnS3k1NmVrR1dFSTI0TS10SkNaMENnMHhmVlY2SkRjNWtqYjJVS19FaENKejhJVU1RdzhfNHhrSjRWMGZ5TFNkNXdOVzkwZENKVHR6VGVwWlIzZDlvQjNEMWYwaXlsQ2JHcWF4d25DakN0dmJxWW5vMEFNWEJvd0xyWFk?oc=5",
+              "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5",
+              "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+              "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5",
+              "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+              "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+              "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQ2Y1eFZhWU5Td25RaWNFQTNYNm4zV0tpS1RNeHhvXy1HLW9YeTlCd29UU2cyYlk4OFJqUHphR2VCMk42QTVzQ3MwNEhTRXEweG9PSzhpSVpGVHBQTjBrbU9vVVRPTm5JdTlESWxuM01vanRpWlNHRlY1Z295RVp5dk5iSHh3QXMzOVFFN3F2UWZlS1ZLU2sybg?oc=5",
+              "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 5,
+      "V_base": 5,
+      "V_tier": "public_proxy",
+      "V_driver": "NVD published CVEs, quarterly count",
+      "V_metric": "nvd_published_cves",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "V5_share_gt_0.5",
+        "weak_proxy",
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Weak proxy: counts all published CVEs, not DTCC-specific exposure.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 20,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ficc-gsd-11",
+      "business_line": "FICC",
+      "sub_line": "GSD",
+      "card_id": "FICC-GSD-11",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Agent-cleared customer stress",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "GSD"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "public_proxy",
+      "V_driver": "OFR qualifying hedge fund gross assets / net assets",
+      "V_metric": "ofr_hf_gav_to_nav",
+      "V_quarter": "2026Q1",
+      "V_available_date": "2026-09-27",
+      "V_flags": [
+        "V5_share_gt_0.5",
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ficc-mbsd-02",
+      "business_line": "FICC",
+      "sub_line": "MBSD",
+      "card_id": "FICC-MBSD-02",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "Pool delivery",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Processing and Operations",
+      "cross_entity": false,
+      "entities": [
+        "MBSD"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "public_proxy",
+      "V_driver": "Mortgage origination volume, USD bn per quarter",
+      "V_metric": "nyfed_mortgage_originations",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-08-29",
+      "V_flags": [],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ecs-nscc-08",
+      "business_line": "ECS",
+      "sub_line": "NSCC",
+      "card_id": "ECS-NSCC-08",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "ACATS account transfers",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "NSCC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "public_proxy",
+      "V_driver": "NYSE Arca Securities Broker/Dealer Index (XBD) drawdown from trailing 52-week high, quarterly max",
+      "V_metric": "xbd_broker_dealer_drawdown",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "corr_gt_0.7_with_S"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "V driver correlates |r|>0.7 with an S signal; S×V may double-count.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ecs-nscc-09",
+      "business_line": "ECS",
+      "sub_line": "NSCC",
+      "card_id": "ECS-NSCC-09",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "SFT securities financing",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "NSCC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "no_relevant_news",
+      "status_reason": "no market signal for this card and no active register event; the weekly headline-level news screen found no relevant news",
+      "S": null,
+      "S_source": null,
+      "S_market": null,
+      "S_event": null,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 0,
+        "driving_event_ids": [],
+        "needs_review": false,
+        "events": []
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "public_proxy",
+      "V_driver": "SOFR underlying transaction volume, USD bn, quarterly mean",
+      "V_metric": "sofr_volume",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "V5_share_gt_0.5",
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "More than half of quarters score V=5 for this driver.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": null,
+      "show_on_main": false,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    },
+    {
+      "record_id": "ecs-dtc-01",
+      "business_line": "ECS",
+      "sub_line": "DTC",
+      "card_id": "ECS-DTC-01",
+      "week": "2026-11-16",
+      "week_end": "2026-11-20",
+      "spec_version": "v1.3-indicator",
+      "official": true,
+      "title": "MMI commercial-paper settlement",
+      "card_status": "PROPOSED",
+      "region": "US",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "cross_entity": false,
+      "entities": [
+        "DTC"
+      ],
+      "legacy_v12_cards": [],
+      "news_coverage": "headline_level_ai_screen",
+      "status": "scored",
+      "status_reason": null,
+      "S": 4,
+      "S_source": "event_manual",
+      "S_market": null,
+      "S_event": 4,
+      "signal": null,
+      "market_chains": [],
+      "data_coverage": {},
+      "event_manual": {
+        "active_events": 1,
+        "driving_event_ids": [
+          "EV0012"
+        ],
+        "needs_review": false,
+        "events": [
+          {
+            "event_id": "EV0012",
+            "title": "BPCE commercial paper maturity payments refused at DTC",
+            "S": 4,
+            "certainty": 2,
+            "reach": 1,
+            "timing": 2,
+            "effect_date": "2026-11-09",
+            "needs_review": false,
+            "review_reasons": [
+              "S >= 4: human check before publishing"
+            ],
+            "signed_off_by": "Wenqi Cai 2026-11-27T09:40Z",
+            "outlet": "DTCC",
+            "source_tier": "dtcc",
+            "source_urls": [
+              "https://files.dtcc.com/download/assets/25242-26/34ea34dedc8011f1b9e83a4dd749b5ad"
+            ],
+            "entered_by": "Wenqi Cai",
+            "review_status": "reviewed"
+          }
+        ]
+      },
+      "V": 3,
+      "V_base": 3,
+      "V_tier": "public_proxy",
+      "V_driver": "Commercial paper outstanding, seasonally adjusted, USD mn, quarterly mean of weekly values",
+      "V_metric": "cp_outstanding",
+      "V_quarter": "2026Q2",
+      "V_available_date": "2026-07-07",
+      "V_flags": [
+        "detrended"
+      ],
+      "V_override_reason": null,
+      "V_caveats": [
+        "Public-proxy V from a real public series; not observed DTCC resources.",
+        "Detrended: ratio to own trailing 8-quarter median.",
+        "Historical source release dates/vintages are not verified; availability uses assumed publication lags."
+      ],
+      "V_null_reason": null,
+      "severity": 12,
+      "show_on_main": true,
+      "event_review_label": null,
+      "needs_human_signoff": false,
+      "chain_confidence": {
+        "level": "Low",
+        "rule": "untested",
+        "chain_id": null,
+        "chains": {}
+      },
+      "shared_signal": [],
+      "shared_signal_fields": {},
+      "related_news": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "98a39dde9a4dea88f5a4a27ad3e7acd1ed54020fe28ec0c6e6fbc6ab30198437",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9DalhWWFlHdGFKeEVaZWhNMTBRcm82Nm5pYjR2N0hVVktIMk8tc296d05SeWF3VmJaYUdzOTU4QkFScXZwbmpHdkpEZnRPcUZfQVF5MEpyM2RoNGJZNzZlUWtDclpfMHpRMFVZNDczVXFoc0NyaEHSAXtBVV95cUxONmJJX1lnU0N1eWR1TllvNmh6SmROQXdYNGRBODNhc1d6enRwYnNXb2lVckFsX2RxODAyN0l6elNKbTlTYjVUN3doRlRaTVBadDFvSDRMQmdPUVpHMFZOMC1KS19FRFFsdWY3N3pyV25ISjc1SUNWc2pxQUU?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3ab22aa454a5721e88c05c28eb0a59d3fcb0c32266c8d883df160b80171911cf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0vioTV68Gc3yyCH2Z7MU7T",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Opinion/advice piece asking whether consumers should carry cash amid banking outages. No concrete event described, no named institution, no operational disruption at a clearing or settling bank. This is a consumer-facing explainer/opinion article with no new event matching any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2132,
+    "outputTokens": 453,
+    "totalTokens": 6958,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4110
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

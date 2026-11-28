@@ -1,0 +1,57 @@
+{
+  "document_id": "8a850d579412f51533ef8b85f55b6cb33f724eb2268f9d116cc4d9e0961df704",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23651/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7422a78a6c6af7e80eaf3592413863877bbdb512d701927d14d7c37b96101b55",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FOdipumbuDK4ZZU395I3zo",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "IEX amending its clearly erroneous execution rule is an exchange-internal rule change with no stated link to DTCC settlement, clearing, or any card's Step 1 event. Does not describe a market disruption, halt, or settlement impact."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1914,
+    "outputTokens": 453,
+    "totalTokens": 6740,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3228
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

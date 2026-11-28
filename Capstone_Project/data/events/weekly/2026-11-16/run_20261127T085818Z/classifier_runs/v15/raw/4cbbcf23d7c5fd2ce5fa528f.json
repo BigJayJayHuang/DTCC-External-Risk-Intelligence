@@ -1,0 +1,57 @@
+{
+  "document_id": "c0c4ef66e0d9307c0568eff5e9abce7818405bc16fc001685f0c5acfed4f12e6",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8139634e21038bc3548fa573d017d371d3390873e071290db11212af91235929",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FWlJhxp4U3Vs3c7XrEJRTk",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative press release announcing the publication of FOMC meeting minutes; contains no concrete market event, regulatory action, member stress, or operational incident matching any catalog card. The text is a procedural notice with no substantive economic or financial content disclosed.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2095,
+    "outputTokens": 448,
+    "totalTokens": 6916,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3685
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

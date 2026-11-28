@@ -1,0 +1,57 @@
+{
+  "document_id": "d3e379fa1f1890e231fea76493bf4222cd686de585d0e8b64fd3eb26b9b5d69d",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23328/self-regulatory-organizations-cboe-c2-exchange-inc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "950fb3768ddf056a9ddfd1b1f24d5d3bf205d15d02045cf0422c0c2123a2ba6a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HgUM4FE7J4Ozwkm0XacQMl",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Cboe C2 fee schedule clarification for RUT (Russell 2000 Index options) fee codes — this is an options exchange fee rule change. Options clear outside DTCC scope, and there is no stated link to DTCC, FICC, NSCC, or DTC processes. No card matches.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1973,
+    "outputTokens": 468,
+    "totalTokens": 6814,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3708
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

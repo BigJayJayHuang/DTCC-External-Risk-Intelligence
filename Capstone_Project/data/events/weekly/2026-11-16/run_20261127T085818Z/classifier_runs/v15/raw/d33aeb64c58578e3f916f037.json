@@ -1,0 +1,64 @@
+{
+  "document_id": "18a0388c8fb1739039d16d572876d037beec966f822bd494b295543709d60f1f",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMkFRQXBLVlc0eDdiX2lpU2JPaDdLTkZuU1ZmV244dExPdlhUeW54azE3QVdFY0Y4U0ZWb0t4UFJZOUFXYzNEUmo5TEg1MUpnQnI1S0hoQWRmSTBWZmtGSV9raHp4dVFHOGVuLWthQWVRTGlMLVhjdENSZHd2UWJWczN3bmpLQVRhZmk4ag?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3383660a31bd264c7d4020b276e24661345127cab64e524c94ad2046bd47ccff",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_z42e3h3vRhAnnEfr7Eoidi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank outage and cyberattack raise concerns",
+              "summary": "Chase Bank reportedly experienced an outage and a cyberattack, raising questions about the safety of customer funds. As a major US bank and DTCC settling bank, this touches both cyber resilience and money settlement processes.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-22",
+              "effect_date": "2026-11-22",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Aktualita.co",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMkFRQXBLVlc0eDdiX2lpU2JPaDdLTkZuU1ZmV244dExPdlhUeW54azE3QVdFY0Y4U0ZWb0t4UFJZOUFXYzNEUmo5TEg1MUpnQnI1S0hoQWRmSTBWZmtGSV9raHp4dVFHOGVuLWthQWVRTGlMLVhjdENSZHd2UWJWczN3bmpLQVRhZmk4ag?oc=5",
+              "evidence_quotes": [
+                "Chase Bank Outage and Cyberattack Raise New Concerns: Is Your Money Safe?"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Headline states both an outage and a cyberattack at Chase Bank (JPMorgan Chase), a major US bank and key DTCC settling bank. Certainty set to 1 (announced/reported but no confirmation of severity or operational impact). Reach set to 2 / major_participant given Chase's systemic role. Effect_date set to announced_date as no specific incident date is given in the text."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2017,
+    "outputTokens": 794,
+    "totalTokens": 7184,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4944
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

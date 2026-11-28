@@ -1,0 +1,63 @@
+{
+  "document_id": "72adcf0eb6ccbf201355cbf479bfe400e903d2ab88b9db6f0f79811b7ba62cc5",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbW5oTWxOV0pPSTdBRV9vREJLT3RMWjNNbVloNHAyYUlTWWhfQTJlcmpmZ1dxX2lSYm1TbGJEQkpkRjhjUlFRSjQzWmJhOFQ5WDBSVXJRb0JwUm1EZDh0RENpTXZlZ3BQbWw5eTZpbXpPVkd0QmRFZFQxa3k1NzBCSG5JaEpKOWNWNDBfZkRuYkVnZWpwRXN3NnU4cF8zT3lVVjJPUVlGUDFBejNfTnc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2786d01c2e717289afdd436942158895daefe71519f298ba394553e960c24db6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5U3v3CzvXo6mV0sLbFhVHP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan warns vendors hit by cyberattack",
+              "summary": "JPMorgan has warned that some of its vendors were affected by a cyberattack. The scope and impact on market infrastructure are not detailed in the available text.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbW5oTWxOV0pPSTdBRV9vREJLT3RMWjNNbVloNHAyYUlTWWhfQTJlcmpmZ1dxX2lSYm1TbGJEQkpkRjhjUlFRSjQzWmJhOFQ5WDBSVXJRb0JwUm1EZDh0RENpTXZlZ3BQbWw5eTZpbXpPVkd0QmRFZFQxa3k1NzBCSG5JaEpKOWNWNDBfZkRuYkVnZWpwRXN3NnU4cF8zT3lVVjJPUVlGUDFBejNfTnc?oc=5",
+              "evidence_quotes": [
+                "JPMorgan Warns That Some Vendors Were Hit by a Cyberattack"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. JPMorgan is a major DTCC participant; a cyberattack on its vendors could disrupt participant systems and EPN messaging. Reach set to 2 (major_participant) because JPMorgan is a global systemically important bank. No detail on which vendors or the extent of disruption; certainty is 2 as the warning is confirmed/reported. Confidence lowered due to headline-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2063,
+    "outputTokens": 828,
+    "totalTokens": 7264,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5365
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

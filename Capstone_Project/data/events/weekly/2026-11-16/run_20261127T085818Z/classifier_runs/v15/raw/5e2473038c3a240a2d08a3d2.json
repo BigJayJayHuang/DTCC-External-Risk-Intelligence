@@ -1,0 +1,63 @@
+{
+  "document_id": "da8eaf5616439258b7e8c92ba955c86c5e4b07c741c6a38b8c9da8ce423bb7ef",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVlDQWpYVURfVUhXZTlBS1lGRy1LSzFvaHd2Q3g3aGQwYlJQNnZWdHhiY3NyZnFsaDFBOURkZGNzUmN1dHd5VkNRcWtsVzNPbmt3UldOWXJtYnAyMkJNeVZKcnUtaXF5U2xsRS04MExzYWc4T0d5OFZlVjVzRmstcUoyUFhYNjFKdUNfMEN1MVBXZw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e6c62f36d1a55858adb493dcc5157625a4633fd4cebd820e38deb61b0a6c3aa6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ud9NZZnLU3utXzISD3lwgu",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Big US bank stocks slide on cyberattack fears and AI reversal",
+              "summary": "US bank stocks fell following cyberattack fears and an AI trade reversal. The headline suggests both a potential cyber threat to major US financial institutions and a broad equity market move affecting large banks.",
+              "card_ids": [
+                "XE-CYBER",
+                "ECS-NSCC-LIQ",
+                "XE-MEMBER"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Briefs Finance",
+              "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVVlDQWpYVURfVUhXZTlBS1lGRy1LSzFvaHd2Q3g3aGQwYlJQNnZWdHhiY3NyZnFsaDFBOURkZGNzUmN1dHd5VkNRcWtsVzNPbmt3UldOWXJtYnAyMkJNeVZKcnUtaXF5U2xsRS04MExzYWc4T0d5OFZlVjVzRmstcUoyUFhYNjFKdUNfMEN1MVBXZw?oc=5",
+              "evidence_quotes": [
+                "Big U.S. Bank Stocks Slide After Cyberattack Fears and AI Trade Reversal"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Three signals in one headline: (1) cyberattack fears at big US banks → XE-CYBER; (2) broad bank stock slide → ECS-NSCC-LIQ (equity selloff); (3) big US bank stress → XE-MEMBER stage 1. No firm names, no magnitude, no confirmation of an actual cyberattack — only \"fears\". Certainty set to 1 (announced/reported but unconfirmed). Reach set to 2 via major_participant because \"big U.S. bank stocks\" implies GSIBs, but no specific names given so named_participants left empty. Confidence low due to headline-only and unconfirmed nature."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2031,
+    "outputTokens": 879,
+    "totalTokens": 7283,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6074
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

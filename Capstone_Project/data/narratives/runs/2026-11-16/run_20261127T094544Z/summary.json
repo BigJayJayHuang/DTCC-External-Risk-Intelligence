@@ -1,0 +1,21 @@
+{
+  "week": "2026-11-16",
+  "run_id": "run_20261127T094544Z",
+  "prompt_version": "narrative-prompt-v3.1:d2d9295568b0",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "cap_usd": "0.50",
+  "dry_run": false,
+  "cards_called": 10,
+  "records": 20,
+  "template_records": 7,
+  "input_tokens": 14254,
+  "output_tokens": 3068,
+  "cache_read_input_tokens": 23270,
+  "cache_write_input_tokens": 0,
+  "estimated_cost_usd": "0.10533930",
+  "estimated_cost_without_cache_usd": "0.1744512",
+  "status": "complete",
+  "worst_case_estimate_usd": "0.2951",
+  "review_sheet": "data/narratives/review_narratives_2026-11-16.csv",
+  "flagged_cards": 5
+}

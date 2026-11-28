@@ -1,0 +1,57 @@
+{
+  "document_id": "0dd8147df7cfc9b6d817317132d09dd1d2f7f29bfa1e4c637f1b9354ff2f3aa6",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbnk5UmdSRzN3Wl9XSUppWkVkOGVIZjRjWTMySXlEZ2ZwNEFRRnp5SThoUHZaZm9XVzdmWXVBOWtFeHR4TV81MlR4MU1hcXNpMzhoQ192XzU0ODJxM3ZRU1pULUp4OVc0U19jOUVQZEZ3dWNzVU9Cblg1dm5KZW9oVkNJVnltR3kzYjBlXzgyNWs1UG5WRDVqSFhGY1I1dlhRMjJQYmUzdEZaWTBPNll2NTNSMA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0ee9000e33365ede43730210aaa9fe2dfab5a657ea34ab24f0f43bddb7702cec",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6bXD12ZQxVmZI8PIkBUvhV",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only item describing a TV segment where traders discuss tech rotation and a VIX spike. No concrete market event is stated (no magnitude, no named firm, no specific move), and the text is a generic commentary/analysis piece rather than a report of a discrete market event. Does not meet the threshold for relevance.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2073,
+    "outputTokens": 466,
+    "totalTokens": 6912,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3936
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

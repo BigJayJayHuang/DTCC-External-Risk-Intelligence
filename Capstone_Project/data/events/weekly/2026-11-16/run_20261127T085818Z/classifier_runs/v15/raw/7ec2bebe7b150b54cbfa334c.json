@@ -1,0 +1,62 @@
+{
+  "document_id": "89ab74bc50da758d5719916924c96fce210ed15a900de7d5032423778a43d102",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPXzN5UGVXd2tGT01aTFR6X1ZVNzM4N1BELVNVM052MTkwOEtUZGdKM1diVU1XUkZXWTBWTEMzdkhndGtPcEZwUnZ6QzBDZ3ZMaTJLM0FIQW1XMm5VVTF4MjJnOHI2X0FnaXVMNkpHZ3dkc0JtT0I0VGdqMC1MUmF1REVLUlJwVDZGVDRtaVhn?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c1a4120486ef7ef8e9a6501e8b8b0ea8117a0a316f293d6744ccf1c41767d386",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_peRyyWtEUOBYog7P6fnyPq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Major US banks face cyberattack, 16,000 customer details stolen",
+              "summary": "Hackers have claimed a cyberattack on major US banks and the theft of 16,000 customer details. No specific banks are named in the headline-only article.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 1,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Interesting Engineering",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPXzN5UGVXd2tGT01aTFR6X1ZVNzM4N1BELVNVM052MTkwOEtUZGdKM1diVU1XUkZXWTBWTEMzdkhndGtPcEZwUnZ6QzBDZ3ZMaTJLM0FIQW1XMm5VVTF4MjJnOHI2X0FnaXVMNkpHZ3dkc0JtT0I0VGdqMC1MUmF1REVLUlJwVDZGVDRtaVhn?oc=5",
+              "evidence_quotes": [
+                "Major US banks face cyberattack after hackers claim theft of 16,000 customer details"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; hackers' claim not independently verified — certainty set to 1 (announced/claimed, not confirmed). No specific bank names given, so no named_participants; reach set to 1 (group of major US banks implied). XE-MEMBER stage set to 1 (stress signal) as a secondary card given the banks involved are described as \"major US banks\". Effect_date set to announced_date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2013,
+    "outputTokens": 795,
+    "totalTokens": 7181,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5360
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "f8ed008b87f5d33748d7aeebb4b6f2d6474732aece727d38ed915da52dc2aef8",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23332/self-regulatory-organizations-miax-emerald-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "01ad0b49fad7995950eea5c10619123638aabb9195feb6b936e99d532123544c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FoyTbZE071vWtejiRNEp8R",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options exchange fee schedule amendment for MIAX Emerald — concerns options volume and extended trading hours fee calculations at a single options exchange. Options clear outside DTCC scope, and no link to DTCC, FICC, NSCC or DTC is stated. No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2007,
+    "outputTokens": 460,
+    "totalTokens": 6840,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3878
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

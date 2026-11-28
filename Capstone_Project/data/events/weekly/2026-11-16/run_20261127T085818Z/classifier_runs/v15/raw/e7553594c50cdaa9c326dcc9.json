@@ -1,0 +1,61 @@
+{
+  "document_id": "b60240322134376ce0635412db7f91d9af99c34366087473566bcc01f034ba0f",
+  "url": "https://files.dtcc.com/download/assets/A9858/dcecb58ce21e11f1bee9de20da37d4e5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b1c447893d7e27329f37cde968ac208cf75e571455e0cd9fea7d2a17c8a99044",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_L67JWNYRLWOtkGZYWgj9Cx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "NSCC cancels November 17 2026 RECAPS cycle",
+              "summary": "NSCC is cancelling the November 17, 2026 RECAPS (Obligation Warehouse) cycle. The cycle will resume on its regular schedule on December 3, 2026.",
+              "card_ids": [
+                "ECS-NSCC-03"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/A9858/dcecb58ce21e11f1bee9de20da37d4e5",
+              "evidence_quotes": [
+                "NSCC is cancelling the November 17, 2026, RECAPS cycle, which will resume on its regular schedule on December 3, 2026."
+              ],
+              "confidence": 0.65,
+              "notes": "RECAPS (Reclamation and Cancellation Processing System) is an NSCC Obligation Warehouse cycle. Cancellation of a single cycle is a minor operational disruption affecting a specific NSCC settlement process. No reason for the cancellation is given in the notice. ECS-NSCC-03 (CNS settlement fails) is the closest card as a cycle cancellation could affect settlement processing; confidence is moderate given the limited detail and no explicit card match for RECAPS cycle cancellations."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1895,
+    "outputTokens": 663,
+    "totalTokens": 6931,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4995
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

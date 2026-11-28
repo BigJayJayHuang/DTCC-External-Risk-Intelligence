@@ -1,0 +1,61 @@
+{
+  "document_id": "5dddb80d2edeb58d0040793dab8211dd4df2ca0aaa746acf0f8818c33c92dcbb",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMm9Ka210SUpWMnF4S2R5OGk0bUZzbXlNcng1YXZqNlQxdmJZOU9VMXYtWDR3S1JJdmgzVTBCLV9rYnN1RGVxaUFKdC1jcmZnLUQ4bTJSSTJGRjZTa0FDNDRyazEzMUFfMF9La2F3cHFscU1CZktLWnV6azVDMUFYRDR0Vko2RUtzLTNkOFd2ZlVCWHdiOVB0aFk5UEZDT1A4ZFRxa0ZGd0xIUXVZSTJfU9IBtgFBVV95cUxOMmRkNU12SGFxWHZBQTJjbjhRaXZFWjltRnkyTnUxSkE2TmR4RWx5ZzJ5Y0M3UzdHaDJYR003VmpWQjgzdWtidzlLa1NfYk9NTHNJejFGQ2tqZlhINVEzUkM3Y1hhLTlaaUtVY0QyOHF2VlI3MlB5R3ZNT0RTNkdUdEtMS3hfclBibHI4bFAwbWRfbWc0OWI2V2w2UWt0ZkZITWRzLUlMY3QtSnNLYXUzU0JUNnF6Zw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "cfd76e8d308fc22bcdff6a24f37d9c3c3621608fe0624b8d1f2e33186ba015d8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dHp6O13ujo54oPjRAfxwak",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Widespread US Bank Outage Disrupts Payments",
+              "summary": "A widespread outage at US banks hit thousands of customers and disrupted payments. No specific bank is named, but the event matches the XE-SETTLEBANK card's Step 1 (clearing or settling bank operational problem).",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "تسنیم",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMm9Ka210SUpWMnF4S2R5OGk0bUZzbXlNcng1YXZqNlQxdmJZOU9VMXYtWDR3S1JJdmgzVTBCLV9rYnN1RGVxaUFKdC1jcmZnLUQ4bTJSSTJGRjZTa0FDNDRyazEzMUFfMF9La2F3cHFscU1CZktLWnV6azVDMUFYRDR0Vko2RUtzLTNkOFd2ZlVCWHdiOVB0aFk5UEZDT1A4ZFRxa0ZGd0xIUXVZSTJfU9IBtgFBVV95cUxOMmRkNU12SGFxWHZBQTJjbjhRaXZFWjltRnkyTnUxSkE2TmR4RWx5ZzJ5Y0M3UzdHaDJYR003VmpWQjgzdWtidzlLa1NfYk9NTHNJejFGQ2tqZlhINVEzUkM3Y1hhLTlaaUtVY0QyOHF2VlI3MlB5R3ZNT0RTNkdUdEtMS3hfclBibHI4bFAwbWRfbWc0OWI2V2w2UWt0ZkZITWRzLUlMY3QtSnNLYXUzU0JUNnF6Zw",
+              "evidence_quotes": [
+                "Widespread US Bank Outage Hits Thousands, Disrupts Payments"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. No specific bank named; \"widespread\" and \"thousands\" suggest multiple institutions affected, but no confirmation of a settling bank specifically. Reach set to 1 (group) rather than 2 as no major participant is identified. Effect date set to announced date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2276,
+    "outputTokens": 1014,
+    "totalTokens": 7663,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 13609
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

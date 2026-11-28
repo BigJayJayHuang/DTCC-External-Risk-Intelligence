@@ -1,0 +1,57 @@
+{
+  "document_id": "9e5ba7d5cb86b387913a96d7927fa3c5924b68a42ff57b71a3232987188cadfd",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23549/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1d24d467ea9b5bcae33fb3ffcb3f84e18898235805082c6824857d66313da400",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_MKWXItFHewcIRjyEXL7VOU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Internal exchange rule change amending a Warrant Performance Incentive Program at 24X National Exchange LLC. This is an administrative/incentive program amendment with no market disruption, settlement, clearing, or member stress angle matching any catalog card. The XE-DISRUPT hint does not apply — there is no exchange halt, emergency, or unscheduled closure described.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1905,
+    "outputTokens": 476,
+    "totalTokens": 6754,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3746
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

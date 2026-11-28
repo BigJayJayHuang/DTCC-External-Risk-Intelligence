@@ -1,0 +1,63 @@
+{
+  "document_id": "9dc6b1e2aa6f0a45f621eebe0cf077f7aadf146ed1767f0fa91c2eae22a836bb",
+  "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxObXJDTTVEbFlaOVNpWE9tbjBITVlOUGFVMFJ5TDd3RWZtSWhabDJib21peVdKbHdQd2VIMmUxLWZHMEU2VGZwanFqUGxWdFNUc21QMVZqX2MxWFFVLS0taWFRQzlaY1YxUkFHaDk2aUJGODFhaGF0dEppUEpSanY5cjV5eGNFZGlldUJrNjYwMklmVXlFTk9yX0JGSzFwQjVDdlZvRHNvTDlHZlluRDhtYWZfMndpTVQySGRFbzAzMzNRd05scTJDVDZEaU9MVWc3VFhzTGxxb0ozOU83OE9F?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "327b05064d699c26080eef20355ff2f2fabec6353f98de9519a47280d4eae00c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0ZfoAcKET6KDiKaSZKaBsP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan blames software bug for US bank outages",
+              "summary": "Multiple US banks are reporting outages; JPMorgan has ruled out a cyberattack and attributed the disruption to a software bug. The article is headline-only with no further detail on scope or impact.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-16",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "TradingView",
+              "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxObXJDTTVEbFlaOVNpWE9tbjBITVlOUGFVMFJ5TDd3RWZtSWhabDJib21peVdKbHdQd2VIMmUxLWZHMEU2VGZwanFqUGxWdFNUc21QMVZqX2MxWFFVLS0taWFRQzlaY1YxUkFHaDk2aUJGODFhaGF0dEppUEpSanY5cjV5eGNFZGlldUJrNjYwMklmVXlFTk9yX0JGSzFwQjVDdlZvRHNvTDlHZlluRDhtYWZfMndpTVQySGRFbzAzMzNRd05scTJDVDZEaU9MVWc3VFhzTGxxb0ozOU83OE9F?oc=5",
+              "evidence_quotes": [
+                "Why Are US Banks Reporting Outages? JPMorgan Rules Out Cyberattack, Blames Software Bug"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. XE-CYBER covers major outages at large US market participants even when the cause is not a cyberattack (software bug confirmed by JPMorgan). JPMorgan is a major participant. Multiple US banks are mentioned as affected, but no detail on scope or duration is available. Certainty set to 2 as the outage is confirmed (JPMorgan has publicly attributed it). Confidence lowered due to headline-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2126,
+    "outputTokens": 897,
+    "totalTokens": 7396,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5823
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

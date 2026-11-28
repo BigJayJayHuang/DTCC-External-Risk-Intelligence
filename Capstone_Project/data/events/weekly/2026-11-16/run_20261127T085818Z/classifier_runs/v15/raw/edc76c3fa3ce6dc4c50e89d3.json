@@ -1,0 +1,57 @@
+{
+  "document_id": "cabd0d9df93a675f3203612a54d45fec0e8130247b1a41829d940c113e31217e",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaHpBcl9ITGROQ1BQOExma252bmdrUGt3ZWlLMllKUkhOLXA1UUFlbzZ1U1ljbFlJOFgya1lyUFZLX1Zyd09qalcxS28wanVZaldieXBDNkU5aW4tVkFNZDdSQTBBQzZ0TzZYSzFFOXVlN1JRTzJMeVJtdmxrcC0zbVRCV21vNWsxUmc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e9f6b6f8a4f646468790e3e3ee33b2d822924e3fbce2ad12cc40ad302f5a519e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_589DB1pCvZihEt23QvfjcM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about Kalshi (a prediction/event contracts platform) warning against insider trading, referencing Martha Stewart. This is unrelated to any DTCC process or card in the catalog — it concerns a non-DTCC, non-securities-settlement platform and a general insider trading warning with no link to US cash securities clearing or settlement.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1991,
+    "outputTokens": 470,
+    "totalTokens": 6834,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3783
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

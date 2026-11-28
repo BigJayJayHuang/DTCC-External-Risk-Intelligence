@@ -1,0 +1,57 @@
+{
+  "document_id": "d3f2401ff25e8680a4bd028b32c5aa1c5fe6b93eb9768273c454139d3c6763f7",
+  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1FQWhoSUdlWEFOc0VERFg5LWVuejIzMGdNQWhZTDVMMWNKS1oyQlEyNm0xSXc3WVpkQm5JbjlaSEdRNzB0aWoyU00tU1hFMWFIa3NKMGs3RnRjeFlNUXpGLVZ2Rm1VVkVqbFBUSmNHQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0f54211668da71845c779a6980c2fd48f12141a9b78e491ed10359a18bf10edb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_bLxIbjp2NdT7XpGV2xzbYR",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only item about a named individual buying a meme stock. No concrete market event, no volume spike, no DTCC-relevant process touched. Single-stock retail interest does not match any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1958,
+    "outputTokens": 446,
+    "totalTokens": 6777,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3185
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

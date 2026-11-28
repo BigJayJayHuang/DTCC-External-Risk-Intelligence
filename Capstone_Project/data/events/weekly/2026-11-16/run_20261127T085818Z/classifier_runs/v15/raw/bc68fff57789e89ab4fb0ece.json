@@ -1,0 +1,61 @@
+{
+  "document_id": "2eb3b10dc729ab5150977fe9a865dab698940d61075f214c564a0b348d6e1d38",
+  "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNTW8tVnhiLUZsWGxFQlk3aF96NGwwNEFiWWpHS1BaUXhrX2ZxMmpvTF8yYVh5MzJfcGFUSTVFNVFLc2hEaDY5cjl6ZU9qWDA5ZmZvUjlFcWRINzRLejdXQTZPaGFjcTAwWnBpTFJKQVBuWTVvRm1GcnZTb2lNNmctV3pManNJT3NPZjFTT0VlWjNvNlNSYktQellmR040SUVDZW9jdVdNdlIwTXJPenF0TERRaHJNTjJHVG45TlVqcW1JVWRlN3MyQ3NBOWRzX0dEcTdWYUlxSDJ1Q3lCcmxBaUNKTHpza0l3bXlncGE4ZklOMUY3bURNMnJHYU54TW84S0U3SHpaODY5MTlvQ3ZnR0MwOEdPZW9PaTZlaUQ5U1QyTjA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "67b3cab65b0ebee21c624f6c38e7a294eb91514c72309a27608554e19f8d0352",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_A9KntzAcjnL6JyOzJy0OuX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates jump over 1 point since February",
+              "summary": "Mortgage rates have risen more than 1 percentage point since February, putting pressure on home improvement retailers' shareholders. The headline signals a significant move in mortgage rates relevant to MBS markets.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-22",
+              "effect_date": "2026-11-22",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Globe and Mail",
+              "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNTW8tVnhiLUZsWGxFQlk3aF96NGwwNEFiWWpHS1BaUXhrX2ZxMmpvTF8yYVh5MzJfcGFUSTVFNVFLc2hEaDY5cjl6ZU9qWDA5ZmZvUjlFcWRINzRLejdXQTZPaGFjcTAwWnBpTFJKQVBuWTVvRm1GcnZTb2lNNmctV3pManNJT3NPZjFTT0VlWjNvNlNSYktQellmR040SUVDZW9jdVdNdlIwTXJPenF0TERRaHJNTjJHVG45TlVqcW1JVWRlN3MyQ3NBOWRzX0dEcTdWYUlxSDJ1Q3lCcmxBaUNKTHpza0l3bXlncGE4ZklOMUY3bURNMnJHYU54TW84S0U3SHpaODY5MTlvQ3ZnR0MwOEdPZW9PaTZlaUQ5U1QyTjA",
+              "evidence_quotes": [
+                "Mortgage Rates Have Jumped More Than 1 Point Since February"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. The headline confirms a concrete mortgage rate move of more than 1 percentage point, which is relevant to MBSD margin (FICC-MBSD-01). No detail on MBS spreads, TBA pipeline or DTCC participants. Reach set to 1 (business_line) rather than 2 because the headline focuses on retail housing/home improvement stocks rather than MBS market stress directly; confidence lowered accordingly."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2216,
+    "outputTokens": 953,
+    "totalTokens": 7542,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5826
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

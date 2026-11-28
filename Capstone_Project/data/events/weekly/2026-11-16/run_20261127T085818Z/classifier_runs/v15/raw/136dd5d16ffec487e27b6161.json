@@ -1,0 +1,61 @@
+{
+  "document_id": "aae79884ca71654a3a0553be8ce4527555eb783710d00f05d3e467791f58deea",
+  "url": "https://files.dtcc.com/download/assets/GOV2305-26/4de8501ae1f311f1aa154278f7ddcf17",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b4ac6592bfb11f2ff129c260bd8116dfdf471d043be7bf4716b2499e5e9e4d93",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_3ldyFWcSCPj9zjEt9yjbqZ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "FICC files rule to expand GSD clearance and settlement access",
+              "summary": "FICC submitted rule filing SR-FICC-2026-012 to further facilitate access to clearance and settlement services at the Government Securities Division. The filing was noticed by DTCC on 2026-11-16; no further details are provided in the summary.",
+              "card_ids": [
+                "FICC-GSD-03"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-16",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/GOV2305-26/4de8501ae1f311f1aa154278f7ddcf17",
+              "evidence_quotes": [
+                "Submission of Rule Filing SR-FICC-2026-012 – Further Facilitate Access to Clearance and Settlement Services at the Government Securities Division"
+              ],
+              "confidence": 0.6,
+              "notes": "Summary-only article. The filing title indicates a rule change to broaden GSD access, consistent with the Treasury clearing mandate onboarding/sponsored-volume card (FICC-GSD-03). Certainty set to 1 (formally filed/proposed, not yet adopted). Effect date set to announced_date as no separate effective date is given. No overlap with existing recent_events which cover SEC-side actions; this is a FICC self-regulatory filing."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1949,
+    "outputTokens": 667,
+    "totalTokens": 6989,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5396
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

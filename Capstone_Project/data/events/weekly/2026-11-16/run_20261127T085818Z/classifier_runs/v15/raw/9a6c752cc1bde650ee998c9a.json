@@ -1,0 +1,61 @@
+{
+  "document_id": "ae86ec96ee776b14a617d32a5d4c794f436663b91c72dd2322c8a51c043ff969",
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbU5VcjZtVGoycThWMjhJUWhyM1B2cWYxckh1LWpod1JrU1VhZWQwOUhVa2lCRTI5SVY4UVNGTHN6LXF2aXFZZnJtcVlSSGt3ejBjZTFjRWFOSExNZENqN2xBU040WlBBM1AzUkVIUUFVNjA4QjJ5R2F5TlhmTkFuTm9SMzAzUVE2d0RFdnQzSUY1RjJQMTlvU2VkY0JpRDd2UEZYczNUYTJocTF5Vmpz?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5303b4e80a09a38d0a608c484249463106d23974aeaee6ef39a7a7c904851db4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_4ZZfFbT9LakCGJZMKhho0S",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US 30-year mortgage rate rises to 7.28%, ending four-week slide",
+              "summary": "The average US 30-year mortgage rate rose to 7.28% this week, reversing a four-week declining trend. Higher mortgage rates can widen MBS spreads and increase MBSD margin requirements.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "AP News",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbU5VcjZtVGoycThWMjhJUWhyM1B2cWYxckh1LWpod1JrU1VhZWQwOUhVa2lCRTI5SVY4UVNGTHN6LXF2aXFZZnJtcVlSSGt3ejBjZTFjRWFOSExNZENqN2xBU040WlBBM1AzUkVIUUFVNjA4QjJ5R2F5TlhmTkFuTm9SMzAzUVE2d0RFdnQzSUY1RjJQMTlvU2VkY0JpRDd2UEZYczNUYTJocTF5Vmpz?oc=5",
+              "evidence_quotes": [
+                "The average US 30-year mortgage rate rises to 7.28% this week, ending a four-week slide"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Rate move is confirmed (certainty 2) but magnitude is modest — a single week's uptick ending a slide. No mention of MBS spread widening or heavy TBA pipeline, so reach is set to 1 (business_line) rather than 2. Effect date set to announced date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2069,
+    "outputTokens": 823,
+    "totalTokens": 7265,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6356
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

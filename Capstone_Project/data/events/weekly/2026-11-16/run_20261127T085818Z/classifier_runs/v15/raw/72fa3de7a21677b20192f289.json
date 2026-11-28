@@ -1,0 +1,57 @@
+{
+  "document_id": "99f19a4beff68a50e6ed3845a623d2ab92591727c5788cb14cd3e12b1c2bd5f5",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23660/advisers-investment-trust-and-river-canyon-fund-management-llc",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1a8523a179cbce73cf874ded4055eea7609e2740a828a57ddbb57f85312286f0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NcT4F0Iio9HHGU9ZjJWnGI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only item naming an investment trust and a fund manager with no stated event, market move, regulatory action, stress signal, or any other content matching a catalog card's Step 1. No actionable information.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1857,
+    "outputTokens": 443,
+    "totalTokens": 6673,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3280
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

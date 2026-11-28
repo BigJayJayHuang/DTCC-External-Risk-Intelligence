@@ -1,0 +1,57 @@
+{
+  "document_id": "5de7d0858d2541a5cefa2d931e5c985422eb65b19824fef944c75a3254cd4dfa",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOR09hTGlxVGItMl9KTlE4U2M3Z3RoYmFlaUZScmtaOEd3ZXYwNmRkNzFneldjZHFKdkpYMFlhWVkzQjVtRFBScV9NRXlaaU0yMm84ZjBNR0hHblpOTGtFMDNyNWxEQ1FRY1pfcTNGSWxKMVgwMUZvM3BwWlpsUmNBQ1lnZ19nM0VHd0ZVZEd4R2l2ODI0aVZDSnIwdXVyTWxNR2JFaDA2bmtrTkJE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "93017493b1d6c00795ed1d006ad5d60607ae463c1898584c40af829e7ca0adcf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_tarKnofRM2kihwJBEt4ZMQ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Enovix (ENVX) is a battery technology/semiconductor company, not a financial firm or DTCC member. A Bank of America analyst downgrade of a non-financial issuer due to a product stall does not match any card's Step 1 event type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2059,
+    "outputTokens": 458,
+    "totalTokens": 6890,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3813
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

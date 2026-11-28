@@ -1,0 +1,63 @@
+{
+  "document_id": "979ec0456a029c61d35137585fffc4c11ef5ed13005c7fba831a8681e7361d43",
+  "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQXzRVRUhqdVZ6d3oyMUo2QkNjbUVsX3Y5cl9RSnJWZGRPZkxrOW5nUnRlVmw3N0xSRERpenl6VXRPRmstRVMzOXotWUM1SEtiOWF1M0QwM05Ed1J6VnVGNEJWa3NkT1M1NkszbUVReEdNMG5ZTUx4M3Y5TU5hX3Y4VWpR?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "160cbf53cbc24829236dc80feac14b7661c6b2f111768b560a28dad337ce0c70",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FYKb0IKSc4nI8mnS0JHoOS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Visa cyberattack raises banking security alarm",
+              "summary": "A cyberattack on Visa has raised security alarms across the banking sector. Visa is a major US financial infrastructure participant whose systems are used by banks and brokers that are DTCC members.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Visa"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "varindia",
+              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQXzRVRUhqdVZ6d3oyMUo2QkNjbUVsX3Y5cl9RSnJWZGRPZkxrOW5nUnRlVmw3N0xSRERpenl6VXRPRmstRVMzOXotWUM1SEtiOWF1M0QwM05Ed1J6VnVGNEJWa3NkT1M1NkszbUVReEdNMG5ZTUx4M3Y5TU5hX3Y4VWpR?oc=5",
+              "evidence_quotes": [
+                "Visa Cyberattack Raises Banking Security Alarm"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Visa is a large US financial infrastructure participant; a cyberattack on it could disrupt participant systems linked to DTCC members. No details on scope, vector or impact are available from the headline alone. Reach set to 2 / major_participant given Visa's systemic role, but confidence is capped at 0.5 due to headline-only content. Effect date set to announced date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1979,
+    "outputTokens": 761,
+    "totalTokens": 7113,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5590
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

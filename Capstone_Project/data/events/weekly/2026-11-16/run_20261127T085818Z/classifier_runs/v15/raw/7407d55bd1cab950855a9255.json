@@ -1,0 +1,57 @@
+{
+  "document_id": "4435d12421c6c28f261ddbd8c12237bf461120d28d001f2cf75501ff158a31f5",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZnVBYTFmZk5qVjd5Z0VGT3g1eUpQQzRXSkhPNHlNaWtRTFNKbWNxUzNJMGFyNk9KUTg2VUtTalJmeWF6a3JYS3p4SWUyWkFLWFBPYms5QjIxRkl5cEVTSVJGZVV6dXltS25xdDhUV1lzMGZaREpUZmZFRXZ4cUdmMTR0c1U0M3BGa24tMXFiWk9QSWVfN3l0WVppODlHczdXUUdQY3lOU1ZwUQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "77cf62eabcedf521f26c9a89c5e898bcf95771610b12257bdd416489c8432cc7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_yhjWz8KPn7EIgJU9550OHm",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only item about an FCA (UK regulator) review of exchange outages and cyber attacks. No stated link to US markets, DTCC participants, or any DTCC process. Non-US regulatory review with no US nexus stated in the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2037,
+    "outputTokens": 455,
+    "totalTokens": 6865,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3311
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

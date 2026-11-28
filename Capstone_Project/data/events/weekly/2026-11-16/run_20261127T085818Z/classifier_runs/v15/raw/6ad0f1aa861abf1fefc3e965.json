@@ -1,0 +1,61 @@
+{
+  "document_id": "78beccc8f99553efa172205ec5de0e8bdd2482b2c2f2dbb9982fa4b5a9b46b93",
+  "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMEtQaC1FWTlaWkJuQloxY2c0aWRpaTR0WHUzbHVRVldrc1Vna21BNXZCSHNMOXVUcmJINHNpUXpmckU0Ykl5eW10Tk9FcS14SXJkM0Vvc0dEZzFxeHd1Rldua0RncDhzdW92MTc3bHZIQk9MRG5vY09UcV9QTFltcXpvd3k0WXduUTljdHZsVWdpRHFIV3c?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7d7fa6d524f2ad6ecda7cc857a82cb04d0e621dbbf45879a55b3b86d95bbe492",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TgUAbfqlbHApGan1LsEGWz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "VIX spikes above 35, signaling equity market fear",
+              "summary": "The VIX fear gauge has risen above 35, indicating a sharp spike in equity market volatility. This level of volatility is associated with broad equity stress that could affect NSCC margin and liquidity requirements.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-22",
+              "effect_date": "2026-11-22",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Intellectia AI",
+              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMEtQaC1FWTlaWkJuQloxY2c0aWRpaTR0WHUzbHVRVldrc1Vna21BNXZCSHNMOXVUcmJINHNpUXpmckU0Ykl5eW10Tk9FcS14SXJkM0Vvc0dEZzFxeHd1Rldua0RncDhzdW92MTc3bHZIQk9MRG5vY09UcV9QTFltcXpvd3k0WXduUTljdHZsVWdpRHFIV3c?oc=5",
+              "evidence_quotes": [
+                "VIX Above 35: What the Fear Gauge Spike Means for Stocks"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. VIX above 35 is a concrete market event (sharp volatility spike) consistent with ECS-NSCC-LIQ Step 1 (sharp equity selloff or short-term funding squeeze). No magnitude of equity move or named participants provided; certainty set to 2 as the VIX level is stated as a fact. Effect date set to announced date per notes convention."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2027,
+    "outputTokens": 792,
+    "totalTokens": 7192,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5301
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

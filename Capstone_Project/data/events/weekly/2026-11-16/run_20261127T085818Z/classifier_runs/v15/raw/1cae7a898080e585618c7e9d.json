@@ -1,0 +1,64 @@
+{
+  "document_id": "b5e9242e6459955493dff5a70589e654e8b73280a7d988fe46befc60a0377506",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "47786d783c59068c8c84ac8952aaf639c1b30eb6ecc98a5c5a9f3658dbcaa767",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_w3HJBrNnlAGasUBjiJJ0Bw",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cyberattack targeting Chase Bank reported",
+              "summary": "A morning business report headline states that a cyberattack is targeting Chase Bank, a major US financial institution and likely DTCC participant. No further details are provided in the headline-only article.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "WFSB",
+              "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOekdOTnZqcC1ZTDMwa2tVLXhqRFhJNk5QSnpURWx0aTBqbE04NUFYTC1NYjhRWEs3b0V2S1c5VkZvNENaZTJvS0ROMl9peUFOR1E3NGQ5V3ZJLXZCaWltMm5OQm5wMWZicExweXlfTmE1TmxWU0ZkeEJyTUhIVkJYemFYUEtuUDQ1ZU5aSTJoWnQzdU9ZTWttaE5aUVR4S2o2V183cThLMWJNRmZURmRBSFduQjdZcXJzYnh2blJLU0s?oc=5",
+              "evidence_quotes": [
+                "cyberattack targeting Chase Bank"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no details on nature, scope or impact of the cyberattack. Chase Bank (JPMorgan Chase) is a major DTCC participant. XE-MEMBER stage set to 1 (stress signal) as a precaution given the cyber event at a major participant; certainty set to 1 as the headline asserts the attack is occurring but no confirmation of impact. Mortgage rates component not mapped to a card as no magnitude or MBS-specific detail is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2066,
+    "outputTokens": 840,
+    "totalTokens": 7279,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5775
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,64 @@
+{
+  "document_id": "049afc7507d32d6693fb5fbab46dac432697fd81e582a881f3c1258cd904c8ce",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5131da58088d4f9931ff0ea66842d12e75deca69d8805060e540cc721dae0012",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_do4hsko4wy0SzaybiGVJxN",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan Chase outage delays payments",
+              "summary": "JPMorgan Chase experienced an outage that delayed payments, with customers reporting issues. As a major US bank and DTCC settling bank, this operational disruption could affect money settlement processes at FICC, NSCC, and DTC.",
+              "card_ids": [
+                "XE-SETTLEBANK",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-18",
+              "effect_date": "2026-11-18",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "KuCoin",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUmJxSkdqclZjY2RyR2l1RXQ3RkplUEVXYi1TUTZ0M080SFBvVHZQaUZ3Wms3V1I3eHhrSnFVX3M5LWNHRHpiLWZHWlAyeXMySXpXOV9UcHJiSUg3blRIdjFXcjlsR0V1OUYycGRnd1pXdFprbnc?oc=5",
+              "evidence_quotes": [
+                "JPMorgan Chase Outage Delays Payments as Major US Bank Customers Report Issues"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. JPMorgan Chase is a major US bank and key settling bank participant; an outage delaying payments is directly relevant to XE-SETTLEBANK (settling bank operational problem) and XE-MEMBER (major participant under operational stress). Stage set to 1 (stress signal) for XE-MEMBER as no default or DTCC action is indicated. No detail on severity, duration, or whether Fedwire or DTCC settlement was specifically affected. Confidence lowered accordingly."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1982,
+    "outputTokens": 787,
+    "totalTokens": 7142,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5893
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

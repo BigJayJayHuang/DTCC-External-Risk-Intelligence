@@ -1,0 +1,63 @@
+{
+  "document_id": "1c664f361291fb90e37caec94795f5a3826693fd460cd139a4605a0d24535fb3",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTTU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "de4653e405beba448f233a8e632692613eb6e12befde9ad36687aaf58ebee93f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_H2e5kF5jkINJ4Sx3oz5Fql",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank hit by cyberattack affecting marketing data",
+              "summary": "Chase Bank disclosed a cyberattack that affected marketing data but not banking services. As a major US bank and DTCC participant, this is a relevant cyber event, though the stated impact appears limited to non-operational systems.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "KQ2",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMm1VTVU1T1RjdF94c2VjYW8xQ0ZTeTVkZ1ZOMzhSZ0dKaDdGSjMxWWhBZnpGZlVKbHNraTljOUtIUEU3TXR3YnUxTVN6RFh3OVA1Q1JtRUpneVdVX0w0T3JCdkdxN2Rkc0RHVEhzZXc5SHhLZXRZMFFtOWdlTFBQTU9qWnZ1RF9icUVNaVdtYVo1RWJMQVhxZjJsRl9SZnVWV3p3cWZwNEp3Tjg?oc=5",
+              "evidence_quotes": [
+                "Chase Bank says marketing data, not banking services, hit in cyberattack"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Chase Bank is a major US bank and DTCC participant, triggering XE-CYBER. However, the headline explicitly states banking services were NOT affected — only marketing data. This limits operational risk to DTCC processes, but the event is confirmed (certainty 2) and the firm is a major participant (reach 2). Confidence is reduced due to headline-only content and the stated limited scope of the attack."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2044,
+    "outputTokens": 823,
+    "totalTokens": 7240,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5629
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "f4d66237cdb2ae8d852007bc7d70a245f3a7012073002089f6e6cf2dce475b62",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23458/formations-of-acquisitions-by-and-mergers-of-bank-holding-companies",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "67aa319122534a8ea5ce61679c723bd13f34d8761cbb70d51c8b6c9a89e4b165",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_q4sqI4WjYzcsDP8YHEuShU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only Federal Register notice about routine bank holding company formations/acquisitions/mergers. No specific firm stress, downgrade, default, or other event matching any card's Step 1 is described. Generic regulatory filing notice with no concrete risk event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1875,
+    "outputTokens": 452,
+    "totalTokens": 6700,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3332
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

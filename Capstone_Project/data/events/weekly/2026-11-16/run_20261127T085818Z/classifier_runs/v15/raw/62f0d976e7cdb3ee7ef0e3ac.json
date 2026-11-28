@@ -1,0 +1,57 @@
+{
+  "document_id": "61eb3d5fba7b0411da2a487640ed6537bbf57dde0b3a6d18eb94620f5a0e6bef",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR0Q0NG1GZUktaG1ySzN4aU9KN2NodjJCN3lNZU83U2g1LTlFYzdyUmd3b2RrZWg3Q0k2ZkxVQXZIcXFidERkMHB3RHR0OGhHcnVFb1gtV2FEdzJ5TXFxS3c4U2lhTXppLWt3SVYxbjVtV0Izc3p2aS10anZxay1YTXJsLXNYcENSd1hwYVNMYUcxS09ydDlxQWMxLTdQUFQzRnBpVTVQMXN4akNIclRPUGR5ay0?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "40bb7288bdb402fcfc676a6e3f1dfd5be2ec9fe6976a83639142f4191da39bbe",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_GvKQZRS2RKRCYwFb4Z8LQi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about France's domestic budget deadlock. Non-US political/fiscal topic with no stated link to US markets, DTCC participants, or any catalog card's Step 1 event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2051,
+    "outputTokens": 442,
+    "totalTokens": 6866,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3419
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

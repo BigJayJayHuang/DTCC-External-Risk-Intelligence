@@ -1,0 +1,61 @@
+{
+  "document_id": "b94b1a15ada7dc8066c6e3c236ac558c28dfbf3c0193a6f11c530c197c9c0d65",
+  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWxuNVljeVdmZFRJbXl1eS1meXhwNWNUbHRldmIxRW4wVGN0UE5fb0YzdWNnbUFodzc3TXB0LUlxeXEwdHFaQ0VlX3VBd2hoMkZsVU9mSTktb3RDbEpFMWJsUjJWaXE0ai1fcFY5T1N4RWIxVHVIVk94X0I4QXQwTGpsQ2xOSFVHaElqTzFQNWhSNzktVzZN?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "aa7c786474e4aaf87e2afc9c1bef26a5681a1519c6138af088a53b73c5126b9b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TBqXflr7IFtalhUwZDcq8L",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Dow drops ~860 points in broad US stock market selloff",
+              "summary": "The Dow Jones Industrial Average fell nearly 860 points as a broad US equity selloff deepened ahead of Nvidia earnings. No magnitude detail beyond the headline is provided.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWxuNVljeVdmZFRJbXl1eS1meXhwNWNUbHRldmIxRW4wVGN0UE5fb0YzdWNnbUFodzc3TXB0LUlxeXEwdHFaQ0VlX3VBd2hoMkZsVU9mSTktb3RDbEpFMWJsUjJWaXE0ai1fcFY5T1N4RWIxVHVIVk94X0I4QXQwTGpsQ2xOSFVHaElqTzFQNWhSNzktVzZN?oc=5",
+              "evidence_quotes": [
+                "Dow Drops Nearly 860 Points as Stock Market Selloff Deepens Ahead of Nvidia Earnings"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; selloff described as market-wide (\"Stock Market Selloff Deepens\"), supporting reach 2 / market_wide. No detail on intraday % move, volume, or NSCC-specific impacts. Confidence capped at 0.55 due to headline-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2043,
+    "outputTokens": 770,
+    "totalTokens": 7186,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4941
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

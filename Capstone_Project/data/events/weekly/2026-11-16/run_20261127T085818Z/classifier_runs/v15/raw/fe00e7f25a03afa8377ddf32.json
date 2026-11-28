@@ -1,0 +1,63 @@
+{
+  "document_id": "05ac541f7a11ca6ed643e1961356ee7caed09989781fea5aaa47d8db30992e27",
+  "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbkY0RmxpM3RaTm5NcDFxM1cxSHhKMVhONGFxT1FUT293VnhmbWw2cVBwaVp4UTFaUkNSM0JxS0MtREZhT2R3Zl9UUkxQVjZhVVpZdFlwZUpyWWRZcDlOVGliSlpSQTRRZ0paN3k2Y3JfRjVrRlM2VGtQak5xNlQ2UVVGT0x6Z3RtWDY1Y2loNDlBQ3d4bXlqUkJQZFNWMy02RHYtOWpwTG5oVlRwRUM2T2RsSlpYbnlJUlJOajFEaFQ2UkxNbE1adHVfSm9JVUpzSTZfUGx4WThWcjZJQjJj?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "93dbc74ddd6ddb019566fad5f431fd5020134f26275311d3f4cadb6dc8b55703",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vdAB23OBE9HNPybijPEjo0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank outage: transactions resume",
+              "summary": "A Chase Bank outage disrupted transactions; services have since resumed. The headline indicates rules cover disputed payments and fees arising from the incident.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "finchannel",
+              "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbkY0RmxpM3RaTm5NcDFxM1cxSHhKMVhONGFxT1FUT293VnhmbWw2cVBwaVp4UTFaUkNSM0JxS0MtREZhT2R3Zl9UUkxQVjZhVVpZdFlwZUpyWWRZcDlOVGliSlpSQTRRZ0paN3k2Y3JfRjVrRlM2VGtQak5xNlQ2UVVGT0x6Z3RtWDY1Y2loNDlBQ3d4bXlqUkJQZFNWMy02RHYtOWpwTG5oVlRwRUM2T2RsSlpYbnlJUlJOajFEaFQ2UkxNbE1adHVfSm9JVUpzSTZfUGx4WThWcjZJQjJj?oc=5",
+              "evidence_quotes": [
+                "Chase bank outage: transactions resume; rules cover disputed payments and fees"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Chase (JPMorgan Chase) is a major settling bank used in DTCC money settlement; an outage at Chase is directly relevant to XE-SETTLEBANK. The headline confirms the outage occurred and transactions have since resumed, so certainty is 2 (confirmed event). However, the headline does not specify whether Fedwire or DTCC settlement flows were affected, lowering confidence. Reach set to 2 / major_participant given Chase's systemic role."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2104,
+    "outputTokens": 880,
+    "totalTokens": 7357,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6082
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

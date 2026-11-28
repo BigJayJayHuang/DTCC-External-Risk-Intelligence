@@ -1,0 +1,57 @@
+{
+  "document_id": "3f15190df044adef1b9033dec9f90b75c56fd09c35448abd9933613f47e4fd88",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZDlYVEs2V1Utc0xUbjZ4V21aSE14bzdiVzRMYXRXNkRDdXk1QXl2T3lSZ1Z5am8yTkdpVXRoNWFsNU02d095ZmZfbFo4RS1CNDFJUlZaLXJLTU80dmgtWVh0cnpEV2IyWVJZSFdQdGVQeVpBQVRXam5pekc3dGtsRGhwNG9ZTEdPTkd6NHkyNFo0dXZGczZ3QW9rZGtzbEljbVE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7ac613f16f5ef052528cff2b0e2776127f55268f45cace30633500da752a5dfb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_gCwW3tLPQJwYPJ1cqqH5eU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about Taiwanese banks adopting AI defenses against cyberattacks. The event is non-US (Taiwan) and the text states no link to US markets, US firms, or DTCC participants. Does not match any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2022,
+    "outputTokens": 456,
+    "totalTokens": 6851,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3108
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

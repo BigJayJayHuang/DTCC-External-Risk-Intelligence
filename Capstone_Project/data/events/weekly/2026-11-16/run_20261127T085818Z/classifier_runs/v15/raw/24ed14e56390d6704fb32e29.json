@@ -1,0 +1,57 @@
+{
+  "document_id": "248ff12f8060e22f70db9568a940a3c052a2972ecc6c40a3bf25ebbdd09823dc",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23330/self-regulatory-organizations-miami-international-securities-exchange-llc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4a15e841f7bbc5834acf1f794fa3ac9c2eb93c0eba87206fce4e8ab67f3ed7ac",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_H2eTxAHVxHuENfxls2pT7h",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options exchange fee schedule amendment for extended-hours options volume; concerns options fees/rebates at MIAX, not US cash equities or any DTCC/FICC/NSCC/DTC process covered by the card catalog. Options clear elsewhere and no link to DTCC is stated.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2000,
+    "outputTokens": 462,
+    "totalTokens": 6835,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4092
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

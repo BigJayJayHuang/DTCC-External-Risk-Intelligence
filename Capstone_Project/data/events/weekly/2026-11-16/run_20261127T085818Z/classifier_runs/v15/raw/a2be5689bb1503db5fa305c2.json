@@ -1,0 +1,57 @@
+{
+  "document_id": "98038fd0b17af3a78ccac63d1c0402b66a6794246409d1be75c24e6150f8a287",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23653/self-regulatory-organizations-coinbase-derivatives-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "81ddb8f4bad3f6ebf5c14b71ad6794f18fb2cb35be314594186c0f62bc83db64",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_fmkHxPS1MFC64WK0Yo7HI3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Security futures margin rule change at Coinbase Derivatives LLC. Security futures clear outside DTCC scope (futures/options carve-out); no stated link to FICC, NSCC, DTC or any covered DTCC process. No matching card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1922,
+    "outputTokens": 454,
+    "totalTokens": 6749,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3426
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

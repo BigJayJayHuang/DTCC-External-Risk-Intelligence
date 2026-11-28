@@ -1,0 +1,57 @@
+{
+  "document_id": "6860fec75ae7e1f64d4b09868c12d32cbcb0e4a70235c18efa9a8986e983a15b",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23327/self-regulatory-organizations-the-options-clearing-corporation-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b74ac77f71e0acc1e2afb2769746b9bc40e7e6941e2b5c7adbc8848f66b6d569",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_AYGCZkH6yIrim4mzXwSMEz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "OCC (Options Clearing Corporation) is out of scope — the catalog covers DTCC processes for US cash securities (FICC, NSCC, DTC). OCC clears options and is not a DTCC entity. No stated link to any in-scope DTCC process.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2007,
+    "outputTokens": 461,
+    "totalTokens": 6841,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3788
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

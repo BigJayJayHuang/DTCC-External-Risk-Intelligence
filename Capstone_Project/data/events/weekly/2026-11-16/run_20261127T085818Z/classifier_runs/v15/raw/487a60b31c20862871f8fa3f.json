@@ -1,0 +1,64 @@
+{
+  "document_id": "f57a1997512fb4ea1e4f55c81a67dd6d6654d641bc25445d84754640f2080844",
+  "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5f2f604b0973de19c9fb0cde9ce6d4b2c5133f00b52194b9a08d8e5b3a7b0823",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_mSp39aTar13CvHuJKCxNBc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank contacts customers after cyberattack",
+              "summary": "Chase Bank suffered a cyberattack and is contacting affected customers. As a major US bank and DTCC participant, this event could disrupt participant systems and settlement processes.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "12News",
+              "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObDFUR1JlakhnYlNndDJ0Sk8xdmUyRldtLUlQaXpsZVhhRm9Dc0tOY0pqX1MtV3k4RGpSM2otMWlqbTBVM3dqNGFwcmVYc3lMbmYtWE9rbkFpQzNZVnA5VC1aVjdOcnBNUy1id1hpREdYUmZZdHY0TzNfZTFmRkotZnFTWUJidG1YN3J3aGF3VTdhN2lvR1E3bjg1TnVVeXRyWENfSjNIaEhHcjNwcGpwYXV3WVFCNkVlTkNYSHdFVldlLXhnZm9fMWk0c0xoVFlTWXpv?oc=5",
+              "evidence_quotes": [
+                "Chase Bank contacting customers after cyberattack"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Chase Bank (JPMorgan Chase) is a major US bank and DTCC participant. The headline confirms a cyberattack has occurred (certainty 2) and that customers are being contacted, suggesting confirmed impact. No details on scope, systems affected, or settlement disruption are provided, lowering confidence. XE-MEMBER stage set to 1 (stress signal) as a precaution given the cyber incident at a major participant; no evidence of default or DTCC action. Effect date set to announced_date as no separate incident date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2079,
+    "outputTokens": 888,
+    "totalTokens": 7340,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6155
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}
