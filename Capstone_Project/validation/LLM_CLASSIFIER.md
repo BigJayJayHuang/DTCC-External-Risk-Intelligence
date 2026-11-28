@@ -43,7 +43,7 @@ If a response contains text instead, the parser removes at most one outer Markdo
 
 The classifier validates the schema, known card IDs, up to three distinct cards, ISO dates, confidence range, stage applicability, register match, source URL and source tier. Evidence quotes must occur verbatim in the supplied article text. It then constructs an `event_scoring.Event` and calls the existing `event_scoring.validate`. Any conservative level caps and review reasons are retained alongside original levels. Missing dates are flagged rather than invented to satisfy `Event`.
 
-`major_participants.csv` currently has no names. A model claim of `major_participant` therefore cannot pass the maintained-list check: the existing validator caps reach and flags the record. No firms are silently added to that list.
+`major_participants.csv` is a reviewed list: a model claim of `major_participant` passes the maintained-list check only when a named participant matches a `name` exactly; otherwise the validator caps reach and flags the record. Its first reviewed entry was added on 2026-11-27 (Wenqi Cai): JPMorgan Chase, one row per spelling the classifier uses (JPMorgan, JPMorgan Chase, JPMorgan Chase Bank, Chase Bank, Chase), sourced from the DTCC member directories (DTC participant and settling bank lists, NSCC and FICC GSD member directories; https://www.dtcc.com/support/dtc-directories). No firm is added without a reviewed row (name, basis, source_url, added_date, reviewed_by). The list applies to classifier runs and to unreviewed AI register rows at scoring; review sheets written before an entry was added keep their capped reach (use corrected_reach with decision edit).
 
 Outputs under `data/events/`:
 
