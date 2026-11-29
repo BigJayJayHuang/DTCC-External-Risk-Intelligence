@@ -65,11 +65,32 @@ To publish a new week:
      "draft": false, "big_move": false}          // "Big move": |change_7d_pts| >= 15 either way, or the probability crossed 50% in the 7 days
   ],
 
+  "headlines": [                                  // optional; analyst-approved "In the headlines" stories per week, display only
+    {"snapshot": "2026-11-16", "cluster_id": "HL20261116-1858d8", "story_id": null, "title": "≤ 10 words, analyst wording",
+     "why_it_matters": "One sentence.", "top_headline": "...", "outlets": 77, "gdelt_outlets": 180, "heat": 180,
+     "peak_day": "2026-11-19", "peak_vs_prior": 6.2, "first_seen": "2026-11-16", "last_seen": "2026-11-22",
+     "top_sources": [{"outlet": "Reuters", "headline": "...", "url": "https://...", "date": "2026-11-19", "tier": "major_media"}],
+     "sources_count": 77, "all_sources": [ /* one per outlet, same ranking */ ],
+     "risk_family": "Cybersecurity and Information Protection", "risk_subfamily": null, "line_tag": "DTCC-wide",
+     "related_card_ids": ["XE-CYBER"], "kalshi_ticker": null, "kalshi": null,   // that week's own market_odds price, else null
+     "added_by": "...", "added_on": "2026-11-30"}
+  ],
+  "headline_strip": [                             // optional; what the strip shows per snapshot and Time range
+    {"snapshot": "2026-11-16", "range": "30", "window_start": "2026-10-24", "window_end": "2026-11-22",
+     "tiles": [{"title": "...", "why_it_matters": "...", "outlets": 80, "gdelt_outlets": 200, "heat": 200,
+                "peak_vs_prior": 6.2, "peak_vs_prior_day": "2026-11-19", "date_from": "2026-11-12", "date_to": "2026-11-19",
+                "weeks": ["2026-11-09", "2026-11-16"], "cluster_ids": ["..."], "story_id": "...", "risk_family": "...",
+                "risk_subfamily": null, "line_tag": "ECS", "related_card_ids": [], "top_sources": [], "sources_count": 0,
+                "all_sources": [], "kalshi": null}]}
+  ],
+
   "items": [ /* one record per risk card per snapshot (see below) */ ]
 }
 ```
 
 Weeks without their own Kalshi file (`Capstone_Project/data/kalshi/<week>/`) get no `market_odds`; prices are never borrowed from another week. The watchlist is `Capstone_Project/prediction_markets/config/kalshi_watchlist.csv` (one row per market; `approved` = Y to publish; `python3 Capstone_Project/prediction_markets/watchlist.py check` validates it; `watchlist_todo.py --week <Monday>` lists liquid markets of the same series that are not on it). `export_risk_output.py --kalshi-drafts` also exports unapproved rows, marked `draft`, for review only.
+
+"In the headlines" (`headlines`, `headline_strip`) is display only and never scored. It is built by `Capstone_Project/headlines/` (its own Google News + GDELT pipeline, separate from the card news run; see that folder's README) from `headlines/config/headlines_approved.csv` rows with `approved` = Y, at most 5 per week. Ranges are the page's Time filter keys (`week`, `30`, `90`, `all`). A tile's date is its peak day. N-day ranges keep rows dated within the N days ending at the snapshot's Sunday and never anything later. The same story (same `story_id` or headline overlap) shows once with outlets combined. The validator checks the windows, the ordering by heat, the source ranking, and that every Kalshi price is that week's own.
 
 ### One item = one card
 

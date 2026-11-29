@@ -289,8 +289,33 @@ details.morenews ul{margin-top:6px}
 .mkt a{font-weight:700}
 .mkt .mrow{display:block}.mkt .mrow+.mrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .mkt.multi .mq{font-size:13.5px}.mkt.multi .mtop b{font-size:16px}.mkt .mfoot{margin-top:6px}
+/* "In the headlines" strip (top of both views; display only, never scored) and its pop-up */
+.hlstrip{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px 10px;margin:0 0 12px}
+.hlhead{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 6px;font-size:13px;color:var(--muted)}
+.hlhead b{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--note-ink)}
+.hltiles{display:flex;gap:8px}
+.hltile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 10px;cursor:pointer}
+.hltile:hover{border-color:var(--brand-2)}
+.hltile .t{font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.hltile .m{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:auto}
+.hltile .m b{color:var(--ink);font-weight:600}
+dialog.hldlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--bg);overflow:auto}
+dialog.hldlg::backdrop{background:rgba(30,43,40,.45)}
+.hldlg .in{padding:16px 18px 14px;display:grid;gap:12px;overflow-wrap:anywhere}
+.hldlg .hdr{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:0;margin:0;padding:0}
+.hldlg h2{font-size:19px;line-height:1.3;margin:0;color:var(--ink);text-wrap:balance}
+.hldlg .x{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
+.hldlg .sub{font-size:14px;color:var(--muted);margin:0}
+.hldlg p{margin:0}
+.hldlg .lab{margin:0 0 4px}
+.hldlg ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.hldlg .cardlink{font-size:14px}
+.hldlg .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 @media (max-width:640px){
   .wrap{padding-inline:16px}
+  .hltiles{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .hltile{flex:0 0 72%;scroll-snap-align:start}
+  .hldlg .in{padding:14px 14px 12px}
   .fbox{grid-template-columns:minmax(0,1fr)}
   .chip.ktag{display:none}.chip.kside{display:block}
   .card{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:14px}
@@ -512,6 +537,52 @@ function oddsRow(r,L){
     <span class="hzmeta">${r.close_time?`<span>closes ${esc(fmtDay(toDate(r.close_time)))}</span>`:""}${httpUrl(r.kalshi_url)?`<a href="${esc(r.kalshi_url)}" target="_blank" rel="noopener">See on Kalshi ›</a>`:""}${cards.map(c=>`<button class="cardlink" data-open="${esc(c.id)}" data-snap="${esc(c.snapshot)}">→ ${esc(frontTitle(c))}</button>`).join("")}</span></div>
     <div class="hzp"><b>${pct(r.prob_as_of)}</b><span class="c">${esc(chgTxt(r))||"&nbsp;"}</span></div></li>`;}
 
+/* ---------- "In the headlines" (display only; never used in scoring) ----------
+   headline_strip: per snapshot and Time range, up to 5 analyst-approved stories ranked by heat (the export merges the
+   same story across weeks and never uses anything after the selected week's Sunday). Hidden when there are none. */
+const HL_NOTE="Headlines are context for the brief; not scored.";
+function hlTiles(){const e=asArr(DATA&&DATA.headline_strip).find(x=>x&&x.snapshot===state.snap&&x.range===state.range);
+  return e?asArr(e.tiles).filter(t=>t&&t.title):[];}
+const shortDay=d=>d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
+function hlDate(t){const a=toDate(t.date_from), b=toDate(t.date_to); if(!a) return ""; if(!b||t.date_from===t.date_to) return shortDay(a);
+  return a.getUTCMonth()===b.getUTCMonth()?`${shortDay(a)}–${b.getUTCDate()}`:`${shortDay(a)} – ${shortDay(b)}`;}
+const hlN=t=>Math.max(isNum(t.outlets)?t.outlets:0,isNum(t.gdelt_outlets)?t.gdelt_outlets:0);
+function headlineStrip(){
+  const tiles=hlTiles(); if(!tiles.length) return "";
+  const r=RANGES.find(x=>x.k===state.range), s=snapObj(state.snap);
+  const label=state.range==="week"?(s?s.label:"Selected week"):(r?r.t:"");
+  return `<section class="hlstrip" aria-label="In the headlines"><div class="hlhead"><b>In the headlines</b><span>${esc(label)} · context for the brief, not scored</span></div>
+  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="t">${esc(t.title)}</span><span class="m"><b>${hlN(t)} outlets</b><span>${esc(t.line_tag||"")}</span><span>${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
+const srcLink=s=>httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.outlet)} — ${esc(s.headline)}</a>`:`${esc(s.outlet)} — ${esc(s.headline)}`;
+function openHeadline(t,opener){
+  if(!t) return;
+  let d=document.getElementById("hl-dialog");
+  if(!d){d=document.createElement("dialog"); d.id="hl-dialog"; d.className="hldlg"; d.setAttribute("aria-labelledby","hl-title"); document.body.appendChild(d);
+    d.addEventListener("click",e=>{if(e.target===d) d.close();}); d.addEventListener("close",()=>{if(d._opener&&document.body.contains(d._opener)) d._opener.focus();});}
+  d._opener=opener;
+  const sub=[`${hlN(t)} independent outlet${hlN(t)===1?"":"s"}`,
+    isNum(t.peak_vs_prior)&&t.peak_vs_prior_day?`coverage ${Number(t.peak_vs_prior).toFixed(1)}× its prior-week average on ${shortDay(toDate(t.peak_vs_prior_day))}`:"",
+    t.risk_family?famLabel(t.risk_family,t.risk_subfamily):""].filter(Boolean).join(" · ");
+  const L=state.view==="line"?state.line:"";
+  const cards=asArr(t.related_card_ids).map(cid=>cardFor(cid,state.snap,L)).filter(Boolean);
+  const k=t.kalshi&&isNum(t.kalshi.prob_as_of)?t.kalshi:null;
+  const all=asArr(t.all_sources), top=asArr(t.top_sources);
+  d.innerHTML=`<div class="in">
+    <div class="hdr"><h2 id="hl-title">${esc(t.title)}</h2><button class="x" data-hlclose aria-label="Close">×</button></div>
+    <p class="sub">${esc(sub)} <span>· ${esc(hlDate(t))}${t.line_tag?" · "+esc(t.line_tag):""}</span></p>
+    ${t.why_it_matters?`<section><h3 class="lab">Why it matters</h3><p>${esc(t.why_it_matters)}</p></section>`:""}
+    ${cards.length?`<section><h3 class="lab">On the dashboard</h3><ul>${cards.map(c=>`<li><button class="cardlink" data-hlopen="${esc(c.id)}" data-snap="${esc(c.snapshot)}">→ ${esc(frontTitle(c))}</button></li>`).join("")}</ul></section>`:""}
+    ${k?`<section><h3 class="lab">Market expects</h3><p><b>${pct(k.prob_as_of)}</b> ${esc(k.short_title||k.market_ticker)}${chgTxt(k)?` · ${esc(chgTxt(k))} in 7 days`:""}${k.as_of_utc?` · as of ${esc(fmtStamp(toDate(k.as_of_utc)))}`:""}${httpUrl(k.kalshi_url)?` · <a href="${esc(k.kalshi_url)}" target="_blank" rel="noopener">See on Kalshi ›</a>`:""}</p><p class="sub">${esc(KALSHI_NOTE)}</p></section>`:""}
+    ${top.length?`<section><h3 class="lab">Top sources</h3><ul>${top.map(s=>`<li>${srcLink(s)}</li>`).join("")}</ul>
+      <p class="sub">Google News: ${t.outlets} outlet${t.outlets===1?"":"s"} (syndicated copies counted once)${isNum(t.gdelt_outlets)?` · GDELT: ${t.gdelt_outlets} news site${t.gdelt_outlets===1?"":"s"}`:""}</p>
+      ${all.length>top.length?`<details class="allsrc"><summary>All sources (${all.length})</summary><ul>${all.map(s=>`<li>${srcLink(s)}</li>`).join("")}</ul></details>`:""}</section>`:""}
+    <p class="foot">${HL_NOTE}</p></div>`;
+  d.querySelector("[data-hlclose]").onclick=()=>d.close();
+  d.querySelectorAll("[data-hlopen]").forEach(b=>b.onclick=()=>{d._opener=null; d.close(); setHash("item/"+encodeURIComponent(b.dataset.hlopen)+"/"+encodeURIComponent(b.dataset.snap));});
+  if(typeof d.showModal==="function"){ if(!d.open) d.showModal(); } else d.setAttribute("open","");
+  d.scrollTop=0;
+}
+
 /* ---------- list view ---------- */
 const famMatch=i=>{if(state.fam==="All") return true; const [f,s]=state.fam.split("›"); return i.family===f&&(!s||i.subfamily===s);};
 function viewToggle(){
@@ -529,6 +600,7 @@ function renderList(){
   const rangeT=RANGES.find(r=>r.k===state.range).t;
   document.getElementById("app").innerHTML=`
   ${header()}
+  ${headlineStrip()}
   ${viewToggle()}
   <div class="tabs" role="tablist" aria-label="Business line">
     ${LINE_KEYS.map(k=>`<button class="tab" role="tab" aria-selected="${k===L}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${counts[k]} items">${counts[k]}</span></button>`).join("")}
@@ -812,6 +884,7 @@ function footer(){
 </footer>`}
 function bindCommon(){
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>setHash("item/"+encodeURIComponent(b.dataset.open)+"/"+encodeURIComponent(b.dataset.snap)));
+  document.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>openHeadline(hlTiles()[Number(b.dataset.hl)],b));
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setHash(b.dataset.view==="dtcc"?DTCC_HASH:lineHash(state.line)));
   const s=document.getElementById("snap"); if(s) s.onchange=e=>{
   state.snap=e.target.value;
@@ -871,6 +944,7 @@ function renderAcross(){
       </div></section>`;};
   document.getElementById("app").innerHTML=`
   ${header()}
+  ${headlineStrip()}
   ${viewToggle()}
   <section class="xhead" aria-label="Across DTCC"><h2>Across DTCC — risk families ${s?esc(s.label.replace(/^Week of/,"in the week of")):""}</h2>
     <p>Scored cards from every business line, with what is scheduled or market-implied ahead · as of ${esc(fmtDay(wa&&wa.asOf))}</p></section>

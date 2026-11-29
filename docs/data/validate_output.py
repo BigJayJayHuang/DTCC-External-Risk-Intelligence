@@ -310,6 +310,98 @@ def horizon_errors(data, snap_ids):
     return errs
 
 
+HEADLINE_RANGES = {"week": 0, "30": 30, "90": 90, "all": None}
+HEADLINE_LINE_TAGS = LINES | {"DTCC-wide"}
+HEADLINE_TIERS = {"official", "major_media", "other"}
+
+
+def _week_end(w):
+    from datetime import timedelta
+    return (datetime.fromisoformat(w).date() + timedelta(days=6)).isoformat()
+
+
+def _headline_common(tag, h):
+    errs = []
+    if not isinstance(h.get("title"), str) or not h["title"].strip() or len(h["title"].split()) > 10:
+        errs.append(f"{tag}: title must be 1-10 words")
+    if not isinstance(h.get("why_it_matters"), str) or not h["why_it_matters"].strip():
+        errs.append(f"{tag}: why_it_matters is empty")
+    if not (isinstance(h.get("outlets"), int) and h["outlets"] >= 0):
+        errs.append(f"{tag}: outlets must be an integer >= 0")
+    if h.get("gdelt_outlets") is not None and not (isinstance(h["gdelt_outlets"], int) and h["gdelt_outlets"] >= 0):
+        errs.append(f"{tag}: gdelt_outlets must be an integer >= 0 or null")
+    if h.get("peak_vs_prior") is not None and not (_num(h["peak_vs_prior"]) and h["peak_vs_prior"] >= 0):
+        errs.append(f"{tag}: peak_vs_prior must be a number >= 0 or null")
+    errs.extend(f"{tag}: {e}" for e in family_errors(h.get("risk_family"), h.get("risk_subfamily")))
+    if h.get("line_tag") not in HEADLINE_LINE_TAGS:
+        errs.append(f"{tag}: line_tag must be a dashboard line or DTCC-wide")
+    top = h.get("top_sources") or []
+    if len(top) > 5:
+        errs.append(f"{tag}: at most 5 top_sources")
+    for s in top + (h.get("all_sources") or []):
+        if not (s.get("outlet") and s.get("headline") and str(s.get("url", "")).startswith(("https://", "http://"))):
+            errs.append(f"{tag}: each source needs outlet, headline and an http(s) url"); break
+        if s.get("tier") not in HEADLINE_TIERS:
+            errs.append(f"{tag}: source tier must be one of {sorted(HEADLINE_TIERS)}"); break
+    ranks = [{"official": 0, "major_media": 1, "other": 2}.get(s.get("tier"), 9) for s in top]
+    if ranks != sorted(ranks):
+        errs.append(f"{tag}: top_sources must be ranked official, then major media, then other")
+    k = h.get("kalshi")
+    if k is not None and not (_num(k.get("prob_as_of")) and 0 <= k["prob_as_of"] <= 1 and k.get("market_ticker")):
+        errs.append(f"{tag}: kalshi needs market_ticker and prob_as_of in [0, 1]")
+    return errs
+
+
+def headline_errors(data, snap_ids):
+    """headlines / headline_strip ("In the headlines", display only, never used in scoring), when present."""
+    errs, per_week = [], {}
+    odds = {(r.get("snapshot"), r.get("market_ticker")) for r in data.get("market_odds") or []}
+    for n, h in enumerate(data.get("headlines") or []):
+        tag = f"headlines[{n}] ({h.get('snapshot')}, {h.get('cluster_id')})"
+        w = h.get("snapshot")
+        if w not in snap_ids:
+            errs.append(f"{tag}: snapshot is not listed"); continue
+        per_week[w] = per_week.get(w, 0) + 1
+        errs.extend(_headline_common(tag, h))
+        for d in ("peak_day", "first_seen", "last_seen"):
+            if h.get(d) and not (w <= h[d] <= _week_end(w)):
+                errs.append(f"{tag}: {d} {h[d]} is outside the week of {w}")
+        k = h.get("kalshi")
+        if k is not None and (k.get("snapshot") != w or (w, k.get("market_ticker")) not in odds):
+            errs.append(f"{tag}: kalshi must be that week's own market_odds price")
+    for w, k in per_week.items():
+        if k > 5:
+            errs.append(f"headlines: {k} approved headlines in the week of {w} (at most 5)")
+    for n, e in enumerate(data.get("headline_strip") or []):
+        tag = f"headline_strip[{n}] ({e.get('snapshot')}, {e.get('range')})"
+        w = e.get("snapshot")
+        if w not in snap_ids or e.get("range") not in HEADLINE_RANGES:
+            errs.append(f"{tag}: needs a listed snapshot and a range in {sorted(HEADLINE_RANGES)}"); continue
+        if e.get("window_end") != _week_end(w):
+            errs.append(f"{tag}: window_end must be the snapshot's Sunday {_week_end(w)}")
+        tiles = e.get("tiles") or []
+        if len(tiles) > 5:
+            errs.append(f"{tag}: at most 5 tiles")
+        for t_n, t in enumerate(tiles):
+            ttag = f"{tag} tile {t_n}"
+            errs.extend(_headline_common(ttag, t))
+            if not (t.get("date_from") and t.get("date_to") and t["date_from"] <= t["date_to"] <= _week_end(w)):
+                errs.append(f"{ttag}: date_from <= date_to <= the snapshot's Sunday")
+            elif e.get("window_start") and t["date_from"] < e["window_start"]:
+                errs.append(f"{ttag}: dated before the window start {e['window_start']}")
+            if any(x > w for x in t.get("weeks") or []):
+                errs.append(f"{ttag}: includes a week after the snapshot")
+            if e["range"] == "week" and (t.get("weeks") or []) != [w]:
+                errs.append(f"{ttag}: the selected-week strip may only use that week")
+            k = t.get("kalshi")
+            if k is not None and (k.get("snapshot") != w or (w, k.get("market_ticker")) not in odds):
+                errs.append(f"{ttag}: kalshi must be the selected week's own market_odds price")
+        heats = [t.get("heat") for t in tiles]
+        if heats != sorted(heats, reverse=True):
+            errs.append(f"{tag}: tiles must be ordered by heat")
+    return errs
+
+
 # Business-line rows per card (scoring v1.3), including the FICC and ECS rows of cross-entity (XE-) cards
 CARD_LINES = Path(__file__).resolve().parents[2] / "Capstone_Project/results/scoring/v1.3_indicator/config/card_lines.csv"
 
@@ -531,6 +623,7 @@ def main(path, playbook_path=None):
     fe, fw = family_table_errors(data)
     errors.extend(fe); warnings.extend(fw)
     errors.extend(horizon_errors(data, snap_ids))
+    errors.extend(headline_errors(data, snap_ids))
 
     for w in warnings:
         print("WARN ", w)

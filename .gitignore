@@ -51,3 +51,8 @@ Capstone_Project/data/events/fulltext_cache/
 # Prepared requests of any dry run (may contain article text): classifier *_dry_run folders and narratives
 # dry runs (data/narratives/runs/<week>/run_*), which are not named *_dry_run. Only dry runs write this file.
 **/prepared_requests.jsonl
+
+# "In the headlines": saved Google News RSS responses and the GDELT cache stay local (re-runs reuse them); candidates,
+# candidate_clusters.json, articles.csv, filtered_out.csv and run_log.json are committed
+Capstone_Project/data/headlines/*/raw/
+Capstone_Project/data/headlines/*/gdelt/

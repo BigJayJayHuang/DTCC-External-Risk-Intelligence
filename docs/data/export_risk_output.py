@@ -53,6 +53,10 @@ watchlist rows first, then the classifier rows (at most 3, one row per market_ti
 from that week's as-of date (its Sunday): days_left, items dated before it dropped, beyond_12m when more than 12
 months out; lines.<line>.coming is the same file. week_as_of gives each week's as-of date and Kalshi snapshot time.
 Cards whose business_line is All (DTCC-wide) are exported as usual but get no business-line tab or line summary.
+In the headlines (display only; never used in scoring): headlines lists the analyst-approved stories per snapshot week
+(Capstone_Project/headlines/config/headlines_approved.csv, approved == Y, validated by headlines/approvals.py) with their
+heat from data/headlines/<week>/ (outlets, GDELT domains, peak day, peak vs prior week) and the week's own Kalshi price for
+the row's ticker; headline_strip is the top 5 per snapshot and time range, same story merged; see headlines/headlines_export.py.
 Register events (display only): event_sources lists each source of the card's active events (reviewed events from the
 review sheet's per-source list by proposal_id; hand-entered rows from their joined fields), ranked by source tier, one per
 URL, a resolved publisher URL preferred over a Google News redirect; event_signal and what_happened say "Reviewed event"
@@ -80,6 +84,8 @@ _rspec = importlib.util.spec_from_file_location('related_news_rank', CP / 'valid
 RN = importlib.util.module_from_spec(_rspec); _rspec.loader.exec_module(RN)       # standard library only, display order
 _wspec = importlib.util.spec_from_file_location('kalshi_watchlist', CP / 'prediction_markets' / 'watchlist.py')
 WLM = importlib.util.module_from_spec(_wspec); _wspec.loader.exec_module(WLM)     # standard library only, no network
+_hspec = importlib.util.spec_from_file_location('headlines_export', CP / 'headlines' / 'headlines_export.py')
+HLX = importlib.util.module_from_spec(_hspec); _hspec.loader.exec_module(HLX)     # "In the headlines" strip; display only
 WEEKS = ['2026-10-19', '2026-10-26', '2026-11-02', '2026-11-09', '2026-11-16']
 AI_UNREVIEWED_LABEL = 'AI-classified, not reviewed'
 CARD_LINES = V13 / 'config' / 'card_lines.csv'
@@ -758,7 +764,7 @@ def iso(run_utc):
 
 
 def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor=False, kalshi_drafts=False, kalshi_dir=None,
-          watchlist_path=None):
+          watchlist_path=None, headlines_approved=None, headlines_dir=None):
     docs = [json.loads((V13 / f'weekly_scores_v1.3_{w}.json').read_text()) for w in weeks]
     cards = {c['card_id']: c for c in json.loads(CARD_REGISTRY.read_text())}
     chains = {c['chain_id']: c for c in json.loads(CHAIN_REGISTRY.read_text())['chains']}
@@ -789,6 +795,7 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
     coming = coming_by_line(scheduled)
     odds, kalshi_as_of = market_odds_table(weeks, kalshi_drafts, kalshi_dir, watchlist_path, card_ids)
     mapped = watchlist_views(odds)
+    headlines, headline_strip = HLX.export(weeks, odds, card_ids, headlines_approved, headlines_dir, watchlist_path)
     views = {d['week']: load_market_views(d['week'], market_views_dir) for d in docs}
     for it in items:                               # prediction-market box (display; factor applied only on request)
         view = merge_views(views[it['snapshot']].get(it.get('card_id')), mapped.get((it['snapshot'], it.get('card_id'))))
@@ -819,6 +826,8 @@ def build(weeks, narratives_dir=None, market_views_dir=None, apply_market_factor
         'week_as_of': [{'snapshot': w, 'as_of': week_as_of(w).isoformat(), 'kalshi_as_of_utc': kalshi_as_of.get(w)} for w in sorted(weeks, reverse=True)],
         'scheduled': scheduled_table(scheduled, weeks),                               # display only ("On the horizon", Across DTCC)
         'market_odds': odds,                                                          # display only; never used in scoring
+        'headlines': headlines,                                                       # display only; never used in scoring
+        'headline_strip': headline_strip,                                             # display only ("In the headlines")
         'items': items}
 
 
