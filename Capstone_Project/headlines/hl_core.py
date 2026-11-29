@@ -20,6 +20,7 @@ PROJECT = HERE.parent
 CONFIG_DIR = HERE / "config"
 SETTINGS = CONFIG_DIR / "settings.json"
 QUERIES = CONFIG_DIR / "queries.json"
+MANUAL_MERGES = CONFIG_DIR / "manual_merges.json"
 DATA_DIR = PROJECT / "data" / "headlines"
 ET = ZoneInfo("America/New_York")
 TIER_RANK = {"official": 0, "major_media": 1, "other": 2}
@@ -320,7 +321,35 @@ def cluster_id(week: str, members: list[dict]) -> str:
     return f"HL{week.replace('-', '')}-{sha(anchor['id'])[:6]}"
 
 
-def summarize(week: str, members: list[dict], settings: dict) -> dict:
+def load_manual_merges(path: Path = MANUAL_MERGES) -> list[dict]:
+    p = Path(path)
+    return json.loads(p.read_text(encoding="utf-8")).get("merges", []) if p.exists() else []
+
+
+def apply_manual_merges(week: str, groups: list[list[int]], base_ids: list[str], merges: list[dict]):
+    """Analyst-decided merges (config/manual_merges.json) for this week: each entry's cluster_ids (ids from the automatic
+    clustering) become one story with the entry's merged_cluster_id. Returns ([(members, cluster_id)], log). Raises
+    ValueError when a listed id is unknown (e.g. the clustering changed) or listed twice."""
+    by_id = {cid: g for g, cid in zip(groups, base_ids)}
+    used, out, log = set(), [], []
+    mine = [m for m in merges if m.get("week") == week]
+    for m in mine:
+        mid, ids = m.get("merged_cluster_id", ""), m.get("cluster_ids") or []
+        if not re.fullmatch(r"HL\d{8}-m[a-z0-9-]+", mid or "") or mid[2:10] != week.replace("-", ""):
+            raise ValueError(f"manual merge {mid!r}: merged_cluster_id must look like HL{week.replace('-', '')}-m<name>")
+        missing = [c for c in ids if c not in by_id]
+        twice = [c for c in ids if c in used]
+        if missing or twice or len(ids) < 2:
+            raise ValueError(f"manual merge {mid}: unknown cluster_ids {missing} / listed twice {twice} / needs at least 2 ids "
+                             f"(re-check config/manual_merges.json against this week's articles.csv base_cluster_id)")
+        used |= set(ids)
+        out.append((sorted(i for c in ids for i in by_id[c]), mid))
+        log.append({"merged_cluster_id": mid, "clusters": len(ids), "articles": sum(len(by_id[c]) for c in ids)})
+    out += [(g, cid) for g, cid in zip(groups, base_ids) if cid not in used]
+    return sorted(out, key=lambda x: (-len(x[0]), x[0][0])), log
+
+
+def summarize(week: str, members: list[dict], settings: dict, cid: str | None = None) -> dict:
     """One story: counts, dates, top headline, ranked sources, outlets (syndicated copies once) and a Google-only peak day."""
     c = settings["clustering"]
     al = settings.get("outlet_aliases", {})
@@ -329,7 +358,7 @@ def summarize(week: str, members: list[dict], settings: dict) -> dict:
     days = Counter(a["date_et"] for a in originals)
     google_peak = min(days, key=lambda d: (-days[d], d)) if days else None
     top = medoid(originals)
-    return {"cluster_id": cluster_id(week, members), "top_headline": top["title"], "outlets": len(outlets),
+    return {"cluster_id": cid or cluster_id(week, members), "top_headline": top["title"], "outlets": len(outlets),
             "outlet_names": outlets, "articles": len(members),
             "first_seen": min(a["date_et"] for a in members), "last_seen": max(a["date_et"] for a in members),
             "matched_queries": sorted({q for a in members for q in a["queries"]}),

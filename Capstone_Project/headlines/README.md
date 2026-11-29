@@ -21,7 +21,9 @@ python3 docs/data/export_risk_output.py && python3 docs/data/validate_output.py 
 ```
 
 A re-run reuses the saved Google responses (`--refetch` fetches again; `--offline` uses saved files only, with no network).
-If GDELT was unreachable, run step 1 again later: Google is not fetched again, and GDELT heat is added.
+If GDELT was unreachable, run step 1 again later: Google is not fetched again, and GDELT heat is added. The weeks of
+2026-11-02 to 11-16 were built with Google-only heat (GDELT throttled this machine with HTTP 429); each run_log.json notes
+adding GDELT heat as a future enhancement.
 
 ## What the collector does
 
@@ -50,7 +52,14 @@ If GDELT was unreachable, run step 1 again later: Google is not fetched again, a
    About one request every 5.5 s. 200 responses are cached in `data/headlines/<week>/gdelt/`. After 3 consecutive
    failures the run continues with Google-only heat, `run_log.json` says `gdelt.state: unreachable`, and `peak_day`
    comes from the busiest ET day in Google.
-4. **Candidates**: `headline_candidates.csv`, sorted by max(outlets, gdelt_outlets), then peak_vs_prior. It keeps
+4. **Manual merges** (`config/manual_merges.json`, analyst-decided): each entry lists automatic cluster ids of one week
+   (the `base_cluster_id` column of `articles.csv`) to combine into one story with its own `merged_cluster_id`
+   (`HL<yyyymmdd>-m<name>`). Outlets (syndicated copies once), sources and dates are recomputed, and the merged story
+   is a normal candidate, so you approve it by `merged_cluster_id`. Use it when wording varies too much for the word
+   overlap rule, e.g. a market-wide selloff: the Nov 5–6 tech selloff was spread over 54 small clusters and is now
+   `HL20261102-mtechselloff` (39 outlets). If a listed id no longer exists (the clustering or noise rules changed), the
+   collector stops and names it.
+5. **Candidates**: `headline_candidates.csv`, sorted by max(outlets, gdelt_outlets), then peak_vs_prior. It keeps
    stories with outlets >= 3, at most 30 rows.
 
 ## Files per week (`data/headlines/<week>/`)
@@ -59,7 +68,7 @@ If GDELT was unreachable, run step 1 again later: Google is not fetched again, a
 |---|---|---|
 | `headline_candidates.csv` | yes | cluster_id, top_headline, outlets, gdelt_outlets, peak_day, peak_vs_prior, articles, first_seen, last_seen, matched_queries, sample_sources (JSON: outlet, headline, url, date), heat_source, gdelt_query |
 | `candidate_clusters.json` | yes | per candidate: all sources (one per outlet, ranked official / major media / other), outlet names, GDELT domains and daily volume (the export reads this) |
-| `articles.csv`, `filtered_out.csv` | yes | every in-week article with its cluster and `copy_of`; dropped noise with the reason |
+| `articles.csv`, `filtered_out.csv` | yes | every in-week article with its cluster, `base_cluster_id` (before manual merges) and `copy_of`; dropped noise with the reason |
 | `run_log.json` | yes | window, counts, noise by reason, re-splits, GDELT state, settings hash, fetch manifest |
 | `raw/`, `gdelt/` | no (git-ignored) | saved Google RSS responses and GDELT cache, so re-runs are reproducible locally |
 

@@ -5,10 +5,10 @@
     "2026-11-09T00:00:00-05:00"
   ],
   "window_note": "Monday 00:00 to Sunday 23:59:59 US Eastern (end exclusive); Google searches padded a day each side, then filtered by pubDate",
-  "run_utc": "2026-11-29T23:27:03+00:00",
+  "run_utc": "2026-11-29T23:54:19+00:00",
   "offline": true,
   "complete": true,
-  "git_head": "c242565",
+  "git_head": "06a5166",
   "google": {
     "queries": 76,
     "responses_saved": 76,
@@ -36,7 +36,7 @@
     }
   },
   "clusters": {
-    "total": 1401,
+    "total": 1348,
     "with_min_outlets": 43,
     "min_outlets": 3,
     "candidates": 30,
@@ -46,14 +46,23 @@
         "articles": 406,
         "resplit_jaccard": 0.4
       }
+    ],
+    "manual_merges": [
+      {
+        "merged_cluster_id": "HL20261102-mtechselloff",
+        "clusters": 54,
+        "articles": 66
+      }
     ]
   },
   "gdelt": {
     "state": "skipped",
     "max_clusters": 40,
-    "note": "GDELT skipped (--skip-gdelt): Google-only heat. GDELT throttled this machine on 2026-11-29 (HTTP 429; about 1 response per 4 minutes), so this run uses Google-only heat for a consistent ranking; re-run from another network to add GDELT heat"
+    "note": "GDELT skipped (--skip-gdelt): Google-only heat. GDELT throttled this machine on 2026-11-29 (HTTP 429; about 1 response per 4 minutes), so this run uses Google-only heat for a consistent ranking; re-run from another network to add GDELT heat",
+    "future_enhancement": "Add GDELT heat (gdelt_outlets, peak_day, peak_vs_prior) by re-running collect_headlines.py for this week from a network GDELT does not throttle; saved Google responses are reused, and approvals keep their cluster_ids as long as the clustering inputs are unchanged."
   },
   "settings_sha256": "ed3bdb2d252984bf9fcd4ec82462093023876bfa85f27bf7e8044fa470d2616c",
+  "manual_merges_sha256": "b9635e209aa497bd1638b9bb2e5ea03c4b7fef0cbf5830cea26dab4b178e3ae7",
   "queries_sha256": "9b0acba5c90cd8e769888933d4faf44a0439b324b78ff515f2cd354fae9d53ba",
   "fetch_manifest": [
     {

@@ -172,6 +172,45 @@ class Clustering(unittest.TestCase):
         self.assertIsNone(r("Microsoft Azure outage disrupts banks", "Reuters"))
 
 
+class ManualMerges(unittest.TestCase):
+    def test_merge_rules(self):
+        groups, ids = [[0, 1], [2], [3, 4]], ["HL20261116-aaaaaa", "HL20261116-bbbbbb", "HL20261116-cccccc"]
+        m = [{"week": WEEK, "merged_cluster_id": "HL20261116-mstory", "cluster_ids": ["HL20261116-aaaaaa", "HL20261116-bbbbbb"]},
+             {"week": "2026-11-09", "merged_cluster_id": "HL20261109-mother", "cluster_ids": ["x", "y"]}]   # other week: ignored
+        out, log = C.apply_manual_merges(WEEK, groups, ids, m)
+        self.assertEqual(out, [([0, 1, 2], "HL20261116-mstory"), ([3, 4], "HL20261116-cccccc")])
+        self.assertEqual(log, [{"merged_cluster_id": "HL20261116-mstory", "clusters": 2, "articles": 3}])
+        bad = [{"week": WEEK, "merged_cluster_id": "HL20261116-mstory", "cluster_ids": ["HL20261116-aaaaaa", "HL20261116-gone00"]}]
+        with self.assertRaises(ValueError):
+            C.apply_manual_merges(WEEK, groups, ids, bad)                          # stale id after a clustering change
+        with self.assertRaises(ValueError):
+            C.apply_manual_merges(WEEK, groups, ids, [{**m[0], "merged_cluster_id": "story"}])
+
+    def test_build_merges_recounts_and_approvals_accept(self):
+        s = settings()
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            extra = [("Payment network outage disrupts card payments nationwide", o, h, "2026-11-18T15:00:00+00:00")
+                     for o, h in (("Reuters", "reuters.com"), ("CNBC", "cnbc.com"), ("Axios", "axios.com"))]
+            CH.build(WEEK, s, [("markets", "Nvidia shares")], d / "wk", FakeGoogle(rss(STORY + extra)), skip_gdelt=True, now=NOW,
+                     merges_path=d / "none.json")
+            with open(d / "wk" / "articles.csv") as f:
+                arts = list(csv.DictReader(f))
+            base = sorted({a["base_cluster_id"] for a in arts})
+            self.assertGreaterEqual(len(base), 2)
+            mf = d / "merges.json"
+            mf.write_text(json.dumps({"merges": [{"week": WEEK, "merged_cluster_id": "HL20261116-mtest", "cluster_ids": base}]}))
+            rows, log = CH.build(WEEK, s, [("markets", "Nvidia shares")], d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW,
+                                 merges_path=mf)
+            self.assertEqual(rows[0]["cluster_id"], "HL20261116-mtest")
+            self.assertEqual(rows[0]["articles"], len(arts))                        # every article of the listed clusters
+            self.assertEqual(log["clusters"]["manual_merges"][0]["clusters"], len(base))
+            self.assertIn("future_enhancement", log["gdelt"])
+            row = {**GOOD, "cluster_id": "HL20261116-mtest", "kalshi_ticker": ""}
+            (d / WEEK).mkdir(); (d / WEEK / "headline_candidates.csv").write_bytes((d / "wk" / "headline_candidates.csv").read_bytes())
+            self.assertEqual(A.errors([row], CARDS, TICKERS, lambda w: A.candidate_ids(w, d)), [])
+
+
 class Syndication(unittest.TestCase):
     def test_copies_count_once(self):
         s = settings()

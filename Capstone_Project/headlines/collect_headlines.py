@@ -46,7 +46,7 @@ GN = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(GN)   # RS
 
 CANDIDATE_COLUMNS = ["cluster_id", "top_headline", "outlets", "gdelt_outlets", "peak_day", "peak_vs_prior", "articles",
                      "first_seen", "last_seen", "matched_queries", "sample_sources", "heat_source", "gdelt_query"]
-ARTICLE_COLUMNS = ["id", "cluster_id", "copy_of", "published_utc", "date_et", "outlet", "tier", "title", "url",
+ARTICLE_COLUMNS = ["id", "cluster_id", "base_cluster_id", "copy_of", "published_utc", "date_et", "outlet", "tier", "title", "url",
                    "queries", "groups"]
 FILTERED_COLUMNS = ["id", "published_utc", "date_et", "outlet", "title", "reason", "google_link"]
 
@@ -170,7 +170,8 @@ def drop_noise(arts: list[dict], settings: dict):
 
 # ------------------------------------------------------------------ build
 def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, gdelt_fetch=None, sleep=time.sleep,
-          clock=time.monotonic, offline=False, refetch=False, skip_gdelt=False, now=None, skip_reason=None):
+          clock=time.monotonic, offline=False, refetch=False, skip_gdelt=False, now=None, skip_reason=None,
+          merges_path=C.MANUAL_MERGES):
     now = now or datetime.now(timezone.utc)
     C.monday(week)
     if not C.week_over(week, now):
@@ -182,10 +183,19 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
     C.annotate(kept, settings)
     clog: dict = {}
     groups = C.cluster(kept, settings["clustering"]["jaccard"], settings["clustering"], clog)
+    base_ids = [C.cluster_id(week, [kept[i] for i in g]) for g in groups]
+    for g, cid in zip(groups, base_ids):
+        for i in g:
+            kept[i]["base_cluster_id"] = cid
+    try:
+        merged, merge_log = C.apply_manual_merges(week, groups, base_ids, C.load_manual_merges(merges_path))
+    except ValueError as e:
+        raise SystemExit(f"{e}")
     clusters = []
-    for g in groups:
+    for g, cid in merged:
         members = [kept[i] for i in g]
-        s = C.summarize(week, members, settings)
+        s = C.summarize(week, members, settings, cid)
+        s["manual_merge"] = any(m["merged_cluster_id"] == cid for m in merge_log)
         for a in members:
             a["cluster_id"] = s["cluster_id"]
         clusters.append(s)
@@ -219,7 +229,8 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
         "gdelt_outlets": c["gdelt_outlets"], "gdelt_domains": c["gdelt_domains"], "gdelt_daily": c["gdelt_daily"],
         "gdelt_query": c["gdelt_query"], "gdelt_status": c["gdelt_status"], "peak_day": c["peak_day"], "peak_day_source": c["peak_day_source"],
         "peak_vs_prior": c["peak_vs_prior"], "first_seen": c["first_seen"], "last_seen": c["last_seen"],
-        "matched_queries": c["matched_queries"], "sources": c["sources"], "member_ids": c["member_ids"]} for c in top}}
+        "matched_queries": c["matched_queries"], "sources": c["sources"], "member_ids": c["member_ids"],
+        "manual_merge": c["manual_merge"]} for c in top}}
     gl = gd.log if gd else {}
     got = any(c["heat_source"] == "google+gdelt" for c in hot)
     failed = gd is not None and (gd.unreachable or gd.log["failed"] > 0 or gd.log["not_cached_offline"] > 0)
@@ -237,14 +248,20 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
                    "articles_clustered": len(kept), "by_tier": dict(Counter(a["tier"] for a in kept))},
         "clusters": {"total": len(clusters), "with_min_outlets": len(hot), "min_outlets": cand["min_outlets"],
                      "candidates": len(rows), "largest_cluster_articles": max((c["articles"] for c in clusters), default=0),
-                     "oversized_components_split": clog.get("oversized_split", [])},
+                     "oversized_components_split": clog.get("oversized_split", []),
+                     "manual_merges": merge_log},
         "gdelt": {"state": gdelt_state, "max_clusters": gd_cfg["max_clusters"], **gl,
                   "note": {"ok": "GDELT heat for the top clusters", "partial": "some GDELT requests failed; those clusters use Google-only heat",
                            "unreachable": "GDELT unreachable: Google-only heat (outlets, peak day from Google article counts, no peak_vs_prior)",
                            "skipped": "GDELT skipped (--skip-gdelt): Google-only heat"}[gdelt_state]
                           + (f". {skip_reason}" if skip_reason else "")
-                          + (". Stopped after the max_minutes time budget" if gl.get("time_budget_reached") else "")},
-        "settings_sha256": C.sha(json.dumps(settings, sort_keys=True)), "queries_sha256": C.sha(json.dumps(queries)),
+                          + (". Stopped after the max_minutes time budget" if gl.get("time_budget_reached") else ""),
+                  **({"future_enhancement": "Add GDELT heat (gdelt_outlets, peak_day, peak_vs_prior) by re-running "
+                                            "collect_headlines.py for this week from a network GDELT does not throttle; saved "
+                                            "Google responses are reused, and approvals keep their cluster_ids as long as the "
+                                            "clustering inputs are unchanged."} if gdelt_state != "ok" else {})},
+        "settings_sha256": C.sha(json.dumps(settings, sort_keys=True)),
+        "manual_merges_sha256": C.sha(Path(merges_path).read_bytes()) if Path(merges_path).exists() else None, "queries_sha256": C.sha(json.dumps(queries)),
         "fetch_manifest": manifest}
     write_csv(out_dir / "headline_candidates.csv", rows, CANDIDATE_COLUMNS)
     write_csv(out_dir / "articles.csv", [{**a, "copy_of": a.get("copy_of") or "", "queries": "|".join(a["queries"]),
