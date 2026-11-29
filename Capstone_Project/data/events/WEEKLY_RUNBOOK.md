@@ -17,6 +17,8 @@ Two modes never call the model: `--collect-only` stops after collection (step 2)
 
 `--week-start` is the Monday of a finished Monday–Sunday week. `--cap` is the most you allow the model calls to cost, in USD. The command then:
 
+**Weeks are cut on UTC dates.** The Google window, the feed window and the classifier window all compare the item's UTC date with Monday–Sunday. An item published on Sunday evening US Eastern (after 19:00 EST / 20:00 EDT) has a Monday UTC date, so it belongs to the *next* week; an item from Sunday 19:00–23:59 EST is never in the week that ends that Sunday. (Example: two items from Sun 2026-11-22 20:44 and 23:46 ET fall in the week of 2026-11-23.) We may switch to US Eastern later; until then, a partial-week cut made on ET dates (section 1b) is a manual step and is recorded in the run's `cutoff_manifest.json`.
+
 1. **Collects news for that week.**
    - Google News headlines for each card's search terms.
    - The publisher feeds in `validation/publisher_feeds_config.json`, which respect each site's robots.txt and never get past a paywall.
@@ -47,6 +49,47 @@ python -m validation.weekly_cost_reconcile --summary <that summary.json> --recon
 ```
 
 This appends a row to `data/events/weekly/cost_reconciliations.csv`, and paid runs for that week are unblocked.
+
+## 1b. Partial week first, then complete the week with a supplementary sheet
+
+Use this when part of a week must be reviewed before the week is over (for example the week of 2026-11-23: Monday Nov 23 first, the rest after Sunday Nov 29). Nothing of the week is scored until the whole week is done.
+
+**Part 1 (during the week).**
+
+1. Collect: `--week-start <Monday> --allow-partial-week --collect-only --cap 3`.
+2. Cut the classifier input by hand to the days you want, by US Eastern date. Put it in `inputs/feeds_<cut>/` with:
+   - `classifier_input.csv`, the kept rows;
+   - the dropped rows;
+   - a copy of `official_context_routed.csv` cut the same way (`--from-inputs` reads it from the same folder);
+   - `cutoff_manifest.json`: the source file and its sha256, the rule, and the counts kept and dropped.
+
+   Items with `published_at_utc` are converted to ET. Federal Register rows have only `publication_date`, and are cut on that date.
+3. Run `--dry-run` with `--from-inputs` on the cut file, check the estimate against the cap, then classify with the same flags plus `--no-market-box`. This writes the main sheet `review_<Monday>.csv`.
+4. Review, import, promote and sign off as usual (sections 2–4).
+5. Do **not** score the week, do **not** list it in `news_coverage.csv`, and take no Kalshi snapshot.
+
+**Part 2 (after Sunday).**
+
+1. Refresh the market data through Friday. The D1 guard needs every daily series through Friday, and scoring always uses the Monday–Friday peak.
+2. Collect the full week again (without `--allow-partial-week`).
+3. Build the part-2 input: the full-week `classifier_input.csv` minus every `document_id` already in the part-1 input (and minus nothing else). This takes in:
+   - the items part 1 dropped;
+   - anything the first collection missed;
+   - items outside the part-1 ET cut but inside the UTC week, such as Sunday-evening ET items of the week before.
+
+   Record it in a `cutoff_manifest.json` with the part-1 run id.
+4. Dry run and cap check, then classify with `--from-inputs`.
+   - Because `review_<Monday>.csv` exists, the run writes `review_<Monday>_<run_id>.csv` and never touches the part-1 sheet.
+   - Rename it to `review_<Monday>_part2.csv` if you prefer. Either way, use that path with `apply_review_decisions --sheet` and `promote_reviewed --sheet`.
+   - Items about events promoted in part 1 should come back with `same_as_event_id` (tier `duplicate`, or `required` when they carry new information).
+5. **Admin queue for part 2.** `export_review_queue.py` reads only the main sheet `review_<Monday>.csv`, and writes `review_queue_<Monday>.json`. Until it accepts a supplementary sheet, review part 2 in the CSV or extend the script first. Do not overwrite the main sheet to feed the page.
+6. Review, import, promote and sign off as usual.
+7. Add the week to `results/scoring/v1.3_indicator/config/news_coverage.csv` as `headline_level_ai_screen`:
+   - list both run ids in `run_id` and both sheets in `review_sheet`, separated by `|`;
+   - note that every `required` and `date_review` row of both sheets is decided.
+
+   Only then is the week a full Monday–Sunday screen (Amendment F1).
+8. Kalshi snapshot as of the Sunday close, then score, narratives, card fronts and export as usual, with the standard label "Week of <Mon d, yyyy>".
 
 ## 2. Review (only the "required" rows)
 
