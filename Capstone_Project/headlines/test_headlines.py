@@ -164,6 +164,8 @@ class Clustering(unittest.TestCase):
         self.assertEqual(r("Lakers beat Celtics in NBA thriller", "Some Paper"), "sports")
         self.assertEqual(r("Is ChatGPT down right now?", "Tom's Guide"), "outage_tracker")
         self.assertEqual(r("Best early Black Friday deals on AirPods", "CNET"), "product_review")
+        self.assertEqual(r("Apple’s AirTag 2 4-Pack hits record low $69.99", "9to5Toys"), "product_review")
+        self.assertIsNone(r("Treasury yields hit record low as investors flee", "Reuters"))
         self.assertEqual(r("Taylor Swift tour boosts local economy", "Fortune"), "celebrity")
         self.assertEqual(r("Anything", "ESPN"), "sports (outlet)")
         self.assertIsNone(r("SEC review of tokenization rule draws comments", "Reuters"))

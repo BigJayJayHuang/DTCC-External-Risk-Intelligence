@@ -5,10 +5,10 @@
     "2026-11-16T00:00:00-05:00"
   ],
   "window_note": "Monday 00:00 to Sunday 23:59:59 US Eastern (end exclusive); Google searches padded a day each side, then filtered by pubDate",
-  "run_utc": "2026-11-29T23:26:28+00:00",
+  "run_utc": "2026-11-29T23:27:04+00:00",
   "offline": true,
   "complete": true,
-  "git_head": "799e522",
+  "git_head": "c242565",
   "google": {
     "queries": 76,
     "responses_saved": 76,
@@ -17,10 +17,10 @@
     "items": 4605,
     "items_outside_week": 1739,
     "articles_in_week": 2459,
-    "noise_dropped": 111,
+    "noise_dropped": 118,
     "noise_by_reason": {
       "sports": 24,
-      "product_review": 31,
+      "product_review": 38,
       "sports (outlet)": 17,
       "celebrity": 10,
       "outage_tracker": 13,
@@ -28,9 +28,9 @@
       "entertainment": 4,
       "celebrity (outlet)": 2
     },
-    "articles_clustered": 2348,
+    "articles_clustered": 2341,
     "by_tier": {
-      "other": 1794,
+      "other": 1787,
       "major_media": 548,
       "official": 6
     }
@@ -43,7 +43,7 @@
     "largest_cluster_articles": 138,
     "oversized_components_split": [
       {
-        "articles": 969,
+        "articles": 963,
         "resplit_jaccard": 0.4
       },
       {
@@ -61,7 +61,7 @@
     "max_clusters": 40,
     "note": "GDELT skipped (--skip-gdelt): Google-only heat. GDELT throttled this machine on 2026-11-29 (HTTP 429; about 1 response per 4 minutes), so this run uses Google-only heat for a consistent ranking; re-run from another network to add GDELT heat"
   },
-  "settings_sha256": "711ede5f19a57057f55b24e0109870ec34fa3036f119a71a558d98c08311f69f",
+  "settings_sha256": "ed3bdb2d252984bf9fcd4ec82462093023876bfa85f27bf7e8044fa470d2616c",
   "queries_sha256": "9b0acba5c90cd8e769888933d4faf44a0439b324b78ff515f2cd354fae9d53ba",
   "fetch_manifest": [
     {

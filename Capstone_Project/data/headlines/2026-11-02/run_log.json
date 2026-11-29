@@ -5,10 +5,10 @@
     "2026-11-09T00:00:00-05:00"
   ],
   "window_note": "Monday 00:00 to Sunday 23:59:59 US Eastern (end exclusive); Google searches padded a day each side, then filtered by pubDate",
-  "run_utc": "2026-11-29T23:26:27+00:00",
+  "run_utc": "2026-11-29T23:27:03+00:00",
   "offline": true,
   "complete": true,
-  "git_head": "799e522",
+  "git_head": "c242565",
   "google": {
     "queries": 76,
     "responses_saved": 76,
@@ -17,10 +17,10 @@
     "items": 3806,
     "items_outside_week": 1535,
     "articles_in_week": 2024,
-    "noise_dropped": 72,
+    "noise_dropped": 75,
     "noise_by_reason": {
       "outage_tracker": 9,
-      "product_review": 33,
+      "product_review": 36,
       "sports (outlet)": 5,
       "sports": 14,
       "entertainment (outlet)": 4,
@@ -28,22 +28,22 @@
       "celebrity": 1,
       "celebrity (outlet)": 2
     },
-    "articles_clustered": 1952,
+    "articles_clustered": 1949,
     "by_tier": {
-      "other": 1516,
+      "other": 1513,
       "major_media": 434,
       "official": 2
     }
   },
   "clusters": {
-    "total": 1402,
-    "with_min_outlets": 44,
+    "total": 1401,
+    "with_min_outlets": 43,
     "min_outlets": 3,
     "candidates": 30,
     "largest_cluster_articles": 76,
     "oversized_components_split": [
       {
-        "articles": 410,
+        "articles": 406,
         "resplit_jaccard": 0.4
       }
     ]
@@ -53,7 +53,7 @@
     "max_clusters": 40,
     "note": "GDELT skipped (--skip-gdelt): Google-only heat. GDELT throttled this machine on 2026-11-29 (HTTP 429; about 1 response per 4 minutes), so this run uses Google-only heat for a consistent ranking; re-run from another network to add GDELT heat"
   },
-  "settings_sha256": "711ede5f19a57057f55b24e0109870ec34fa3036f119a71a558d98c08311f69f",
+  "settings_sha256": "ed3bdb2d252984bf9fcd4ec82462093023876bfa85f27bf7e8044fa470d2616c",
   "queries_sha256": "9b0acba5c90cd8e769888933d4faf44a0439b324b78ff515f2cd354fae9d53ba",
   "fetch_manifest": [
     {
