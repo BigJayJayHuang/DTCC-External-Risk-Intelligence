@@ -270,11 +270,14 @@ def cluster(articles: list[dict], threshold: float = 0.3, opts: dict | None = No
     return sorted((sorted(g) for g in groups), key=lambda g: (-len(g), g[0]))
 
 
-def collapse_syndication(members: list[dict], threshold: float = 0.8, aliases: dict | None = None) -> list[dict]:
+def collapse_syndication(members: list[dict], threshold: float = 0.8, aliases: dict | None = None, prefer=()) -> list[dict]:
     """Mark syndicated copies: an article whose headline has Jaccard >= threshold with an earlier article from another
-    outlet is a copy of it (copy_of = that article's id). Returns the originals; outlets are counted on them."""
+    outlet is a copy of it (copy_of = that article's id). Returns the originals; outlets are counted on them.
+    prefer: article ids treated first (pinned lead sources of a manual merge), so a pinned wire story keeps the
+    originating outlet and the earlier republication becomes its copy; the outlet count is unchanged."""
     originals = []
-    for a in sorted(members, key=lambda a: (a["published_utc"], a["id"])):
+    pref = set(prefer)
+    for a in sorted(members, key=lambda a: (a["id"] not in pref, a["published_utc"], a["id"])):
         a["copy_of"] = None
         ok = outlet_key(a["outlet"], aliases)
         for o in originals:
@@ -365,11 +368,11 @@ def apply_manual_merges(week: str, groups: list[list[int]], base_ids: list[str],
     return sorted(out, key=lambda x: (-len(x[0]), x[0][0])), log
 
 
-def summarize(week: str, members: list[dict], settings: dict, cid: str | None = None) -> dict:
+def summarize(week: str, members: list[dict], settings: dict, cid: str | None = None, prefer=()) -> dict:
     """One story: counts, dates, top headline, ranked sources, outlets (syndicated copies once) and a Google-only peak day."""
     c = settings["clustering"]
     al = settings.get("outlet_aliases", {})
-    originals = collapse_syndication(members, c["syndication_jaccard"], al)
+    originals = collapse_syndication(members, c["syndication_jaccard"], al, prefer)
     outlets = sorted({a["outlet_key"] for a in originals})
     days = Counter(a["date_et"] for a in originals)
     google_peak = min(days, key=lambda d: (-days[d], d)) if days else None

@@ -241,6 +241,43 @@ class ManualMerges(unittest.TestCase):
             with self.assertRaises(SystemExit):                                              # a stale pin stops the run
                 CH.build(WEEK, s, q, d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW, merges_path=mf)
 
+    def test_pinned_syndicated_copy_replaces_its_original(self):
+        s = settings()
+        wire = [("Banks halt card payments after processor outage spreads", o, h, f"2026-11-19T{t}:00:00+00:00")   # one wire story
+                for o, h, t in (("Wire Daily", "wiredaily.com", 10), ("Reuters", "reuters.com", 12))]
+        own = [(f"Payment network outage disrupts card payments in {x}", o, h, f"2026-11-17T{t}:00:00+00:00")
+               for x, o, h, t in (("Ohio", "Axios", "axios.com", 14), ("Texas", "Local Wire", "localwire.com", 15), ("Iowa", "Town Paper", "townpaper.com", 16))]
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); q = [("markets", "Nvidia shares")]
+            CH.build(WEEK, s, q, d / "wk", FakeGoogle(rss(STORY + wire + own)), skip_gdelt=True, now=NOW, merges_path=NO_MERGES)
+            with open(d / "wk" / "articles.csv") as f:
+                arts = list(csv.DictReader(f))
+            reuters = next(a for a in arts if a["outlet"] == "Reuters" and "processor" in a["title"])
+            self.assertTrue(reuters["copy_of"])                                                   # collapsed into Wire Daily
+            ids = sorted({a["base_cluster_id"] for a in arts if "card payments" in a["title"]})
+            mf = d / "merges.json"
+            mf.write_text(json.dumps({"merges": [{"week": WEEK, "merged_cluster_id": "HL20261116-mpay", "cluster_ids": ids,
+                                                  "lead_sources": [reuters["id"]]}]}))
+            CH.build(WEEK, s, q, d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW, merges_path=mf)
+            m = json.loads((d / "wk" / "candidate_clusters.json").read_text())["clusters"]["HL20261116-mpay"]
+            outlets = [x["outlet"] for x in m["sources"]]
+            self.assertEqual(outlets[0], "Reuters")
+            self.assertNotIn("Wire Daily", outlets)                                               # shown under Reuters instead
+            self.assertEqual(len(m["sources"]), m["outlets"])
+            self.assertEqual(sorted(m["outlet_names"]), sorted(C.outlet_key(o) for o in outlets))
+            with open(d / "wk" / "articles.csv") as f:
+                after = {a["outlet"]: a for a in csv.DictReader(f) if "processor" in a["title"]}
+            self.assertEqual((after["Reuters"]["copy_of"], after["Wire Daily"]["copy_of"]), ("", reuters["id"]))
+
+    def test_sources_match_outlets_for_every_story(self):
+        """Every committed week: listed sources == counted outlets, for every story (the fixture case is the test above)."""
+        files = sorted(C.DATA_DIR.glob("*/candidate_clusters.json"))
+        self.assertTrue(files)
+        for p in files:
+            for cid, c in json.loads(p.read_text())["clusters"].items():
+                self.assertEqual(len(c["sources"]), c["outlets"], f"{p.parent.name} {cid}")
+                self.assertEqual(len({C.outlet_key(x["outlet"], C.load_settings()["outlet_aliases"]) for x in c["sources"]}), c["outlets"])
+
     def test_merged_story_sources_peak_first_others_unchanged(self):
         s = settings()
         early = [(f"Payment network outage disrupts card payments in {x}", o, h, f"2026-11-17T{t}:00:00+00:00")   # not syndicated copies

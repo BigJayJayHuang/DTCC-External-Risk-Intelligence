@@ -5,10 +5,10 @@
     "2026-11-23T00:00:00-05:00"
   ],
   "window_note": "Monday 00:00 to Sunday 23:59:59 US Eastern (end exclusive); Google searches padded a day each side, then filtered by pubDate",
-  "run_utc": "2026-11-30T00:19:59+00:00",
+  "run_utc": "2026-11-30T00:25:53+00:00",
   "offline": true,
   "complete": true,
-  "git_head": "9f2d4a3",
+  "git_head": "3673f34",
   "google": {
     "queries": 76,
     "responses_saved": 76,
@@ -62,7 +62,7 @@
     "future_enhancement": "Add GDELT heat (gdelt_outlets, peak_day, peak_vs_prior) by re-running collect_headlines.py for this week from a network GDELT does not throttle; saved Google responses are reused, and approvals keep their cluster_ids as long as the clustering inputs are unchanged."
   },
   "settings_sha256": "ed3bdb2d252984bf9fcd4ec82462093023876bfa85f27bf7e8044fa470d2616c",
-  "manual_merges_sha256": "f47d0ef7e3aed00dee0c3a93868a484e67cf093f786220f1c8820106ff1e1cc8",
+  "manual_merges_sha256": "ee26dea2ee6c94a978cfca2a1054676b63217f6d43de02021427171c071f189a",
   "queries_sha256": "9b0acba5c90cd8e769888933d4faf44a0439b324b78ff515f2cd354fae9d53ba",
   "fetch_manifest": [
     {

@@ -196,7 +196,9 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
     clusters = []
     for g, cid in merged:
         members = [kept[i] for i in g]
-        s = C.summarize(week, members, settings, cid)
+        leads = merge_entry.get(cid, {}).get("lead_sources") or []
+        prefer = {m["id"] for m in members if any(x in (m["id"], m.get("url"), m.get("google_link")) for x in leads)}
+        s = C.summarize(week, members, settings, cid, prefer)
         s["manual_merge"] = any(m["merged_cluster_id"] == cid for m in merge_log)
         for a in members:
             a["cluster_id"] = s["cluster_id"]

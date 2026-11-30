@@ -2990,7 +2990,6 @@
     "cnbc",
     "coinpaper",
     "demokratis.co.id",
-    "detroit news",
     "economic times",
     "electric vehicles",
     "financial express",
@@ -3006,6 +3005,7 @@
     "newsmax",
     "pragativadi",
     "realestatenews",
+    "reuters",
     "rich picks daily",
     "scanx.trade",
     "startup fortune",
@@ -3079,9 +3079,9 @@
      "tier": "major_media"
     },
     {
-     "outlet": "Yahoo Finance",
-     "headline": "SoftBank Group Stocks Plunge 14.48% in Worst Day Since 2024 as AI Rout Hits OpenAI Bet",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDJ2YnhUT1pfTDUzdGhLWjVWbUlrQWpoQmlKaU11Yzk5d0lCVGU0VnpZYzJSay1GVjljbzFERnZLc3ZiOU5WT1JMMUpOU2huRnhrS3pxc1U3RmV3Q0JpZGxpS3l5Z0JiNENCTzRjOVZkdkk3TVMxUC15OHJoX015QkxINGxmUC1wSkdZYl9aek9vVlJDZWtnam1iLTA?oc=5",
+     "outlet": "WSJ",
+     "headline": "Anthropic’s IPO Turmoil Caps $4 Trillion AI Wipeout on Wall Street",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNlRWTmU1NlRGMjRnb2JGWUVrSTk4V3dTRWgyb2hlSXF6Y0FtVi1tREhvSUFPby1IVkphYVlXdGtpR2pvYmltRnpaUkI3RFBMeG05aExMWUs4Yi1rb05oTlBvNWpRUFhSNWc2NlRER205T1QzZU5PbVcwaTJEU1hpM1M2ZDFtd2RNamMtS2trTGtjWThBTXZ3MFJ6bEYxTTdxMmExQ1cwRXVTYk9OOENzTA?oc=5",
      "date": "2026-11-20",
      "tier": "major_media"
     },
@@ -3089,6 +3089,13 @@
      "outlet": "The New York Times",
      "headline": "Stocks Skid Into a Correction, as A.I. Worries Intensify",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XYVdGdzl2am5CT1o3QlFFV2duR2dJZzNpbjlrYWg2cU4tVHJwZ0I4WWhaVmd3ZHQ0cTVyRklGcHprTlk0UFEzenE2T2ZNZ1pvNXdKbDBySkFDXzA5cktobkRxaTcxdkZzWGtfXzVzLXZqeEhnSDk5VEROWGRsNzQ?oc=5",
+     "date": "2026-11-20",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "Yahoo Finance",
+     "headline": "SoftBank Group Stocks Plunge 14.48% in Worst Day Since 2024 as AI Rout Hits OpenAI Bet",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDJ2YnhUT1pfTDUzdGhLWjVWbUlrQWpoQmlKaU11Yzk5d0lCVGU0VnpZYzJSay1GVjljbzFERnZLc3ZiOU5WT1JMMUpOU2huRnhrS3pxc1U3RmV3Q0JpZGxpS3l5Z0JiNENCTzRjOVZkdkk3TVMxUC15OHJoX015QkxINGxmUC1wSkdZYl9aek9vVlJDZWtnam1iLTA?oc=5",
      "date": "2026-11-20",
      "tier": "major_media"
     },
@@ -3103,13 +3110,6 @@
      "outlet": "AP News",
      "headline": "S&P 500 sinks 3.7% and Nasdaq composite goes negative for the year as tech sell-off worsens",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQY09GMmxTYlpRMnQ3YVJ4Q3BUdmg3NEFJWG5lVlh4TC0zZGxxZVcydTkwSkpiZUZfS3BXdlRab05HSW5TS0h5TDY5NFRKajBDSWdFbUdhNFIxMzUxc3pLRnEtMXVNblBwZmgteFlUWVhuS0lRU3diRGpWQnkyeWtDMGJiS3hzd2xCdUtDVHIxc0hOWGkwTHdPZ1FfenUwQQ?oc=5",
-     "date": "2026-11-20",
-     "tier": "major_media"
-    },
-    {
-     "outlet": "WSJ",
-     "headline": "Anthropic’s IPO Turmoil Caps $4 Trillion AI Wipeout on Wall Street",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNlRWTmU1NlRGMjRnb2JGWUVrSTk4V3dTRWgyb2hlSXF6Y0FtVi1tREhvSUFPby1IVkphYVlXdGtpR2pvYmltRnpaUkI3RFBMeG05aExMWUs4Yi1rb05oTlBvNWpRUFhSNWc2NlRER205T1QzZU5PbVcwaTJEU1hpM1M2ZDFtd2RNamMtS2trTGtjWThBTXZ3MFJ6bEYxTTdxMmExQ1cwRXVTYk9OOENzTA?oc=5",
      "date": "2026-11-20",
      "tier": "major_media"
     },
@@ -3268,13 +3268,6 @@
      "tier": "other"
     },
     {
-     "outlet": "The Detroit News",
-     "headline": "Wall Street ends sharply lower on AI selloff, S&P 500, Dow in correction",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRXJUT1BKb0FNYWJsN0lhR1FCOTAyZjRDTUpvblNBaXdUWXVZRk1Ham9hcWRFR1B4eGpVU3NybWJXMElvREJseXg5YzZuNmFKQVo1SklDeVE2R2wyY3NLNktQajdJd21GOVRNNndsSTdvV1pVT1JIYjhHRXlWa2pPb0VFYk5RcWk2SVNSa01n?oc=5",
-     "date": "2026-11-20",
-     "tier": "other"
-    },
-    {
      "outlet": "scanx.trade",
      "headline": "Dan Ives says Anthropic IPO fuels Wall Street’s tech selloff",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa0VRZ3BLVGFsVlVrNTJ3OVQ2MzhsOFFqYVEwME9YYjBuM25PaDNQOHJVNjk0YTR6djlwQ09mQ1hnMHpRMXJvZTlDNEdoMWt5cWE5V21YSXBQMkhlc3FseGNKb3FQLVI1d1QxbmNRMEgyeVNCQ0pwMlFucURYeG9Vcm1EYmxlc3JCS002WFlacG9FTkJoZFVQamRpT2JjTXpPMG9QbTZ0UkRTQ2FuLU5UeUVUbw?oc=5",
@@ -3400,7 +3393,7 @@
     "42779badce090f2c"
    ],
    "manual_merge": true,
-   "source_order": "3 pinned lead_sources first, then tier, then articles published on the peak day 2026-11-20, then date (manual merge)"
+   "source_order": "5 pinned lead_sources first, then tier, then articles published on the peak day 2026-11-20, then date (manual merge)"
   },
   "HL20261116-8ab9ae": {
    "top_headline": "JPMorgan Chase: \"Software bug\" triggers outage affecting other banks",
