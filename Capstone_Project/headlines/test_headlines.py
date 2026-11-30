@@ -20,6 +20,7 @@ _vspec = importlib.util.spec_from_file_location("validate_output_hl", C.PROJECT.
 VO = importlib.util.module_from_spec(_vspec); _vspec.loader.exec_module(VO)
 
 NOW = datetime(2026, 11, 29, 22, 0, tzinfo=timezone.utc)
+NO_MERGES = Path("/nonexistent/manual_merges.json")      # fixtures never use the real config/manual_merges.json
 WEEK = "2026-11-16"
 
 
@@ -104,7 +105,7 @@ class WeekBounds(unittest.TestCase):
 
     def test_unfinished_week_is_refused(self):
         with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
-            CH.build("2026-11-23", settings(), [("markets", "x")], Path(d), FakeGoogle(rss(STORY)), now=NOW)
+            CH.build("2026-11-23", settings(), [("markets", "x")], Path(d), FakeGoogle(rss(STORY)), now=NOW, merges_path=NO_MERGES)
 
 
 def GN_items(rows):
@@ -283,7 +284,7 @@ class GdeltHeat(unittest.TestCase):
         s = settings(candidates={"min_outlets": 3})
         with tempfile.TemporaryDirectory() as d:
             rows, log = CH.build(WEEK, s, [("markets", "Nvidia shares")], Path(d), FakeGoogle(rss(STORY)),
-                                 gdelt_fetch=lambda u: (None, b""), sleep=lambda x: None, now=NOW)
+                                 gdelt_fetch=lambda u: (None, b""), sleep=lambda x: None, now=NOW, merges_path=NO_MERGES)
             self.assertEqual(log["gdelt"]["state"], "unreachable")
             self.assertIn("Google-only", log["gdelt"]["note"])
             self.assertTrue(rows)
@@ -299,7 +300,8 @@ class GdeltHeat(unittest.TestCase):
             self.assertEqual(set(srcs[0]), {"outlet", "headline", "url", "date"})
             # a re-run reuses the saved RSS (no Google request) and adds GDELT heat
             g2 = FakeGoogle(b"")
-            rows2, log2 = CH.build(WEEK, s, [("markets", "Nvidia shares")], Path(d), g2, gdelt_fetch=gdelt_ok, sleep=lambda x: None, now=NOW)
+            rows2, log2 = CH.build(WEEK, s, [("markets", "Nvidia shares")], Path(d), g2, gdelt_fetch=gdelt_ok, sleep=lambda x: None, now=NOW,
+                                   merges_path=NO_MERGES)
             self.assertEqual(g2.calls, [])
             self.assertEqual(log2["gdelt"]["state"], "ok")
             self.assertEqual((rows2[0]["gdelt_outlets"], rows2[0]["peak_vs_prior"], rows2[0]["heat_source"]), (12, 8.0, "google+gdelt"))

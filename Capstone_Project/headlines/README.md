@@ -58,7 +58,8 @@ adding GDELT heat as a future enhancement.
    is a normal candidate, so you approve it by `merged_cluster_id`. Use it when wording varies too much for the word
    overlap rule, e.g. a market-wide selloff: the Nov 5–6 tech selloff was spread over 54 small clusters and is now
    `HL20261102-mtechselloff` (39 outlets). If a listed id no longer exists (the clustering or noise rules changed), the
-   collector stops and names it.
+   collector stops and names it. The week of Nov 16 has a second one, `HL20261116-maiselloff` (31 clusters, 39 outlets):
+   the AI selloff from the Dow's 860-point drop on Nov 17 to the S&P 500 and Dow falling into correction on Nov 20.
 5. **Candidates**: `headline_candidates.csv`, sorted by max(outlets, gdelt_outlets), then peak_vs_prior. It keeps
    stories with outlets >= 3, at most 30 rows.
 
@@ -104,3 +105,21 @@ The export (`headlines_export.py`, called by `docs/data/export_risk_output.py`) 
     from the selected week.
 
 The page shows the strip above "By business line | Across DTCC" in both views, and hides it when there are none.
+
+## Future enhancements
+
+- **GDELT heat** for 2026-11-02 to 11-16: these weeks were built with Google-only heat because GDELT throttled this machine
+  (HTTP 429). Re-run `collect_headlines.py` for each week from another network. Saved Google responses are reused, and
+  approvals keep their cluster_ids as long as the clustering inputs are unchanged.
+- **Automatic market-move merge** (not built; manual merges cover it for now). Market-wide selloffs are worded too
+  differently for word overlap, so they scatter into dozens of one-article clusters. Proposed rule:
+  1. Normalise spelling variants: sell-off / sell off -> selloff; Mag 7 / Magnificent Seven -> one token.
+  2. Take headlines that name a market (Nasdaq, S&P 500, Dow, Wall Street, tech / AI / chip stocks, Magnificent 7) with a
+     down-move word (selloff, rout, plunge, tumble, crash, worst day, correction, wipes / erases) and no up-move word
+     (surge, rebound, rally, higher, jumps).
+  3. Count them per ET day and call a day busy when its count is at least max(3 x the week's median, 10).
+  4. Merge clusters where at least half the articles are such headlines on a run of consecutive busy days.
+
+  Simulated on the saved data, this finds Nov 5–6 (38 outlets) and Nov 20 (27 outlets before the hand-picked
+  additions), and nothing in the week of Nov 9. Building it would change some cluster_ids, so manual merges and
+  approvals would need re-checking (`approvals.py check` flags stale ids).

@@ -64,6 +64,47 @@
       ],
       "added_by": "Wenqi Cai",
       "added_on": "2026-11-29"
+    },
+    {
+      "week": "2026-11-16",
+      "merged_cluster_id": "HL20261116-maiselloff",
+      "description": "Nov 16-22 AI selloff: Dow -860 points on Nov 17, then S&P 500 and Dow into correction and Nasdaq erasing its 2026 gains on Nov 20",
+      "rule": "clusters where at least half the articles are Nov 20 headlines naming a market with a down-move word and no up-move word (same rule as HL20261102-mtechselloff); plus by hand HL20261116-776a95 (the 'Dow drops nearly 860 points' selloff run-up, Nov 16-22), HL20261116-7fd08e (Anthropic-IPO selloff) and HL20261116-a54ef3 (WSJ '$4 trillion AI wipeout'). Left out: HL20261116-698c59 (Bitcoin, stocks and gold, mainly crypto) and HL20261116-9c6bb3 (Nvidia SEC accounting probe, its own story).",
+      "cluster_ids": [
+        "HL20261116-045a91",
+        "HL20261116-171bfa",
+        "HL20261116-248889",
+        "HL20261116-3ae027",
+        "HL20261116-3b29fb",
+        "HL20261116-5de9bc",
+        "HL20261116-61797b",
+        "HL20261116-6f6938",
+        "HL20261116-7329e0",
+        "HL20261116-776a95",
+        "HL20261116-7caf2f",
+        "HL20261116-7fd08e",
+        "HL20261116-91f7e2",
+        "HL20261116-98cfc9",
+        "HL20261116-a39920",
+        "HL20261116-a54ef3",
+        "HL20261116-a572be",
+        "HL20261116-a57e50",
+        "HL20261116-a7693c",
+        "HL20261116-a94cf5",
+        "HL20261116-be4727",
+        "HL20261116-c2a3a9",
+        "HL20261116-d8b188",
+        "HL20261116-e02c86",
+        "HL20261116-e7af85",
+        "HL20261116-e92299",
+        "HL20261116-e9b319",
+        "HL20261116-eac610",
+        "HL20261116-edde68",
+        "HL20261116-f2871e",
+        "HL20261116-f6632a"
+      ],
+      "added_by": "Wenqi Cai",
+      "added_on": "2026-11-29"
     }
   ]
 }
