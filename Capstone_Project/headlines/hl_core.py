@@ -302,6 +302,19 @@ def rank_sources(arts: list[dict], peak_day: str | None = None) -> list[dict]:
     return sorted(best.values(), key=key)
 
 
+def apply_lead_sources(ranked: list[dict], members: list[dict], leads: list[str]) -> list[dict]:
+    """Pinned lead sources (manual_merges.json "lead_sources": article ids or URLs) first, in the given order, then the
+    ranked list without the pinned outlets (still one entry per outlet). A pinned article may be a syndicated copy.
+    Raises ValueError when a lead is not an article of the story."""
+    out, used = [], set()
+    for x in leads:
+        a = next((m for m in members if x in (m["id"], m.get("url"), m.get("google_link"))), None)
+        if a is None:
+            raise ValueError(f"lead source {x!r} is not an article of this story")
+        out.append(a); used.add(a["outlet_key"])
+    return out + [a for a in ranked if a["outlet_key"] not in used]
+
+
 def source_entry(a: dict) -> dict:
     return {"outlet": a["outlet"], "headline": a["title"], "url": a["url"], "date": a["date_et"], "tier": a["tier"]}
 
@@ -369,7 +382,7 @@ def summarize(week: str, members: list[dict], settings: dict, cid: str | None = 
             "member_ids": [a["id"] for a in sorted(members, key=lambda a: (a["published_utc"], a["id"]))],
             "words": sorted(Counter(w for a in originals for w in a["words"]).items(), key=lambda kv: (-kv[1], kv[0])),
             "entities": sorted(Counter(e for a in originals for e in a["entities"]).items(), key=lambda kv: (-kv[1], kv[0])),
-            "n_originals": len(originals), "_originals": originals}
+            "n_originals": len(originals), "_originals": originals, "_members": members}
 
 
 def heat(c: dict) -> int:

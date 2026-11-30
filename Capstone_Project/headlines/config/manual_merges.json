@@ -1,5 +1,5 @@
 {
-  "notes": "Analyst-decided merges: each entry combines automatic clusters of one week (their ids are the base_cluster_id column of data/headlines/<week>/articles.csv) into one story with merged_cluster_id. The collector recomputes outlets (syndicated copies once), sources and dates for the merged story; approve it by merged_cluster_id. If the clustering changes and a listed id no longer exists, the collector stops and names it.",
+  "notes": "Analyst-decided merges: each entry combines automatic clusters of one week (their ids are the base_cluster_id column of data/headlines/<week>/articles.csv) into one story with merged_cluster_id. The collector recomputes outlets (syndicated copies once), sources and dates for the merged story; approve it by merged_cluster_id. If the clustering changes and a listed id no longer exists, the collector stops and names it. Optional lead_sources: article ids (articles.csv id) or URLs listed first in the pop-up, in that order; the rest follow the merged-story rule (tier, peak day first, date). lead_sources_labels is for people only.",
   "merges": [
     {
       "week": "2026-11-02",
@@ -63,7 +63,17 @@
         "HL20261102-fffb32"
       ],
       "added_by": "Wenqi Cai",
-      "added_on": "2026-11-29"
+      "added_on": "2026-11-29",
+      "lead_sources": [
+        "06af642b0a5dc162",
+        "55734285581c38d6",
+        "8cc5a35c43b5c626"
+      ],
+      "lead_sources_labels": [
+        "Reuters, 2026-11-06: Investors wipe $2.5 trillion off Nasdaq as blue tsunami prompts AI fears",
+        "Fortune, 2026-11-06: Why tech stocks suffered their biggest selloff in years",
+        "AP News, 2026-11-05: A brutal sell-off for AI stocks sends Wall Street reeling, and the S&P 500 tumbles 4.4%"
+      ]
     },
     {
       "week": "2026-11-16",
@@ -104,7 +114,17 @@
         "HL20261116-f6632a"
       ],
       "added_by": "Wenqi Cai",
-      "added_on": "2026-11-29"
+      "added_on": "2026-11-29",
+      "lead_sources": [
+        "21a51219a9a1d194",
+        "345f8ab62951a1e9",
+        "b651295630e9bc74"
+      ],
+      "lead_sources_labels": [
+        "BBC, 2026-11-20: Tech stock sell-off drags markets down as Anthropic shares slide",
+        "CNBC, 2026-11-20: Closing Bell panel assesses sharp selloff as Nvidia, AI stocks tumble",
+        "Reuters, 2026-11-20 (ET): Wall St ends sharply lower on AI selloff, S&P 500, Dow in correction"
+      ]
     }
   ]
 }

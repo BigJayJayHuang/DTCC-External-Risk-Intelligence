@@ -3058,13 +3058,6 @@
    ],
    "sources": [
     {
-     "outlet": "Yahoo Finance",
-     "headline": "SoftBank Group Stocks Plunge 14.48% in Worst Day Since 2024 as AI Rout Hits OpenAI Bet",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDJ2YnhUT1pfTDUzdGhLWjVWbUlrQWpoQmlKaU11Yzk5d0lCVGU0VnpZYzJSay1GVjljbzFERnZLc3ZiOU5WT1JMMUpOU2huRnhrS3pxc1U3RmV3Q0JpZGxpS3l5Z0JiNENCTzRjOVZkdkk3TVMxUC15OHJoX015QkxINGxmUC1wSkdZYl9aek9vVlJDZWtnam1iLTA?oc=5",
-     "date": "2026-11-20",
-     "tier": "major_media"
-    },
-    {
      "outlet": "BBC",
      "headline": "Tech stock sell-off drags markets down as Anthropic shares slide",
      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBvWXdRRmxWOFNxR2NhcHRNVlFLaXJGVGtlY1dQcWs3U1M1dHNKVGxLbEJ5RGRvT0Q4WjB2c2FjeldhcVlWMGNqYTNJLXFXRXU5bVB4NTRlZUVlNnc?oc=5",
@@ -3075,6 +3068,20 @@
      "outlet": "CNBC",
      "headline": "Closing Bell panel assesses sharp selloff as Nvidia, AI stocks tumble",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ1g0UXZ5OXJuVHpnN1lqWUk1OURVWVRkdDZRemFXcS1hNk1GdTNQcHE1dDdyb0NxbDc4R0hTTDlFMG1IdnJWbThPSGNqTzVVWXJxR09Lamh6WGZaSWZvVm12X05zdGpaek1zZVRWcWhEYk1sM0lEblZjNURGOTVWdXVmaXdnMW5RWkdZY1dwTV9hdTcwTGVWWlY4UmNocWhGaUk5UHE0SWJxUTFiZUtSNQ?oc=5",
+     "date": "2026-11-20",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "Reuters",
+     "headline": "Wall St ends sharply lower on AI selloff, S&P 500, Dow in correction",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOY0VmbDFSZy1pMm1jZlE3SG1PMDdjcHdmZnp3WWFQbTBSSHBndDktSEhpRFB4MkRYZUhTQXFhNm9YY0pwNlczMkxtOF9ZMVA2R1VHN2k1MmE3VkN6d292amFiX1JKUUxVcmN4NmxFTGYwbkhlakpkeTZ4eE5yRkxxTTlubE9PUU1jWmtrZVF6RjhiMWhhYmp2Q29Ucy1aMm13T0F0WTMwSGRBZWdQV3pyRjlZRm9pUEVnV0EzQQ?oc=5",
+     "date": "2026-11-20",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "Yahoo Finance",
+     "headline": "SoftBank Group Stocks Plunge 14.48% in Worst Day Since 2024 as AI Rout Hits OpenAI Bet",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDJ2YnhUT1pfTDUzdGhLWjVWbUlrQWpoQmlKaU11Yzk5d0lCVGU0VnpZYzJSay1GVjljbzFERnZLc3ZiOU5WT1JMMUpOU2huRnhrS3pxc1U3RmV3Q0JpZGxpS3l5Z0JiNENCTzRjOVZkdkk3TVMxUC15OHJoX015QkxINGxmUC1wSkdZYl9aek9vVlJDZWtnam1iLTA?oc=5",
      "date": "2026-11-20",
      "tier": "major_media"
     },
@@ -3393,7 +3400,7 @@
     "42779badce090f2c"
    ],
    "manual_merge": true,
-   "source_order": "tier, then articles published on the peak day 2026-11-20, then date (manual merge)"
+   "source_order": "3 pinned lead_sources first, then tier, then articles published on the peak day 2026-11-20, then date (manual merge)"
   },
   "HL20261116-8ab9ae": {
    "top_headline": "JPMorgan Chase: \"Software bug\" triggers outage affecting other banks",

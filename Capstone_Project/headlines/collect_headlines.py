@@ -187,8 +187,10 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
     for g, cid in zip(groups, base_ids):
         for i in g:
             kept[i]["base_cluster_id"] = cid
+    merges = C.load_manual_merges(merges_path)
+    merge_entry = {m["merged_cluster_id"]: m for m in merges if m.get("week") == week}
     try:
-        merged, merge_log = C.apply_manual_merges(week, groups, base_ids, C.load_manual_merges(merges_path))
+        merged, merge_log = C.apply_manual_merges(week, groups, base_ids, merges)
     except ValueError as e:
         raise SystemExit(f"{e}")
     clusters = []
@@ -219,8 +221,15 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
     for c in clusters:                     # manually merged stories: the peak day's coverage first within each tier
         pk = c.get("peak_day") or c["google_peak_day"]
         if c["manual_merge"] and pk:
-            c["sources"] = [C.source_entry(a) for a in C.rank_sources(c["_originals"], pk)]
-            c["source_order"] = f"tier, then articles published on the peak day {pk}, then date (manual merge)"
+            ranked = C.rank_sources(c["_originals"], pk)
+            leads = merge_entry.get(c["cluster_id"], {}).get("lead_sources") or []
+            try:
+                ranked = C.apply_lead_sources(ranked, c["_members"], leads)
+            except ValueError as e:
+                raise SystemExit(f"manual merge {c['cluster_id']}: {e} (check lead_sources in config/manual_merges.json)")
+            c["sources"] = [C.source_entry(a) for a in ranked]
+            c["source_order"] = ((f"{len(leads)} pinned lead_sources first, then " if leads else "")
+                                 + f"tier, then articles published on the peak day {pk}, then date (manual merge)")
         else:
             c["source_order"] = "tier, then date"
     hot.sort(key=C.candidate_sort_key)

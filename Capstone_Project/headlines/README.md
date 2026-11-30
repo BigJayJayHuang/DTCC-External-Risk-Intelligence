@@ -61,7 +61,10 @@ adding GDELT heat as a future enhancement.
    collector stops and names it. The week of Nov 16 has a second one, `HL20261116-maiselloff` (31 clusters, 39 outlets):
    the AI selloff from the Dow's 860-point drop on Nov 17 to the S&P 500 and Dow falling into correction on Nov 20.
    A merged story's sources are ranked by tier, then the articles published on its peak day, then date, so the pop-up
-   leads with the peak-day coverage. All other stories keep tier, then date.
+   leads with the peak-day coverage. All other stories keep tier, then date. An entry may also pin `lead_sources`
+   (article ids from `articles.csv`, or URLs): those are listed first, in that order, and the rest follow the rule. A
+   pinned article may be a syndicated copy (e.g. the Reuters original of a wire story first seen elsewhere); a pin that
+   is not an article of the story stops the collector.
 5. **Candidates**: `headline_candidates.csv`, sorted by max(outlets, gdelt_outlets), then peak_vs_prior. It keeps
    stories with outlets >= 3, at most 30 rows.
 

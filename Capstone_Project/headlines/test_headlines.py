@@ -197,6 +197,50 @@ class ManualMerges(unittest.TestCase):
         self.assertEqual(peak, ["a005", "a003", "a004", "a006", "a001"])                  # tier, then peak-day articles, then date
         self.assertNotIn("a002", peak)                                                    # Reuters represented by its peak-day article
 
+    def test_lead_sources_unit(self):
+        arts = [art(1, "a", "Reuters", "2026-11-19T10:00:00+00:00", "major_media"), art(2, "b", "CNBC", "2026-11-19T11:00:00+00:00", "major_media"),
+                art(3, "c", "Small Blog", "2026-11-18T11:00:00+00:00"), art(4, "d", "Reuters", "2026-11-17T09:00:00+00:00", "major_media")]
+        ranked = C.rank_sources(arts, "2026-11-19")
+        out = C.apply_lead_sources(ranked, arts, ["a003", arts[3]["url"]])                  # by id, then by URL; a non-top article
+        self.assertEqual([a["id"] for a in out], ["a003", "a004", "a002"])                  # pinned first in order; outlets once
+        self.assertEqual([a["id"] for a in C.apply_lead_sources(ranked, arts, [])], [a["id"] for a in ranked])
+        with self.assertRaises(ValueError):
+            C.apply_lead_sources(ranked, arts, ["nope"])
+
+    def test_lead_sources_in_build_and_export(self):
+        s = settings()
+        early = [(f"Payment network outage disrupts card payments in {x}", o, h, f"2026-11-17T{t}:00:00+00:00")
+                 for x, o, h, t in (("Ohio", "Reuters", "reuters.com", 14), ("Texas", "Axios", "axios.com", 15), ("Iowa", "Local Wire", "localwire.com", 16))]
+        peak = [(f"Banks report card glitch as processor halts {x} transactions", o, h, f"2026-11-19T{t}:00:00+00:00")
+                for x, o, h, t in (("morning", "CNBC", "cnbc.com", 15), ("evening", "Bloomberg", "bloomberg.com", 16),
+                                   ("weekend", "Tiny Blog", "tinyblog.com", 17), ("online", "Town Paper", "townpaper.com", 18))]
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); q = [("markets", "Nvidia shares")]
+            CH.build(WEEK, s, q, d / "wk", FakeGoogle(rss(STORY + early + peak)), skip_gdelt=True, now=NOW, merges_path=NO_MERGES)
+            with open(d / "wk" / "articles.csv") as f:
+                arts = list(csv.DictReader(f))
+            pay = sorted({a["base_cluster_id"] for a in arts if "payment" in a["title"].lower() or "processor" in a["title"].lower()})
+            lead = [next(a for a in arts if a["outlet"] == o)["id"] for o in ("Local Wire", "Axios")]   # two non-peak articles
+            mf = d / "merges.json"
+            entry = {"week": WEEK, "merged_cluster_id": "HL20261116-mpay", "cluster_ids": pay, "lead_sources": lead}
+            mf.write_text(json.dumps({"merges": [entry]}))
+            CH.build(WEEK, s, q, d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW, merges_path=mf)
+            m = json.loads((d / "wk" / "candidate_clusters.json").read_text())["clusters"]["HL20261116-mpay"]
+            self.assertEqual([x["outlet"] for x in m["sources"]], ["Local Wire", "Axios", "CNBC", "Bloomberg", "Reuters", "Tiny Blog", "Town Paper"])
+            self.assertTrue(m["source_order"].startswith("2 pinned lead_sources first"))
+            (d / WEEK).mkdir()
+            for f_ in ("headline_candidates.csv", "candidate_clusters.json"):
+                (d / WEEK / f_).write_bytes((d / "wk" / f_).read_bytes())
+            ap, watch = d / "ap.csv", d / "watch.csv"
+            with ap.open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=A.COLUMNS); w.writeheader(); w.writerow({**GOOD, "cluster_id": "HL20261116-mpay", "kalshi_ticker": ""})
+            watch.write_text(",".join(A.WL.COLUMNS) + "\n")
+            rows, strip = HX.export([WEEK], [], CARDS, ap, d, watch)
+            self.assertEqual([x["outlet"] for x in rows[0]["top_sources"][:2]], ["Local Wire", "Axios"])
+            mf.write_text(json.dumps({"merges": [{**entry, "lead_sources": ["not-an-article"]}]}))
+            with self.assertRaises(SystemExit):                                              # a stale pin stops the run
+                CH.build(WEEK, s, q, d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW, merges_path=mf)
+
     def test_merged_story_sources_peak_first_others_unchanged(self):
         s = settings()
         early = [(f"Payment network outage disrupts card payments in {x}", o, h, f"2026-11-17T{t}:00:00+00:00")   # not syndicated copies
