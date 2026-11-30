@@ -290,15 +290,19 @@ details.morenews ul{margin-top:6px}
 .mkt .mrow{display:block}.mkt .mrow+.mrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .mkt.multi .mq{font-size:13.5px}.mkt.multi .mtop b{font-size:16px}.mkt .mfoot{margin-top:6px}
 /* "In the headlines" strip (top of both views; display only, never scored) and its pop-up */
-.hlstrip{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px 10px;margin:0 0 12px}
+.hlstrip{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 8px 9px;margin:0 0 12px}
 .hlhead{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 6px;font-size:13px;color:var(--muted)}
 .hlhead b{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--note-ink)}
-.hltiles{display:flex;gap:8px}
-.hltile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 10px;cursor:pointer}
+.hltiles{display:flex;gap:6px;align-items:stretch}
+/* tile = title + one-row footer pinned to the bottom (own class names: the global .t / .m rules belong to other views) */
+.hltile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 7px;cursor:pointer}
 .hltile:hover{border-color:var(--brand-2)}
-.hltile .t{font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-.hltile .m{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:auto}
-.hltile .m b{color:var(--ink);font-weight:600}
+.hltile .hlt{display:block;font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.hltile .hlm{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:auto;font-size:11.5px;line-height:18px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.hltile .hlm b{flex:none;color:var(--ink);font-weight:600}
+/* only the line tag may shorten (ellipsis) if a long date range leaves no room: the footer always stays on one row */
+.hltile .hlm .ln{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:600;line-height:15px;padding:0 4px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.hltile .hlm .dt{flex:none;margin-left:auto}
 dialog.hldlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--bg);overflow:auto}
 dialog.hldlg::backdrop{background:rgba(30,43,40,.45)}
 .hldlg .in{padding:16px 18px 14px;display:grid;gap:12px;overflow-wrap:anywhere}
@@ -552,7 +556,7 @@ function headlineStrip(){
   const r=RANGES.find(x=>x.k===state.range), s=snapObj(state.snap);
   const label=state.range==="week"?(s?s.label:"Selected week"):(r?r.t:"");
   return `<section class="hlstrip" aria-label="In the headlines"><div class="hlhead"><b>In the headlines</b><span>${esc(label)} · context for the brief, not scored</span></div>
-  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="t">${esc(t.title)}</span><span class="m"><b>${hlN(t)} outlets</b><span>${esc(t.line_tag||"")}</span><span>${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
+  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="hlt">${esc(t.title)}</span><span class="hlm"><b>${hlN(t)} outlets</b>${t.line_tag?`<span class="ln">${esc(t.line_tag)}</span>`:""}<span class="dt">${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
 const srcLink=s=>httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.outlet)} — ${esc(s.headline)}</a>`:`${esc(s.outlet)} — ${esc(s.headline)}`;
 function openHeadline(t,opener){
   if(!t) return;
