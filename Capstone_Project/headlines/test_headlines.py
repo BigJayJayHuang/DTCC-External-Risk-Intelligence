@@ -187,6 +187,57 @@ class ManualMerges(unittest.TestCase):
         with self.assertRaises(ValueError):
             C.apply_manual_merges(WEEK, groups, ids, [{**m[0], "merged_cluster_id": "story"}])
 
+    def test_peak_day_ranking(self):
+        arts = [art(1, "a", "Other Daily", "2026-11-16T15:00:00+00:00"), art(2, "b", "Reuters", "2026-11-16T16:00:00+00:00", "major_media"),
+                art(3, "c", "CNBC", "2026-11-20T15:00:00+00:00", "major_media"), art(4, "d", "Reuters", "2026-11-20T18:00:00+00:00", "major_media"),
+                art(5, "e", "SEC.gov", "2026-11-17T15:00:00+00:00", "official"), art(6, "f", "Small Blog", "2026-11-20T12:00:00+00:00")]
+        plain = [a["id"] for a in C.rank_sources(arts)]
+        peak = [a["id"] for a in C.rank_sources(arts, "2026-11-20")]
+        self.assertEqual(plain, ["a005", "a002", "a003", "a001", "a006"])                 # tier, then date (Reuters: its Nov 16 article)
+        self.assertEqual(peak, ["a005", "a003", "a004", "a006", "a001"])                  # tier, then peak-day articles, then date
+        self.assertNotIn("a002", peak)                                                    # Reuters represented by its peak-day article
+
+    def test_merged_story_sources_peak_first_others_unchanged(self):
+        s = settings()
+        early = [(f"Payment network outage disrupts card payments in {x}", o, h, f"2026-11-17T{t}:00:00+00:00")   # not syndicated copies
+                 for x, o, h, t in (("Ohio", "Reuters", "reuters.com", 14), ("Texas", "Axios", "axios.com", 15), ("Iowa", "Local Wire", "localwire.com", 16))]
+        peak = [(f"Banks report card glitch as processor halts {x} transactions", o, h, f"2026-11-19T{t}:00:00+00:00")
+                for x, o, h, t in (("morning", "CNBC", "cnbc.com", 15), ("evening", "Bloomberg", "bloomberg.com", 16),
+                                   ("weekend", "Tiny Blog", "tinyblog.com", 17), ("online", "Town Paper", "townpaper.com", 18))]
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            q = [("markets", "Nvidia shares")]
+            rows0, _ = CH.build(WEEK, s, q, d / "wk", FakeGoogle(rss(STORY + early + peak)), skip_gdelt=True, now=NOW, merges_path=NO_MERGES)
+            before = json.loads((d / "wk" / "candidate_clusters.json").read_text())["clusters"]
+            with open(d / "wk" / "articles.csv") as f:
+                arts = list(csv.DictReader(f))
+            pay = sorted({a["base_cluster_id"] for a in arts if "payment" in a["title"].lower() or "processor" in a["title"].lower()})
+            self.assertEqual(len(pay), 2)
+            mf = d / "merges.json"
+            mf.write_text(json.dumps({"merges": [{"week": WEEK, "merged_cluster_id": "HL20261116-mpay", "cluster_ids": pay}]}))
+            CH.build(WEEK, s, q, d / "wk", FakeGoogle(b""), skip_gdelt=True, now=NOW, merges_path=mf)
+            after = json.loads((d / "wk" / "candidate_clusters.json").read_text())["clusters"]
+            m = after["HL20261116-mpay"]
+            self.assertEqual(m["peak_day"], "2026-11-19")
+            self.assertEqual([x["outlet"] for x in m["sources"]],                                          # tier, peak day first, date
+                             ["CNBC", "Bloomberg", "Reuters", "Axios", "Tiny Blog", "Town Paper", "Local Wire"])
+            for cid, c in after.items():                                                                    # every other story unchanged
+                if cid != "HL20261116-mpay":
+                    self.assertEqual(c["sources"], before[cid]["sources"]); self.assertEqual(c["source_order"], "tier, then date")
+            # the export keeps that order for the merged story
+            (d / WEEK).mkdir()
+            for f_ in ("headline_candidates.csv", "candidate_clusters.json"):
+                (d / WEEK / f_).write_bytes((d / "wk" / f_).read_bytes())
+            ap = d / "ap.csv"
+            with ap.open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=A.COLUMNS); w.writeheader(); w.writerow({**GOOD, "cluster_id": "HL20261116-mpay", "kalshi_ticker": ""})
+            watch = d / "watch.csv"
+            watch.write_text(",".join(A.WL.COLUMNS) + "\n")
+            rows, strip = HX.export([WEEK], [], CARDS, ap, d, watch)
+            self.assertEqual([x["outlet"] for x in rows[0]["top_sources"][:3]], ["CNBC", "Bloomberg", "Reuters"])
+            tile = next(e for e in strip if e["range"] == "week")["tiles"][0]
+            self.assertEqual([x["outlet"] for x in tile["top_sources"][:3]], ["CNBC", "Bloomberg", "Reuters"])
+
     def test_build_merges_recounts_and_approvals_accept(self):
         s = settings()
         with tempfile.TemporaryDirectory() as d:

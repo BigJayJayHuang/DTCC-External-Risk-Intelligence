@@ -75,7 +75,10 @@ def build_rows(weeks, odds, approved_rows, root: Path, settings: dict) -> tuple[
         c = clusters[w].get(r["cluster_id"])
         if c is None:
             raise ValueError(f"{r['week']} {r['cluster_id']}: approved, but not in data/headlines/{w}/candidate_clusters.json")
-        srcs = [_src(s) for s in rank_merged_sources([c["sources"]], al)]
+        if c.get("manual_merge"):                    # manual merges keep the collector's order (peak day first within a tier)
+            srcs = [_src(s) for s in c["sources"]]
+        else:
+            srcs = [_src(s) for s in rank_merged_sources([c["sources"]], al)]
         tickers = [r["kalshi_ticker"]] if r["kalshi_ticker"] else []
         row = {"snapshot": w, "cluster_id": r["cluster_id"], "story_id": r["story_id"] or None, "title": r["display_title"],
                "why_it_matters": r["why_it_matters"], "top_headline": c["top_headline"], "outlets": c["outlets"],
@@ -135,7 +138,7 @@ def merge_stories(rows: list[dict], extras: dict, odds: list[dict], snapshot: st
         n_gd = len(domains) if domains else (max((r["gdelt_outlets"] or 0) for r in g) if any(r["gdelt_outlets"] is not None for r in g) else None)
         with_pvp = [r for r in g if r["peak_vs_prior"] is not None]
         top_pvp = max(with_pvp, key=lambda r: (r["peak_vs_prior"], r["snapshot"])) if with_pvp else None
-        srcs = rank_merged_sources([r["all_sources"] for r in g], al)
+        srcs = g[0]["all_sources"] if len(g) == 1 else rank_merged_sources([r["all_sources"] for r in g], al)
         tickers = [r["kalshi_ticker"] for r in reversed(g) if r["kalshi_ticker"]]
         dates = sorted(row_date(r) for r in g)
         tiles.append({"key": "|".join(f"{r['snapshot']}:{r['cluster_id']}" for r in g), "story_id": latest["story_id"],

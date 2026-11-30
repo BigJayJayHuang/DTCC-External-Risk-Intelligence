@@ -60,6 +60,8 @@ adding GDELT heat as a future enhancement.
    `HL20261102-mtechselloff` (39 outlets). If a listed id no longer exists (the clustering or noise rules changed), the
    collector stops and names it. The week of Nov 16 has a second one, `HL20261116-maiselloff` (31 clusters, 39 outlets):
    the AI selloff from the Dow's 860-point drop on Nov 17 to the S&P 500 and Dow falling into correction on Nov 20.
+   A merged story's sources are ranked by tier, then the articles published on its peak day, then date, so the pop-up
+   leads with the peak-day coverage. All other stories keep tier, then date.
 5. **Candidates**: `headline_candidates.csv`, sorted by max(outlets, gdelt_outlets), then peak_vs_prior. It keeps
    stories with outlets >= 3, at most 30 rows.
 

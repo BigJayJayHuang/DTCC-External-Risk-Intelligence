@@ -501,7 +501,8 @@
     "ca46fa9c8a670142",
     "6fc557bd979c9b92"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-mtechselloff": {
    "top_headline": "Tech Selloff Sends Nasdaq 100 Down 6.4%, Erasing $2.3 Trillion in Value",
@@ -587,23 +588,58 @@
    ],
    "sources": [
     {
+     "outlet": "Reuters",
+     "headline": "Investors wipe $2.5 trillion off Nasdaq as blue tsunami prompts AI fears",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVVFVWVUwWmVwQXRLMTV2ZFBIV3dpR1VBUTU4dnhfUW5SN3BwcGZraXF1YTFDMmx2TjZFOTVBTWNqc09zTV9VbE1faDJ5Y294THA0YlFkTlZmX3AzWDJacm96Um1YQ0htd2FLRmJFTlpvLWVhQ0pXdUtyLVh0ZTRESzBJNW1fZ2lrTVBkUEIzejF2VUVLeGdyQWxDazczTmNWQWdOMXIybTR2T0x5OWFGNWMyU256bUhRME54eXBlTQ?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "Fortune",
+     "headline": "Why tech stocks suffered their biggest selloff in years",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS2I4UFVYTGFvaHRMUm5sX2Z0N1AwYWxJNUZ3clliVzJKSG44NzhSVW8wUE54MEhDSGFxc2FuNkRORFp1cHNvS0xFYTc0a2cwd1ZKN0k5Y0dGTnNDQ2RkZGZfMWlZcmp1UVpVM2JVYTVPMnZTY1I3bmIwZ2xUZ040RVhKLWVrdEh2X2dUYlNzdU5ubDhzMkZ3T0R3?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "Bloomberg.com",
+     "headline": "Stock Market Glossary: Terms for Navigating a Market Meltdown",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZExreXR6TGFGc0pNa3pBc2dBTmJVdlpUdldDcXlPQ1ZjQm5GSFhNQ3RsRTcwSS10MGhROTM4VDZadzdmUm8tb192U3BnQUY4Ny1iTW1qWE1fTmRJSnNZcm9kSUJCRXBreWR1R2s0UkhOM1BiT2VUQ2daQURxNmtlYWM3MGhWTV9wZUZTLVBNUmpoWWZrNlVQczJ1blBfd2ZjX2ZVWkhwdUtWaFUxbUpSQ2FPcXhMd2Vhb1pIZGhGQQ?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
      "outlet": "Yahoo Finance",
-     "headline": "US tech selloff drags global stocks back into the red",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON2lCUmNHMEFyNjNyRXFBa09oMXZDZGdJX3dldjI2X2pqc2dvYmFRb19rVzRFcmc2V0JGTDYxOW9sM25sN1poaV9IaEVZdVBHeXJiWGVFTE5zdXc5VzUwZXR3aXlvTUc4ek5NTElWdy0zbkJOODhPZG9KWk9FMHdLSEs1TFVfNGwtN1ZDOEc0ajlBYi1O?oc=5",
-     "date": "2026-11-02",
+     "headline": "What to do with your retirement savings in a stock market sell-off",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQVJRWTYzc0Zib08tN19reXdjeWlKREsteWFfV3NXMWdYOVVuSlEyMjNVUE1hcFI1N1RrYjRsSTlwZUVEeVB3eVBiQkJqSWRMYm1WNVBULWpzWEdfNmJRSG9lOWZsZFNTcDAwVmtJU1F6enpWZ0VKdjdyQS1iX2NKOTRwWUtVX1VPVHptMVdiLV9YbDktZnI3eTNnYnJyUjRRQ2d4c3M5VXQ3WjNvOXMza2NEM0tSZUN0MkxyZ0NwNWh6Z0N3UWU4UmxFdU5pdkFEQmxEYnZtdTR4dw?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "AP News",
+     "headline": "AI stocks halt their brutal, worldwide sell-off as Wall Street trims its loss for the week",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMUlicGFDcFJmWW5nQnZ3R2wzY25vSzFIczhmanhycWtxaDVsOGhrSW9sUkFoN29MaTJKX1pKbmEwSl8wVVZhX1RpZ0JFTUMycHQwSXo1ejh0YVpSRkJkdkxZTVBUQ2dySDFFYlhBSEhZTFJpeElqZXU5MEJQQURwb0RHZU16YV8tczNyUVo0NF8?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "CNN",
+     "headline": "What sparked the stock market’s $2.5 trillion sell-off? | CNN Business",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OcXdBaTNkOC12M0RnS0lGQ3ViaU8tYm5ibHljZjVFWUFKdTI3LWxHY0w2bk0ycnduQWZrTFRTQnZZd3NGRTY5ejJtamRaYUpPenVFQUFxWGprMmZRMklaNVE2ZVBqWFhYMUVCX2ZwRjA?oc=5",
+     "date": "2026-11-06",
+     "tier": "major_media"
+    },
+    {
+     "outlet": "BBC",
+     "headline": "Newshour | AI stocks climb after trillions wiped from market values",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1GUC1BeTNMVTdIbUVZRElxNDd2RmNublNzZTBmNmtBOWNfVE11NkxmWmMtRDUyTEdRbllnLXo5U0ViaU5xdmIxQVZnV0lfcE4wR1FyeHFnZUZQdw?oc=5",
+     "date": "2026-11-06",
      "tier": "major_media"
     },
     {
      "outlet": "CNBC",
      "headline": "Financial stocks face steep declines amid broader market selloff: What you need to know",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNFRERHRMeV83d3dvM1hQUUE5Y2MzVlh2RlVrQ05RTFB0ZERDVkRpal9SR0NDcU9tVFNOUndac3BEUmpsVW96U1JtT3hVLWtmU0xlM00ydGVVcjNkd1gyWG9vOWlnNnhXOEc5d0tnTzl3azhnOEl0ZFAwZXhvX2I1Z2xLZVlmSlVDWUo0RUdKY0NPck1hVEVDRUN3bnJ4SUFPRVlnWVctWGNFWi0ySWY0ZnR0eWZiT1FXcWU3ekVVOHZMWmxLTjRCNg?oc=5",
-     "date": "2026-11-05",
-     "tier": "major_media"
-    },
-    {
-     "outlet": "Reuters",
-     "headline": "South Korea stocks plunge as US midterm results spark AI selloff",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUXFPZWJ0ekg2Mnl6b3ZEMDRpRzJON3M1b3FnWlpsbVZSSlpnMDR1YXJFWG0zMmROd0NybFRLWXdtcjdQWm1hckFsTE15d2FoY0hnMGZsMjctbnc1VjFCZ09uUWhDbVpGOUtmQmU4UEhLNmtINHZjbTA4cXZPSmpqTFM3TEptUUU4clROU0xCc3QtM3NNbThZOHMxU1lqU1I4Y3EzRnRnY1hqUFpwUTJWcWcxQWhJNVh2VER2dGtzZUxxSmJSeXc?oc=5",
      "date": "2026-11-05",
      "tier": "major_media"
     },
@@ -622,20 +658,6 @@
      "tier": "major_media"
     },
     {
-     "outlet": "AP News",
-     "headline": "A brutal sell-off for AI stocks sends Wall Street reeling, and the S&P 500 tumbles 4.4%",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcE43QWpUdHk2WE5qUmd4Z0hjYlBqQ3FGLUVoRlBTbmN4c1JJbWZpeUJmTXhpalZzaTNGMzVweE5wNDRJdnRSMzRENURHaGRIejdqbnVObV9KNEp6R0p0ZnAzT3Y5WGVYejV6VWc0dGZheFVWdG9IVDljNjMxVmVDVGpYZlpwN19nVzBibDdqVmRJOXV3Vk9YdFRiSQ?oc=5",
-     "date": "2026-11-05",
-     "tier": "major_media"
-    },
-    {
-     "outlet": "BBC",
-     "headline": "Global tech stocks plunge as US midterms add to AI slowdown fears",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvYkNEeG5DcGF1TlFVak11d0VKcXJqVlZqQ0xCdzJqSjZoQkR4S2hQX3dqaDNjNk5XYTRHWDh1QmpIT2lSMGNOT3lidlpGWVIwYnJacVppXzhOUjhBdEE?oc=5",
-     "date": "2026-11-05",
-     "tier": "major_media"
-    },
-    {
      "outlet": "WSJ",
      "headline": "Wall Street Gets $2.5 Trillion AI Reality Check With Historic Rout of Tech Stocks",
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVjhNSkxWaHNDNkkxUE51NVdvLXhyVzJ5ZGRmUHNrSUlNcG05TXRBZ2JVV3RPWk45RUxySTlZME9BRklSTFBTTzJUX294eHF5MXRkeGRMejl4SmY2MFJCckxRcmZnWXVoYnV5ang4VDZmenBqbU1Ld0NKSWIyMGdDOUxZaVhUWFVfRzg1eHlwbnk3OENMVFVybkVxc3k0b1ExMlY0WVdoSGFSdGFPclpsdWFTUHdfaVN6cnJaRUo4WFVEUQ?oc=5",
@@ -643,31 +665,150 @@
      "tier": "major_media"
     },
     {
-     "outlet": "Fortune",
-     "headline": "Tech stocks are suffering their biggest selloff since Covid, as investors see premature end to AI datacenter boom",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMkVYUk9kS1BvOXM0S2FGZllMUU5oaFctVE1iVTNJUzhfVkJxbmxQcFhORzVscVZHMEhKZGxhYlZyRkVHdmhOei1NZTF4R0VxUVVKMkwtZEpIRVdlTmhIaTEzUzBEb0xoSndDS0ZoVEM3SXdQWjIwR0Z6b0VqWFQ1Yl9GMjFla254bEJPcGF4VldzQnZ5dlZ4Z09JQWJRVXRfWDgtdUYxdUJZSUs3b1dhSHZUUU9iWUxBc2J1ME5jdkVHYlItZ29aOXlFdjZXdjJjWU1UN1AyeGRNUQ?oc=5",
-     "date": "2026-11-05",
-     "tier": "major_media"
+     "outlet": "TipRanks",
+     "headline": "Taking Action on AMD, Alphabet and Meta After Steep Nasdaq Selloff",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWWpqMFFUS3RXeGNxaWZ2a0ZFc3BndFdmMC1Gd0VfMW5ZLUZibTNzcHZCa0E0cGRQRHBScjR6ZnVHY2xtSl8xUlk0eHVEYnRGRTVHMWlMQzZYaS1iWENSX2JoZDhpNmVnQmJBbV9JbHkzLVM0cVQyd3NfX3BPS0lRcmtBRkotSlU5cEhTaDZCdENNSi10eEh1YmpBVkhqVTRpLVBFN3pR?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
     },
     {
-     "outlet": "Bloomberg.com",
-     "headline": "Stock Market Glossary: Terms for Navigating a Market Meltdown",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZExreXR6TGFGc0pNa3pBc2dBTmJVdlpUdldDcXlPQ1ZjQm5GSFhNQ3RsRTcwSS10MGhROTM4VDZadzdmUm8tb192U3BnQUY4Ny1iTW1qWE1fTmRJSnNZcm9kSUJCRXBreWR1R2s0UkhOM1BiT2VUQ2daQURxNmtlYWM3MGhWTV9wZUZTLVBNUmpoWWZrNlVQczJ1blBfd2ZjX2ZVWkhwdUtWaFUxbUpSQ2FPcXhMd2Vhb1pIZGhGQQ?oc=5",
+     "outlet": "www.equiti.com",
+     "headline": "Nasdaq plunges as semiconductor stocks lead broad market selloff",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOam1ELVBqbnVQZGxpVkgxaTdPOTFGZ0NLQVlnN2IydjVsUzZSdWwzSkNTTFUwR0dfREcxY1pZSVFKUWZmbXpFdC1KRS1JMXhsWnR2UmJfZTBtMkZFNGJqaTlWUzV6cWF4a2N5WkprVVYtVDZkZ0NhWmExbjdJR3RLNWVsaXJ2RjdTbmxtMmgwT0Z0dXFyaGpfX2JNX0gzZ2kwaU5jZmcxOWE0SHdNLVdsYlJn?oc=5",
      "date": "2026-11-06",
-     "tier": "major_media"
+     "tier": "other"
     },
     {
-     "outlet": "CNN",
-     "headline": "What sparked the stock market’s $2.5 trillion sell-off? | CNN Business",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OcXdBaTNkOC12M0RnS0lGQ3ViaU8tYm5ibHljZjVFWUFKdTI3LWxHY0w2bk0ycnduQWZrTFRTQnZZd3NGRTY5ejJtamRaYUpPenVFQUFxWGprMmZRMklaNVE2ZVBqWFhYMUVCX2ZwRjA?oc=5",
+     "outlet": "Kotak Neo",
+     "headline": "US Stock Market Crash: Nasdaq Falls 5.52%, Dow Loses 1,833 Points As Semiconductor Stocks Tumble",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYlZVamxLNU5OX1dCS1ZiQzhPNXNYRW1OTGIzNEVGLS03NHZQTmg5Y3oweDJLU0NnUUFHNURMZ0NjOTFHNk8yOTVTLUZYclp4WTdNQnkyV2d5N3lkTlQxQ2wtbkVwXzljc0c3QTdLRWhpZnJQaXhjZXphQ0RBUEo5c2xzY2xWaW5PU1JrR0w4S1JheWhMTk9xWVlfYWN1M1ktR1h1SzNaNUlKaE0?oc=5",
      "date": "2026-11-06",
-     "tier": "major_media"
+     "tier": "other"
+    },
+    {
+     "outlet": "kalkine.ca",
+     "headline": "How Did the Busiest Names Valued at USD 1.33 Trillion to USD 1.85 Trillion Weather the Election Sell-Off? Tesla (NASDAQ:TSLA), Eli Lilly (NYSE:LLY), Broadcom (NASDAQ:AVGO), SpaceX (NASDAQ:SPCX) and Meta Platforms (NASDAQ:META)?",
+     "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOenNmb0k2eWw4TkhGNUF6eWlPRTRKRzYtQkdHVTgwaUtDcUNENlJxTk5qcmlPaFBtVGg2NVVETEFhMzBtSDMxSHVSWFg2bHpVbVhIekZzRldRRldOVjZZSE9rTkU3ejNnRE40TkdDQ011cFJteGJyN1Z6Z3oyUktxV083anNVeEszbDlrZlpPUmNjTDRwRjFQenVVVUQwR2s2U0FnWVZDcXczWnVKWWh1QmJHQVh1bktFeERRNXVrTEhSOEJUTV9XeTdsODVSeTRFRDdpcXVQRl9zM21UT3pJQ1NiV2p3RFdRLWZ6c0JJSjd1LTlZa3pXTkQ1b2ZZY1NlLS1pOEdYbTdLM05weWlRYVZDVm5Gdkc5QkFCbjlWR1NPMTd0eHVDdHVkWWJ3Ti1XWDlqUmwwc1lveDdOSWVWeUozYUtaTEhBajVYREN4LXdzMWdwa2dVdVpROWdhZGs?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "CBC",
+     "headline": "What triggered the brutal stock market sell-off?",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1kNTV6QnhLZ2lkVG1tVDdQd3F4Q0d6NjBuVWhJQkdtelgxem54VFhaMDQ5VEhERjd0cEh6UzZrWjRxZXo1UGtmZ0VGRDdqRkFxRFVGSE5kTlZnUQ?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "Livemint",
+     "headline": "AI bubble fears trigger $2.3 trillion Wall Street selloff as Nasdaq 100 plunges 6%: 'flashbacks to 2008 or 2001'",
+     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPNzlrM0dIQkM1c1hIZzZyeG5qYkJaYTd5VDNMU2FlbWZmbHhoX0JqNDZIVkZueTVPenVMNWp2Z1lpMHVNemtLa1U0MVlLSkxXclhzc0pnSXp2S1pDVlU3YnAyblFwcUVsOURNMEFWNHJkVVQ2OUI4emRZY1R6N3FfMkNlTEdObld0ZUE4dVBPejAtM2pvVk4tNTNxRHZLamkzTzZlZzc2YTVxa1ZnUm9ZWDNnNVR6TXRNclpzM1RzWFdNRDNqYTN6aVFjclRKTS1kd3lUZWE1VHJzWXRENWlyN0FQOWtScGY3TzA0bFpqQ016QWNEdURLSNIB_gFBVV95cUxOT052RUZEanFKLTdkRTE1SFNpWTh6QXRpbklZeXVnSThNV0VqUGIwcFk4SzYtNnlNNGZGZ2tiYXdFWF9yR3EwRW03T0lDQkhldUQtaWY5eHNUTVY0bHZvQXhOSS01eXM0WjExeHJlZDFhREFlX3o1T1pyZ2ROc0R6dm1hRlZJb2pZX2hMajYta25tX2ItOWZESDRzd1h4SmFscERCZlZibUlQQU9sQmt5eHotMzRBNjAxX3o5c005Uzl0WXhicG81ZFZ6MHc0aGdJQmU4UkdreVdJWjBXdGZqaS1YdWtOMEZIYXRaQnFHd2otQzBwbEwxNTVyVkZ5UQ?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "NBC News",
+     "headline": "Stocks plunge as election outcome and AI worries crush tech shares",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOTNfLWhKbG1YQW94UmZzUGpiYlNJUlNhZWstcGdKNE9mVnRlWDhTcE1FSW9iZkpwTDI3S1R2QWNoTFhndEN4bFpwMXQwQ1paZDlNbXNxSlBRNVh5MlVKOVNKMHowZVNiN00xX2FfcHVyeFBIVzhaVF96azRNWE5VZ1VndXItWmdwelE?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "TOKENPOST",
+     "headline": "Strategist Says Wall Street Selloff Alone Does Not Confirm Bear Market",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5IMzNDdVV4MjNlNy1ib0JtVmZvOGFxS2FZeXNISlY2dG1FQjFPRExHNlV4bGJSLWhOMkM5VzNOUDdxZVJpWm1EOEpfYnJBM3MtYVg4endRdDg?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "Pasquale Pillitteri",
+     "headline": "Nasdaq drops 5.5% after the midterms as data center fears erase $2.5 trillion",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlxT0pJVjdmR2hjZUJDTXpQLVJPQlA5a2VRR2dNdkx6c0pOTGpHQVRndGN1aWhXTVRWQTRhT3NpRUVxTnh2eVZrUHRGUTZxRVJKamE5SFJ6VmpJbV9kQy1kS2FoODNaaDRTVjRTSTRTR1cxTzRIdDRLMFBmZGlmbVYtQ3oxUlpKcE1V?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "Morningstar",
+     "headline": "AI Stocks Bounce Back After Thursday’s Selloff",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbFhNLTBWNVFrWF95VmItelpwY0d4eGJ2RVBNUk10T1RTOC1aV0tNUU9aSEVSU0o0XzVTYVg3RW5Hb3hjbkRpUHQxRU93Y0c1WDJnVUJ0M1RCSTJoZGpHZGhqNThFR0IyR09CSTZLOGtocHk1bUVIdmMzbzBPRkU3bVJZdEFPWnlxb0VCUjlvVzBnbnRlWkFYdw?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "Protos | Informed crypto news",
+     "headline": "Japanese credit unions hit by outage amid AI stock sell-off",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUXJSSUVWUWltUzJKSFY1T2VLRUVpc1pScF85bzB1bkxYcGtOMWphUVBwUEFkYVg1REZlUVhrRk5wa0hKZ3JfSmpnM09OalNXUDhIRXNncFJ6RFV0VnNOSk90T3d5WW5Xd2pnWlA5MVExMml3WXhxUm9XVHU5QXBLNjdqZUxKQQ?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "Investor's Business Daily",
+     "headline": "Tech Stock Sell-Off 'Golden Buying Opportunity,' Says Dan Ives",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMFp5MkZrdXJOeWVrcjZwSzlXNHYtcXhZbHllRzRMd2F0Tmwyck9GUTZGQ0VIdWd5U0pzYWMxNU1rZDQzZGJvVzJqb2I3Q3hiSFNnWWFLQ1JxdFF3SEVCSVdESkNfcnR4ajVLVkVpN0xsM2JPRXZaMWYzREpjeERCU2xfUjktbjNNMlNFRHNHRTJXYVd6VEdhNWRZYzVaOW8?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "The Times of India",
+     "headline": "Wall Street bloodbath: $2.5 trillion wiped out as Nasdaq suffers worst crash in 18 months",
+     "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPUDZFTDBnX2kySmUxdFdkeVVwcXhyRXprN25yVWVvcDcxbXU5T1VCUVgwVmI2aW9HMGtUM2tqWEtxamhJZGgxejZQblZiS2R2dW5zcWF6VkVyQkVKckRnR2RfeV9qV1daSTlBWE80OWFUendaTTNfTWMta3VLdDh6cDloWXZsaXNFcE9ldnRsbGMtdEpYQ0E0VFViTUlLZ0dOVEd5SllRS3JWUDM3dVRhYXQ3X2hFbEJ2NDdlUTNKTXYxTk11dERtckdqMTVaanpHdTVSXzF4OGc0cjRyaW9CYXB2emprc0REVXpPTUZHZ1VCZ0tpLUFoaktHWHh0SGhOZTdiYjFqTVU1MXpGZVHSAZMCQVVfeXFMTkZhZkxiZ2dZSXVzT2Z1TEdZb2NwNm5xNmFJLThQR054a1BKS0h4TFhEWHJyUl92WlZIaW01YUlENUtQRHJ4SXA4RlJweXYtZnoxRl9BaE96Zl9qRjU3clFyUnkzcmpsUGpRd1RMdDhIdFlZWU1TMkJiVkpqNkJSLVgzNGVUTm1XaTJhWGdxelo2Umdrc2lhakdPbjRDTVMtbDZGeGlHNnY3bVVGNnVKQnZDYk01aDdteEViaFNtazlGNzhmY2hVYmlQQndHam14QjBlWkduVXJhbk12Q3hLSy1RdXdOQno3YVVWVFZJeWlWZXNiTW8ySjcwZVRFWDZ3RVNnTDZqcHRXYmdWSVkyQXNPVXM?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "BigGo Finance",
+     "headline": "White House Abruptly Cancels Presidential Tech Advisory Council Meeting a Day After Tech Stocks Plunge",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE50MmVpdjNmaUIwZ3d5MmYyTmI5VWtVRVhqT284aTY3Ym5sZ2pfUHdPMU1NcTNxVEt0d1k1MVN3SDhLTlpoVDVWeEJXVU1QdnpOUE02Z2NaOUh1ZjhzWm1nTzJ1UXp2dEs3RlA1ejRjZE1DRi1seUE?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "CommBank",
+     "headline": "Huge AI stock selloff sends Wall Street reeling as S&P 500 tumbles 4.4%",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObklSZnhYUU1hNzlEUDhqWlIxMkFsdkVsdjVRSDFZNUIwcG5hSGtkcXctb3piTUpXVzlUMGItR3NQQ0EyQjV6dUZOM0pqbnRBWjZwMkgyTXJEeTh1MGJtc0p6b0ZlbXR5QW1OcDdPZkh3X0xBRzU4c1dYclNORF9jNGtPbHRYdGJOLWp5eW5uTW45ZzBZdWdHaWVoV2swdjFMck9V?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "https://www.tabla.com.sg/",
+     "headline": "Asia Shares Tumble After US Tech Selloff",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNM3F2YWRKWkFKSldTVU90MkJrcVlHNjBnODd3bUM0aUJSZ0dNSUZIcl84WUxpa0c5bjRfOHdfZWY1SldQU25aWV96T2xWRW95d1hOcEJIZl9fdlNwbk1ILTVqZkJUODFaanRVTGJ1TlloblZlUl9vQUxiamhtTHliaHdB?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "The Guardian",
+     "headline": "US tech stock rout: is the AI bubble bursting? | Stock markets",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUk5KWGFRY0lPalplQWNSaFZZTk11VEJvblJNWXBnTGlQU05xZTBoVlFzTHprWHVfaUVIb3ZFcGJOQUJmZFVqZVpNT0Q4X25EemUxc0hObXlhYmpkelJFcVpRcDZIQVZRTjBVTzMyUW5iMXRTLVlqZW04ZjNNRmRKcTl6TUNHcnY2QjNDdUR5QzVBX2U3UjZySVdvUE83S2Q4ZkR3RzJfQ1lzUFFXUnc?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "The Business Times",
+     "headline": "Nasdaq futures rise after steep AI sell-off as chip stocks stabilise",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeGNHb3VSX3MtanRyQ1k5S2h2bnRRWDZLazRreGQ2R2RkanJ6aDRLdmJwbGh0SlhzZjRkMjh5YlhhdU14Q3pxdEJTVG91Uzg4ZGN1dTJnUENMR1VaUERkN0dFTFJJeGpXTWU1TTJtRktuTERIQ3FsU0ktcXF4S2hKbXRPMER2NWd3dDAwUW1ZZ0VTMjFlT05wbjlSYVhvWlI0RmFYOThjR3J5R3JvSjRKSUxR?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "International Business Times UK",
+     "headline": "NVIDIA Has Lost Nearly $1.4 Trillion Since Its October Record as AI Stocks Face a Fresh Rout",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVjlXd2JleVRFVmQ2c0NaNlNIQnNGYUVZYVBZRExOa2lkSlpnRFNvVWw4ZTNubEdlTkRkTHJIZkZmSXNZMWhtOWJSQVFhU19ub18xWDl1V3hQMXJnR0lwUzlOMFhOVTBxRmFNNWY1R1hvTjV0RTdLbW1VYnFCTzJlY1Jn?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
+    },
+    {
+     "outlet": "finchannel",
+     "headline": "Did the Stock Market Crash Today? Nasdaq Rebounds After $2.5 Trillion Selloff as Dow Futures Signal Volatility",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbUpRdTFWTFRxbWh6NXpTWUpEWWZwdWl4SVpIeVNSYmYweE1adXkzaG5FNThhc1JBNGFtU0JCczNKMmZDNDRqVnkxYm52bXlsMGVxN3JCdHNYSU1Jb1doVks5T2lLY2pRWmZzVUZKSlNxWGpFSUFkYUVobU8tbXlFdHZlOTYyM2dnR0lPMUY3TVBqd0FZNTc4d1QwMnpOWVdEUHRtNGhYZUpPcEU5bmNWU0wzU3o4S0Y5NkFTX0RVSko2Qldwd3c?oc=5",
+     "date": "2026-11-06",
+     "tier": "other"
     },
     {
      "outlet": "The Motley Fool",
-     "headline": "Tech Sell-Off: 2 Growth Stocks Investors Might Regret Not Buying on the Dip",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMk1vTGR6OTFpSXZrMEV6WU81Q2xUd1VRMmtjNEVXSzB1cDFadGxualpLcWpDVGNGcVhTeURPUU11YlA3TDBuV1RXRW8tcGR4Q0tZZ0RvdXZlRFhTZ3FBMzdOR1h4RExiZlBqODdQWEt3OThDbnI0UXRSUFRGbVdEcENJREZiTmRXeHhhdS04bmVOR3h4N1M0cw?oc=5",
-     "date": "2026-11-04",
+     "headline": "Dell vs. Nvidia: Chip Stocks Just Suffered Their Worst Sell-Off Since 2020. Which Is the Better Buy for 2027?",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPS2pzbnVEcHRyZ1FGcVNMeWtoR0hnQlFNS0I4aDBQRTB0TjFOa21XMkRHU0dfcGFkQTdDZGUxNVZOaVNEelJ6NFV1TlpUNUhVNFlRejRRaG9UdXZ0bFNac1l6RExpc1RtejU4RTA2OHJCamNjV29mOEtXM1EzVnFPdXFicHQxaUxYNndYRHhhb19IcE5iUU5LcmNzaDV5T21HN3ZWOEc3eXMtT0RHSE1fNUR3OTZteXFWZW5GZ3Rkb0FBcWN2TGJSNDYwdWF6eHpRaXh3aVFYR1poSXcxcElISGRBalB4NWg0bGhyRmhMcw?oc=5",
+     "date": "2026-11-06",
      "tier": "other"
     },
     {
@@ -678,23 +819,9 @@
      "tier": "other"
     },
     {
-     "outlet": "The Guardian",
-     "headline": "Nasdaq sees worst day in 19 months as investors bet on AI slowdown after Democrats’ election triumph",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMWdpd3MxX005Y1RwQUo5WkxPVzlNRGpxMGJPcWV4WHd6TWh4a1Y5YUdrLXhYTEplalpXSE03S0NqX0xLcHIwbzBOdjI1VEJGdVdmSDlhejNMd2lnb3lJQTBtT21yVkxSTGh3RFFGUXZ5UTRPa0tQSUZZRjJhbFBFTkJxWjkzaTFhanpScXU1Y0lYdElWNVJzMDB2UHVjSEZUZUJUdHpQSWd0c2IzX2ZhMGQ0dlluRU1OekpvOVVWN2g1aUxmTVZhUEVWLVA?oc=5",
-     "date": "2026-11-05",
-     "tier": "other"
-    },
-    {
      "outlet": "TIKR.com",
      "headline": "Morgan Stanley Sinks 6%, Goldman Down 6%, Citi Down 5% as Market Selloff Drags Wall Street Banks",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQc0h2bHFPU1Aydkd2Um1lT01XbVVlTzRfVkpwV0JOMk4xV2pvd3U3MGRBMTFTNnZLcTZzbkIzNkFxN2V1djBzRUU2RktZX3NNNnFZdkNDc3hpRWVPNC1BWFlFTVczb3ZCSk1hTHdFcHRWUktLanF5UngtaFRVbl81TXBCbmFhWHVzcWdKbkVBdlhqUzNqRm8tQnhFVThGc0NhWEF2WDM5ekdsSDVsME51UVVOSDY5TFVk?oc=5",
-     "date": "2026-11-05",
-     "tier": "other"
-    },
-    {
-     "outlet": "TOKENPOST",
-     "headline": "Tech Selloff Sends Nasdaq 100 Down 6.4%, Erasing $2.3 Trillion in Value",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1jTHZqOXZYR0s3elpoRUhPVWF4SkNRaG9wV0x2U0E1eldnWHE3UHVzak0xcXhGWVhJck1WSEVtOGdQUzVlMHJ6cnVRRTJjZHljaEl5UFYtZGtDdw?oc=5",
      "date": "2026-11-05",
      "tier": "other"
     },
@@ -731,132 +858,6 @@
      "headline": "CoreWeave and Nebius Tumble 15% as Amazon and Big Tech Hyperscalers Outlast AI Data Center Selloff",
      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNM3RXb1UtR2FkOG82bk1xQUlmc3BmTVVnOHdDSHV1dGVueVJudkswNWI1QXc1YXlVLUxBekVMY3NXOHRCZ29PY0hhQTF6S0lRSmJfYmhmVjB2RS14Ukt2eTF5X1lrZHJybElibDdfSHRQMkNINldkdUZEY2Z0dzBqdVEzYkVLbDVqRkdlNnJQT3NGWEVhM3JzaHZRcXFxYVplaTR0aFUxNXdlb3BkVEc3TDBkaG1lMFgyTGtsMnY3aXdPRzZOSjdtVnl0OVlEalZVSXVVQVVac2FHeGsySzQ5UUhqTDI?oc=5",
      "date": "2026-11-05",
-     "tier": "other"
-    },
-    {
-     "outlet": "CBC",
-     "headline": "AI stock sell-off sends the S&P 500 down 4.4% in worst day since April 2025",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9OV3FBZktKMVI0S1kxc2lWZ2xwVFJYSk5BVGl6M0c5eThGNDM3NHBYUWNIYmdRWWVCSjVyX2xvaFJLaDZ1MmhuN0hqY0tHYWIwZnZCTGtYU1NsMFhRRzlsUUQ3V0ZyMVdxeFZERg?oc=5",
-     "date": "2026-11-05",
-     "tier": "other"
-    },
-    {
-     "outlet": "Investor's Business Daily",
-     "headline": "Stock Market Today: Nasdaq Slammed By Big Tech Sell-Off; Nvidia Hits Bear Territory",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbWxmSXZZZ3ZDSUdqS21kaTIzNmhjeW5qSjVSSFdHOE5kdW1uaFVMbXBSTFN4czlYOWFGSmx2UjZ0ZVpLbmZ5LUtUU3NkZWpQX04zOXZWZ2E3SG4tdVowenp6ZUhMTTZNZUhfS3VCQ2xiUmU5cWRfbTZyOU9DbWRIdVJBOVBSZV9CN0ZwS1dKVGtaQzhFamVmZDBBWXNOcEFaVXlnUlI0RlZYMG9ObWd4dUp3?oc=5",
-     "date": "2026-11-05",
-     "tier": "other"
-    },
-    {
-     "outlet": "TipRanks",
-     "headline": "Taking Action on AMD, Alphabet and Meta After Steep Nasdaq Selloff",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWWpqMFFUS3RXeGNxaWZ2a0ZFc3BndFdmMC1Gd0VfMW5ZLUZibTNzcHZCa0E0cGRQRHBScjR6ZnVHY2xtSl8xUlk0eHVEYnRGRTVHMWlMQzZYaS1iWENSX2JoZDhpNmVnQmJBbV9JbHkzLVM0cVQyd3NfX3BPS0lRcmtBRkotSlU5cEhTaDZCdENNSi10eEh1YmpBVkhqVTRpLVBFN3pR?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "www.equiti.com",
-     "headline": "Nasdaq plunges as semiconductor stocks lead broad market selloff",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOam1ELVBqbnVQZGxpVkgxaTdPOTFGZ0NLQVlnN2IydjVsUzZSdWwzSkNTTFUwR0dfREcxY1pZSVFKUWZmbXpFdC1KRS1JMXhsWnR2UmJfZTBtMkZFNGJqaTlWUzV6cWF4a2N5WkprVVYtVDZkZ0NhWmExbjdJR3RLNWVsaXJ2RjdTbmxtMmgwT0Z0dXFyaGpfX2JNX0gzZ2kwaU5jZmcxOWE0SHdNLVdsYlJn?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "Kotak Neo",
-     "headline": "US Stock Market Crash: Nasdaq Falls 5.52%, Dow Loses 1,833 Points As Semiconductor Stocks Tumble",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYlZVamxLNU5OX1dCS1ZiQzhPNXNYRW1OTGIzNEVGLS03NHZQTmg5Y3oweDJLU0NnUUFHNURMZ0NjOTFHNk8yOTVTLUZYclp4WTdNQnkyV2d5N3lkTlQxQ2wtbkVwXzljc0c3QTdLRWhpZnJQaXhjZXphQ0RBUEo5c2xzY2xWaW5PU1JrR0w4S1JheWhMTk9xWVlfYWN1M1ktR1h1SzNaNUlKaE0?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "kalkine.ca",
-     "headline": "How Did the Busiest Names Valued at USD 1.33 Trillion to USD 1.85 Trillion Weather the Election Sell-Off? Tesla (NASDAQ:TSLA), Eli Lilly (NYSE:LLY), Broadcom (NASDAQ:AVGO), SpaceX (NASDAQ:SPCX) and Meta Platforms (NASDAQ:META)?",
-     "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOenNmb0k2eWw4TkhGNUF6eWlPRTRKRzYtQkdHVTgwaUtDcUNENlJxTk5qcmlPaFBtVGg2NVVETEFhMzBtSDMxSHVSWFg2bHpVbVhIekZzRldRRldOVjZZSE9rTkU3ejNnRE40TkdDQ011cFJteGJyN1Z6Z3oyUktxV083anNVeEszbDlrZlpPUmNjTDRwRjFQenVVVUQwR2s2U0FnWVZDcXczWnVKWWh1QmJHQVh1bktFeERRNXVrTEhSOEJUTV9XeTdsODVSeTRFRDdpcXVQRl9zM21UT3pJQ1NiV2p3RFdRLWZ6c0JJSjd1LTlZa3pXTkQ1b2ZZY1NlLS1pOEdYbTdLM05weWlRYVZDVm5Gdkc5QkFCbjlWR1NPMTd0eHVDdHVkWWJ3Ti1XWDlqUmwwc1lveDdOSWVWeUozYUtaTEhBajVYREN4LXdzMWdwa2dVdVpROWdhZGs?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "Livemint",
-     "headline": "AI bubble fears trigger $2.3 trillion Wall Street selloff as Nasdaq 100 plunges 6%: 'flashbacks to 2008 or 2001'",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPNzlrM0dIQkM1c1hIZzZyeG5qYkJaYTd5VDNMU2FlbWZmbHhoX0JqNDZIVkZueTVPenVMNWp2Z1lpMHVNemtLa1U0MVlLSkxXclhzc0pnSXp2S1pDVlU3YnAyblFwcUVsOURNMEFWNHJkVVQ2OUI4emRZY1R6N3FfMkNlTEdObld0ZUE4dVBPejAtM2pvVk4tNTNxRHZLamkzTzZlZzc2YTVxa1ZnUm9ZWDNnNVR6TXRNclpzM1RzWFdNRDNqYTN6aVFjclRKTS1kd3lUZWE1VHJzWXRENWlyN0FQOWtScGY3TzA0bFpqQ016QWNEdURLSNIB_gFBVV95cUxOT052RUZEanFKLTdkRTE1SFNpWTh6QXRpbklZeXVnSThNV0VqUGIwcFk4SzYtNnlNNGZGZ2tiYXdFWF9yR3EwRW03T0lDQkhldUQtaWY5eHNUTVY0bHZvQXhOSS01eXM0WjExeHJlZDFhREFlX3o1T1pyZ2ROc0R6dm1hRlZJb2pZX2hMajYta25tX2ItOWZESDRzd1h4SmFscERCZlZibUlQQU9sQmt5eHotMzRBNjAxX3o5c005Uzl0WXhicG81ZFZ6MHc0aGdJQmU4UkdreVdJWjBXdGZqaS1YdWtOMEZIYXRaQnFHd2otQzBwbEwxNTVyVkZ5UQ?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "NBC News",
-     "headline": "Stocks plunge as election outcome and AI worries crush tech shares",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOTNfLWhKbG1YQW94UmZzUGpiYlNJUlNhZWstcGdKNE9mVnRlWDhTcE1FSW9iZkpwTDI3S1R2QWNoTFhndEN4bFpwMXQwQ1paZDlNbXNxSlBRNVh5MlVKOVNKMHowZVNiN00xX2FfcHVyeFBIVzhaVF96azRNWE5VZ1VndXItWmdwelE?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "Pasquale Pillitteri",
-     "headline": "Nasdaq drops 5.5% after the midterms as data center fears erase $2.5 trillion",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlxT0pJVjdmR2hjZUJDTXpQLVJPQlA5a2VRR2dNdkx6c0pOTGpHQVRndGN1aWhXTVRWQTRhT3NpRUVxTnh2eVZrUHRGUTZxRVJKamE5SFJ6VmpJbV9kQy1kS2FoODNaaDRTVjRTSTRTR1cxTzRIdDRLMFBmZGlmbVYtQ3oxUlpKcE1V?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "Morningstar",
-     "headline": "AI Stocks Bounce Back After Thursday’s Selloff",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbFhNLTBWNVFrWF95VmItelpwY0d4eGJ2RVBNUk10T1RTOC1aV0tNUU9aSEVSU0o0XzVTYVg3RW5Hb3hjbkRpUHQxRU93Y0c1WDJnVUJ0M1RCSTJoZGpHZGhqNThFR0IyR09CSTZLOGtocHk1bUVIdmMzbzBPRkU3bVJZdEFPWnlxb0VCUjlvVzBnbnRlWkFYdw?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "Protos | Informed crypto news",
-     "headline": "Japanese credit unions hit by outage amid AI stock sell-off",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUXJSSUVWUWltUzJKSFY1T2VLRUVpc1pScF85bzB1bkxYcGtOMWphUVBwUEFkYVg1REZlUVhrRk5wa0hKZ3JfSmpnM09OalNXUDhIRXNncFJ6RFV0VnNOSk90T3d5WW5Xd2pnWlA5MVExMml3WXhxUm9XVHU5QXBLNjdqZUxKQQ?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "The Times of India",
-     "headline": "Wall Street bloodbath: $2.5 trillion wiped out as Nasdaq suffers worst crash in 18 months",
-     "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPUDZFTDBnX2kySmUxdFdkeVVwcXhyRXprN25yVWVvcDcxbXU5T1VCUVgwVmI2aW9HMGtUM2tqWEtxamhJZGgxejZQblZiS2R2dW5zcWF6VkVyQkVKckRnR2RfeV9qV1daSTlBWE80OWFUendaTTNfTWMta3VLdDh6cDloWXZsaXNFcE9ldnRsbGMtdEpYQ0E0VFViTUlLZ0dOVEd5SllRS3JWUDM3dVRhYXQ3X2hFbEJ2NDdlUTNKTXYxTk11dERtckdqMTVaanpHdTVSXzF4OGc0cjRyaW9CYXB2emprc0REVXpPTUZHZ1VCZ0tpLUFoaktHWHh0SGhOZTdiYjFqTVU1MXpGZVHSAZMCQVVfeXFMTkZhZkxiZ2dZSXVzT2Z1TEdZb2NwNm5xNmFJLThQR054a1BKS0h4TFhEWHJyUl92WlZIaW01YUlENUtQRHJ4SXA4RlJweXYtZnoxRl9BaE96Zl9qRjU3clFyUnkzcmpsUGpRd1RMdDhIdFlZWU1TMkJiVkpqNkJSLVgzNGVUTm1XaTJhWGdxelo2Umdrc2lhakdPbjRDTVMtbDZGeGlHNnY3bVVGNnVKQnZDYk01aDdteEViaFNtazlGNzhmY2hVYmlQQndHam14QjBlWkduVXJhbk12Q3hLSy1RdXdOQno3YVVWVFZJeWlWZXNiTW8ySjcwZVRFWDZ3RVNnTDZqcHRXYmdWSVkyQXNPVXM?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "BigGo Finance",
-     "headline": "White House Abruptly Cancels Presidential Tech Advisory Council Meeting a Day After Tech Stocks Plunge",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE50MmVpdjNmaUIwZ3d5MmYyTmI5VWtVRVhqT284aTY3Ym5sZ2pfUHdPMU1NcTNxVEt0d1k1MVN3SDhLTlpoVDVWeEJXVU1QdnpOUE02Z2NaOUh1ZjhzWm1nTzJ1UXp2dEs3RlA1ejRjZE1DRi1seUE?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "CommBank",
-     "headline": "Huge AI stock selloff sends Wall Street reeling as S&P 500 tumbles 4.4%",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObklSZnhYUU1hNzlEUDhqWlIxMkFsdkVsdjVRSDFZNUIwcG5hSGtkcXctb3piTUpXVzlUMGItR3NQQ0EyQjV6dUZOM0pqbnRBWjZwMkgyTXJEeTh1MGJtc0p6b0ZlbXR5QW1OcDdPZkh3X0xBRzU4c1dYclNORF9jNGtPbHRYdGJOLWp5eW5uTW45ZzBZdWdHaWVoV2swdjFMck9V?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "https://www.tabla.com.sg/",
-     "headline": "Asia Shares Tumble After US Tech Selloff",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNM3F2YWRKWkFKSldTVU90MkJrcVlHNjBnODd3bUM0aUJSZ0dNSUZIcl84WUxpa0c5bjRfOHdfZWY1SldQU25aWV96T2xWRW95d1hOcEJIZl9fdlNwbk1ILTVqZkJUODFaanRVTGJ1TlloblZlUl9vQUxiamhtTHliaHdB?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "The Business Times",
-     "headline": "Nasdaq futures rise after steep AI sell-off as chip stocks stabilise",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeGNHb3VSX3MtanRyQ1k5S2h2bnRRWDZLazRreGQ2R2RkanJ6aDRLdmJwbGh0SlhzZjRkMjh5YlhhdU14Q3pxdEJTVG91Uzg4ZGN1dTJnUENMR1VaUERkN0dFTFJJeGpXTWU1TTJtRktuTERIQ3FsU0ktcXF4S2hKbXRPMER2NWd3dDAwUW1ZZ0VTMjFlT05wbjlSYVhvWlI0RmFYOThjR3J5R3JvSjRKSUxR?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "International Business Times UK",
-     "headline": "NVIDIA Has Lost Nearly $1.4 Trillion Since Its October Record as AI Stocks Face a Fresh Rout",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVjlXd2JleVRFVmQ2c0NaNlNIQnNGYUVZYVBZRExOa2lkSlpnRFNvVWw4ZTNubEdlTkRkTHJIZkZmSXNZMWhtOWJSQVFhU19ub18xWDl1V3hQMXJnR0lwUzlOMFhOVTBxRmFNNWY1R1hvTjV0RTdLbW1VYnFCTzJlY1Jn?oc=5",
-     "date": "2026-11-06",
-     "tier": "other"
-    },
-    {
-     "outlet": "finchannel",
-     "headline": "Did the Stock Market Crash Today? Nasdaq Rebounds After $2.5 Trillion Selloff as Dow Futures Signal Volatility",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbUpRdTFWTFRxbWh6NXpTWUpEWWZwdWl4SVpIeVNSYmYweE1adXkzaG5FNThhc1JBNGFtU0JCczNKMmZDNDRqVnkxYm52bXlsMGVxN3JCdHNYSU1Jb1doVks5T2lLY2pRWmZzVUZKSlNxWGpFSUFkYUVobU8tbXlFdHZlOTYyM2dnR0lPMUY3TVBqd0FZNTc4d1QwMnpOWVdEUHRtNGhYZUpPcEU5bmNWU0wzU3o4S0Y5NkFTX0RVSko2Qldwd3c?oc=5",
-     "date": "2026-11-06",
      "tier": "other"
     }
    ],
@@ -928,7 +929,8 @@
     "f8ae57ee1cc7f7b7",
     "ffb1daef8cc66afc"
    ],
-   "manual_merge": true
+   "manual_merge": true,
+   "source_order": "tier, then articles published on the peak day 2026-11-06, then date (manual merge)"
   },
   "HL20261102-db8ea5": {
    "top_headline": "Apple Record $57.6B iPhone Quarter, No iPhone 18 [2026]",
@@ -1277,7 +1279,8 @@
     "498ba607b7d01cc6",
     "6a94bdce2654e953"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-de6f84": {
    "top_headline": "CFTC Approves Trading of Single-Stock Perpetual Futures in the U.S.",
@@ -1532,7 +1535,8 @@
     "a3305fe5a2e5dd35",
     "fbc14e2ea1c4b161"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-d5ddc5": {
    "top_headline": "Microsoft winds down Oracle deal for AI cloud capacity",
@@ -1739,7 +1743,8 @@
     "179c80d79c61db0e",
     "cf15efdb6b28cab2"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-ac0008": {
    "top_headline": "John Ternus Hosting His First Earnings Call as Apple CEO Today",
@@ -1936,7 +1941,8 @@
     "ca92000e72205948",
     "aa27d8d57a92d8ce"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-8f414f": {
    "top_headline": "OpenAI CEO Sam Altman Responds to Backlash Over His Comments on PC RAM",
@@ -2115,7 +2121,8 @@
     "8795ae4470b405d1",
     "c1cd5d5338f97cfd"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-177202": {
    "top_headline": "Nvidia investigates CEO Jensen Huang's relationship with alleged Chinese spy",
@@ -2285,7 +2292,8 @@
     "f38f538b8d449e0a",
     "fa7c3cb0f1262d6d"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-8ad345": {
    "top_headline": "Paraguay's president steps down after bank collapse | DW News",
@@ -2423,7 +2431,8 @@
     "c86f61b55de6e1ff",
     "f75b810f198d1360"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-1e612f": {
    "top_headline": "Johnvents’ N80bn commercial paper issuance oversubscribed",
@@ -2555,7 +2564,8 @@
     "9112f65de6b522ab",
     "26c71c70ef7f8d42"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-07a995": {
    "top_headline": "Meta gets record €53 bil of orders for debut euro bonds",
@@ -2657,7 +2667,8 @@
     "a3f0c10d58b8f76d",
     "baaa7eb369f57a0c"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-95610b": {
    "top_headline": "Apple CEO pushes software chief to speed up AI plans amid fears of falling behind",
@@ -2754,7 +2765,8 @@
     "c3d9949f5a2bd1e4",
     "e89e4e2e442b0351"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-05246a": {
    "top_headline": "Democrats Plan JPMorgan Probe Over Epstein Ties",
@@ -2830,7 +2842,8 @@
     "d9514307504aee23",
     "214bf9f5fa1f7faf"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-078faf": {
    "top_headline": "What Could Morgan Stanley (MS) Tokenization Mean For Its Role In Markets?",
@@ -2904,7 +2917,8 @@
     "fa68280ec1a1e696",
     "10fa7e88bc885687"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-15cd76": {
    "top_headline": "CFTC Orders Prediction Market Companies to Cease Geofencing States Within 30 Days",
@@ -2974,7 +2988,8 @@
     "f3fbd34663291aa7",
     "f58a3e5100cd8145"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-25ac63": {
    "top_headline": "Microsoft CEO Salary",
@@ -3044,7 +3059,8 @@
     "414676085f09737c",
     "4806b45d0df6c0c9"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-99eb10": {
    "top_headline": "AI shopping agents could threaten Amazon and Walmart's ad business",
@@ -3114,7 +3130,8 @@
     "162708537befd7bf",
     "b37a3a833ae27f05"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-d40258": {
    "top_headline": "ECG announces power outage in parts of Ashanti Region on November 3",
@@ -3185,7 +3202,8 @@
     "ef1966bc9eb651dd",
     "e4a8b94b596d27a6"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-ec1d16": {
    "top_headline": "Japan Banking Outage Disrupts ATM Services, Online Banking at 128 Shinkin Banks",
@@ -3256,7 +3274,8 @@
     "68d3a3c03ce876f6",
     "bfde2e07d2528a37"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-ae06e5": {
    "top_headline": "CFTC Opens Equity Perps Trading and Gets Sued Hours Later",
@@ -3318,7 +3337,8 @@
     "6ae55baa7183e513",
     "e2c82e4f67d8daff"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-b27f25": {
    "top_headline": "Microsoft Stock: Azure Drives Growth (NASDAQ:MSFT)",
@@ -3381,7 +3401,8 @@
     "514d939235b8c03e",
     "369b97ba970431f7"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-b5fe0f": {
    "top_headline": "Apple Music's New Selfie Sing Feature Lets You Record Karaoke Videos",
@@ -3443,7 +3464,8 @@
     "e0db468b0cd53b93",
     "d1369ccdc0366b42"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-c62a5b": {
    "top_headline": "Jensen Huang drops from world’s top 10 richest after Nvidia chips sell-off",
@@ -3508,7 +3530,8 @@
     "b6138b2aba6185b9",
     "cec7946727140cf1"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-e08233": {
    "top_headline": "Meta Down 3.3%, Amazon Down 1.2%, Microsoft D",
@@ -3576,7 +3599,8 @@
     "e829ca7cd713f88b",
     "3d454be645e1b9db"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-462c2f": {
    "top_headline": "IREN stock plunges 18% as Microsoft raises concerns over data center delays",
@@ -3639,7 +3663,8 @@
     "85586e88887cfce2",
     "c53bf13011d1a7ce"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-8e9a99": {
    "top_headline": "Google executive Donald Harrison resigns from SpaceX board",
@@ -3703,7 +3728,8 @@
     "403793cafdc41dc2",
     "76b1c45b366ef878"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-5a9087": {
    "top_headline": "What Anthropic's IPO could mean for Amazon and Google",
@@ -3763,7 +3789,8 @@
     "3ad915aa237843c9",
     "dbc0341bed87650d"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-e84208": {
    "top_headline": "Amazon.com Inc Stock (AMZN) Moved Down by 3.18% on Nov 5: What Signal Does It Send?",
@@ -3823,7 +3850,8 @@
     "f824cc0e169d5535",
     "ee5309f4849efa6c"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-387d80": {
    "top_headline": "Amazon's CEO Andy Jassy Just Announced Huge News for Amazon Investors",
@@ -3877,7 +3905,8 @@
     "debd149a4a48cd2a",
     "eeb0fba862c13f4d"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   },
   "HL20261102-8355f7": {
    "top_headline": "1 Stock to Buy, 1 Stock to Sell This Week: Microsoft, Cisco",
@@ -3932,7 +3961,8 @@
     "289801bc7b0ab986",
     "47eddb6a1830d8f2"
    ],
-   "manual_merge": false
+   "manual_merge": false,
+   "source_order": "tier, then date"
   }
  }
 }

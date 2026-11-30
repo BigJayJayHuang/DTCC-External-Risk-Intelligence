@@ -216,6 +216,13 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
             c["peak_day_source"] = "google_article_count"
         else:
             c["peak_day_source"] = "gdelt_timelinevol"
+    for c in clusters:                     # manually merged stories: the peak day's coverage first within each tier
+        pk = c.get("peak_day") or c["google_peak_day"]
+        if c["manual_merge"] and pk:
+            c["sources"] = [C.source_entry(a) for a in C.rank_sources(c["_originals"], pk)]
+            c["source_order"] = f"tier, then articles published on the peak day {pk}, then date (manual merge)"
+        else:
+            c["source_order"] = "tier, then date"
     hot.sort(key=C.candidate_sort_key)
     top = hot[:cand["max_rows"]]
     rows = [{"cluster_id": c["cluster_id"], "top_headline": c["top_headline"], "outlets": c["outlets"],
@@ -230,7 +237,7 @@ def build(week: str, settings: dict, queries, out_dir: Path, google_fetch=None, 
         "gdelt_query": c["gdelt_query"], "gdelt_status": c["gdelt_status"], "peak_day": c["peak_day"], "peak_day_source": c["peak_day_source"],
         "peak_vs_prior": c["peak_vs_prior"], "first_seen": c["first_seen"], "last_seen": c["last_seen"],
         "matched_queries": c["matched_queries"], "sources": c["sources"], "member_ids": c["member_ids"],
-        "manual_merge": c["manual_merge"]} for c in top}}
+        "manual_merge": c["manual_merge"], "source_order": c["source_order"]} for c in top}}
     gl = gd.log if gd else {}
     got = any(c["heat_source"] == "google+gdelt" for c in hot)
     failed = gd is not None and (gd.unreachable or gd.log["failed"] > 0 or gd.log["not_cached_offline"] > 0)

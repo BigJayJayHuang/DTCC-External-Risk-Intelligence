@@ -291,12 +291,15 @@ def independent_outlets(members: list[dict], threshold: float = 0.8, aliases: di
     return {outlet_key(a["outlet"], aliases) for a in collapse_syndication(members, threshold, aliases)}
 
 
-def rank_sources(arts: list[dict]) -> list[dict]:
-    """One entry per outlet, ranked official, then major media, then other; earliest first within a tier."""
+def rank_sources(arts: list[dict], peak_day: str | None = None) -> list[dict]:
+    """One entry per outlet, ranked official, then major media, then other; earliest first within a tier.
+    With peak_day (used for manually merged stories only): within a tier, articles published on that ET date come first."""
+    def key(a):
+        return (TIER_RANK.get(a["tier"], 9), peak_day is not None and a["date_et"] != peak_day, a["published_utc"], a["id"])
     best: dict[str, dict] = {}
-    for a in sorted(arts, key=lambda a: (TIER_RANK.get(a["tier"], 9), a["published_utc"], a["id"])):
+    for a in sorted(arts, key=key):
         best.setdefault(a["outlet_key"], a)
-    return sorted(best.values(), key=lambda a: (TIER_RANK.get(a["tier"], 9), a["published_utc"], a["id"]))
+    return sorted(best.values(), key=key)
 
 
 def source_entry(a: dict) -> dict:
@@ -366,7 +369,7 @@ def summarize(week: str, members: list[dict], settings: dict, cid: str | None = 
             "member_ids": [a["id"] for a in sorted(members, key=lambda a: (a["published_utc"], a["id"]))],
             "words": sorted(Counter(w for a in originals for w in a["words"]).items(), key=lambda kv: (-kv[1], kv[0])),
             "entities": sorted(Counter(e for a in originals for e in a["entities"]).items(), key=lambda kv: (-kv[1], kv[0])),
-            "n_originals": len(originals)}
+            "n_originals": len(originals), "_originals": originals}
 
 
 def heat(c: dict) -> int:
