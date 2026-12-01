@@ -1,0 +1,57 @@
+{
+  "document_id": "ebcc18ee02d95aa3ed7f33b55ef01a9ecd70797c7dcf9a21d2d5ded06a404cec",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "466954490eab52146e9be691310ea57304568a2b55fddef5bad0a19e081fb7e2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_4LE6QkWllQvbwOANmPSSON",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article announces annual CPI-W-based dollar threshold adjustments for Regulation Z (Truth in Lending) and Regulation M (Consumer Leasing). This is a consumer credit/leasing regulatory update with no connection to any DTCC process, Treasury clearing, equity settlement, repo, MBS, or any other catalog card's Step 1 event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2815,
+    "outputTokens": 474,
+    "totalTokens": 7662,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3577
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

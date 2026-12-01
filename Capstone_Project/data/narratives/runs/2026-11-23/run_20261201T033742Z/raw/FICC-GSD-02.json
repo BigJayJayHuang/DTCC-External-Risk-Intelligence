@@ -1,0 +1,47 @@
+{
+  "card_id": "FICC-GSD-02",
+  "request_sha256": "aa0952725cd0a4cd94e6ee0c4ce78d6b9f3b69743e41c71a5e2e8c33f6561a32",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_LD4LOj2ikPXx1VCrZK4j2Z",
+            "name": "submit_narrative",
+            "input": {
+              "so_what": "The SOFR−EFFR repo funding spread (quarter-end adjusted) reached the 92nd percentile of 425 prior weeks; members' funding costs rise, making daily settlement payments harder to fund; V 4 of 5 (high vs own history). This signal is shared with NSCC liquidity (ECS-NSCC-LIQ).",
+              "so_now_what": "Watch the spread's daily values (3 bp Nov 23 to 9 bp Nov 27) and the next quarterly PQD release.",
+              "facts_used": [
+                "S_set_by",
+                "signal.plain_name",
+                "signal.percentile",
+                "signal.prior_weeks",
+                "signal.daily_values",
+                "transmission_chain.mechanism",
+                "V_short",
+                "shared_signal",
+                "latest_available_pqd_quarter",
+                "watch_sources"
+              ],
+              "caveats": [
+                "chain_confidence is Medium",
+                "no related news items for this card"
+              ]
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1333,
+    "outputTokens": 285,
+    "totalTokens": 3945,
+    "cacheReadInputTokens": 2327,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.00986931"
+}

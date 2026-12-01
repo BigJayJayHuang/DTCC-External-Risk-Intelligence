@@ -129,7 +129,8 @@ class Pinned(unittest.TestCase):
         self.assertEqual(pinned, {(WEEK, "ecs-nscc-liq"): [0, 1],                         # only the news a reviewed front cites
                                   ("2026-11-09", "ficc-gsd-01"): [3], ("2026-11-09", "ecs-nscc-liq"): [3],
                                   ("2026-11-16", "ficc-gsd-01"): [0], ("2026-11-16", "ficc-mbsd-01"): [0],
-                                  ("2026-11-16", "ecs-nscc-liq"): [0]})
+                                  ("2026-11-16", "ecs-nscc-liq"): [0],
+                                  ("2026-11-23", "ficc-gsd-01"): [0], ("2026-11-23", "ecs-nscc-liq"): [0]})
 
 
 class Labels(unittest.TestCase):

@@ -1,0 +1,57 @@
+{
+  "document_id": "249659c6520a4aec99bc3451deb781dceb26c4e526927c50f64d08c7ddc5ba10",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOU2lXdEFxZV82Zmp5TlFEM2t1bjFrSEsyRDEwZkpKbWpvYmlOZVctSDFJTEYzRFNwVUE0MjE0YVk5aVgwTTZrQ2I5VUdVT1RLRGdqRkVoellSYjBsZkRxdm9wc3ZvdzhqSnlsWF94dVRfYlBNdkRqb1plQ2RNQlN4dFprb1NOTUNiNEgxUnBsaTJQWTBoeklNdXNDX2lPMGkwNWMweUk2Q1VvelBPY2J1aUk2TklXSHVtVEFB?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f7a6b9b7678b21dfe8179a6e27c314c85913007d354fad4cff4cde95bd7bd0c7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_yNg2AS4eD6lnxy0iBIyFZI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/analysis piece (\"Why ... is a bigger shift than ...\") with no concrete new event stated. It discusses 23×5 trading conceptually but announces no rule, deadline, go-live, or regulatory action. No event of a catalog type is described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2693,
+    "outputTokens": 457,
+    "totalTokens": 7523,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3271
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

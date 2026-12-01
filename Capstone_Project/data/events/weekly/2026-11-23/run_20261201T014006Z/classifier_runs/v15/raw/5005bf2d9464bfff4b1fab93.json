@@ -1,0 +1,63 @@
+{
+  "document_id": "7fbaf966fe7c260ba273bc89bb3048631b25b04e9d8fe6bd8e7aa5fec6bc26d4",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVVBsMEZjOTA0RU1CWXdla3ExV29pSEdUTUpHOWl2aDhJalVqVEdkM3IxUUZpTDlLUUR1cG1wbEpOb1p6Wl8wYURBVXo1SFFHLV9kcHJLRlJJaUlWZWluSkZuMXAzTmtMeEZXZnhpS05idHZDQkt3VUpVTEZzTThiM1Utdm8wRk85c0hteGxENFE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7271d677e60330828fa7b88c7dc4c2c2bbd6cf3dd34ec682163f987d4a345da5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0LyLyYHq4wKN8taEoaXZJn",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft Outage Highlights Exchange Dependencies",
+              "summary": "A Microsoft outage has drawn attention to exchange dependencies on Microsoft infrastructure. The headline suggests a disruption affecting exchange operations, which could touch DTCC participant systems.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "UC Today",
+              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVVBsMEZjOTA0RU1CWXdla3ExV29pSEdUTUpHOWl2aDhJalVqVEdkM3IxUUZpTDlLUUR1cG1wbEpOb1p6Wl8wYURBVXo1SFFHLV9kcHJLRlJJaUlWZWluSkZuMXAzTmtMeEZXZnhpS05idHZDQkt3VUpVTEZzTThiM1Utdm8wRk85c0hteGxENFE?oc=5",
+              "evidence_quotes": [
+                "Microsoft Outage Puts Exchange Dependencies Under the Spotlight"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. The headline references a Microsoft outage and \"exchange dependencies\" — this could indicate disruption to exchange or market participant systems reliant on Microsoft infrastructure, fitting XE-CYBER (major outage at US market infrastructure/vendor). However, \"Exchange\" may refer to Microsoft Exchange (email) rather than a financial exchange, which would reduce relevance. Certainty set to 2 as an outage is described as having occurred. Reach set to 1 (group) as the scope of affected participants is unclear. Confidence is low due to ambiguity in the headline."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2632,
+    "outputTokens": 788,
+    "totalTokens": 7793,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5863
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

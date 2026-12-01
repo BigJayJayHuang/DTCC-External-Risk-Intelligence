@@ -1,0 +1,57 @@
+{
+  "document_id": "b93e45b8f53e6975bfd4b878688097983137b5188e28fee71e7adf7056ccc4c8",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcC0yQ0tCRjlSOThZQng3WHhCQmJvbmtmT2ozVkdMRkJtMmR2MGNsQTdmVjRkaUJXT2pqalFoVS14d0sxZ3dWTXhEODA5cnRkazZRUlhLUkRTRkJuQlp1YnFMaWhOMmNlSFE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "977de5b6c07b85298827dec2d05cdb193b7349b2c7df2653b4f5fa3566b85687",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6pOQzf8xXmXfyzv1hOJYii",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/commentary piece by Jim Cramer targeting individual stocks (Corning and Boeing). No concrete market-wide event described; no magnitude, no figures, no new event beyond a named commentator's stock picks. The mention of \"stock market selloff\" is incidental context, not a description of a concrete event meeting any card's Step 1 threshold.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2606,
+    "outputTokens": 478,
+    "totalTokens": 7457,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4186
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

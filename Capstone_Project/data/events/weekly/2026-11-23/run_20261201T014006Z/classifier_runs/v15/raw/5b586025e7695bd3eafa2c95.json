@@ -1,0 +1,63 @@
+{
+  "document_id": "a91b882d23702a022fda5a89712b6cd07b69fb7c10576f62332027caa32b98e4",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMFg0VWJZNmc4SkNkczU0REloTEVPR0oxQ0JZdU9VUUVSWWFBWk1jNWdXcVItanFWbHAxTVh5cUpsVFItOVJObTBFUWhnblJrSkREZTUtdWZVVlRPajVNRXlBWk9hTEU5eDl1QjAxbVZjWVR5eVRrZDQyT01UdzhIX3ZncXNxMEFHZ0ZYZGFPVmRnRTTSAZMBQVVfeXFMTjBYNFViWTZnOEpDZHM1NERJaExFT0dKMUNCWXVPVVFFUllhQVpNYzVnV3FSLWpxVmxwMU1YeXFKbFRSLTlSTm0wRVFoZ25Sa0pERGU1LXVmVVZUT2o1TUV5QVpPYUxFOXg5dUIwMW1WY1lUeXlUa2Q0Mk9NVHc4SF92Z3FzcTBBR2dGWGRhT1ZkZ0U0?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c916ba2d8409c04230858142337d69a57287035916101f2b8f969d6a3e836f5a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5BUe9ruLg10uH8KOUDhFxp",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft Exchange Online historic outage triggers code red",
+              "summary": "Microsoft declared a \"code red\" following a historic outage of Exchange Online, its cloud email and messaging service. As a major US technology infrastructure provider used widely by financial market participants, this could disrupt participant systems and communications relevant to DTCC processes.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-26",
+              "effect_date": "2026-11-26",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Harici",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMFg0VWJZNmc4SkNkczU0REloTEVPR0oxQ0JZdU9VUUVSWWFBWk1jNWdXcVItanFWbHAxTVh5cUpsVFItOVJObTBFUWhnblJrSkREZTUtdWZVVlRPajVNRXlBWk9hTEU5eDl1QjAxbVZjWVR5eVRrZDQyT01UdzhIX3ZncXNxMEFHZ0ZYZGFPVmRnRTTSAZMBQVVfeXFMTjBYNFViWTZnOEpDZHM1NERJaExFT0dKMUNCWXVPVVFFUllhQVpNYzVnV3FSLWpxVmxwMU1YeXFKbFRSLTlSTm0wRVFoZ25Sa0pERGU1LXVmVVZUT2o1TUV5QVpPYUxFOXg5dUIwMW1WY1lUeXlUa2Q0Mk9NVHc4SF92Z3FzcTBBR2dGWGRhT1ZkZ0U0",
+              "evidence_quotes": [
+                "Microsoft issues code red after historic Exchange Online outage"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. The headline describes a confirmed major outage (\"historic\") at Microsoft Exchange Online with a \"code red\" response. Exchange Online is widely used by financial market participants for communications. The article does not specify whether this is a cyberattack or an operational outage; XE-CYBER is used as it covers major outages at large US market participants. Reach set to 1 (group) rather than 2 because the article does not confirm impact on DTCC participants specifically. No cause (cyber vs. operational) is stated, so XE-CYBER is chosen over XE-DISRUPT as the closer fit for a technology infrastructure disruption at a major vendor."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2814,
+    "outputTokens": 1010,
+    "totalTokens": 8197,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6899
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "889926afc3afa888048a91d75bb6589518f0ec783fefbbc125b0cac48a61dcc1",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeXRHTG1xeDVJSXV3VXZDb2hjdUtKZFE5R1hjSUxjZnQ5R2MyV2xxUXc3SzlKZW4yd2d0YllvcXpWQ3JYTV9CX2hoWnp4ZkluZWt3Y0hzV0QtcFFEUm5jUjBicGs0U2RDZXd3UHBGZjVoTTA4bmxiV0h4Rm95bU96SklQaXBIWHctYlhCNHA3ZUQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "cdf5a421d039faa9b663bb6b2a62383a5e819b09989c6847676d4c27b74b6c0f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qOw38cOYZi60bVD9ciyx48",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Ghana) with no stated link to US markets, US firms, or DTCC participants. Headline-only; no evidence of connection to any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2636,
+    "outputTokens": 436,
+    "totalTokens": 7445,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3127
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

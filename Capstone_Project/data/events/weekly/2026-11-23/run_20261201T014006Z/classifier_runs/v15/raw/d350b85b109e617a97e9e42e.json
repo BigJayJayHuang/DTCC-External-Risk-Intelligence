@@ -1,0 +1,62 @@
+{
+  "document_id": "e973fc4d46a71ce431914054e960db7bb9b3bcc29556c386fcf8f7e22950f25f",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DU2lBcjRWd0I3LXhLYkp1Vy0ydE4xZVZ0OG5YemxVU0lDeHJMdm1vZVczcWNmZWR2Wkt1ZFphUGMtZlI2Xy1ydnI2MzA1MUhsWWJsdGs1eF9NRTMwVXFjU2ZzTm5MYUlJZ3RPeDdSWWF1azlVTnhyN3h3?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9cde39c3da84b6712d4cf93f7611840f0013e69cc6582d1c825a886ff2531992",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qfptQMwgrS4ZvRWByN8JYF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cyberattacks take down two major banks and government department",
+              "summary": "A headline-only report describes cyberattacks simultaneously taking down two large banks and a government department, causing widespread chaos. No firm names, dates, or further details are provided.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [],
+              "announced_date": "2026-11-27",
+              "effect_date": "2026-11-27",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "GB News",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DU2lBcjRWd0I3LXhLYkp1Vy0ydE4xZVZ0OG5YemxVU0lDeHJMdm1vZVczcWNmZWR2Wkt1ZFphUGMtZlI2Xy1ydnI2MzA1MUhsWWJsdGs1eF9NRTMwVXFjU2ZzTm5MYUlJZ3RPeDdSWWF1azlVTnhyN3h3?oc=5",
+              "evidence_quotes": [
+                "cyberattacks take down two massive banks and government department"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Two unnamed \"massive banks\" are described as taken down by cyberattacks, which could affect DTCC participants (XE-CYBER) and raises member stress concerns (XE-MEMBER). No firm names, geography, or further detail provided; geography defaulted to \"us\" as no other country is stated. Certainty set to 2 as the headline states the event as having occurred (\"take down\"). Reach set to 1 (group) as two unnamed banks are mentioned but neither is confirmed as a major participant. Confidence is low due to headline-only content and lack of specifics."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2626,
+    "outputTokens": 791,
+    "totalTokens": 7790,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5881
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

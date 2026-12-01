@@ -1,0 +1,63 @@
+{
+  "document_id": "fa4f4247afc3258168eeb77f60600c067514e0f50cb3bc0d2807cd2552042bad",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23846/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "75179a6da3567a25a23caa6ca8272d83f309dade4f9a58ce50f2daa9a6f547c2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_yaOHTdaXURk83UZhG1KXoh",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Texas Stock Exchange extends LULD-based erroneous review to overnight bands",
+              "summary": "Texas Stock Exchange LLC filed a rule change (immediately effective) to amend Rule 11.014, extending its existing LULD-based limits on clearly erroneous trade review to the period when overnight price bands are in place. This relates to 24x5 overnight trading on a US equity exchange and could affect settlement of trades executed during overnight sessions.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "Texas Stock Exchange LLC"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23846/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend Rule 11.014 To Extend Its Existing LULD-Based Limits on Clearly Erroneous Review to the Period When Overnight Price Bands Are in Place"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Texas Stock Exchange is a US equity exchange; the rule change governs clearly erroneous trade review during overnight sessions, which is relevant to ECS-SET-01 (trading hours / settlement cycle changes for US cash equities). Texas Stock Exchange is not a major participant so reach is set to 1 (business_line) rather than 2. Effect date set to announced date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2626,
+    "outputTokens": 713,
+    "totalTokens": 7712,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4989
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

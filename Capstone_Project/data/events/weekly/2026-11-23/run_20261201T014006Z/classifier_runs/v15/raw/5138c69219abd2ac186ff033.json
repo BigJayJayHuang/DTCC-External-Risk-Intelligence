@@ -1,0 +1,57 @@
+{
+  "document_id": "5532bd7a3bde363a663e43d9bd2c9536a993deaf0625f9ab0794f69b188e3260",
+  "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOd2ljWTlmbVZueW0wT2xqcFRMRHBWYkdEbEFkMEFjOTJZZzBheUxlb1JKME1HV2xNSDk4SVBYcjhWR2ZvT1RORGRpYWN1clNTQmdBeFk2NkJXNzRqNXQ5dEltZUE3SlhnMjlKUWdHaWZsRDdWLV82TzdMVWhVRFRWbDRJUW93WkxVZDkxSnFsdFBPZXFXZzdMTkhFRF9HWVZpQjFqQnAwV0JpX3RrR3R2bGRDOGpLbG11eWVTYnBma2RmUWJvSkNrdGxQWWM1N0Jjb09CdzBJRldSQkVEalQ2ZzY2czZNZ2NITU0yb0tQQU5qMy1IODRNeDNybFUzbms?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ba876465a0a07e8c4b075a8b5dea2ef6d2bac9767feb4a1359de743ea87210cf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_aaSXNeUV99WVxR9cxqF3Pc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack is on Ghanaian banks, confirmed by the Bank of Ghana. No stated link to US markets, US firms, or DTCC participants. This is a non-US event with no US connection mentioned in the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2774,
+    "outputTokens": 450,
+    "totalTokens": 7597,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3072
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

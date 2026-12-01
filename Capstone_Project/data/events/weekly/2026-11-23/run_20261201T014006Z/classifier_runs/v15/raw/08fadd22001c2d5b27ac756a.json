@@ -1,0 +1,57 @@
+{
+  "document_id": "1a7f79ed4e3d25e08742e6e7856b8882b90d9e764854a5a27c27241cb43aa9a6",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23843/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fe459385535623a232a11c4e2796debfbaf18b071fe69b8e5ddc972b8589e745",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_hac0flBKYy9Aa5virGf2uv",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "This is an SEC notice about LTSE adopting a rule to allow members to designate retail orders. It is an internal exchange rule change with no risk angle touching any DTCC process described in the card catalog. It does not describe a market move, member stress, settlement cycle change, clearing mandate milestone, cyber event, or any other Step 1 event from the catalog.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2645,
+    "outputTokens": 477,
+    "totalTokens": 7495,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3804
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

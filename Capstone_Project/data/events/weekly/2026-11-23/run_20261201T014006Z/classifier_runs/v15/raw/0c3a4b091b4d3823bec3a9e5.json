@@ -1,0 +1,57 @@
+{
+  "document_id": "01494379be182f8eaf6ef3d58953d792ff6222fd91b9945fabe81e9ea7bf9f9b",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23850/self-regulatory-organizations-cboe-exchange-inc-notice-of-filing-of-amendment-no-2-and-order",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b8b040fba3b0ca693feedd0033d444c5167414b752b884a81e82326c1ac7f5aa",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6xmx8f5zIv3JyoXArRx3Kd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cboe options exchange rule change approving stop-limit complex orders and a new auction mechanism. This is a Cboe options product/rule change with no link to DTCC, FICC, NSCC, or DTC processes. Options clear elsewhere and no US cash securities settlement link is stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2616,
+    "outputTokens": 463,
+    "totalTokens": 7452,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3606
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

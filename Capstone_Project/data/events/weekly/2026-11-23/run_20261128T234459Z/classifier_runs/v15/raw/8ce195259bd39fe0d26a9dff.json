@@ -1,0 +1,61 @@
+{
+  "document_id": "8e7300afed1f71a93fedb35346bd2247e76037566a1a4ab03e2a560d766f8e80",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOamhQcGtONXo1SHNRdHRjWHRPZ3gzaHJCUTdNbW1BdUJ3ZUhLTjZ6X1F2dVo3SDdmZHZlWFIwMHVOX3RSZ3lFaE9vRzFDdUE0YlhFbXVTOWxuM2J3dkVwYjE0VE5JV0ZIaHNVLVp3d1dIMGxlX3JvVTNkNnRsRldmeUsyVk9IYldqbTFsU3RZUXpWclpybnhaei1CU2U5WDdQb1ZfcHpZdm5TdldRUlVfMVNnV0dDMG56eWRfNEhCbw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fb0d00d2a28c4be5eefdab8574bb528b8a3416b20c7a3bffe6b9203cbe0c1c49",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_9bn1hyticYDRVsfzX50xYi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US stock selloff revives Fed put debate under Warsh",
+              "summary": "A US stock selloff is underway, prompting discussion about whether the Federal Reserve under Kevin Warsh would intervene. The headline indicates a broad equity market decline.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-23",
+              "effect_date": "2026-11-23",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Bloomberg",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOamhQcGtONXo1SHNRdHRjWHRPZ3gzaHJCUTdNbW1BdUJ3ZUhLTjZ6X1F2dVo3SDdmZHZlWFIwMHVOX3RSZ3lFaE9vRzFDdUE0YlhFbXVTOWxuM2J3dkVwYjE0VE5JV0ZIaHNVLVp3d1dIMGxlX3JvVTNkNnRsRldmeUsyVk9IYldqbTFsU3RZUXpWclpybnhaei1CU2U5WDdQb1ZfcHpZdm5TdldRUlVfMVNnV0dDMG56eWRfNEhCbw",
+              "evidence_quotes": [
+                "US Stock Selloff Revives Question of a Fed 'Put,' This Time Under Warsh"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or specific index level given; selloff is confirmed as ongoing by the headline; effect_date set to announced_date as no separate date provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2588,
+    "outputTokens": 788,
+    "totalTokens": 7749,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4875
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

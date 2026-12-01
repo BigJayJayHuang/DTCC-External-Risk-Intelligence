@@ -1,0 +1,15 @@
+{
+  "source": "data/events/weekly/2026-11-23/run_20261201T013530Z/inputs/feeds/classifier_input.csv",
+  "source_sha256": "54a47465c844fb3b0905ba42f3641a87984e3412ff303e7b035d24002fb93829",
+  "part1_run_id": "run_20261128T233512Z",
+  "part1_input": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds_2026-11-23_ET/classifier_input.csv",
+  "part1_input_sha256": "b5bb594e68b517f96e4139d9391308ae937aa689b113d90c0ca50d7918f70737",
+  "rule": "part 2 = full-week classifier_input.csv minus every document_id in the part-1 input (and minus nothing else); WEEKLY_RUNBOOK section 1b",
+  "input": 107,
+  "kept": 92,
+  "excluded_in_part1": 15,
+  "part1_items": 17,
+  "part1_items_not_in_full_week_collection": 2,
+  "official_context_routed_rows": 0,
+  "official_context_routed_source_rows": 0
+}

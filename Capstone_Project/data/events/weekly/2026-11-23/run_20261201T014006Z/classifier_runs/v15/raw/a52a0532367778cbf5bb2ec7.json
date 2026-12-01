@@ -1,0 +1,57 @@
+{
+  "document_id": "186ad6246532b00c96f3a2b7a23c9f0057c9d9a7aa4eb322392e5dd495092e20",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSXpTRU0tZ3VqZDhQeEtKOUpXcHlGX29NVUtGbzVkWnNRdUY0d2hKOVJQMm9QVC1PdUhZdlZDekJpQlRvOXhiNWNDcHZoOHBCa1U4LV80ckNmWXRpd3psYVM0cUI5c2FIRXJ6Q2ZCUVUzWVpld2hzdnZiR0VQNHFZS3RFempJcXRFYjBENVl3WkVoSGlvRkZ5MDktcUVGQzQ4TjdiTEFfUk1wZnd2?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8c3c2e3f594cf52105931d1725f11a91ee314e964baf7daca5ea9f6ffaf07bdc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_OvBhI9hiPPQItszsEGBfkI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "IFSCA (International Financial Services Centres Authority) is an Indian regulator. The article describes a settlement cycle rule for market makers in an Indian financial centre. There is no stated link to US markets, DTCC, FICC, NSCC or DTC participants. Non-US event with no US link stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2694,
+    "outputTokens": 467,
+    "totalTokens": 7534,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3615
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

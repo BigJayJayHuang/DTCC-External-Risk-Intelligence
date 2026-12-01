@@ -1,0 +1,61 @@
+{
+  "document_id": "f11bb47a6be752d8c2439e3d86d048abf253eb62a70bb448e4a54825b206b4b2",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24048/order-granting-temporary-exemptive-relief-pursuant-to-section-36a1-of-the-securities-exchange-act-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2068cb58693218ec53f18eed5932199c3bce93edccc96db1070106af945ff60b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HZFgyaJDwvY5i2uzKjsoeM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "SEC grants temporary Reg SHO locate exemption outside regular hours",
+              "summary": "The SEC issued an order granting temporary exemptive relief from the Regulation SHO locate requirement (Rule 203(b)(1)) outside of regular trading hours. This is relevant to extended-hours or 24x5 trading in US equities, which touches NSCC/DTC settlement processes.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-27",
+              "effect_date": "2026-11-27",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24048/order-granting-temporary-exemptive-relief-pursuant-to-section-36a1-of-the-securities-exchange-act-of",
+              "evidence_quotes": [
+                "Order Granting Temporary Exemptive Relief, Pursuant to Section 36(a)(1) of the Securities Exchange Act of 1934 and Rule 203(d) of Regulation SHO, From Compliance With the Locate Requirement in Rule 203(b)(1) of Regulation SHO Outside of Regular Trading Hours"
+              ],
+              "confidence": 0.5,
+              "notes": "Headline only. The exemption from the Reg SHO locate requirement outside regular trading hours is directly linked to extended/24x5 trading in US equities, which connects to ECS-SET-01 (changes to trading hours and settlement cycle for US cash equities settling at NSCC/DTC). The exemption is a final SEC order (certainty 2). Reach set to market_wide as the relief applies broadly to trading outside regular hours, not to a single firm. Confidence capped at 0.5 due to headline-only content; full scope and duration of the temporary relief are unknown."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2670,
+    "outputTokens": 767,
+    "totalTokens": 7810,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5779
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

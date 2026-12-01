@@ -1,0 +1,42 @@
+{
+  "key": "FICC-GSD-01",
+  "request_sha256": "0a7887f5950b5085080999a41b6e6917d04e2b83a3d514411c88728ab0286fc8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_XycOiNFyKq91pEcTZsDwWL",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "Treasury yields rise: margin requirements at GSD may shift",
+              "headline_source": "related_news:0",
+              "what_happened": "The 10-year Treasury yield moved 9 basis points on Nov 27, its largest daily move this week.",
+              "so_what_front": "Larger Treasury price swings can shift the margin members are required to post at GSD.",
+              "action_id": "FICC-GSD-01.a2",
+              "so_now_what_front": "Confirm GSD operations and treasury teams are ready for elevated margin activity.",
+              "action_reason": "S is elevated at 4; confirming operational readiness is prudent before margin calls are processed."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1577,
+    "outputTokens": 249,
+    "totalTokens": 3314,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 1488,
+    "cacheDetails": [
+      {
+        "ttl": "5m",
+        "inputTokens": 1488
+      }
+    ]
+  },
+  "estimated_cost_usd": "0.0154506"
+}

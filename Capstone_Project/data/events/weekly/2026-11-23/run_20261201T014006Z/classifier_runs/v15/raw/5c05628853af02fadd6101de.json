@@ -1,0 +1,57 @@
+{
+  "document_id": "dcbe85375d5e08e622392347e9ec6b4754777025b2dd598b84ada2fcbf05b86d",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23854/self-regulatory-organizations-mx2-llc-notice-of-filing-and-immediate-effectiveness-of-a-proposed",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "52c81fbcaec12bb0b389eb68061c5d4a5944040f2bf9c384ff62b9ad8057737e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6g7MdMfQgxNucNSzHrCjV0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Exchange fee schedule amendment by MX2 LLC. This is a routine SRO fee change with no stated link to DTCC processes, settlement cycles, market disruption, or any other catalog card's Step 1 trigger. Not relevant.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2534,
+    "outputTokens": 450,
+    "totalTokens": 7357,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3370
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

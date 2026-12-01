@@ -110,6 +110,11 @@ const PARAMS=new URLSearchParams(location.search);
 const DATA_URL=PARAMS.get("data")||"data/risk_output.json";
 const INDEX_URL="data/review_queue_index.json", USERS_URL="data/admin_users.json", LOCAL_USERS_URL="data/admin_users.local.json";
 const queueUrl=w=>`data/review_queue_${w}.json`;
+/* queue keys: "<Monday>" (main sheet) or "<Monday>_part<N>" (supplementary sheet of a week completed in parts) */
+let LABELS={};
+const qMonday=k=>(/^\d{4}-\d{2}-\d{2}/.exec(String(k||""))||[String(k||"")])[0];
+const qLabel=k=>LABELS[k]||(m=>m?`Week of ${m[1]}${m[2]?` · part ${m[2]}`:""}`:`Week of ${k}`)(/^(\d{4}-\d{2}-\d{2})(?:_part(\d+))?$/.exec(String(k||"")));
+const qKey=q=>q.queue||q.week;
 let WEEKS=[], LOCAL_ACCOUNTS=false, SHEET="";
 const KEY="rh-review-v1", SKEY="rh-admin";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -166,22 +171,22 @@ const lvl=n=>n==null?"":n>=15?"h":n>=8?"m":"l";
 function statusOf(q){const d=decisions()[q.id]; if(d) return d.decision; const s=(q.sheet_decision||"").toLowerCase();
   return /approve|accept|keep/.test(s)?"approved":/reject|deny|drop/.test(s)?"denied":"pending";}
 function topSev(q){const v=Object.values(q.severity||{}).map(x=>x&&x.severity).filter(x=>typeof x==="number"); return v.length?Math.max(...v):null;}
-function visible(){return QUEUE.filter(q=>(!F.week||q.week===F.week)&&(F.status==="all"||statusOf(q)===F.status)&&(F.tier==="all"||q.tier===F.tier))
+function visible(){return QUEUE.filter(q=>(!F.week||qKey(q)===F.week)&&(F.status==="all"||statusOf(q)===F.status)&&(F.tier==="all"||q.tier===F.tier))
   .sort((a,b)=>(topSev(b)??-1)-(topSev(a)??-1));}
 const cardName=(id,week)=>{const c=CARDS[week+"|"+id]||Object.values(CARDS).find(x=>x.card_id===id); return c?c.title:"";};
 function chipFor(s){return s==="approved"?`<span class="chip app">Approved</span>`:s==="denied"?`<span class="chip den">Denied</span>`:`<span class="chip">Pending</span>`;}
 
 function queueView(){
-  const weeks=WEEKS.length?WEEKS:[...new Set(QUEUE.map(q=>q.week))].sort().reverse();
+  const weeks=WEEKS.length?WEEKS:[...new Set(QUEUE.map(qKey))].sort().reverse();
   if(!weeks.length){ app.innerHTML=header()+`<div class="banner">No review queue yet. Build one from a week's review sheet: <code>python3 docs/data/export_review_queue.py --week &lt;Monday&gt;</code>, then reload.</div>`; bindHeader(); return; }
-  const items=visible(), all=QUEUE.filter(q=>!F.week||q.week===F.week);
+  const items=visible(), all=QUEUE.filter(q=>!F.week||qKey(q)===F.week);
   const n=s=>all.filter(q=>statusOf(q)===s).length;
   if(SEL&&!items.some(q=>q.id===SEL)) SEL=null;
   if(!SEL&&items.length) SEL=items[0].id;
-  app.innerHTML=header()+`<div class="banner">Review queue for the week of ${esc(F.week)}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
+  app.innerHTML=header()+`<div class="banner">Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
   <div class="grid"><div>
     <div class="filters" role="group" aria-label="Filters">
-      <select id="fw" aria-label="Week">${weeks.map(w=>`<option value="${esc(w)}" ${w===F.week?"selected":""}>Week of ${esc(w)}</option>`).join("")}</select>
+      <select id="fw" aria-label="Week">${weeks.map(w=>`<option value="${esc(w)}" ${w===F.week?"selected":""}>${esc(qLabel(w))}</option>`).join("")}</select>
       <select id="fs" aria-label="Status">${[["pending","Pending"],["approved","Approved"],["denied","Denied"],["all","All"]].map(([v,l])=>`<option value="${v}" ${v===F.status?"selected":""}>${l}</option>`).join("")}</select>
       <select id="ft" aria-label="Review tier">${[["all","All tiers"],["required","Review required"],["date_review","Date review"],["auto","Auto"]].map(([v,l])=>`<option value="${v}" ${v===F.tier?"selected":""}>${l}</option>`).join("")}</select>
     </div>
@@ -243,7 +248,7 @@ function exportDecisions(){
     decision:d[q.id].decision==="approved"?"approve":"reject",corrected_card_ids:(d[q.id].cards||[]).join("|"),
     reviewer:d[q.id].by,reviewer_notes:d[q.id].note,needs_certainty_reach_edit:!!d[q.id].needs_csv_edit,decided_at:d[q.id].at}));
   if(!rows.length){ toast("No decisions to export yet."); return; }
-  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),exported_by:ME.username,week:F.week,sheet:SHEET,decisions:rows},null,2)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),exported_by:ME.username,week:qMonday(F.week),queue:F.week,sheet:SHEET,decisions:rows},null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`review_decisions_${F.week||"all"}.json`; document.body.appendChild(a); a.click(); a.remove();
 }
 
@@ -281,7 +286,7 @@ function route(){ ME=readJSON(sessionStorage,SKEY,null); ME?queueView():loginVie
     let u=null;
     try{ u=await getJSON(LOCAL_USERS_URL); LOCAL_ACCOUNTS=true; }catch(e){ u=await getJSON(USERS_URL); }
     const [ix,d]=await Promise.all([getJSON(INDEX_URL).catch(()=>({weeks:[]})),getJSON(DATA_URL).catch(()=>({items:[]}))]);
-    USERS=u.users||[]; WEEKS=(ix.weeks||[]).slice().sort().reverse();
+    USERS=u.users||[]; WEEKS=(ix.weeks||[]).slice().sort().reverse(); LABELS=ix.labels&&typeof ix.labels==="object"?ix.labels:{};
     if(WEEKS.length) await loadWeek(PARAMS.get("week")&&WEEKS.includes(PARAMS.get("week"))?PARAMS.get("week"):WEEKS[0]);
     (d.items||[]).forEach(i=>{CARDS[i.snapshot+"|"+i.card_id]={card_id:i.card_id,snapshot:i.snapshot,title:i.front_headline||i.title||i.card_id};});
   }catch(e){ app.innerHTML=header()+`<div class="banner">Could not load the review data (${esc(e.message)}). Run docs/data/export_review_queue.py --week &lt;Monday&gt; and open the page through a web server.</div>`; return; }

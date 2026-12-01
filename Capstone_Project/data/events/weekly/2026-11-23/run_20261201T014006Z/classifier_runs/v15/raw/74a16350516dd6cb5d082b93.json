@@ -1,0 +1,57 @@
+{
+  "document_id": "578611dcddba5dc1e6b261cfb4c67f38a8c742950b15ece219293ce955fef263",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24154/change-in-bank-control-notices-acquisitions-of-shares-of-a-bank-or-bank-holding-company",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e4c3a244558838cdbf7c6765ea938efd07e98f72f7d265b0ec5eac7ef3b80281",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Tiu3TMM8MqbmsjaTQk88lY",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Routine Federal Register notice of bank control/acquisition filings. No concrete stress event, no named firm under distress, no link to DTCC processes. Generic regulatory administrative notice with no new risk event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2521,
+    "outputTokens": 448,
+    "totalTokens": 7342,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3424
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

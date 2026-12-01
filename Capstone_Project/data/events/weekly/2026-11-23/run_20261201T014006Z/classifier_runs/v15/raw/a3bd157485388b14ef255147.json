@@ -1,0 +1,57 @@
+{
+  "document_id": "8f31b31f22d26aee04e7d3e9f52b53357c27f4f599800f0d7ba38296e208a612",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24057/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1e8d4098367e9fde8d19cd1e7bd5d77d452953110ad90f741dd4435b31f37aa8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_kMcBO0zk013mLsOYCOymMM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "FINRA proposed rule change relates to arbitration procedure and arbitrator list selection — an internal SRO procedural matter with no connection to any card's Step 1 (no market move, clearing mandate, member stress, cyber event, settlement disruption, etc.).",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2644,
+    "outputTokens": 455,
+    "totalTokens": 7472,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3322
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

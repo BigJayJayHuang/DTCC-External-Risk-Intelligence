@@ -1,0 +1,57 @@
+{
+  "document_id": "1832edafa82cd905c103c2c3dbee7743ac189dd4c86cbe2ab0bd8adf6a65712b",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23842/self-regulatory-organizations-box-exchange-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6aa0c5ada1b6649dabbbc89e3e706dd806bdd5643c3ac2e1691d1e594d541aba",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_w1h9iHFfnZkU3s55b8zpgD",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "BOX Exchange rule change on minimum order size for single-leg qualified open outcry options orders. This is an options exchange rule about order size minimums — not a market disruption, settlement cycle change, or any other event matching a catalog card. Options clear outside DTCC scope, and there is no stated link to DTCC, FICC, NSCC, or DTC processes.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2558,
+    "outputTokens": 481,
+    "totalTokens": 7412,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3798
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

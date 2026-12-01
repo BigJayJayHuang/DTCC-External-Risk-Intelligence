@@ -1,0 +1,63 @@
+{
+  "document_id": "e9830ea23c304f600d5b4ec6d8ba417776328e96c017228545b4e5cf2e72d6fe",
+  "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrdk5taXBpRnlud1Q4ZXBJd2VBTXhsNkZ6WjJLa2J1bzFXcWpwOHhNSks0Ti13SUlhb2NPUWdWN2dRUHRka3FWVlBXYldvZnRUdV9nUUNBek5fX1pCbmN1LXA0OWEyS3pXUEhrZ0huYw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "55e021d570b48caca07f075dd3ad4d2fca207e29240cae6e50224d0fb10f551f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_s8qZUalV5zBp26M5UOUXNK",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Morgan Stanley sees buying opportunity after stock market selloff",
+              "summary": "Morgan Stanley has identified a buying opportunity following a stock market selloff. No magnitude, timing, or further details are provided in the headline-only text.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Morgan Stanley"
+              ],
+              "announced_date": "2026-11-23",
+              "effect_date": "2026-11-23",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "bsinews.id",
+              "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrdk5taXBpRnlud1Q4ZXBJd2VBTXhsNkZ6WjJLa2J1bzFXcWpwOHhNSks0Ti13SUlhb2NPUWdWN2dRUHRka3FWVlBXYldvZnRUdV9nUUNBek5fX1pCbmN1LXA0OWEyS3pXUEhrZ0huYw?oc=5",
+              "evidence_quotes": [
+                "Morgan Stanley Sees Buying Opportunity After Stock Market Selloff"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. The headline confirms a stock market selloff has occurred (past event), which maps to ECS-NSCC-LIQ. Morgan Stanley is named as a major participant but only in an advisory/opinion capacity, not as a stressed firm; reach is set to 1/business_line rather than 2/major_participant because the firm is not under stress. No magnitude or date of the selloff is given. Effect_date set to announced_date as no other date is available."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2467,
+    "outputTokens": 747,
+    "totalTokens": 7587,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4923
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

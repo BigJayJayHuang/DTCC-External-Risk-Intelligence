@@ -1,0 +1,57 @@
+{
+  "document_id": "3338fbcf11813c71538de7852e89ac5175d997f439548839be0f8191c68586b5",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24063/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5e7d120baf10e0a4e6294a5b4d87d7c5a72cdef4b83e6f62607e713e46c6d05e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_WFkVeXWgSkdFptiUAGLzhx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes an internal governance/bylaw amendment at the Long-Term Stock Exchange (LTSE) regarding board of directors vacancies. This is an administrative/corporate governance matter at an exchange, not a market event, regulatory action affecting clearing/settlement, member stress, cyber incident, or any other event matching a card's Step 1. No risk angle relevant to DTCC processes.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2604,
+    "outputTokens": 478,
+    "totalTokens": 7455,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3702
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

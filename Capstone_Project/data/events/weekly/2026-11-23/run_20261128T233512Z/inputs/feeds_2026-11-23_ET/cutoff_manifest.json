@@ -1,0 +1,13 @@
+{
+  "source": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds/classifier_input.csv",
+  "source_sha256": "66bc1df4d4806773c9db26afe56bee6fbd738113307c9236c4da2c1c14a92175",
+  "rule": "keep only items published on 2026-11-23 America/New_York (00:00-23:59 ET); published_at_utc converted to ET; Federal Register rows (date only) kept if publication_date == 2026-11-23. Supersedes feeds_through_2026-11-23 (which also kept 2 Sunday-evening ET items).",
+  "input": 94,
+  "kept": 17,
+  "dropped": 77,
+  "dropped_nov22_et": [
+    "Moomoo: Market rescue fails to halt Korean stock sell-off: \"Memory Chip Duo\" plunges, investment banks downgrade rating to \"Underweight\"",
+    "Reuters: Indonesia central bank says MSCI talks with Prabowo support rupiah"
+  ],
+  "official_context_routed_rows": 0
+}

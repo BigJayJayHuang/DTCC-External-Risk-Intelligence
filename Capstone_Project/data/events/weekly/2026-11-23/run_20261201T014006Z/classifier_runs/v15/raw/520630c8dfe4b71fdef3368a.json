@@ -1,0 +1,57 @@
+{
+  "document_id": "494b7d4db86c02f29f5f5357fa3971a8595edfaec49e934c69f729449a27be40",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24056/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f83db73024674f70b681567c21a203f2bc2e66f76382d787f58ee5f3117cddb3",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_kazMykZre8xlcrxZYo3WCU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "IEX rule change to optimize a proprietary mathematical calculation for quote instability determinations for market maker quotes. This is an internal exchange rule change with no link to DTCC processes, settlement, clearing, or any card's Step 1 event type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2660,
+    "outputTokens": 452,
+    "totalTokens": 7485,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3233
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "7b5dad6dffaa4ebab21e21058d8a5415690cd390554d7869149592180a572a7b",
+  "url": "https://files.dtcc.com/download/assets/TIW865/d56be3b2e8d811f196d4a6caeee1989d",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0578babfa1bb5debdec460dbf16d27e3a19cecbb9f29b70959b96590f1572e54",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_pQEo6xLz4D0w56XYe2ghjP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "DTCC Trade Information Warehouse (TIW) notice for a successor event processing action on Navient Corporation. TIW handles OTC derivatives reference data, not US cash securities (Treasuries, equities, MBS, money-market instruments). No card in the catalog covers TIW successor event processing, and the text describes no outside market, regulatory, member-stress or cyber event of a catalog type."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2497,
+    "outputTokens": 487,
+    "totalTokens": 7357,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4669
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

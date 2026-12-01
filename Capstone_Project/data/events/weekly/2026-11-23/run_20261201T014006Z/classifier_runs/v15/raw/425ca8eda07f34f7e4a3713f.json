@@ -1,0 +1,57 @@
+{
+  "document_id": "7ff28eb9e53c01f69ee0f4f131df916256635cbdd1423f0bdeff675b83870aed",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24066/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3748ccf016504bd145e0759b3753ff35765863eee4ff51702c05c90e98c2f163",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_J7KKoqvh0o19Heoin1wdrz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "The article describes a routine SRO rule change by Texas Stock Exchange to amend its Warrant Performance Incentive Program for auction participation. This is an internal exchange incentive program amendment with no market-wide impact, no settlement cycle change, no disruption, and no link to any DTCC process described in the card catalog.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2590,
+    "outputTokens": 467,
+    "totalTokens": 7430,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3476
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

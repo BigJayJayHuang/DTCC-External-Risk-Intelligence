@@ -1,0 +1,57 @@
+{
+  "document_id": "68e480043866fbd9eb8689a5dfe9f9a5f4022059cbdbf9d6d0d3fed722c812d1",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdTFjWVkxakpsZ1VXNy1lTmJndnljakRiRkdMMUhmenk0UWdJQUp4d0x0UHg0THJjRXdTTGd0VUFRMmp3RU5tLVVWelJ4M3B1QWpLTV9OdDhGV3NnbVBlLUR4cGZaWm81TFA2RzZza1lrMjZsWTR2TTQ2UVFEOHA0VXZDUE5lU2FQRms2cHhVc1BxcGZnTXlBSTNHS2V0NF9WWG1meW1rb09iVnRNUnB3cTZmampFTXFKckNNbVNvY19udw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "767bb2488ecacfe7c440682b7d9bd09bdc430f79759a29c3e244a85cc80b26f4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_66iZkpkOxGhtIjInHYXKmT",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Bendigo Bank is an Australian bank with no stated link to US markets, DTCC participants, or US infrastructure. The article is headline-only and describes a non-US cyber event with no stated US connection.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2695,
+    "outputTokens": 443,
+    "totalTokens": 7511,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3158
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "ac33baf9f7b9054b41d25a8765d4cbd0d7814cf3ff124da14b8007dc92c5d3d0",
+  "url": "https://files.dtcc.com/download/assets/a9862/c4f5b014ea9811f1811dee0395f383d1",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "10846466c2b567dc2e8ac770d91b47ec7ef28f3feb9f83be19c9f6df3aea7e72",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_pifBCbiTX2ek0YRf8i0NuH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Generic DTCC administrative notice announcing unspecified changes to participant/member lists. No concrete event described (no named firm, no stress, no default, no regulatory action). This is a routine administrative update with no identifiable Step 1 event matching any card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2520,
+    "outputTokens": 453,
+    "totalTokens": 7346,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3215
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

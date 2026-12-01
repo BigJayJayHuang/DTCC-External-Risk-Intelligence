@@ -1,0 +1,57 @@
+{
+  "document_id": "147b75a3d362791a0ff47b2888c066dbb19323789d26290066a8f5b425e670b3",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24065/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "454c502036605a2bc4b945e91e155725f7b8fbd232122801bc49e08e53236b8d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dWTp0fW4ZkM7t7JbLRPk6u",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Nasdaq rule change to incorporate overnight price bands under Reg NMS Plan to Address Extraordinary Market Volatility. This is a market structure/circuit-breaker rule change for Nasdaq's own trading rules, not an event that touches DTCC settlement, clearing, or member stress. It does not describe a market move, member stress, operational outage, or any other Step 1 event in the card catalog. No card fits.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2640,
+    "outputTokens": 490,
+    "totalTokens": 7503,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3799
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

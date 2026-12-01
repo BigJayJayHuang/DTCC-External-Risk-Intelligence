@@ -1,0 +1,61 @@
+{
+  "document_id": "db323aba8f24a83e849c6604e492cb5c2fef73378710bcd37ee079e074dd2bf0",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBNQ201RTdYTUk0ZHVEcWNQd1YzNEVXTkFTRUpIQlFDR01JVi05d2gyT3BoU1NtallJMjJ1OExlNmZ6Q1JPVHdLMXB6b0xUZTB3TTA5MTBRZTBOa0JPUFFFYUI1ZVJWanlj?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c302570380a05ea447aebd2cc08959c80cda19c71cd34e800b7982cf976f1ac1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_xz8i2uP5k4zdPF1MgYyWxE",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff cushioned by bond funds in 60/40 portfolios",
+              "summary": "A stock market selloff is reported, with bond funds providing a cushion for 60/40 portfolios. No magnitude, named firms, or specific dates are provided beyond the headline.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-23",
+              "effect_date": "2026-11-23",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "cwibc.co.id",
+              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBNQ201RTdYTUk0ZHVEcWNQd1YzNEVXTkFTRUpIQlFDR01JVi05d2gyT3BoU1NtallJMjJ1OExlNmZ6Q1JPVHdLMXB6b0xUZTB3TTA5MTBRZTBOa0JPUFFFYUI1ZVJWanlj?oc=5",
+              "evidence_quotes": [
+                "Bond Funds Cushion 60 40 Portfolios During Stock Market Selloff"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. Headline confirms a stock market selloff is occurring, which maps to ECS-NSCC-LIQ. No magnitude, no named participants, no specific date for the selloff. Reach set to 1 (not 2) because no indication of severity (e.g. \"worst day since…\") that would confirm market-wide stress at the level that triggers NSCC liquidity mechanisms; confidence lowered accordingly."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2465,
+    "outputTokens": 742,
+    "totalTokens": 7580,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5233
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -224,7 +224,7 @@ class ExportGate(unittest.TestCase):
         """docs/data/risk_output.json is exactly what the export builds from the committed (reviewed) sheets."""
         data = json.loads(json.dumps(self.ex.build(self.ex.WEEKS), ensure_ascii=False))
         self.assertEqual(data, json.loads((REPO / "docs/data/risk_output.json").read_text()))
-        reviewed_weeks = {WEEK, "2026-11-09", "2026-11-16"}                  # weeks with a reviewed front sheet
+        reviewed_weeks = {WEEK, "2026-11-09", "2026-11-16", "2026-11-23"}                  # weeks with a reviewed front sheet
         week = [i for i in data["items"] if i["snapshot"] in reviewed_weeks]
         self.assertEqual({i["front_status"] for i in week if i["status"] == "scored"}, {"ai_reviewed"})
         self.assertEqual({i["front_status"] for i in week if i["status"] != "scored"}, {"template"})

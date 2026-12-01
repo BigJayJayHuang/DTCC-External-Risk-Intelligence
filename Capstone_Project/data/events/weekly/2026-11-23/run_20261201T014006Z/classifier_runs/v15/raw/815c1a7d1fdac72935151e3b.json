@@ -1,0 +1,57 @@
+{
+  "document_id": "589173229b1ffc8c9222904de006737ad3f15eff1c3b6294f0182f18dbc246f8",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23951/restructuring-the-governance-and-funding-model-of-the-consolidated-audit-trail",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "77275d1031dd142a88f08e1e8d7438697780009b0c60f06f9f8bd1f182e49bd5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_AjB7Lp9a9KFbHswKMM57FA",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes an SEC proposal to restructure governance and funding of the Consolidated Audit Trail (CAT) — a trade reporting/surveillance system. This is not an event that touches any of the catalog's Step 1 triggers (no market move, no clearing mandate, no member stress, no settlement disruption, no cyber incident). CAT governance is unrelated to DTCC clearing and settlement processes covered by the card catalog.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2833,
+    "outputTokens": 487,
+    "totalTokens": 7693,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4531
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

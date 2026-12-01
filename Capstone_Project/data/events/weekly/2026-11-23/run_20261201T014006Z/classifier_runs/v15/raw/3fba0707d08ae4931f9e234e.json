@@ -1,0 +1,57 @@
+{
+  "document_id": "40f3e854d5cb63f0635a567fd97068cde92d5c447509ad96039b7503dddc5ada",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23849/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "daa833ffcf0c26499902ee93e1fe20c4e62e64f48584d0db72ff6cf091d8f808",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_IqjoWBaP7O9glwUi2io3HU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Nasdaq rule change about automatic repricing of orders via OUCH and FLITE protocols — an internal exchange order-handling rule with no stated link to settlement cycle changes, market disruption, or any other catalog card's Step 1 event. No DTCC process is touched.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2639,
+    "outputTokens": 458,
+    "totalTokens": 7470,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3620
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

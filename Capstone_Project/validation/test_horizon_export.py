@@ -42,12 +42,23 @@ class Scores(unittest.TestCase):
 class MarketOdds(unittest.TestCase):
     def test_only_weeks_with_their_own_file(self):
         weeks = {r["snapshot"] for r in DATA["market_odds"]}
-        self.assertEqual(weeks, {"2026-11-02", "2026-11-09", "2026-11-16"})   # Oct 19 / Oct 26 have no Kalshi file: no odds, never borrowed
-        sunday_close = {"2026-11-02": "2026-11-09T05:00", "2026-11-09": "2026-11-16T05:00", "2026-11-16": "2026-11-23T05:00"}
+        self.assertEqual(weeks, {"2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"})   # Oct 19 / Oct 26 have no Kalshi file: no odds, never borrowed
+        sunday_close = {"2026-11-02": "2026-11-09T05:00", "2026-11-09": "2026-11-16T05:00", "2026-11-16": "2026-11-23T05:00",
+                        "2026-11-23": "2026-11-30T05:00"}
         self.assertTrue(all(r["as_of_utc"].startswith(sunday_close[r["snapshot"]]) for r in DATA["market_odds"]))   # each week's own prices
         self.assertEqual({w["snapshot"]: w["kalshi_as_of_utc"] for w in DATA["week_as_of"]},
-                         {"2026-11-16": "2026-11-23T05:00Z", "2026-11-09": "2026-11-16T05:00Z", "2026-11-02": "2026-11-09T05:00Z",
-                          "2026-10-26": None, "2026-10-19": None})
+                         {"2026-11-23": "2026-11-30T05:00Z", "2026-11-16": "2026-11-23T05:00Z", "2026-11-09": "2026-11-16T05:00Z",
+                          "2026-11-02": "2026-11-09T05:00Z", "2026-10-26": None, "2026-10-19": None})
+
+    def test_settled_market_has_no_row_after_it_closed(self):
+        """KXJOINJENSENHUANG closed on Nov 23 (settled YES): it is not in the Nov 23 snapshot (as of the Nov 29 close), so that
+        week has no row and the card box shows only its other watchlist market; earlier weeks keep their own prices."""
+        huang = "KXJOINJENSENHUANG-27JAN-NVDA"
+        self.assertEqual({r["snapshot"]: r["prob_as_of"] for r in DATA["market_odds"] if r["market_ticker"] == huang},
+                         {"2026-11-09": 0.23, "2026-11-16": 0.1})
+        self.assertEqual(sum(r["snapshot"] == "2026-11-23" for r in DATA["market_odds"]), 9)
+        box = next(i for i in DATA["items"] if i["card_id"] == "ECS-NSCC-LIQ" and i["snapshot"] == "2026-11-23")["market_view"]
+        self.assertEqual([r["market_ticker"] for r in box["rows"]], ["KXINXMAXY-01JAN2027-7999.99"])
 
     def test_row_fields_and_big_move(self):
         rows, _ = EX.market_odds_table(["2026-11-02", "2026-11-09", "2026-11-16"])

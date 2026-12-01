@@ -1,0 +1,57 @@
+{
+  "document_id": "657383e9620afc1b422f1d2187e991f6b3e38b01ca0c5b52eb2d7f65cbac8507",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c2a39e732c7442ae3e17f4af7401f1f41bf146ed0617e3574308f52b3a48710f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_18X3yJwClZ9wptgWAepzN4",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Article announces a routine annual CPI-W adjustment to the appraisal exemption threshold for higher-priced mortgage loans. This is a consumer lending/appraisal regulatory matter with no connection to MBS clearing, settlement, margin, or any other DTCC process described in the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2825,
+    "outputTokens": 462,
+    "totalTokens": 7660,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3281
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

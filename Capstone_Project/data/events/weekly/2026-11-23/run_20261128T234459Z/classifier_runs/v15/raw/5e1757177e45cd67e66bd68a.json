@@ -1,0 +1,57 @@
+{
+  "document_id": "a98dbae884ca4f8505b5e5f73c82d04ce4cf82f814f79d9fa9d16b736b8b585b",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUUVxaXhBbUtXSmFKMXcyTUpCUDFQX3FvTHJ1WXJaemU4ZWZIaDloSkJzVVJLVXlKT2NKcGxDQUZacUFSRmpqeTB4WklnUnZJb2JpMkFPQkxsdnNqTXRfV2k3X3E1a2lrNU1sTndQc2dTemxCWG0yZEpJaFpqTTIxWldSTjNWZkg0UGk3WXZQUG01MTJRYnpvVkR3UFBzU0RMVDRjWWxqM3VKaERCOXRpLQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9015a436e2116a2362763e955a332424947612f6e4e82b295b2c94fccc57d459",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_OoXETmaRPQcvub2JNQZV1P",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline only. BBVA expanding US trading business is a generic business strategy/expansion story with no concrete event matching any card's Step 1 (no stress, no margin call, no downgrade, no regulatory action, no market disruption). No link to DTCC processes.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2548,
+    "outputTokens": 458,
+    "totalTokens": 7379,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3613
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

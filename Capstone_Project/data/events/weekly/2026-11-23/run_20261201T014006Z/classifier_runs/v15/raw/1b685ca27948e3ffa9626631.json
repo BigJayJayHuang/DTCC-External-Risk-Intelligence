@@ -1,0 +1,57 @@
+{
+  "document_id": "c56682dbae43b642a92f412e183d7b5766c9a1421e1d8739f35e2eb06eb93d50",
+  "url": "https://files.dtcc.com/download/assets/25315-26/1592e95eea9b11f181992e67ca981600",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e64a3e0efbc95af2ba725e282fd981d8f3a4f3562c86ca628a48ff2aa67769d6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ugIpqmXKwzAHAmgFCOsoFv",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "DTCC routine holiday schedule notice for Christmas Day 2026. This is an administrative/informational notice about scheduled market closures, not an outside event that triggers any card's Step 1. Scheduled holidays are not unscheduled market disruptions (XE-DISRUPT requires a declared emergency or unscheduled closure).",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2576,
+    "outputTokens": 470,
+    "totalTokens": 7419,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3458
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

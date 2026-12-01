@@ -1,0 +1,64 @@
+{
+  "document_id": "158fab7f117b3d40b4447d10af27ca88c0451b9bc0c8e411244714768a0ba5d1",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24072/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7b7e58383c2557b9b8cca512de940c6c13065d289c1979179eedda7a39f9c468",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_JAoHnazh8HIVXJAPaLXzOi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "24X Exchange amends circuit breaker rules for 23-hour trading",
+              "summary": "24X National Exchange LLC filed a rule change (immediately effective) to amend its Level 3 market-wide circuit breaker halt resumption rules in connection with expanding trading hours to 23 hours per day, 5 days per week. This touches both extended-hours settlement timing and market disruption procedures relevant to DTCC.",
+              "card_ids": [
+                "ECS-SET-01",
+                "XE-DISRUPT"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "24X National Exchange LLC"
+              ],
+              "announced_date": "2026-11-27",
+              "effect_date": "2026-11-27",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24072/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend 24X Rule 11.21(b)(2) Concerning the Resumption of Trading Following a Level 3 Market-Wide Circuit Breaker Halt in Connection With the Expansion of Trading Hours to 23 Hours per Day, 5 Days per Week"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The rule change is immediately effective (certainty 2). It covers two distinct angles: (1) extended trading hours affecting settlement cycles (ECS-SET-01, related to EV0003 NSCC 24x5 clearing go-live but this is a separate exchange-level rule change); (2) circuit breaker halt resumption procedures relevant to market disruption (XE-DISRUPT). Reach set to 1/business_line as this applies to one exchange's extended-hours session, not market-wide. No full article text available to confirm further details; confidence capped at 0.55."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2708,
+    "outputTokens": 784,
+    "totalTokens": 7865,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5902
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

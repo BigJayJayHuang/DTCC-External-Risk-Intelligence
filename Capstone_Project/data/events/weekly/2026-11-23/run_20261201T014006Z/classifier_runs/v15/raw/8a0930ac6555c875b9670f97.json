@@ -1,0 +1,57 @@
+{
+  "document_id": "73ac49397d3fde352144500e8987775cda197b27b6fa6d66fd8952be50f98f13",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM1FpY0VXX3FDLWtQa1VPaWJXMWdFRkY0WTJzeVF0N3l4dXF0RDFWWFNYVDRTMDJHYmp2QW1Qd1pURjJDb2pNLVR1VzN4Z0hrSnVmRF9keGVyV01ZMEVsTzhlYnYwM2tSZUhJYW9CWHAzYVp4ZXQ5U1VWN2hWUW5PNF9mQlNEZGJ5dG5aX2RiY3AtZzJtZ24wcnlYS21CODIyWFhtU0JWbE9lNjRvcDlFcHdoeEQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e7891a986afc81aca5dd513fec98c315c5b4a1338f6bd5a90340ec7ac84421d0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dDR7BDLey7PifZ95CuvYLX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/analysis piece about France's domestic budget politics. No market move, no US link, no DTCC-relevant event described. Query hint card FICC-GSD-01 does not apply.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2683,
+    "outputTokens": 446,
+    "totalTokens": 7502,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3122
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

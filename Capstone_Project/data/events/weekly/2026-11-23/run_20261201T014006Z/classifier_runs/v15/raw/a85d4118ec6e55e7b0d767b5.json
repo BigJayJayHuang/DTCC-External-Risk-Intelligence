@@ -1,0 +1,57 @@
+{
+  "document_id": "7afb0e0e4707e58e97e12eafeb00f02634a414f8ce8ae56655d03be8ee1e79a4",
+  "url": "https://files.dtcc.com/download/assets/25314-26/2109aa76ea9a11f181992e67ca981600",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8b88e71531f44e6c6888dd7de3b58f0f59285130d88580722b0a0206f2e65b87",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zo438HUHRqBaEAGDp6m6zg",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "DTCC routine holiday schedule notice for Christmas Day 2026. This is an administrative/operational calendar notice, not an outside event matching any card's Step 1 (no market move, no regulatory action, no member stress, no cyber incident, no disruption). Standard holiday observance notices are not risk events.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2577,
+    "outputTokens": 464,
+    "totalTokens": 7414,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3417
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "e6aaffbd87e4565d83131853a072846187abf67fe8f6bc287c47a3f3fe823093",
+  "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23955/self-regulatory-organizations-nyse-arca-inc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "275fc3c3681be178fedc67154d8a9f153ff13565939b11b8f6bc52968da84215",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_UPLjQYIJI9IG1cN5eq4SWI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article concerns NYSE Arca options trading permit fees — a routine exchange fee filing for options products. Options clear outside DTCC scope, and there is no stated link to DTCC, FICC, NSCC, or DTC processes. No catalog card applies.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2566,
+    "outputTokens": 455,
+    "totalTokens": 7394,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3404
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

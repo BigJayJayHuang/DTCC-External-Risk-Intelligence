@@ -1,0 +1,57 @@
+{
+  "document_id": "367248ff8a21e864c127d45c855d13f706f0ddb6b093aa05212538e7ee34a3d4",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24061/self-regulatory-organizations-financial-industry-regulatory-authority-inc-order-approving-a-proposed",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "56e1e9568d6afa30ab9b1f612530638c840ab2e2ea215d6756abf911772a5d5b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_61vXVD9M6JphAipZHWmrJJ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "FINRA rule change amending periodic security counts and reconciliation requirements for members holding alternative investments. This is an internal FINRA recordkeeping/compliance rule with no connection to any card's Step 1 (no Treasury clearing, no equity selloff, no cyber event, no member stress, no settlement cycle change, etc.). Not relevant to any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2604,
+    "outputTokens": 474,
+    "totalTokens": 7451,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3864
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

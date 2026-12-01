@@ -82,7 +82,7 @@ Use this when part of a week must be reviewed before the week is over (for examp
    - Because `review_<Monday>.csv` exists, the run writes `review_<Monday>_<run_id>.csv` and never touches the part-1 sheet.
    - Rename it to `review_<Monday>_part2.csv` if you prefer. Either way, use that path with `apply_review_decisions --sheet` and `promote_reviewed --sheet`.
    - Items about events promoted in part 1 should come back with `same_as_event_id` (tier `duplicate`, or `required` when they carry new information).
-5. **Admin queue for part 2.** `export_review_queue.py` reads only the main sheet `review_<Monday>.csv`, and writes `review_queue_<Monday>.json`. Until it accepts a supplementary sheet, review part 2 in the CSV or extend the script first. Do not overwrite the main sheet to feed the page.
+5. **Admin queue for part 2.** `python3 docs/data/export_review_queue.py --week <Monday> --part 2` reads `review_<Monday>_part2.csv` and writes `docs/data/review_queue_<Monday>_part2.json`. The review page lists it in the week selector as "Week of <Monday> · part 2". The main sheet's queue is not touched, and items keep the Monday as their week. Decisions exported from it carry `week: <Monday>` (plus `queue: <Monday>_part2`), so apply them with `apply_review_decisions --sheet data/events/review/review_<Monday>_part2.csv`. Never overwrite the main sheet to feed the page.
 6. Review, import, promote and sign off as usual.
 7. Add the week to `results/scoring/v1.3_indicator/config/news_coverage.csv` as `headline_level_ai_screen`:
    - list both run ids in `run_id` and both sheets in `review_sheet`, separated by `|`;

@@ -1,0 +1,57 @@
+{
+  "document_id": "a7a8eea3489febd13f168ac438e8661c9fbc3ac70c6fd50ed4033c543ff5aad3",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcXBCSV83QTloeldHOUt0WlVmc2hFb1VYLU1SNmlfTlhkSVZ4ci13YlVNZG9XWUVsanJlRjJFTUlmUlg4ZWFEejE4Sl9uR2hIb0pWUl9jR3Bab0hDU0x1TEtPWVNZeTFIcXY1VDBxVDZXRnpRX2V0dTRuRjFlUDAzQmtUZUhZMVdETnMwb3BORTVUNDh5cnViLXBvYzFicDl4TWE0RUY2VlAwaVFHaEM0RTh3WFpnVE52TGNHZjgweDZYMmpCRmRqaThKRldydw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c2cac90274eda1b7bc27ae5bbcc084cab06aac2ac3dbcdcd02d987a45630699d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_c9kSEKsyCmb6VHGeynXYs9",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Eutelsat is a non-US satellite communications company (listed on the French SBF 120 index). A Deutsche Bank downgrade of a non-US telecom/satellite firm has no stated link to US markets or DTCC participants. Not a US bank, broker-dealer, or DTCC member. No card applies.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2728,
+    "outputTokens": 470,
+    "totalTokens": 7571,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3590
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

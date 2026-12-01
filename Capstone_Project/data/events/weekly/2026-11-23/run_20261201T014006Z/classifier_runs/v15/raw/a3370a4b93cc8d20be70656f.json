@@ -1,0 +1,63 @@
+{
+  "document_id": "e9b4a36d0c5e6606e234ce8916c1bd41281946ab1928ed9f05320c14bf9dc390",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMV9weDNCa2lscTdIOW5pbjBSbHNRRWdLb24yUm1qaDFjZlF1SFc4ZmFVOV9RU2ljNmx3RGdJYlVVdDRxTHduQnBjMkZVNV8wQURXZnhaVnh6REVxRXlOTHdKc3Nqa2l0NldWVXB0OWV0LXpCRGsxbnViS01OeVlmMDRZZzJuZDJTVzBVeEZpTUd1azdXNVZKMWdyajJpbDdMdEF6ZFpyMGZPS19vaWM3TGNzaHJBRHE1azN4Nw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c075fc1a023d477f7c66684c04126a1bc77b83ee926fe0a1b50fe7536dff155b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_rv8S2yI7rQgyLbJ7Evzl7p",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft 24-hour outage crashes services",
+              "summary": "Microsoft suffered a 24-hour outage during which engineers exchanged 11,000 messages as services crashed. As a major cloud and technology provider to US financial market participants, this could disrupt participant systems relevant to DTCC processes.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-25",
+              "effect_date": "2026-11-25",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "International Business Times, Singapore Edition",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMV9weDNCa2lscTdIOW5pbjBSbHNRRWdLb24yUm1qaDFjZlF1SFc4ZmFVOV9RU2ljNmx3RGdJYlVVdDRxTHduQnBjMkZVNV8wQURXZnhaVnh6REVxRXlOTHdKc3Nqa2l0NldWVXB0OWV0LXpCRGsxbnViS01OeVlmMDRZZzJuZDJTVzBVeEZpTUd1azdXNVZKMWdyajJpbDdMdEF6ZFpyMGZPS19vaWM3TGNzaHJBRHE1azN4Nw",
+              "evidence_quotes": [
+                "Microsoft's 24-Hour Outage Sparks Code Red: Engineers Exchanged 11,000 Messages as Services Crash"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. The article does not specify whether this is a cyberattack or an operational outage; XE-CYBER is chosen because the card covers major outages at large US market participants and DTCC vendors. The cause (cyber vs. operational) is unclear from the headline alone, lowering confidence. Microsoft is a major cloud/technology provider whose outages could affect DTCC participant systems. Reach set to 1 (group) as the headline does not specify which financial participants were affected."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2727,
+    "outputTokens": 862,
+    "totalTokens": 7962,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5881
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}
