@@ -552,6 +552,7 @@ function oddsRow(r,L){
    headline_strip: per snapshot and Time range, up to 5 analyst-approved stories ranked by heat (the export merges the
    same story across weeks and never uses anything after the selected week's Sunday). Hidden when there are none. */
 const HL_NOTE="Headlines are context for the brief; not scored.";
+const tileTag=t=>t==="DTCC-wide"?"DTCC":t;         /* tiles only (short); the pop-up keeps "DTCC-wide" */
 function hlTiles(){const e=asArr(DATA&&DATA.headline_strip).find(x=>x&&x.snapshot===state.snap&&x.range===state.range);
   return e?asArr(e.tiles).filter(t=>t&&t.title):[];}
 const shortDay=d=>d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
@@ -564,7 +565,7 @@ function headlineStrip(){
   const r=RANGES.find(x=>x.k===state.range), s=snapObj(state.snap);
   const label=state.range==="week"?(s?s.label:"Selected week"):(r?r.t:"");
   return `<section class="hlstrip" aria-label="In the headlines"><div class="hlhead"><b>In the headlines</b><span>${esc(label)} · context for the brief, not scored</span></div>
-  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="hlt">${esc(t.title)}</span><span class="hlm"><b>${hlN(t)} outlets</b>${t.line_tag?`<span class="ln">${esc(t.line_tag)}</span>`:""}<span class="dt">${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
+  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="hlt">${esc(t.title)}</span><span class="hlm"><b>${hlN(t)} outlets</b>${t.line_tag?`<span class="ln">${esc(tileTag(t.line_tag))}</span>`:""}<span class="dt">${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
 const srcLink=s=>httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.outlet)} — ${esc(s.headline)}</a>`:`${esc(s.outlet)} — ${esc(s.headline)}`;
 function openHeadline(t,opener){
   if(!t) return;
@@ -673,7 +674,7 @@ function summaryCols(L,all){
   const sched=scheduledFor(state.snap).filter(x=>onLine(x,L)), odds=horizonOdds(state.snap,L);
   const s=sched[0], m=odds[0], n=sched.length+odds.length;
   return `<div class="sumgrid">
-    <div class="sumcol"><h3>Top this week</h3>${top.length?top.map(i=>`<button class="topc" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}, severity ${i.score}"><span class="sc ${i.lvl}">${i.score}</span><span class="ttl">${esc(frontTitle(i))}${i.preview?` ${previewTag(i)}`:""}</span></button>`).join("")
+    <div class="sumcol"><h3>${state.range==="week"?"Top this week":"Top in this period"}</h3>${top.length?top.map(i=>`<button class="topc" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}, severity ${i.score}"><span class="sc ${i.lvl}">${i.score}</span><span class="ttl">${esc(frontTitle(i))}${i.preview?` ${previewTag(i)}`:""}</span></button>`).join("")
       :`<p class="none">No scored card this week.</p>`}</div>
     <div class="sumcol"><h3>Watch next</h3>${s||m?`<div class="watch">
       ${s?`<span class="wchip"><b>${esc(fmtDay(s.d))}</b><span>${esc(s.title)}</span><span>· ${esc(daysTxt(s.n))}</span></span>`:""}

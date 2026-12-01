@@ -24,8 +24,12 @@ setTimeout(()=>{const out={}, app=()=>document.getElementById("app");
  for(const snap of %(weeks)s) for(const L of %(lines)s){
   view(snap,"week",L); const first=app().innerHTML;
   for(const range of ["week","30"]){
-   view(snap,range,L); const w=rangeWindow(), items=itemsForLine(L), d=x=>new Date(x).toISOString().slice(0,10);
+   view(snap,range,L); const hd=document.getElementById("hl-dialog"); if(hd&&hd.open) hd.close(); const w=rangeWindow(), items=itemsForLine(L), d=x=>new Date(x).toISOString().slice(0,10);
+   const t0=hlTiles()[0]; if(t0){openHeadline(t0,null);} const dlg=document.getElementById("hl-dialog");
    out[[snap,range,L].join("|")]={window:[d(w.start),d(w.end)],
+    tags:[...app().querySelectorAll(".hltile .ln")].map(x=>x.innerText), tagsData:hlTiles().map(t=>t.line_tag),
+    popupSub:t0&&dlg?dlg.querySelector(".sub").innerText:"", popupTag:t0?t0.line_tag:"",
+    topLabel:(app().querySelector(".sumcol h3")||{}).textContent||"",
     cards:[...app().querySelectorAll(".list [data-open]")].map(b=>[b.dataset.open,b.dataset.snap]),
     items:items.map(i=>[i.id,i.snapshot,i.score,i.lvl]), sum:app().querySelector(".sumrow").innerText.replace(/\s+/g," "),
     tiles:[...app().querySelectorAll(".hltile")].map(t=>t.innerText.replace(/\s+/g," ").trim()),
@@ -158,6 +162,23 @@ class TimeRange(unittest.TestCase):
         own = next(d for d in self.v("2026-11-23", "week", "ECS")["details"] if d["id"] == "ecs-nscc-liq")
         self.assertGreater(liq["n"], own["n"])
         self.assertEqual({e["snapshot"] for e in liq["disp"]}, {"2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23"})   # Nov 2 week: news from Oct 31 on
+
+    def test_tiles_say_dtcc_and_the_popup_dtcc_wide(self):
+        seen = 0
+        for key, v in self.out.items():
+            if "|back|" in key:
+                continue
+            self.assertEqual(v["tags"], ["DTCC" if t == "DTCC-wide" else t for t in v["tagsData"]], key)
+            self.assertNotIn("DTCC-wide", v["tags"], key)
+            if v["popupTag"] == "DTCC-wide":
+                self.assertIn("· DTCC-wide", v["popupSub"], key); seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_summary_label_follows_the_range(self):
+        for w in WEEKS:
+            for line in LINES:
+                self.assertEqual(self.v(w, "week", line)["topLabel"], "Top this week")
+                self.assertEqual(self.v(w, "30", line)["topLabel"], "Top in this period")
 
     def test_selected_week_is_exactly_the_single_week_view(self):
         for w in WEEKS:
