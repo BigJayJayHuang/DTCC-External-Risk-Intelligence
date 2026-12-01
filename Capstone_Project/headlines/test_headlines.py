@@ -167,6 +167,7 @@ class Clustering(unittest.TestCase):
         self.assertEqual(r("Best early Black Friday deals on AirPods", "CNET"), "product_review")
         self.assertEqual(r("Apple’s AirTag 2 4-Pack hits record low $69.99", "9to5Toys"), "product_review")
         self.assertIsNone(r("Treasury yields hit record low as investors flee", "Reuters"))
+        self.assertEqual(r("Apple’s AirPods Pro 3 Hit Record-Low $149 Price Ahead of Black Friday 2026", "CNET"), "product_review")
         self.assertEqual(r("Taylor Swift tour boosts local economy", "Fortune"), "celebrity")
         self.assertEqual(r("Anything", "ESPN"), "sports (outlet)")
         self.assertIsNone(r("SEC review of tokenization rule draws comments", "Reuters"))

@@ -427,7 +427,7 @@
         "\\bdeals?\\b.*\\b(black friday|cyber monday|prime day)\\b",
         "\\bhow to\\b",
         "\\b(tips and tricks|hidden features?)\\b",
-        "\\b(record|all-time|lowest) low\\b.*\\$\\d|\\$\\d[\\d.,]*\\b.*\\b(record|all-time|lowest) low\\b"
+        "\\b(record|all-time|lowest)[- ]low\\b.*\\$\\d|\\$\\d[\\d.,]*\\b.*\\b(record|all-time|lowest)[- ]low\\b"
       ],
       "outage_tracker": [
         "^\\s*is\\b.+\\bdown\\b",
