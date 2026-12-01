@@ -1,0 +1,57 @@
+{
+  "card_id": "FICC-GSD-01",
+  "request_sha256": "a7313317422cf2df71dbf8f8cb55a18e5f6ea3e04e88bca9ba68e43e1c29d5b5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_v3eFpweoKbuI75DnV1LBZD",
+            "name": "submit_narrative",
+            "input": {
+              "so_what": "The daily move in the 10-year Treasury yield, bp reached the 83rd percentile of 462 prior weeks; larger price moves on members' cleared positions change required margin at GSD; V 1 of 5 (low vs own history).",
+              "so_now_what": "Watch daily moves in the 10-year Treasury yield (peaks: 12 bp on Nov 12, 10 bp on Nov 10) and the next quarterly PQD release; also note SEC proceedings on FICC GSD Guaranty Fund rule change (Federal Register, Nov 10, 2026).",
+              "facts_used": [
+                "S_set_by",
+                "signal.percentile",
+                "signal.prior_weeks",
+                "signal.daily_values",
+                "transmission_chain.mechanism",
+                "transmission_chain.dtcc_process",
+                "V_short",
+                "V_tier",
+                "driving_event.title",
+                "driving_event.effect_date",
+                "driving_event.outlet",
+                "watch_sources",
+                "latest_available_pqd_quarter"
+              ],
+              "caveats": [
+                "chain_confidence is Medium, not High",
+                "S_source is market only; driving_event is present but does not set S",
+                "Related news is headline-level only and not scored"
+              ]
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1706,
+    "outputTokens": 349,
+    "totalTokens": 4382,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 2327,
+    "cacheDetails": [
+      {
+        "ttl": "5m",
+        "inputTokens": 2327
+      }
+    ]
+  },
+  "estimated_cost_usd": "0.020987175"
+}

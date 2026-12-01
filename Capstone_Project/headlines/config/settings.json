@@ -1,0 +1,557 @@
+{
+  "notes": "Settings of the 'In the headlines' pipeline only (separate from validation/google_news_config.json). Edit the noise patterns, entities, keywords and outlet tiers with the team.",
+  "user_agent": "DTCC-External-Risk-Intelligence-capstone-headlines/0.1 (research prototype; +https://github.com/BigJayJayHuang/DTCC-External-Risk-Intelligence)",
+  "timezone": "America/New_York",
+  "google": {
+    "feed_url": "https://news.google.com/rss/search",
+    "feed_params": {
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en"
+    },
+    "min_request_interval_seconds": 3.0,
+    "timeout_seconds": 30,
+    "backoff_seconds_on_429": [
+      30,
+      90,
+      240
+    ],
+    "query_pad_days": 1
+  },
+  "gdelt": {
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "min_request_interval_seconds": 5.5,
+    "timeout_seconds": 60,
+    "backoff_seconds_on_429": [
+      20,
+      60
+    ],
+    "max_consecutive_failures": 3,
+    "max_clusters": 40,
+    "maxrecords": 250,
+    "prior_days": 7,
+    "language": "english",
+    "min_terms": 2,
+    "max_terms": 4,
+    "min_term_share": 0.3,
+    "max_minutes": 20
+  },
+  "clustering": {
+    "jaccard": 0.3,
+    "min_shared_words": 2,
+    "syndication_jaccard": 0.8,
+    "entity_keyword_max_day_gap": 1,
+    "entity_keyword_max_entities": 2,
+    "entity_keyword_min_jaccard": 0.1,
+    "max_cluster_articles": 150,
+    "split_step": 0.1,
+    "split_max_jaccard": 0.8,
+    "notes": "Words for overlap = lower-case words of 3+ letters minus stop_words and generic_words. A word-overlap edge needs Jaccard >= jaccard and at least min_shared_words shared words. An entity+keyword edge needs the same entity and event keyword, publication within entity_keyword_max_day_gap days, at most entity_keyword_max_entities entities per headline and some word overlap. A connected component larger than max_cluster_articles is re-split by word overlap alone at jaccard + split_step (then + 2 steps, ...) up to split_max_jaccard, because single linkage chains unrelated stories through bridging headlines."
+  },
+  "candidates": {
+    "min_outlets": 3,
+    "max_rows": 30,
+    "sample_sources": 8
+  },
+  "stop_words": [
+    "the",
+    "and",
+    "for",
+    "with",
+    "from",
+    "that",
+    "this",
+    "these",
+    "those",
+    "are",
+    "was",
+    "were",
+    "has",
+    "have",
+    "had",
+    "its",
+    "his",
+    "her",
+    "hers",
+    "him",
+    "their",
+    "they",
+    "them",
+    "you",
+    "your",
+    "our",
+    "ours",
+    "will",
+    "would",
+    "could",
+    "should",
+    "can",
+    "may",
+    "might",
+    "must",
+    "not",
+    "but",
+    "into",
+    "onto",
+    "over",
+    "under",
+    "after",
+    "before",
+    "about",
+    "than",
+    "then",
+    "what",
+    "when",
+    "where",
+    "who",
+    "whom",
+    "why",
+    "how",
+    "all",
+    "any",
+    "more",
+    "most",
+    "some",
+    "such",
+    "says",
+    "said",
+    "say",
+    "amid",
+    "also",
+    "just",
+    "now",
+    "here",
+    "there",
+    "out",
+    "off",
+    "via",
+    "per",
+    "one",
+    "two",
+    "get",
+    "gets",
+    "got",
+    "make",
+    "makes",
+    "made",
+    "see",
+    "sees",
+    "why",
+    "which",
+    "while",
+    "been",
+    "being",
+    "does",
+    "did",
+    "doing",
+    "done",
+    "each",
+    "other",
+    "only",
+    "own",
+    "same",
+    "very",
+    "too",
+    "again",
+    "against",
+    "between",
+    "during",
+    "through",
+    "until",
+    "upon",
+    "within",
+    "without",
+    "because",
+    "both",
+    "few",
+    "nor",
+    "yet",
+    "she",
+    "him",
+    "new",
+    "news",
+    "report",
+    "reports",
+    "today",
+    "week",
+    "year",
+    "latest",
+    "update",
+    "updates",
+    "live",
+    "inc",
+    "corp"
+  ],
+  "generic_words": [
+    "stock",
+    "stocks",
+    "shares",
+    "share",
+    "market",
+    "markets",
+    "price",
+    "prices",
+    "investors",
+    "investor",
+    "company",
+    "companies",
+    "billion",
+    "million",
+    "trillion",
+    "deal",
+    "plan",
+    "plans",
+    "big",
+    "first",
+    "high",
+    "low",
+    "rise",
+    "rises",
+    "fall",
+    "falls",
+    "up",
+    "down",
+    "back",
+    "time",
+    "next",
+    "day",
+    "days",
+    "month",
+    "people",
+    "world",
+    "global",
+    "biggest",
+    "top",
+    "best",
+    "know",
+    "need",
+    "could",
+    "going",
+    "trading"
+  ],
+  "entities": {
+    "Nvidia": [
+      "nvidia"
+    ],
+    "Jensen Huang": [
+      "jensen huang"
+    ],
+    "Microsoft": [
+      "microsoft",
+      "azure"
+    ],
+    "Google": [
+      "google"
+    ],
+    "Alphabet": [
+      "alphabet"
+    ],
+    "Amazon": [
+      "amazon",
+      "aws"
+    ],
+    "Apple": [
+      "apple"
+    ],
+    "Meta": [
+      "meta"
+    ],
+    "OpenAI": [
+      "openai",
+      "chatgpt"
+    ],
+    "JPMorgan": [
+      "jpmorgan",
+      "jp morgan",
+      "jamie dimon"
+    ],
+    "Federal Reserve": [
+      "federal reserve",
+      "fomc",
+      "powell"
+    ],
+    "Treasury": [
+      "treasury",
+      "treasuries"
+    ],
+    "SEC": [
+      "sec"
+    ],
+    "CFTC": [
+      "cftc"
+    ],
+    "DTCC": [
+      "dtcc"
+    ],
+    "FINRA": [
+      "finra"
+    ],
+    "Nasdaq": [
+      "nasdaq"
+    ],
+    "NYSE": [
+      "nyse"
+    ],
+    "CME": [
+      "cme"
+    ],
+    "Visa": [
+      "visa"
+    ],
+    "Mastercard": [
+      "mastercard"
+    ],
+    "PayPal": [
+      "paypal"
+    ],
+    "Coinbase": [
+      "coinbase"
+    ],
+    "Tether": [
+      "tether"
+    ],
+    "Circle": [
+      "circle"
+    ],
+    "Bitcoin": [
+      "bitcoin"
+    ],
+    "Tesla": [
+      "tesla"
+    ],
+    "Goldman Sachs": [
+      "goldman sachs",
+      "goldman"
+    ],
+    "Morgan Stanley": [
+      "morgan stanley"
+    ],
+    "Bank of America": [
+      "bank of america"
+    ],
+    "Citigroup": [
+      "citigroup",
+      "citi"
+    ],
+    "Wells Fargo": [
+      "wells fargo"
+    ],
+    "BlackRock": [
+      "blackrock"
+    ],
+    "CrowdStrike": [
+      "crowdstrike"
+    ],
+    "Cloudflare": [
+      "cloudflare"
+    ]
+  },
+  "event_keywords": [
+    "outage",
+    "outages",
+    "cyberattack",
+    "hack",
+    "hacked",
+    "hackers",
+    "breach",
+    "ransomware",
+    "selloff",
+    "sell-off",
+    "plunge",
+    "plunges",
+    "tumble",
+    "tumbles",
+    "crash",
+    "slump",
+    "rout",
+    "rally",
+    "record",
+    "earnings",
+    "layoffs",
+    "lawsuit",
+    "antitrust",
+    "probe",
+    "investigation",
+    "fine",
+    "fined",
+    "charges",
+    "resigns",
+    "ousted",
+    "ceo",
+    "acquisition",
+    "merger",
+    "ipo",
+    "bankruptcy",
+    "default",
+    "downgrade",
+    "rate cut",
+    "rate cuts",
+    "rate hike",
+    "shutdown",
+    "tariff",
+    "tariffs",
+    "stablecoin",
+    "tokenization",
+    "tokenized",
+    "approval",
+    "approves",
+    "lawsuit",
+    "settlement",
+    "glitch",
+    "disruption",
+    "downtime"
+  ],
+  "noise": {
+    "title_patterns": {
+      "sports": [
+        "\\b(NFL|NBA|MLB|NHL|MLS|WNBA|NCAA|Premier League|Champions League|Super Bowl|World Series|Stanley Cup|playoffs?|touchdowns?|quarterbacks?|halftime|Heisman|fantasy football|Ryder Cup|Grand Prix|Formula 1|UFC|wrestlemania|Olympics?|World Cup)\\b",
+        "\\b(soccer|football|basketball|baseball|hockey|tennis|golf|boxing)\\b",
+        "\\b(volleyball|softball|gymnastics|lacrosse|wrestling|swimming|cross country|track and field|tournament|bowl game|homecoming)\\b",
+        "\\bSEC (championship|community service|player of the week|freshman|honor roll|network|media days|title game|standings)\\b"
+      ],
+      "entertainment": [
+        "\\b(box office|movies?|films?|trailer|TV shows?|sitcom|season \\d+|episodes?|album|concerts?|tour dates|Grammys?|Oscars?|Emmys?|Golden Globes?|red carpet|premiere|Spotify Wrapped)\\b",
+        "\\b(James Bond|007)\\b"
+      ],
+      "celebrity": [
+        "\\b(Taylor Swift|Kardashians?|Beyonc[eé]|Travis Kelce|Selena Gomez|Kanye|celebrit(y|ies)|Prince Harry|Meghan Markle|royal family|engaged|wedding|divorce|dating|girlfriend|boyfriend)\\b"
+      ],
+      "product_review": [
+        "\\breview:",
+        "\\b(hands-on|unboxing|buying guide|promo codes?|coupons?)\\b",
+        "\\b(iphone|ipad|macbook|airpods|apple watch|pixel|galaxy|surface|kindle|echo|alexa|quest|headphones|earbuds|laptop|tablet|smartwatch|tv)\\b.*\\breview\\b",
+        "\\breview\\b.*\\b(iphone|ipad|macbook|airpods|apple watch|pixel|galaxy|surface|kindle|headphones|earbuds|laptop|tablet|smartwatch)\\b",
+        "\\bbest\\b.*\\b(deals?|gifts?|buys?)\\b",
+        "\\b\\d+% off\\b",
+        "\\b(black friday|cyber monday|prime day|early holiday)\\b.*\\b(deals?|sales?)\\b",
+        "\\bdeals?\\b.*\\b(black friday|cyber monday|prime day)\\b",
+        "\\bhow to\\b",
+        "\\b(tips and tricks|hidden features?)\\b",
+        "\\b(record|all-time|lowest)[- ]low\\b.*\\$\\d|\\$\\d[\\d.,]*\\b.*\\b(record|all-time|lowest)[- ]low\\b"
+      ],
+      "outage_tracker": [
+        "^\\s*is\\b.+\\bdown\\b",
+        "\\bdown (right now|today)\\b",
+        "\\bnot working\\b",
+        "\\boutage map\\b",
+        "\\bstatus (today|right now)\\b",
+        "\\b(down|outage)\\?\\s*$"
+      ]
+    },
+    "outlets": {
+      "sports": [
+        "ESPN",
+        "Bleacher Report",
+        "CBS Sports",
+        "Yahoo Sports",
+        "Sports Illustrated",
+        "The Athletic",
+        "Fox Sports",
+        "NBC Sports",
+        "SB Nation"
+      ],
+      "entertainment": [
+        "Variety",
+        "The Hollywood Reporter",
+        "Deadline",
+        "Entertainment Weekly",
+        "Billboard",
+        "Screen Rant",
+        "IGN",
+        "GameSpot"
+      ],
+      "celebrity": [
+        "TMZ",
+        "People.com",
+        "E! Online",
+        "Us Weekly",
+        "Page Six"
+      ],
+      "outage_tracker": [
+        "Downdetector",
+        "IsDown",
+        "DownDetector"
+      ]
+    }
+  },
+  "tiers": {
+    "official_hosts": [
+      "sec.gov",
+      "cftc.gov",
+      "federalreserve.gov",
+      "newyorkfed.org",
+      "treasury.gov",
+      "fdic.gov",
+      "occ.gov",
+      "occ.treas.gov",
+      "finra.org",
+      "dtcc.com",
+      "justice.gov",
+      "whitehouse.gov",
+      "congress.gov",
+      "bis.org",
+      "ecb.europa.eu",
+      "bankofengland.co.uk",
+      "fca.org.uk",
+      "esma.europa.eu",
+      "imf.org",
+      "fsb.org",
+      "cisa.gov"
+    ],
+    "official_outlets": [
+      "SEC.gov",
+      "U.S. Securities and Exchange Commission",
+      "Federal Reserve",
+      "Federal Reserve Board",
+      "CFTC",
+      "U.S. Department of the Treasury",
+      "U.S. Department of the Treasury (.gov)",
+      "Treasury.gov",
+      "FDIC",
+      "FINRA",
+      "DTCC",
+      "Federal Reserve Bank of New York",
+      "CISA",
+      "Bank for International Settlements"
+    ],
+    "major_media_outlets": [
+      "Reuters",
+      "Bloomberg",
+      "Bloomberg.com",
+      "The Wall Street Journal",
+      "WSJ",
+      "Financial Times",
+      "Associated Press",
+      "AP News",
+      "CNBC",
+      "The New York Times",
+      "The Washington Post",
+      "Barron's",
+      "MarketWatch",
+      "Axios",
+      "Politico",
+      "The Economist",
+      "BBC",
+      "CNN",
+      "Fortune",
+      "Business Insider",
+      "Yahoo Finance",
+      "Forbes",
+      "NPR",
+      "American Banker",
+      "Risk.net"
+    ]
+  },
+  "outlet_aliases": {
+    "bloomberg.com": "bloomberg",
+    "wsj": "the wall street journal",
+    "ap news": "associated press",
+    "the associated press": "associated press",
+    "cnbc.com": "cnbc",
+    "nytimes.com": "the new york times",
+    "reuters.com": "reuters",
+    "ft.com": "financial times",
+    "yahoo! finance": "yahoo finance",
+    "marketwatch.com": "marketwatch"
+  }
+}

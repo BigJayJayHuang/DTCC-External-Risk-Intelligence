@@ -1,0 +1,63 @@
+{
+  "document_id": "2cf909f6032f78b31c90089119a25b1cef77fde530977f383edac2a2cf9ab54c",
+  "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWTV0cGJnSHE5ZkxDSVhUQ1Z1S09hLUp4SmxHZ1YzWEZ5TjBxTHlNQ1NSc3JtcDZ5MzlUUzNZYTFIdmZCVXFheGM1cTg4djBhb01kLVlOUVZUekFSLWgxMjIzSnMzZ1pORjZDUDhXZFM4U2JmLXJkblY3QWdIN1QxallRdEduVlo5QUQzcExQVlNPaDNzVmhGTlJLNVRaYU9nUHN5aUJWUlFoRUhqSHotSEpTdGZZVER4OXFn?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "db7b3ef6f864fe6aa605bcdcb49964a1bf11897f1b0d9c4ef5b51f7af0e778a2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_F900mGB4U7E89xtRY8C9gt",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes talks between Indonesia's central bank, MSCI, and President Prabowo about the rupiah — a non-US currency/market event with no stated link to US markets, DTCC participants, or any catalog card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2693,
+    "outputTokens": 453,
+    "totalTokens": 7519,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 4373,
+    "cacheDetails": [
+      {
+        "ttl": "5m",
+        "inputTokens": 4373
+      }
+    ]
+  },
+  "metrics": {
+    "latencyMs": 3576
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

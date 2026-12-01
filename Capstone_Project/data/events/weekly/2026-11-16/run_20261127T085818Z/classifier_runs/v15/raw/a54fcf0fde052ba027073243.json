@@ -1,0 +1,64 @@
+{
+  "document_id": "4ca0cbc5c150fbc02d1e1864882df68b1fec198569131ddd084c8e93aaba3cd3",
+  "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b663490f6ef49d8090160282dce0f0228fb8bde61860ab8ef451d59778107aca",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_92peST3foUhzk2qdAxwZll",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank cyberattack on third-party vendors exposes customer data",
+              "summary": "Chase Bank disclosed that a cyberattack on third-party vendors may have exposed customer information. Chase (JPMorgan Chase) is a major US bank and DTCC participant, making this a potential concern for participant system disruption.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Click2Houston",
+              "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQemZBaDFMcFhmLXFTTk5JbURGM3o4TGVINmQ2c1hENW9wOFBKYXFSek1OWFNGelRPT2FERHU0ZG5jWlJtU2t3eTVhU29aTU1YaHVDMjM4UnU1d2JxRC1FMUxPczFxZkx3eGlkai1GX2hIQXlXWEM5RmVyMDJUb2pIVVVQUjNraUtIVGJoYlp2NndJWVNLV0h2bEZHY3g2eTE4RVNvcnhrV2pwX3hPNTJJdTZkOXU1YS00eEt4VHh1ZnQtNFA5Z1g2ci15NGlQdXNwMWJVc256dnM?oc=5",
+              "evidence_quotes": [
+                "Chase Bank says cyberattack on third party vendors may have exposed customer information"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Chase Bank (JPMorgan Chase) is a major US bank and DTCC participant. The attack is on third-party vendors, not Chase's own systems directly, which is relevant to XE-CYBER (vendor/participant system disruption). XE-MEMBER stage 1 included as a stress signal for a major participant, though the headline does not indicate financial stress — confidence is lower for that card. No detail on scope or operational impact on clearing/settlement systems."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2091,
+    "outputTokens": 892,
+    "totalTokens": 7356,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5875
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

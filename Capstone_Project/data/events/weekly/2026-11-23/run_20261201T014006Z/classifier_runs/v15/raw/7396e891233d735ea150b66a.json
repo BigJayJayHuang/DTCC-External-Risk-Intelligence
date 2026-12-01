@@ -1,0 +1,64 @@
+{
+  "document_id": "97e60e4bade24c251d389a91cae65f02a2219c2b1d2acc2111ff9b153fb1d261",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMlMxS1lUNTZlRFZPbjhwcTROQTlyeDdrZXVSd2tXUXp3a2h6VGwyb080MjZpbU01RTd6dlZvOERBXy00NXhWSGQtZEQ4ZG5qbVc0cFdocG1aUTV1RzFteDZ1cDFpc0FjVkg2NDRETXA1VVltdGZQRXFFSVhEMHdwTXZyT3JNck1LQTdSa2k5eWNleHI4ZHFtQTM1bnlfTjFkdVdTazdrMmRkSEpBdkF5VGt3?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3c6d570ce8d020e292a1973cf74e9065cc44fea0e4e3a4ba05d8352aa76e7de5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_OHybVs8PfvPlXlS20CzZdc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "non_us_with_us_link",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Commerzbank weighs partial withdrawal from US Treasury market",
+              "summary": "Commerzbank is reportedly considering a partial withdrawal from the US Treasury market. If it reduces activity, it could affect GSD membership/sponsored volume and potentially qualify as a stressed or exiting participant.",
+              "card_ids": [
+                "FICC-GSD-03",
+                "XE-MEMBER"
+              ],
+              "certainty": 0,
+              "reach": 1,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Commerzbank"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": 1,
+              "source_tier": "major_media",
+              "outlet": "Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMlMxS1lUNTZlRFZPbjhwcTROQTlyeDdrZXVSd2tXUXp3a2h6VGwyb080MjZpbU01RTd6dlZvOERBXy00NXhWSGQtZEQ4ZG5qbVc0cFdocG1aUTV1RzFteDZ1cDFpc0FjVkg2NDRETXA1VVltdGZQRXFFSVhEMHdwTXZyT3JNck1LQTdSa2k5eWNleHI4ZHFtQTM1bnlfTjFkdVdTazdrMmRkSEpBdkF5VGt3?oc=5",
+              "evidence_quotes": [
+                "Commerzbank Weighs Partial Withdrawal From US Treasury Market"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. \"Weighs\" indicates consideration/rumor only — certainty 0. Commerzbank is a non-US bank with direct US Treasury market activity, giving a US link. It may be a GSD member or sponsored participant; a partial withdrawal could reduce GSD onboarding/sponsored volume (FICC-GSD-03) and represents a stress signal for XE-MEMBER (stage 1). Reach set to 1/major_participant as Commerzbank is a significant but not top-tier US Treasury dealer; reviewer should verify GSD membership. Effect date set to announced_date as no other date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2680,
+    "outputTokens": 882,
+    "totalTokens": 7935,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6144
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

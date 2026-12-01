@@ -12,6 +12,27 @@ NEWS={"name":"News reports (sample event)","url":""}
 ESMA={"name":"ESMA news","url":"https://www.esma.europa.eu/press-news/esma-news"}
 CFTC={"name":"CFTC press releases","url":"https://www.cftc.gov/PressRoom/PressReleases"}
 MI="Market indicator"; ER="Event rubric"
+# Demo labels below use the old categories; they are mapped to DTCC's 12 risk families the same way as card_lines.csv
+# (Operational: an outage that stops operations is Business Continuity, anything else Processing and Operations).
+import csv
+FAMILIES_CSV=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Capstone_Project','results','scoring','v1.3_indicator','config','risk_families.csv')
+CSFR="Clearing and Settlement Financial Risks"
+LEGACY={"Market":(CSFR,"Margin and Collateral"),"Liquidity":(CSFR,"Liquidity"),"Credit":(CSFR,"Credit"),
+        "Regulatory":("Legal and Regulatory Compliance",None),"Cyber":("Cybersecurity and Information Protection",None),"Strategic":("Strategic",None)}
+def dtcc_family(legacy,title=""):
+    if legacy=="Operational": return ("Business Continuity" if "outage" in title.lower() else "Processing and Operations",None)
+    return LEGACY[legacy]
+def families_table(items):
+    with open(FAMILIES_CSV,newline="",encoding="utf-8") as f: rows=sorted(csv.DictReader(f),key=lambda r:int(r["display_order"]))
+    out=[]
+    for r in rows:
+        cards={}
+        for i in items:
+            if i["risk_family"]==r["family"]:
+                w=cards.setdefault(i["snapshot"],{}); w[i["business_line"]]=w.get(i["business_line"],0)+1
+        cov="monitored" if cards else r["coverage"]       # demo only: invented cards exist for some families without a real chain
+        out.append({"family":r["family"],"short_label":r["short_label"],"display_order":int(r["display_order"]),"coverage":cov,"note":r["note"],"cards":cards})
+    return out
 # (id, sub, family, title, event, mechanism, process, so_what, now_what, method, shock_basis, vuln_basis, sources, region)
 L={}
 L["FICC"]=("Fixed Income Clearing Corporation",[
@@ -136,7 +157,7 @@ for li,(code,(full,evs)) in enumerate(L.items()):
         if meth==ER and any(x in sb for x in ("Rumor","Speculation","Under discussion","more than 12 weeks")): S=min(S,2)  # rubric caps
         if "No PQD" in vb: V=None
         conf=["High","Medium","Medium","Low-Medium","Medium","Low-Medium","Low","Medium","Low","Low"][k]
-        base={"id":f"{code.lower().replace(' ','-')}-{eid}","business_line":code,"sub_line":sub,"region":reg,"risk_family":fam,"confidence":conf,
+        base={"id":f"{code.lower().replace(' ','-')}-{eid}","business_line":code,"sub_line":sub,"region":reg,"risk_family":dtcc_family(fam,title)[0],"risk_subfamily":dtcc_family(fam,title)[1],"risk_category_legacy":fam,"confidence":conf,
           "shock_method":meth,"shock_basis":sb+" (simulated reading)","vulnerability_basis":vb if V is not None else "",
           "title":title,"summary_line":sw,"what_happened":ev+" (sample event).",
           "transmission":{"event":ev,"mechanism":mech,"dtcc_process":proc},"so_what":sw,"so_now_what":nw,
@@ -161,12 +182,13 @@ for li,(code,(full,evs)) in enumerate(L.items()):
     hi=[t for n,t in tops if n>=15]
     lines[code]={"summary":{SN[0][0]:f"{len(hi)} High item{'s' if len(hi)!=1 else ''} this week. Top item: {tops[0][1]}. All readings are simulated for the demo.",
                             SN[1][0]:"Prior-week demo summary. Readings simulated.",SN[2][0]:"Earlier demo summary. Readings simulated."},
-                 "review":[{"title":f"Unscored {full} headline awaiting analyst check","risk_family":"Strategic","reason":"no chain match yet (demo)","snapshot":SN[0][0]}]}
+                 "review":[{"title":f"Unscored {full} headline awaiting analyst check","risk_family":"Strategic","risk_category_legacy":"Strategic","reason":"no chain match yet (demo)","snapshot":SN[0][0]}]}
 lines["FICC"]["coming"]=[{"date":"2026-12-31","title":"Cash Treasury clearing compliance"},{"date":"2027-06-30","title":"Repo clearing compliance"}]
 lines["ECS"]["coming"]=[{"date":"2026-12-18","title":"Triple witching and S&P rebalance"},{"date":"2026-12-31","title":"Year-end settlement peak"}]
 lines["ITP"]["coming"]=[{"date":"2027-10-11","title":"EU T+1 go-live"}]
 data={"schema_version":"1.0","generated_at":"2026-10-26T08:00:00-04:00","model_version":"demo-simulated","sample":True,
  "snapshots":[{"id":s,"date":s,"label":l} for s,l in SN],"lines":lines,"items":items}
+data["risk_families"]=families_table(items)
 json.dump(data,open(OUT,"w"),indent=2,ensure_ascii=False)
 from collections import Counter
 c=Counter(); 

@@ -1,0 +1,57 @@
+{
+  "document_id": "4cd04557138c8359be3670caccb8a3f971074b03ed22ee37738a1a0c92618d90",
+  "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZ2Y4OU81MHVxSnJnQWsxZS1LeXh3a19jRk9OVkY2czJXOV9xMGhBamlXWmw4MDFlMWE4c2U2S08wQUdNSlZRcElZNXdnYmRaYXlDRzQtM09SbEMtYUdhM2xaV09OaW9qSHdnY08xUlk1MExqMmVoVzl4cXhHaG5BNWp4TlFRRi05LUNHdFVzRTBMMDRFcklTQ3JnSTRkZ21ULTFGbnY0ck91MElNa3F4TFRteE5kcHB2WVlwZ0Y1d1F0ZHFrdXdwVGJNbUV6ejJZN1ExRUVJX01jcjhVdkdMSldXXzJUaFdBQ0QzMENtcWVyQkpyMlpv?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1802eea39348c4942f512a5684cec6d614cb4df35d974fdc3412cb86ddf9fc5a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_a0kgwcXMf42O3tj7Kd9Qcx",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Lindt & Sprüngli is a Swiss confectionery company, not a US financial market participant. The Deutsche Bank downgrade referenced is of a non-US consumer goods firm with no stated link to US markets or DTCC participants. No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2164,
+    "outputTokens": 454,
+    "totalTokens": 6991,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3234
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

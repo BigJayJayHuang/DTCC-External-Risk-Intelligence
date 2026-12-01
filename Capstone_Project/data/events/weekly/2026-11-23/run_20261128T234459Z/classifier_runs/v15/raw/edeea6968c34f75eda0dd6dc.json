@@ -1,0 +1,57 @@
+{
+  "document_id": "7c1b06506a5cb82e96157b48b46250363180b80ce80ecffe0680b81cecd83ec6",
+  "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23748/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-of-a-proposed-rule-change",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2169acd44d9e49f0485f187e36318cdca4599b60299f76d16b5392f44130eb74",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_BrzxJBINl9XB7FlnVbJdMT",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is a notice of a proposed rule change for options trading on 24X National Exchange LLC. Options clear outside DTCC scope (futures/options clear elsewhere unless a stated link to DTCC/FICC/NSCC/DTC is present). The text states no such link. This is also a proposed rule with no concrete risk event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2424,
+    "outputTokens": 479,
+    "totalTokens": 7276,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3924
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

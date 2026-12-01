@@ -1,0 +1,61 @@
+{
+  "document_id": "ed830792b9fed0c60fccf40ddc41fb31dbc5a2f723ea52c791d3550905ca20d7",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUnlwUmR4R1lSbTI5NHBoQ2pIOXp5VjFsbTJSYjBQWE92Z0F3QzhnVEo1dkVuM3NOWHZubDRoNDRGNnFCeWhLOTFmSkZabFB0YWQ0YU5JeF9WZGVrT2JYUHkxR2IxNGNOMF91bHo2RzVZYjFuNDlaM1Nkb25PeEZ4ZWt4TFZrWG9BYTBaR0liSHZzRkxvcHQwa2kzMnZnRVNXbS1zc2xqY2c1eUZEX29FZXdR?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0eddc188e867eeecccb016393f231cb67464bbccc55a37ade0a367784e2d05cd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_gvbUwnxFYQkQEfnp7fPUM6",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Bond market reversal rattles traders who fled to safety",
+              "summary": "Traders who moved into bonds for safety are being rattled by a reversal in bond prices, suggesting sharp yield swings in the Treasury market that could affect GSD margin requirements.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUnlwUmR4R1lSbTI5NHBoQ2pIOXp5VjFsbTJSYjBQWE92Z0F3QzhnVEo1dkVuM3NOWHZubDRoNDRGNnFCeWhLOTFmSkZabFB0YWQ0YU5JeF9WZGVrT2JYUHkxR2IxNGNOMF91bHo2RzVZYjFuNDlaM1Nkb25PeEZ4ZWt4TFZrWG9BYTBaR0liSHZzRkxvcHQwa2kzMnZnRVNXbS1zc2xqY2c1eUZEX29FZXdR?oc=5",
+              "evidence_quotes": [
+                "Traders Who Rushed to Safety of Bonds Get Rattled in Reversal"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; no magnitude, no named firms, no yield figures given. Reversal in bond prices implies Treasury yield swings consistent with FICC-GSD-01 Step 1, but details are absent. Effect date set to announced date as no separate event date is provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2061,
+    "outputTokens": 790,
+    "totalTokens": 7224,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4924
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

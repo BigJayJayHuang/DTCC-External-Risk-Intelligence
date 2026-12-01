@@ -1,0 +1,57 @@
+{
+  "document_id": "acc9e49ea119f94d1105ae266a33fe25a369ad7bf35c2add6d66e87b77ac7af1",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ1Q3RnRsZzRHTGpsMHE0Mk5HN3JIc0hWT05SRzQ4RnMwQXpJdFN6U1ZVZkJ2ODhQX1BxckhNSTY5bEdEeTc0YXQwNzJBQjFIandkSWRCQlRSZmJQZ053YWRfbFZaTk9NejgwdjU3bjd4dE1IX1Vla005aGU4MER0SW5hRXg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "04a46fc125fea80cf1ed55bcb03dd024414faeb478c2f173a10ae2a3d18336df",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_KsSy1sww9m4qx3xSxmew9Z",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes a South Korean stock market selloff driven by leveraged ETFs and margin debt. No stated link to US markets, DTCC participants, or any covered US process. Non-US event with no US link stated in the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2655,
+    "outputTokens": 449,
+    "totalTokens": 7477,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3108
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

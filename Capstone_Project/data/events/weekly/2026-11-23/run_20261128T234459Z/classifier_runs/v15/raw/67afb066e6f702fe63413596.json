@@ -1,0 +1,57 @@
+{
+  "document_id": "6bb60aa81ad730fc3bddc5fc6a996c4fb77d7f07713c479c6479b7b935bc33dc",
+  "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23735/list-of-rules-to-be-reviewed-pursuant-to-the-regulatory-flexibility-act",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "46cb4e87a5f0f48d7cbceea7a8c0f75f1093f764b58d1024bfd4d2f8087d0588",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Q0vOuQcJQOqkxMnqDfpI1q",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "CFTC notice stating it has identified no rules to review under the Regulatory Flexibility Act. No new event, no market move, no regulatory action affecting DTCC processes. Futures/CFTC scope is out of catalog scope, and the notice contains no substantive event of any catalog type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2504,
+    "outputTokens": 463,
+    "totalTokens": 7340,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3535
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

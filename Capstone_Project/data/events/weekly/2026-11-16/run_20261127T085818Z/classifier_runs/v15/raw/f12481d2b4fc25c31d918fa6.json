@@ -1,0 +1,63 @@
+{
+  "document_id": "8b42febb9f4db3d9ff2df0902524030b79ca9a1161c1e03eb6ff2714b8917891",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6b9212b1f2960cf8594868766c9e0f80d869f8a166d765b704fd03684871bc10",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_4S1NO6LcSGb2hN3SDIcary",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "National Bank downgraded by DA Davidson",
+              "summary": "DA Davidson downgraded National Bank and set a new price target. No further details are provided in the headline-only article.",
+              "card_ids": [
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [
+                "National Bank"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Quantisnow",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUxRQ2tEZnkwQjN2RGQ4OXBPUVhkTlRvWndvRkpkRTZlX1hWbVVFd192bDBTdnpKRm9ZM0hjck9ocEtwY2hjdDdLQ0VXVXVablMyNmw1SFNLSXBtVmVKaVBmN3NOaGtBNkU5dE00OHpCRmFyQ3h4eVViY3ZZQmNkbGd3RlNjYm5xVE5qOVlMUUFYNG0ySmI3dEhMYWU2TzNT?oc=5",
+              "evidence_quotes": [
+                "National Bank downgraded by DA Davidson with a new price target"
+              ],
+              "confidence": 0.35,
+              "notes": "headline_only. \"National Bank\" is an ambiguous name — it is unclear whether this is a major DTCC participant. The downgrade is a stress signal (stage 1) but no magnitude, reason, or DTCC-member status is stated. Reach set to 0 (single, non-confirmed major participant). Effect date set to announced date as no separate date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2027,
+    "outputTokens": 771,
+    "totalTokens": 7171,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5248
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

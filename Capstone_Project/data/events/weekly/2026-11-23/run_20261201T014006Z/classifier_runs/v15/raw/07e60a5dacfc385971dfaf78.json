@@ -1,0 +1,57 @@
+{
+  "document_id": "42049a529c2064f8926dcb3fb11c9c4c95642806c3e3f737dcd222a4dc875598",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYmVXOUlwWmVIM0xmcG80SllyaGJLZHNpTDZKQ1JOSmdZaUdqUDIzZ3pGOURseEhFR05rd0M5MS1KNUhSUmdpcjJoNnUtOG95SlE2dHdRTmJkU1dpTUFac0dqamZIYUxPSUFTaUZ5SWZNNDA5S20xSGUwajRvWUVhY05DUkctRjBpUHlEY0UxMmlUWVh3TXBWMlpmZw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7b9ba7a6d867277ab6ae9571d7bbffe7fbe13d65ec778a2d933795462bc42105",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Nxkd2h7ZEYIOxAbusSAy7g",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/forecast piece from HSBC about potential opportunities from a stock market selloff. No concrete market event described — this is forward-looking commentary, not a report of an actual selloff or market disruption. No new event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2657,
+    "outputTokens": 457,
+    "totalTokens": 7487,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3600
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

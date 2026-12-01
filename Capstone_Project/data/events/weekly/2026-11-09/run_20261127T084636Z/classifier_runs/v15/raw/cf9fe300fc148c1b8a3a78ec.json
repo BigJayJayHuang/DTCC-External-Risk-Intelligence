@@ -1,0 +1,57 @@
+{
+  "document_id": "bdd1ab78f12d57fdb5d6eebbd379bb6ec2682f9ea1aa6ca7866949e67770b42e",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23181/self-regulatory-organizations-memx-llc-notice-of-filing-and-immediate-effectiveness-of-a-proposed",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "43de1960ad6241892bb44fd3a3e4539485eaffff87f1f16864de3eb033b90ab0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_8mSoFxBNdF1qMbdg5BBniS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "MEMX LLC fee schedule amendment is a routine exchange fee filing with no risk angle relevant to any catalog card. It does not describe a market disruption, settlement change, member stress, cyber event, or any other Step 1 event in the card catalog.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1901,
+    "outputTokens": 452,
+    "totalTokens": 6726,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2962
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

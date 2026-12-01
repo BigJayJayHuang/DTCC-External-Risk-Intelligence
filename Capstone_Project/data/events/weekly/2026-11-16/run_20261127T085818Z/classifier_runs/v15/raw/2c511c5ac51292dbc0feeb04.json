@@ -1,0 +1,57 @@
+{
+  "document_id": "94523e3714c0bd876e4044972460979cf65b9850fe9853bc5a247b2f3e62fdb0",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23550/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "752e764826764f1bbeae07c3db74da2bd4ee1efd4b93e328c04d53bced41ac86",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_WsfRJ5x371hjAxsE2vP8wP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq rule change concerns an internal regulatory training/continuing education program for senior leaders (Rule 1240 Senior Leader Regulatory Element Interim Program). This is an exchange housekeeping/compliance rule with no connection to settlement cycles, clearing mandates, market disruption, liquidity, or any other Step 1 event described in the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1992,
+    "outputTokens": 471,
+    "totalTokens": 6836,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3764
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

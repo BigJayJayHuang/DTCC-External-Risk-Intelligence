@@ -1,0 +1,57 @@
+{
+  "document_id": "975db43c9dbb2a6c66382d8dc00e14ad60a2e550b7ac4ee9ccb44cdb8075d3c3",
+  "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23244/change-in-bank-control-notices-acquisitions-of-shares-of-a-bank-or-bank-holding-company",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "85afad97babff8764f8e1471beb481e16a10b80076875a0781122a6471d417a0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_kLz6p1iFlt4UNzzOFEtUPj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine Federal Reserve Change in Bank Control Notice (acquisition of shares of a bank or bank holding company). No named firm under stress, no downgrade, no default, no operational or cyber event, and no link to DTCC processes. Generic regulatory filing notice with no concrete event matching any catalog card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1894,
+    "outputTokens": 464,
+    "totalTokens": 6731,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3550
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

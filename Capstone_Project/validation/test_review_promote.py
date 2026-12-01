@@ -379,6 +379,23 @@ class Promote(unittest.TestCase):
             with self.assertRaises(PR.PromotionError):
                 PR.promote(self.write_sheet([bad]), self.register, spec=self.spec_ok)
 
+    def test_stage_written_only_for_member_card_events(self):
+        from unittest import mock
+        from . import scoring as V12
+        self.assertEqual(PR.MEMBER_CARDS, V12.MEMBER_CARDS)                    # the copy matches scoring
+        sheet = self.write_sheet([self.row("PS1", "required", "approve", "Wenqi Cai", card_ids="XE-SETTLEBANK", stage="1"),
+                                  self.row("PS2", "required", "approve", "Wenqi Cai", card_ids="XE-MEMBER", stage="2"),
+                                  self.row("PS3", "required", "edit", "Wenqi Cai", card_ids="XE-MEMBER", stage="1",
+                                           corrected_card_ids="XE-MEMBER|XE-CYBER")])
+        PR.promote(sheet, self.register, today="2026-11-27", spec=self.spec_ok)
+        stage = {r["proposal_id"]: r["stage"] for r in self.reg_rows()}
+        self.assertEqual((stage["PS1"], stage["PS2"], stage["PS3"]), ("", "2", ""))
+        with mock.patch.object(V12, "REGISTER", self.register):
+            events = {e.event_id: e for e in V12.load_events(V12.load_register())}
+        ids = {r["proposal_id"]: r["event_id"] for r in self.reg_rows()}
+        self.assertNotIn("stage removed: not a member-card event", events[ids["PS1"]].review_reasons)
+        self.assertEqual(events[ids["PS2"]].stage, 2)
+
     def test_promoted_rows_load_in_scoring(self):
         from unittest import mock
         from . import scoring as V12

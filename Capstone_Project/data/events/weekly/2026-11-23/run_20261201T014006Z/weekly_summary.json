@@ -1,0 +1,40 @@
+{
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "cap_usd": "3",
+  "run_dir": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/weekly/2026-11-23/run_20261201T014006Z",
+  "prompt_version": "v1.6",
+  "status": "complete",
+  "from_inputs": "data/events/weekly/2026-11-23/run_20261201T013530Z/inputs/feeds_part2/classifier_input.csv",
+  "paid_calls": null,
+  "collect_only": false,
+  "dry_run": false,
+  "inputs_reused": "data/events/weekly/2026-11-23/run_20261201T013530Z/inputs/feeds_part2/classifier_input.csv",
+  "items_in_window": 92,
+  "estimate_with_cache_usd": "1.796004045",
+  "classifier": {
+    "status": "complete",
+    "relevant": 22,
+    "irrelevant": 69,
+    "failed_checks": 22,
+    "input_tokens": 243857,
+    "output_tokens": 49717,
+    "cache_read_input_tokens": 397943,
+    "cache_write_input_tokens": 4373,
+    "estimated_cost_usd": "1.774418415",
+    "unreported_cost_reserve_usd": "0"
+  },
+  "review_sheet": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/review/review_2026-11-23_run_20261201T014006Z.csv",
+  "proposed_events": 14,
+  "tiers": {
+    "required": 8,
+    "auto": 4,
+    "context": 2,
+    "duplicate": 0,
+    "date_review": 0
+  },
+  "filtered_non_us": 0,
+  "card_gate_removals": 0,
+  "context_rows_added": 4,
+  "next_step": "Review the 'required' rows, then run: python -m validation.promote_reviewed --sheet /Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/review/review_2026-11-23_run_20261201T014006Z.csv; after scoring, draft narratives with: python -m validation.narratives --week 2026-11-23 --cap 0.50 --prompt v3.1"
+}

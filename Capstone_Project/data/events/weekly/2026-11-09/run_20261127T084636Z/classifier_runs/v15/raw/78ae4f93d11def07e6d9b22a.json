@@ -1,0 +1,57 @@
+{
+  "document_id": "719a31715ec799cc8e77c15f9760c8c7c117739d2d678e77e5acc628774a7b72",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5YcUw4dFBnelplUWxHV0wyY3Z0Tm1Qa1d3NmY5T0VnREV2MEJaVDhoVFV1aVVnMmhVZDRtLVJnX1dPaGYtaWJvY2x3UEpKcElEQ0dsWDIxNXN5c1VTNTJUWXJJYXRrV0FQdEMzT0dpSHg4TWJuM1E?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b34753736e62b0bd0e6b38573a927d4ca6eaadbf78d56b6ac4973841ab9f15cb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_u5RGJrx5oT3akNz0SM50Ay",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US event (Taiwan stock market and IPO market) with no stated link to US markets, US firms, or DTCC participants. Does not match any catalog card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2039,
+    "outputTokens": 439,
+    "totalTokens": 6851,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3280
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

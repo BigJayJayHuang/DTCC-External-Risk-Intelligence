@@ -1,0 +1,13 @@
+family,short_label,display_order,coverage,note
+Business Continuity,Business continuity,1,monitored,Market-wide disruption that stops normal settlement (XE-DISRUPT)
+Cybersecurity and Information Protection,Cybersecurity,2,monitored,Cyber events at members or messaging rails (XE-CYBER)
+Information Technology,Information technology,3,chain_in_development,Externally observable (vendor and platform outages); no card yet
+Data Management,Data management,4,not_externally_monitored,Internal data quality and governance; not visible in public data
+Processing and Operations,Processing & operations,5,monitored,Settlement fails and delivery processing
+Clearing and Settlement Financial Risks,Clearing & settlement financial,6,monitored,Sub-families: Credit; Liquidity; Margin and Collateral
+Corporate Financial,Corporate financial,7,not_externally_monitored,DTCC's own balance sheet and earnings; not monitored from external signals
+Model,Model,8,not_externally_monitored,Internal margin and risk models; not visible in public data
+Legal and Regulatory Compliance,Legal & regulatory,9,monitored,Rule changes and mandates
+Third Party Risk,Third party,10,chain_in_development,Externally observable (vendor and service-provider events); no card yet
+Human Capital and People,Human capital,11,not_externally_monitored,Internal staffing; not monitored from external signals
+Strategic,Strategic,12,chain_in_development,Externally observable (competitors and market structure); no card yet

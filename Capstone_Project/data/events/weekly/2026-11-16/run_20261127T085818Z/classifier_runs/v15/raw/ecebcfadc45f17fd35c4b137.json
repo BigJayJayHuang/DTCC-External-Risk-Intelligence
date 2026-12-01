@@ -1,0 +1,57 @@
+{
+  "document_id": "6f2982e6f09add101f5c18be2c3bcca5da4b84942f51f2cd2c20d57323aa4e99",
+  "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPaEdkaG1UN2g1NkhBRkktOFozbjlzQ0RXU1VOOFN1Q0hfLWZkVkxWY2NsYjBFQ2xLTlo5T1JyNk41ZFdJS2M5bTdmWkdSR2JCbHltbFB2N3RYaGh5Q2doLTBLWWE2SF9ablJ3NTNpa2pCVVp4SDRvWUt0NmJSYlNzeTUySFhiQVFreENOSnhPb2xRVHdCRWlYMlI3REtxSXJDSV8xY1pDOXhuMTJ4Q0ItSEV6akgwX3E3S2oyaDVUMTJBaDA4d0prSGZ4UDZ2cjF0NzBNbm9JdWs?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9e802fc5d8fe8210042f8ce10e1ddc1eee6b3c611bb3ab071fae9aa7966e76ef",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_KcikdWMg0Zt5YQfVdCFCie",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Microsoft Outlook/Exchange is a general-purpose email platform, not a US market participant, DTCC vendor, or financial market infrastructure. The outage does not touch any card's Step 1 (no link to a DTCC member, clearing bank, exchange, or market infrastructure stated in the text).",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2119,
+    "outputTokens": 464,
+    "totalTokens": 6956,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3662
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

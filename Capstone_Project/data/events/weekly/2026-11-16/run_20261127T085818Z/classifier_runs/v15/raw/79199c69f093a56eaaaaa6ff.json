@@ -1,0 +1,61 @@
+{
+  "document_id": "8c8244c83e3a3398c0f264d83ac10643c7fb81f84d23a207977455fdd95330f6",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdUdxb3lrRDBzSkVNOERuQndLRlRGS09ncm5HY2t3eW83dVk0VmlYbk5jRjh6NTB0ZWE5VmwyRTd0dmhGZzYzMG1XcVpraS1XTTV3elZ6bWRHY2tzc0tZVXJkWW0tVnkwbDBEa0wyV0duQWlLbVlncFhfdHJDVnZxNDFVQ09tVWZnNV80Sm83b0IyQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3def5453b3693a59598427cf67f53b6aa3abaa35fd03bfa9fa89bb66fb240237",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_3gLWPJP09wGjHJuL1ns70f",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Friday stock market selloff in QQQ and SPY",
+              "summary": "A Friday stock market selloff is reported, with percentage declines noted for QQQ and SPY. No magnitude or specific figures are provided in the headline-only text.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-21",
+              "effect_date": "2026-11-21",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Traders Union",
+              "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdUdxb3lrRDBzSkVNOERuQndLRlRGS09ncm5HY2t3eW83dVk0VmlYbk5jRjh6NTB0ZWE5VmwyRTd0dmhGZzYzMG1XcVpraS1XTTV3elZ6bWRHY2tzc0tZVXJkWW0tVnkwbDBEa0wyV0duQWlLbVlncFhfdHJDVnZxNDFVQ09tVWZnNV80Sm83b0IyQQ?oc=5",
+              "evidence_quotes": [
+                "Friday stock market selloff by percentage for QQQ and SPY"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; no magnitude or specific percentage figures provided; reach lowered to 1 (market_wide basis but very limited information); effect_date set to announced_date as no specific event date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2021,
+    "outputTokens": 726,
+    "totalTokens": 7120,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4633
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

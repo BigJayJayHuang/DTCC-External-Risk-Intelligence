@@ -1,0 +1,61 @@
+{
+  "document_id": "219ad61f843d1a37e5fd1c96458265e280a493056e2576867d4457426dee6ccf",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQM19qZmJvSVVXYWQtTlpGVUZMWVc2TTZOS1RWZFRmaG9DTXlqdDJRNDZNZWxKb01WSE02RXNoNUlqTjZscVRvRnFQSUdKb2N3Y2RQM0Vzai03bGlZMTVPbWhLVEE2emxWX1FwOUcyemViWDdXUU5iMG1HbWMzRUF6WnkzRER2Zw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0b7a03c27d90941783e96d44b6242d2face640fb20b44ed6147cd44e48e21c62",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ovn3Ui1JCHTwOob59fMuhX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Bank Outage Exposes Weak Links in Digital Payments",
+              "summary": "A US bank experienced an outage that exposed vulnerabilities in digital payments infrastructure. No further details are available from the headline-only article.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "single",
+              "named_participants": [],
+              "announced_date": "2026-11-18",
+              "effect_date": "2026-11-18",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Serrari Group",
+              "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQM19qZmJvSVVXYWQtTlpGVUZMWVc2TTZOS1RWZFRmaG9DTXlqdDJRNDZNZWxKb01WSE02RXNoNUlqTjZscVRvRnFQSUdKb2N3Y2RQM0Vzai03bGlZMTVPbWhLVEE2emxWX1FwOUcyemViWDdXUU5iMG1HbWMzRUF6WnkzRER2Zw?oc=5",
+              "evidence_quotes": [
+                "US Bank Outage Exposes Weak Links in Digital Payments"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. A US bank outage matches XE-SETTLEBANK (clearing/settling bank operational problem). No bank named, so reach is set to single/1 rather than major_participant. Certainty is 2 as the headline states the outage as a fact. Effect_date set to announced_date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1995,
+    "outputTokens": 740,
+    "totalTokens": 7108,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5284
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "9afe20425bb5e7b75b6ffebefbeda42a42e57997bb218b5b70e369e6c2bd4e5c",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23180/self-regulatory-organizations-nasdaq-ise-llc-notice-of-filing-of-amendment-no-2-and-order-granting",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "884dead524b80d32b67b4be59b5fe35a8c4e5dc180df818189b76bdd9fda433d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_4ltol0y5nhOf3fAoS6R2cy",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "This is a Nasdaq ISE (options exchange) rule change amending criteria for underlying securities eligible for options listing. It concerns options products, which are out of scope for DTCC's cash securities processes. No link to DTCC, FICC, NSCC, or DTC is stated. The query hint cards (ECS-NSCC-09, FICC-MBSD-01) do not match this content.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1973,
+    "outputTokens": 492,
+    "totalTokens": 6838,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3604
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

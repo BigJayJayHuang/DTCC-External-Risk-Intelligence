@@ -1,0 +1,61 @@
+{
+  "document_id": "bed40fa14d343cc7be8ad27f2c49fe7dc2985bc777730e4aca3b6dd493ace5ca",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRmpMazF5SDVSQ1pZSHdzRktFZWl5QXQ1S29VbWFqY1hlZ0s1QlRXY2hzVExoZExHcnpBOWd2QnZOeGZXcjNQa2hCVmxiSHY5cWZJVTUzeWthbWVQV3JORTRaT0hvekxwN2M4dFlxWkRJYXBKcDFlc0RJSDFUMVJfdE1sMHFUal9rNEtMQ2dhUU5iQ2t6QVlpR0pFVHVwOFk?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8b9dc16054119395c47b4396fd5670bab22d3ef761cea6d6b719b3814ecaac0b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_EKerDBFPTQE5D9dgDulcFf",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates jump to 7.28%, highest in over a year",
+              "summary": "US mortgage rates rose to 7.28%, described as the highest level in more than a year, signaling a significant jump that could widen MBS spreads and increase MBSD margin pressure.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "CU Today",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRmpMazF5SDVSQ1pZSHdzRktFZWl5QXQ1S29VbWFqY1hlZ0s1QlRXY2hzVExoZExHcnpBOWd2QnZOeGZXcjNQa2hCVmxiSHY5cWZJVTUzeWthbWVQV3JORTRaT0hvekxwN2M4dFlxWkRJYXBKcDFlc0RJSDFUMVJfdE1sMHFUal9rNEtMQ2dhUU5iQ2t6QVlpR0pFVHVwOFk?oc=5",
+              "evidence_quotes": [
+                "Mortgage Rates Jump To 7.28%, Highest Level In More Than A Year"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; no detail on MBS spreads or TBA pipeline, but the rate level and characterization (\"highest in more than a year\") constitute a concrete market-move event matching FICC-MBSD-01 Step 1. Reach set to 1 (business_line) rather than 2 as no explicit mention of MBS spread widening or heavy TBA pipeline. Effect date set to announced date per headline only."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2033,
+    "outputTokens": 808,
+    "totalTokens": 7214,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5758
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

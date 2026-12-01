@@ -1,0 +1,61 @@
+{
+  "document_id": "2c3c76b175d2c2afb9d3f90a8b3225d85dcee1186100c851910d59f7b923ecd7",
+  "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFdKc0pkcEhjU0FEczJHbElUTzRrVzdkbkpBTktmcXQyaUJqVV9GUlpBNlZnMWt3cl9OQTA3Rkk2LU5lR2k5Q1NpRGxjY2hxNXFxZldveDZ5aGRvRlQzMnRCSDJHX0xCM2pvcVdmRGJoX2I4Y3FsQTZBVWVmTFlrR2NpVzg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "76853b73a8973c9293bc6df6d61b4a262d4c694921a323a78b24e89e09a38b3a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ibplYjzeXDnWIG78D64KQO",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury financial crime watchdog hit by suspected cyberattack",
+              "summary": "The US Treasury's financial crime watchdog (likely FinCEN or OFAC) was reportedly hit by a suspected cyberattack, according to a Financial Times headline dated 25 November 2026. No further details are provided.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 1,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [],
+              "announced_date": "2026-11-25",
+              "effect_date": "2026-11-25",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Financial Times",
+              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFdKc0pkcEhjU0FEczJHbElUTzRrVzdkbkpBTktmcXQyaUJqVV9GUlpBNlZnMWt3cl9OQTA3Rkk2LU5lR2k1Q1NpRGxjY2hxNXFxZldveDZ5aGRvRlQzMnRCSDJHX0xCM2pvcVdmRGJoX2I0Y3FsQTZBVWVmTFlrR2NpVzg?oc=5",
+              "evidence_quotes": [
+                "US Treasury financial crime watchdog hit by suspected cyber attack"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Attack is described as \"suspected\", so certainty is 1. The Treasury financial crime watchdog (FinCEN/OFAC) is a US government body; a cyberattack on it could disrupt financial intelligence and AML/sanctions data flows relevant to DTCC participants, but no direct link to DTCC processes is stated. Reach set to 1 (group) as the affected entity is a single government agency with broad market relevance. No overlap with existing recent_events."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2628,
+    "outputTokens": 789,
+    "totalTokens": 7790,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6410
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

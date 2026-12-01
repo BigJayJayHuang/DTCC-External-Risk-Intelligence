@@ -1,0 +1,57 @@
+{
+  "document_id": "67c58a097f6893904ac43da748c20e558fcdbc500c4b3001c38eeb69cb94cb8b",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24060/self-regulatory-organizations-memx-llc-notice-of-filing-and-immediate-effectiveness-of-a-proposed",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4049d0c66bc6ddf7b8e5caec8a2414683778b19b747cf3c301d3d24321a6a375",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_FHDBKRm7LubSGgGjQOLcS1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "MEMX LLC adopting a new market data product (Open-Close Data) is a routine exchange rule filing with no connection to any card's Step 1 event type (no market stress, no settlement cycle change, no clearing mandate, no member stress, no cyber/operational disruption, etc.).",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2601,
+    "outputTokens": 462,
+    "totalTokens": 7436,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3629
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,64 @@
+{
+  "document_id": "88b70779b33452a545b937c0881e4f78097b0249ab6a111b7453aa3836692094",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "060e8ee1774709cd0eec76ea1f2d74e6a37148238edaf4590cfb90206c8b40f9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ygzFppQnASi4u80FN37Apw",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank announces cyberattack, customer data potentially exposed",
+              "summary": "Chase Bank has announced a cyberattack in which hackers may have obtained customers' personal information. Chase (JPMorgan Chase) is a major US bank and DTCC participant, making this a potential XE-CYBER and XE-MEMBER event.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "WVIR",
+              "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSXl1a3JlNGZJelNCajd0aERwM0ZkdWhaT0lxaS00WkJ6SFhVUVNtcnozaUhtWUE0WEJfaTNueVRkUEdhTGd4Wk1faXBza093RFFHUl9aeXpKY05LcjlQLVFGbDlKZE1TSHQtdlo5dFBrQms0RFlCWU53Um8zV0NCV2d3WVpsVF9GNC1GUkF0RG9VUzhHR1ZsRXlTOWRPZWhTMXM4Umg4RV9qcjJVcnp6ZWgtb3BJeUpxbFE0d2oyNlpOLU5TS0tWcdIB3AFBVV95cUxQc2JzdmxBb2Y4YUtOb1d1T0JwQWlUR01lM0otb3g0S2ZCVGkzM0QyM0pXNEhtaXF4aXRzVENMRzhpM0cxTDMtc1BTTTZjV0NUSTlBS1RMMWNfVFkwdnRKODBhNnZUSVZ4cnNYV1M5LXM0RUctemQ3NHZKc1VSbEZRY2UzbXdOenJZVkJfUTlrU3U4Nm1ESEZiZFoxUTdzeVExaENLZzJfdEtTZWdpYzMyVmhqU0Y0Q29fdnNDRzVfaG1IbUhWZVNSZGZIb043aDJSaDg1Ny1sVGxQaVg1?oc=5",
+              "evidence_quotes": [
+                "Chase Bank announces cyberattack, says hackers may have obtained customers' personal information"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Chase Bank (JPMorgan Chase) is a major US bank and DTCC settling bank/member. The headline confirms a cyberattack was announced and customer data may have been compromised. No detail on operational impact to clearing/settlement systems. XE-MEMBER stage set to 1 (stress signal) as a precaution given the firm's systemic importance, though the primary card is XE-CYBER. Confidence reduced due to headline-only content and lack of detail on operational disruption."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2334,
+    "outputTokens": 1150,
+    "totalTokens": 7857,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6860
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "b42d677526e2095cc68839d297e40dc83e34dff5415c488371864dfe3b961b78",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWnRRaS1oUWkzWWF6QVFVanRJdUlRd3RVZ2p5aHQ5Y3FCZ3U1enlncVZZVGZhdnlPU19aR1dpeTFuQ29DWGNHdnBVODh1Yjl4eDdjQUY3SDcxS2hCcjVsTmFYdnh4aHFtU29NcmNIM0VGYkRJYmhMN3Q0THVHWWE2eXNOQVlrRVhKY0hOaTkzajgza05ORUx0X1Bfb0pzYWxMcEtkN2ZSSWJVWTR0LV84NzdvT0pleGRZWlVVNWx3ZktEUVhESTRKc2JlMWdKOXdpLWdvQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "73d15e08c76faad90a3d6aa1962aabfdd967700f71942fc8e0747b5d368a6dbc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_n1IhnRP3HTEqSCA22OKa8Y",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "City Union Bank Ltd. is a non-US bank (Indian) with no stated link to US markets or DTCC participants. A downgrade of a non-US, non-major participant with no US nexus does not match any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2095,
+    "outputTokens": 450,
+    "totalTokens": 6918,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3211
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

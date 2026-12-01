@@ -1,0 +1,57 @@
+{
+  "document_id": "737aff5c433edbc21ec70d0cc86b1a546c628126936cfd14e09260375007e3b5",
+  "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PYS1OUmJOWm1rcFVlcGRMMHd4ZzB1SFYxNzVjNmM5elp5TF9jWTQ2VU1hWjVUSzNaVnhDQU5IMFpyS29nWEMwdnJfS3RDaGxLRlE4eV9ycDFFM3c?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f5addef9d79338ab40e94abf77d41bf97d9143604c41d134fc38515a0338294c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_zhJcL63rETBzdNpu6PgYB7",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Coinbase is a crypto exchange, not a US cash securities exchange or DTCC participant. A planned maintenance outage at Coinbase does not touch any card's Step 1 (no US equities, Treasuries, agency MBS, or money-market instruments; no stated link to DTCC, FICC, NSCC, or DTC).",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2586,
+    "outputTokens": 478,
+    "totalTokens": 7437,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3656
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

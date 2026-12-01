@@ -1,0 +1,57 @@
+{
+  "document_id": "8277839ce055ec198d90e33d32d78337130d8ce5ae5c6121d54358503c85db8c",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zbzlLTmFkOEJ0Q2xpdFRXM2JqNTlFNEhsWTFqMUlrYkx4cTFNcWZGWXBFOEVGc2pHajV4LWlscF9fbHBqaFpXTnYwWTdlZGdMWXEzaVpxSDFtNWRiVjNRWnczX1cyTjlvdlcxSE9JR2pEaHFuc0E?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "214a2f6ae51cf9a5dd7c6a535c937daaf418b5dbcd523de40c16fb72e09d2010",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2bzKMnbqZE9p1H7NnDisSG",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US market event (China A-shares, Shanghai Composite). The article describes a selloff in Chinese equities with no stated link to US markets, DTCC participants, or any DTCC process. No card applies.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2670,
+    "outputTokens": 447,
+    "totalTokens": 7490,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3154
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

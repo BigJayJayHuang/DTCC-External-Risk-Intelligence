@@ -1,0 +1,63 @@
+{
+  "document_id": "38f9b252fadd07a8c2afa359cdc837888495d38268a2bbd4b153255c60a4d886",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4e07bd6b02a6f349de397b4820dcceb2e5aeca5e41a548e12efdc3c1b47e3a7e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_r0nzrwcDIMwWieXTddCp7k",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cyberattack hits JPMorgan vendors",
+              "summary": "A cyberattack has struck vendors of JPMorgan Chase, the largest US bank. No further details on scope or impact are provided in the headline.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Inshorts",
+              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTlYtcEtzRXUzOGhMNnFxQjdjQ2xiVzFkZzVlYzEzNEptVUt4eFMzQ0hxeVVvaDFrWmZvbVhZRndTbXViWlpsMTNWUkIzNzZQeTRWUDUzZzQwY1U2eU8zNmFIOURvaG04MEtHNkxqZEpLdGtnbWhaNU1LVlk0ZXU4ZEpWSWZHQnZsdHZYZmQtQWpqZEwwTG12a2tSdw?oc=5",
+              "evidence_quotes": [
+                "Cyberattack hits US' largest bank JPMorgan's vendors"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Attack is on JPMorgan's vendors, not directly on JPMorgan itself; however JPMorgan is a major DTCC participant and vendor compromise could disrupt participant systems or EPN messaging. Reach set to 2 / major_participant given JPMorgan's systemic importance. No details on which vendors or operational impact. Effect date set to announced date per notes convention."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2021,
+    "outputTokens": 780,
+    "totalTokens": 7174,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5274
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

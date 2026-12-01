@@ -1,0 +1,65 @@
+{
+  "document_id": "e5cf25208abf6f21b3bb120e5295a71f0114231239bb95705f9defe0591d3de6",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWmtiRW9MYzFST09HZVM5UTFLd1hZN1Y3Wkx1UndGRzhmRW55dWRQZFktSXRiX2tkU190WTVLWVVLZ1NuSE1GWUR6bkt5WnFldDBDMFItQU1FQ1BJR0pqSWc2M0sxWFFEMjRIdGlkU2hJdG9YSzdyRkVSYU02Z2J4ME9UNl9MU2dPSzZiOWgtTExfbGM2Tm1ZU2NzZ3VBdDlQSnl5OTROd1ZnbGxvOUlOaQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b76fbffa2c740ccb14fa4ddf28c0b8111e309e105c5649c32bcd04ada93e9b1c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vys7dP462RWGQPVCyGYUeN",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Visa, Mastercard, Chase confirm vendor cyberattack",
+              "summary": "Visa, Mastercard, and Chase have confirmed a cyberattack on a shared vendor. The incident involves major US financial institutions and their third-party vendor infrastructure.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Visa",
+                "Mastercard",
+                "Chase"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Forbes",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWmtiRW9MYzFST09HZVM5UTFLd1hZN1Y3Wkx1UndGRzhmRW55dWRQZFktSXRiX2tkU190WTVLWVVLZ1NuSE1GWUR6bkt5WnFldDBDMFItQU1FQ1BJR0pqSWc2M0sxWFFEMjRIdGlkU2hJdG9YSzdyRkVSYU02Z2J4ME9UNl9MU2dPSzZiOWgtTExfbGM2Tm1ZU2NzZ3VBdDlQSnl5OTROd1ZnbGxvOUlOaQ?oc=5",
+              "evidence_quotes": [
+                "Visa, Mastercard, Chase Confirm Vendor Cyberattack"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Three major US financial institutions confirm a vendor cyberattack. Chase (JPMorgan Chase) is a major DTCC participant; Visa and Mastercard are large payment networks. The shared vendor nature of the attack raises concern for participant system disruption. No details on scope, affected systems, or DTCC-specific impact available from headline alone. Certainty set to 2 as the firms have \"confirmed\" the attack."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2058,
+    "outputTokens": 823,
+    "totalTokens": 7254,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5264
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

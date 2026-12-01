@@ -1,0 +1,57 @@
+{
+  "document_id": "a525123980ae5596a19e3837a92e559e0b86b156c5ba90a9166630f74f5b1209",
+  "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNOUoyVmpRdTBNMzJHN3hEUEtNY0swV1FZdkdCNmQwZklIM2NTc3d4V0ZMTFlnZWc4Sm1WcGl5Nlk1LWU1X2ZTdTROZ29LVEhlVzN0TUdUdmt6bk13SjRaRm9OU0V6V2xobUNDby1mOFVYN2tlTHdzX0NrX1VLLVVfbklibTRkeFNRME0zeTJFdjlXU21FZGRYdzc0NzFrampCVTBhZThHOU9fSDRaeHpuZ01Vcm10UW1icjVYUFpDaUEyT0c1cEhjRnYzRExIZS1tTUstUHZfNlgyQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0487d033145b433e334a8260bf3f8b894fb0afd97d5d3ffe1fcfb309d6ba2549",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_AJhb8eVNIMzrTJmx5z7zqR",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack at a blood bank — a healthcare/non-financial institution with no stated link to US financial markets, DTCC participants, or market infrastructure. Out of scope.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2087,
+    "outputTokens": 437,
+    "totalTokens": 6897,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3201
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

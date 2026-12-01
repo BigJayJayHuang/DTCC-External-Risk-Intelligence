@@ -1,0 +1,57 @@
+{
+  "document_id": "55fccd6ad9653d36ec6f337039f65f5d64e4b7aab461297fdb77f4ff3fd73231",
+  "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23742/self-regulatory-organizations-cme-securities-clearing-inc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "aa53a9397f7f04edab6d2d321a6ec1596ec14eb6f4d9fa3847f87ecd19ad3866",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2hiEGHCtyJ4hgFoUhhB1iM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "CME Securities Clearing Inc. is a futures/derivatives CCP, not a DTCC entity and not a DTCC member covered by the catalog cards. The article is a headline-only SEC/Federal Register notice of an operational rule change at CME Securities Clearing Inc., with no stated link to DTCC, FICC, NSCC, DTC or any US cash-securities process in the catalog. No card Step 1 is matched.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2421,
+    "outputTokens": 496,
+    "totalTokens": 7290,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3974
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

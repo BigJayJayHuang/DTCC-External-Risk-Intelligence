@@ -1,0 +1,57 @@
+{
+  "document_id": "27dd9b824c528ef0347dea0d351b9d99b14a9f629868edb76b93a9699d0a77f2",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24062/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6f44aed649aed7fdea40747d0232c41f2a5dcdf6b4ba5bb0164c7c2abc254b98",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Fz7OQXh7Xz8PpCKTmdivu1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes an internal governance change at LTSE (declassifying its board of directors). This is an administrative/corporate governance matter at a small exchange with no market disruption, settlement cycle change, or other event matching any catalog card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2598,
+    "outputTokens": 451,
+    "totalTokens": 7422,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3422
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

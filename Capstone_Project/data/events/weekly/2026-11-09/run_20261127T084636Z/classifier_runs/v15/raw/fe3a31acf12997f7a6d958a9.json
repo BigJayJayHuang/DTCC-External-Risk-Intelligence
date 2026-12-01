@@ -1,0 +1,57 @@
+{
+  "document_id": "2158d1c06194e937ac29d4f9cb8558690a5bff12affab52a0997d45dd6592f70",
+  "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSFJvczBPTzUzdDZOcUMxd1kyRlRwWWtlc3JFTVZVeWc0eFdBUmp2YWJyaGUydE5DNFJ3Sm10OFk5dWtOODZNT2ZpcW8xU1JsQ2VEb1B0WFctOUNTQzUwbmJRRUtld3lJMnpzRmFoYW9FVFVEX05VZklLWlpOTTRlOG1fYlZ5QS1KbExobWtIUGR5M0hfMmhMOWktMFpwU18yZnVIMjhrdVdLUGphN3ZEVVl6VkFxS19WdXhjVzZSZFFlc3o2TllkOGxWZDh0VzVu?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "05e9d3dd9b11eb1535b56837390459af2d17bb87537862540f0d843541c69925",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_IwMoweEOUDlGcml4aOvg8s",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Microsoft 365 is a general-purpose productivity platform, not a US market participant, DTCC vendor, or financial market infrastructure. The outage affects Copilot, Exchange, and SharePoint — no stated link to DTCC processes, clearing, settlement, or any catalog card's Step 1 trigger."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2104,
+    "outputTokens": 465,
+    "totalTokens": 6942,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3380
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,17 @@
+{
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "cap_usd": "3",
+  "run_dir": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/weekly/2026-11-23/run_20261128T233925Z",
+  "prompt_version": "v1.6",
+  "status": "dry_run_no_model_calls",
+  "from_inputs": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds_through_2026-11-23/classifier_input.csv",
+  "paid_calls": 0,
+  "collect_only": false,
+  "dry_run": true,
+  "inputs_reused": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds_through_2026-11-23/classifier_input.csv",
+  "items_in_window": 19,
+  "estimate_with_cache_usd": "0.377008335",
+  "estimate_above_cap": false,
+  "classifier_input": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds_through_2026-11-23/classifier_input.csv"
+}

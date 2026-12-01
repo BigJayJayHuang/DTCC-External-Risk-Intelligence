@@ -1,0 +1,50 @@
+{
+  "card_id": "FICC-GSD-03",
+  "request_sha256": "96aa276b73614318bb045fbf32c7d89ceb8a80036967749b5523e6c76dc2adce",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_My8Yc9N3h9irP5zhpjWxtS",
+            "name": "submit_narrative",
+            "input": {
+              "so_what": "The Treasury clearing compliance date for eligible cash transactions (Dec 31, 2026) drives S; firms onboard to meet the rule, including through Sponsored clearing, changing onboarding demand and volume; V 3 of 5 (medium vs own history). Chain confidence is low.",
+              "so_now_what": "Watch the Federal Register (SEC) for any changes to the Dec 31, 2026 compliance date and the next quarterly PQD release. DTCC notices show continued new GSD participant onboarding.",
+              "facts_used": [
+                "S_set_by",
+                "driving_event.title",
+                "driving_event.effect_date",
+                "driving_event.outlet",
+                "transmission_chain.mechanism",
+                "V_short",
+                "chain_confidence",
+                "V_tier",
+                "latest_available_pqd_quarter",
+                "related_news.top_items"
+              ],
+              "caveats": [
+                "S set by manual event, no market signal",
+                "chain_confidence is Low",
+                "V history fewer than 8 quarters (history_lt_8_quarters flag)",
+                "V5_share_gt_0.5 flag present",
+                "related_news is headline-level only, not scored"
+              ]
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1516,
+    "outputTokens": 332,
+    "totalTokens": 4175,
+    "cacheReadInputTokens": 2327,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.01124871"
+}

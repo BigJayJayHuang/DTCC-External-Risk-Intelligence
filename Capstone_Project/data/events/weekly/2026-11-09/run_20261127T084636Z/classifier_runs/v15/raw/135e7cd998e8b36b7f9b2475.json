@@ -1,0 +1,61 @@
+{
+  "document_id": "d0ee1f33eccac2d016fc23a12006425d986d2e779017a38c9fe9363d3d51729d",
+  "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQUnE5WlcxRFJmT3NTYUpob2lCQk1kNkpER3ctSDNLaW9CVTR3X3JoY0doZGxYVTJaUGtlUlFDSHpXLVFGcUNFRVRveHZQQnF5TzAyWVQzaGx2VEdXcWdYQnVrNy12eDBya3dFdVJXb2VFQUJyYk90ejlDTUpNX1pMb3FzRnBXVWFWMWt3OGNUMVZXVGg5ZlNobkJNZ1k1T2NmOVQyRzhqQ25jdGZrWnRNdkRyLVlob2Y4WXZZaEUzR1JCNjlxOUxOc0FKdHlfbW82WjhxSWd4VkFEN3FrY0kwNEtheUd0bTE3T18zbWxTTkdrOFVuTXNz0gH8AUFVX3lxTE1yQnN5RmlJOWpwSzB5Y2xPMUszTHd2UEFsY09ycnB0ZlBrOGdReGQyOWZDU2VPUkZUbDBUaTRXYXFNSml6akFJRnZXczZHRTlfbHcteUdLeTU5Y3BnZ3JRbUp0c0g4dV9WeU1oMm41dk1wWVBvc0Vza3FBaElWTFJxdHZSRFZkakRBSUdNXzRPcEs4WktUY3NXXzNjUFBNcHdmaFh2ZjJnWjc5blFXMVhDR09XSlVSYjdPcXlWS09rbkVCMjR3SndqWnJOODg5eklNNkdNU0hMZUdmdUphcWhqY2RHREU5ckM3VTJaQjlpbEJOeUFrald3a3JyNg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "190ff321847158b7eeb050f812895942d96afbbccec20aaa033514b7b3813918",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_R8lZqjlraZLWNU8YrPosAu",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US stock market selloff, correction may not be over",
+              "summary": "A headline-only article reports a US stock market selloff and suggests, via four indicators, that the correction may not be over.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Economic Times",
+              "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQUnE5WlcxRFJmT3NTYUpob2lCQk1kNkpER3ctSDNLaW9CVTR3X3JoY0doZGxYVTJaUGtlUlFDSHpXLVFGcUNFRVRveHZQQnF5TzAyWVQzaGx2VEdXcWdYQnVrNy12eDBya3dFdVJXb2VFQUJyYk90ejlDTUpNX1pMb3FzRnBXVWFWMWt3OGNUMVZXVGg5ZlNobkJNZ1k1T2NmOVQyRzhqQ25jdGZrWnRNdkRyLVlob2Y4WXZZaEUzR1JCNjlxOUxOc0FKdHlfbW82WjhxSWd4VkFEN3FrY0kwNEtheUd0bTE3T18zbWxTTkdrOFVuTXNz0gH8AUFVX3lxTE1yQnN5RmlJOWpwSzB5Y2xPMUszTHd2UEFsY09ycnB0ZlBrOGdReGQyOWZDU2VPUkZUbDBUaTRXYXFNSml6akFJRnZXczZHRTlfbHcteUdLeTU5Y3BnZ3JRbUp0c0g4dV9WeU1oMm41dk1wWVBvc0Vza3FBaElWTFJxdHZSRFZkakRBSUdNXzRPcEs4WktUY3NXXzNjUFBNcHdmaFh2ZjJnWjc5blFXMVhDR09XSlVSYjdPcXlWS09rbkVCMjR3SndqWnJOODg5eklNNkdNU0hMZUdmdUphcWhqY2RHREU5ckM3VTJaQjlpbEJOeUFrald3a3JyNg",
+              "evidence_quotes": [
+                "US stock market selloff: Four indicators suggest correction may not be over"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or specific index figures given; selloff described as ongoing (correction may not be over); effect_date set to announced_date as no specific event date provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2437,
+    "outputTokens": 1135,
+    "totalTokens": 7945,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5566
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

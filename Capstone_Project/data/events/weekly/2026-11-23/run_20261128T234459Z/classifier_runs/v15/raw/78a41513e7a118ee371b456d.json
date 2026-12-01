@@ -1,0 +1,57 @@
+{
+  "document_id": "bec3f770570622b75a0e98648ee123eba01eccd0fc9b74973806c8ab290c8679",
+  "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23745/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "45cfb0f0afda46db2f135e34e258a610b5825d83c46c60c1120fc4de99603df8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_djFVntREYmIszLr7SMX7co",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "FINRA rule change extends a temporary exception for transaction reporting timing (overnight trades before 8am ET) under FINRA Rules 6380A and 6380B. This is a trade reporting administrative/timing rule for FINRA members and does not touch any DTCC clearing or settlement process described in the card catalog. No card's Step 1 is matched.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2496,
+    "outputTokens": 477,
+    "totalTokens": 7346,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3649
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

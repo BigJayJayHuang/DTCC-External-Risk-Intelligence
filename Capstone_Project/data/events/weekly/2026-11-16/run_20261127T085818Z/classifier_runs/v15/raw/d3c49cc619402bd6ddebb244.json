@@ -1,0 +1,57 @@
+{
+  "document_id": "67a1f4a843e73fa0b073da0c9d9f4460c867e91b101730cf6b9d57530025d403",
+  "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23289/federal-reserve-bank-services",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e70c0a4f73c182bc77aa4fa7f8dd91b223d712d567b35f7926d71c5c248c4d81",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_UjvsvSjpVHaEENJ5cc7yAp",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine administrative notice: the Fed Board approved its 2027 PSAF ($35.3M) and fee schedules for priced services under the Monetary Control Act. This is a standard annual pricing action with no stress event, no operational disruption, no member issue, and no link to any catalog card's Step 1 trigger.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1977,
+    "outputTokens": 471,
+    "totalTokens": 6821,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3416
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

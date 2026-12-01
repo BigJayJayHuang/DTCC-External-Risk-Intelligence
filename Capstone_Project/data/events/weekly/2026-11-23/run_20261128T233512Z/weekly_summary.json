@@ -1,0 +1,175 @@
+{
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "cap_usd": "3",
+  "run_dir": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/weekly/2026-11-23/run_20261128T233512Z",
+  "prompt_version": "v1.6",
+  "status": "collected_for_review_no_model_calls",
+  "from_inputs": null,
+  "paid_calls": 0,
+  "collect_only": true,
+  "dry_run": false,
+  "official_input": {
+    "path": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/capstone_database/exports/news.csv",
+    "sha256": "492835326dcc7ad39e94034b4042ded0029b6fbc3a9ba866682d2b3419ec9242"
+  },
+  "google": {
+    "queries": 47,
+    "requests": 47,
+    "http_errors": 0,
+    "raw_hits_in_week": 655,
+    "after_dedup": 613,
+    "kept_after_cap": 62,
+    "duplicates_merged": 42,
+    "headline_filter": {
+      "passed": 62,
+      "dropped": 551,
+      "passed_by_rule": {
+        "all_terms_headline_match": 47,
+        "major_media_outlet": 15
+      },
+      "passed_by_headline_term_match": {
+        "full": 47,
+        "partial": 5,
+        "none": 10
+      }
+    },
+    "dropped_by_card_cap": 0,
+    "kept_by_rule": {
+      "all_terms_headline_match": 47,
+      "major_media_outlet": 15
+    }
+  },
+  "feeds": {
+    "items_to_classifier": 94,
+    "scope_totals": {
+      "headline_only": 80,
+      "summary": 11,
+      "full_text": 3
+    },
+    "published_range": [
+      "2026-11-23",
+      "2026-11-28"
+    ],
+    "official_input": {
+      "input_rows": 2023,
+      "kept": 32,
+      "filtered_out": 59,
+      "non_us_official_without_us_term": 10,
+      "amendment_g": {
+        "override": 0,
+        "skipped": 27,
+        "membership_routed": 0
+      },
+      "kept_strict_all_terms": 0,
+      "kept_broad_keyword_fallback": 32,
+      "input_sha256": "492835326dcc7ad39e94034b4042ded0029b6fbc3a9ba866682d2b3419ec9242",
+      "window": [
+        "2026-11-23",
+        "2026-11-29"
+      ],
+      "unsupported_source_rows": 1
+    },
+    "per_source": {
+      "cnbc_top_news": {
+        "robots_disallowed_feed": 1
+      },
+      "cnbc_finance": {
+        "robots_disallowed_feed": 1
+      },
+      "cnbc_economy": {
+        "robots_disallowed_feed": 1
+      },
+      "cnbc_investing": {
+        "robots_disallowed_feed": 1
+      },
+      "marketwatch_top_stories": {
+        "robots_disallowed_feed": 1
+      },
+      "marketwatch_market_pulse": {
+        "robots_disallowed_feed": 1
+      },
+      "marketwatch_realtime": {
+        "robots_disallowed_feed": 1
+      },
+      "yahoo_finance_news": {
+        "feed_http_404": 1
+      },
+      "nasdaq_markets": {
+        "robots_disallowed_feed": 1
+      },
+      "nasdaq_stocks": {
+        "robots_disallowed_feed": 1
+      },
+      "fed_press_all": {
+        "feed_http_200": 1,
+        "fetched": 20,
+        "kept_prefilter": 12,
+        "outside_requested_window": 10
+      },
+      "sec_press_releases": {
+        "robots_disallowed_feed": 1
+      },
+      "google_news_existing": {
+        "fetched": 62,
+        "kept_prefilter": 62,
+        "scope_headline_only": 62,
+        "fulltext_no_publisher_url": 62
+      },
+      "official:cftc_press": {
+        "kept_prefilter": 1,
+        "outside_requested_window": 41,
+        "scope_full_text": 1,
+        "fulltext_ok_paragraphs": 1
+      },
+      "official:dtcc_notice_feed": {
+        "kept_prefilter": 8,
+        "outside_requested_window": 1283,
+        "scope_summary": 8,
+        "fulltext_pdf_extractor_unavailable": 8
+      },
+      "official:federal_register": {
+        "kept_prefilter": 20,
+        "outside_requested_window": 358,
+        "scope_headline_only": 18,
+        "fulltext_paywalled_or_forbidden_http_403": 20,
+        "scope_summary": 2
+      },
+      "official:fed_press": {
+        "kept_prefilter": 2,
+        "outside_requested_window": 44,
+        "scope_full_text": 2,
+        "fulltext_ok_paragraphs": 2
+      },
+      "official:sec_press": {
+        "kept_prefilter": 1,
+        "outside_requested_window": 44,
+        "scope_summary": 1,
+        "fulltext_robots_disallowed": 1
+      },
+      "official:ecb_press": {
+        "outside_requested_window": 62
+      },
+      "official:bis_press": {
+        "outside_requested_window": 19
+      },
+      "official:fca_rss": {
+        "outside_requested_window": 58
+      },
+      "official:esma_news": {
+        "outside_requested_window": 21
+      },
+      "official:dtcc_insight_20261014": {
+        "outside_requested_window": 1
+      }
+    },
+    "alphavantage": {
+      "input": null,
+      "prefilter_dropped": 0,
+      "duplicates_with_other_sources": 0,
+      "kept_alphavantage_version": 0
+    }
+  },
+  "classifier_input": "/Users/caiwenqi/Documents/DTCC-External-Risk-Intelligence/Capstone_Project/data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds/classifier_input.csv",
+  "next_step": "Review evidence coverage; use --dry-run for a cost estimate without invoking AWS."
+}

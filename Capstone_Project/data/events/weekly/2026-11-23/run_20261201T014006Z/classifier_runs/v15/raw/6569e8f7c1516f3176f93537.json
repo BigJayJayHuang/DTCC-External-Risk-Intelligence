@@ -1,0 +1,61 @@
+{
+  "document_id": "83f56fcbd25651372f5fbfd3c9a6efa37da49428f0f732cd5a11c9041450d002",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23915/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "50d9ac6d18246b3ab6d92670ab98d495c2453814aa642e9da97e59e115f83a2b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_39GhUswRrPPrLN9TxMGQrM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "FINRA amends Rule 11892 for 23/5 overnight trading bands",
+              "summary": "FINRA filed a proposed rule change with immediate effectiveness to amend Rule 11892 (Clearly Erroneous Transactions in Exchange-Listed Securities) to address overnight protected bands for 23/5 trading, following the SEC's approval of those bands. This is a regulatory adaptation to extended-hours US equity trading.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23915/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend Rule 11892 (Clearly Erroneous Transactions in Exchange-Listed Securities) in Light of the Commission's Approval of Overnight Protected Bands for 23/5 Trading"
+              ],
+              "confidence": 0.6,
+              "notes": "headline_only. The rule change has immediate effectiveness (certainty 2). 23/5 overnight trading is a change to trading hours for US exchange-listed securities, which maps to ECS-SET-01 (changes to trading hours for US cash equities that settle at NSCC/DTC). Distinct from EV0003 (NSCC 24x5 clearing go-live) — this is a FINRA clearly-erroneous-transaction rule amendment specific to overnight protected bands. Effect date set to announced_date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2651,
+    "outputTokens": 738,
+    "totalTokens": 7762,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5352
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

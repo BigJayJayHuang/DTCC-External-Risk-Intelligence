@@ -1,0 +1,21 @@
+{
+  "kind": "front",
+  "run_id": "front_20261127T094618Z",
+  "prompt_version": "card-front-prompt-v1:71cf3db75c34",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "cap_usd": "0.20",
+  "dry_run": true,
+  "week": "2026-11-09",
+  "cards_called": 9,
+  "records": 20,
+  "playbook": "data/narratives/card_playbook.csv",
+  "playbook_sha256": "e35559648b36a3cb1b759c88288dc77c1aee9ebf7d4c2e6a7039b44d9b8063ff",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "estimated_cost_usd": "0",
+  "estimated_cost_without_cache_usd": "0",
+  "status": "dry_run",
+  "worst_case_estimate_usd": "0.2171"
+}

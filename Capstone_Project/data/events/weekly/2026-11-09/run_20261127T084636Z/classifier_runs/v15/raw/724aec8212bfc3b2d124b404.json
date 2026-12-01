@@ -1,0 +1,57 @@
+{
+  "document_id": "242c9682a1b03d6f3e79370d4b6006b103836227d14d84b2e470ca1640d2b56c",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNS1ZVblVQaVVZT0hCWVFKYXVhV2hyTlVpV1A3dFdDMTJnbDNjaDQ3SGZRVEVKX3VrWjloeVVPazAydUpDTkw1MnVUWnZ4T2hyZjBCTjVpd05jaWx1M2laVlYyZS1GVmZiNHJOQ3h5bzh5MVhRb01HUThlalJESnNTcHktb1dKX1F2dEIzMTdlR2w0RVBxVmQ0RElaVHJ3UXZnRXY3X2JSTmFQcFdDMzYzaUVoSFZQekJmZkRLWS1LNA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2b29a571ec28476abb00aae7e14f4e7f335736159dea52dcec9b6ea446a176c1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NyS2arwL84cTNcBrVhM009",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US firm (French bank) with no stated link to US markets, DTCC participants, or US market infrastructure. XE-CYBER requires a cyberattack at a large US market participant, a DTCC vendor, or US market infrastructure. The article names no such entity and asserts no US nexus.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2076,
+    "outputTokens": 467,
+    "totalTokens": 6916,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3688
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

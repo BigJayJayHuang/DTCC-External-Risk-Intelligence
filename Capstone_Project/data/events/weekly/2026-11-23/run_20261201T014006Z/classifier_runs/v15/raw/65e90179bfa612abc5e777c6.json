@@ -1,0 +1,57 @@
+{
+  "document_id": "e221c9c468c864c15035fd493fc1433120c7853dc863f1309a887ecbb7b70b1f",
+  "url": "https://files.dtcc.com/download/assets/25281-26/23df3b4ce82b11f187c32a60a404a379",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d4d5cb6f1fd0629b8e2892f31a830042172bf4d69ba7115dbfd2c622c99f420c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Rj8AihgGepiagIp9fF28DA",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "DTCC internal rule filing to amend DTC Operational Arrangements (securities eligibility criteria). This is a DTCC product/operational housekeeping notice with no risk angle matching any card's Step 1 — no market move, no member stress, no cyber event, no settlement cycle change, no clearing mandate milestone, and no external event described. Not relevant to any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2570,
+    "outputTokens": 480,
+    "totalTokens": 7423,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3735
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

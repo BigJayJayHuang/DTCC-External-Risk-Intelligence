@@ -1,0 +1,63 @@
+{
+  "document_id": "2cd75409a02f81b22508af36ca31a75a6a078b65c35663c9ea2d3a2386ad233b",
+  "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23746/self-regulatory-organizations-cboe-clear-us-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9fc787067feb11df6c80253a12516a41ff8a3aaefae6433d2e8c40091fe49212",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_G5B62iVZLkCJcZbMfls0wU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Cboe Clear U.S., LLC is a separate CCP for options/securities contracts and is not a DTCC entity (FICC, NSCC, or DTC). A fee schedule change at Cboe Clear does not describe any event matching a card's Step 1 — it is a routine internal fee amendment at a non-DTCC clearinghouse with no stated link to DTCC processes."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2452,
+    "outputTokens": 488,
+    "totalTokens": 7313,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 4373,
+    "cacheDetails": [
+      {
+        "ttl": "5m",
+        "inputTokens": 4373
+      }
+    ]
+  },
+  "metrics": {
+    "latencyMs": 4137
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

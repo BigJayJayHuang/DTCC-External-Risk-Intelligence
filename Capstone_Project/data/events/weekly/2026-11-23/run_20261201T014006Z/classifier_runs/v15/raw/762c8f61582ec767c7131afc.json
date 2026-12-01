@@ -1,0 +1,57 @@
+{
+  "document_id": "3ac2a9754a56622555ef328062c897057216a6fc2c0f09398d57abe6281b07d4",
+  "url": "https://files.dtcc.com/download/assets/GOV2312-26/a3051c88e80e11f1b9052a60a404a379",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4f85e0b759b592637f67ab8a832cdc05e1e0c11573cc5f614257172e76b349ba",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HkHwTSphcRTcwXqZW6qLOQ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "DTCC administrative notice announcing the 2027 holiday schedule for FICC. This is a routine operational calendar notice with no risk event — no market move, no regulatory change, no member stress, no cyber incident, and no settlement disruption. It does not describe any outside event matching a card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2582,
+    "outputTokens": 465,
+    "totalTokens": 7420,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3529
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

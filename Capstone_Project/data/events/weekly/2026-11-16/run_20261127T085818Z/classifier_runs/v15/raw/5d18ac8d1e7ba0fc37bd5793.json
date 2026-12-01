@@ -1,0 +1,57 @@
+{
+  "document_id": "1c763f601f8c893f130d71bfd7434ad5a262f9e43679f77315c2f74065937870",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23424/self-regulatory-organizations-cboe-exchange-inc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "213916e8e14212eeb565d47d285835cd1dddcd3f8498cbc7652ede57128129ac",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_CQzpCTBcWMgzNJlMq3g6dm",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cboe fee schedule amendment for options exchange; no event matching any catalog card's Step 1. Futures/options fee changes at Cboe are out of scope unless a link to DTCC/FICC/NSCC/DTC is stated, and none is stated here.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1899,
+    "outputTokens": 460,
+    "totalTokens": 6732,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3916
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

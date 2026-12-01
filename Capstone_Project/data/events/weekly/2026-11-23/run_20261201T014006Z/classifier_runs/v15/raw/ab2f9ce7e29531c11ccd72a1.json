@@ -1,0 +1,57 @@
+{
+  "document_id": "c8c5e5536cf4a9b7ac034af376110ba78fb2e02ebf9eb5cc6fe16421d5846140",
+  "url": "https://files.dtcc.com/download/assets/a9864/74bdb390ea9c11f1979b2e67ca981600",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4f3d3f309f9ab408923c26cc031462d16f608365c8405dbf4e35207077f00b50",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_WXLy8L7xYOvfS2usNYoxct",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine DTCC holiday schedule notice for Christmas Day 2026. This is an internal operational calendar notice, not an outside event of any catalog type. No market move, regulatory action, member stress, cyber incident, or settlement disruption is described.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2571,
+    "outputTokens": 450,
+    "totalTokens": 7394,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3306
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,62 @@
+{
+  "document_id": "4272bbc09a072bc7f4116ec018a0b5a9a7ff7ecdc839aac7291f508e94edcb27",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaG1hYkEwVnlMLUFmcEFxZXEtSjlPTmo5RzJENUZtcFlUeFliUU1oQTNtZW5Kdm1BTXhodW8tU3ktazdiQnM5V3FsSnY2X3YtVFF6cVI0SjU5SHB0SWhYR1l4VkFEWk9JYVZTUjZLUFV2dWc2WGswXy1sM3NPQWNhWnUyVUxObDc2am5qOGRwNldLVUExTXNMTXh1TkZMVW1EMmlIQjFhSkREczhocmprYmxn?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "508e6946421933451a2661efe702e9bf2215b9a078d7d33aa898ee941e4f97df",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5RkTTmqoDvToaklbIRXS7V",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US and global Treasury yields plunge amid AI market rout",
+              "summary": "U.S. Treasury yields and global bond yields fell sharply as traders fled an AI-driven market selloff, suggesting a flight-to-safety move. The sharp yield swing is relevant to FICC GSD margin requirements and, given the equity selloff context, NSCC liquidity.",
+              "card_ids": [
+                "FICC-GSD-01",
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-21",
+              "effect_date": "2026-11-21",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Investing.com",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaG1hYkEwVnlMLUFmcEFxZXEtSjlPTmo5RzJENUZtcFlUeFliUU1oQTNtZW5Kdm1BTXhodW8tU3ktazdiQnM5V3FsSnY2X3YtVFF6cVI0SjU5SHB0SWhYR1l4VkFEWk9JYVZTUjZLUFV2dWc2WGswXy1sM3NPQWNhWnUyVUxObDc2am5qOGRwNldLVUExTXNMTXh1TkZMVW1EMmlIQjFhSkREczhocmprYmxn?oc=5",
+              "evidence_quotes": [
+                "U.S. Treasury yields and global bond yields plunge as traders flee AI rout"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; yield plunge implies sharp move in Treasury prices relevant to GSD margin; \"traders flee AI rout\" implies equity selloff relevant to NSCC liquidity. No magnitude or specific details provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2051,
+    "outputTokens": 802,
+    "totalTokens": 7226,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5056
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

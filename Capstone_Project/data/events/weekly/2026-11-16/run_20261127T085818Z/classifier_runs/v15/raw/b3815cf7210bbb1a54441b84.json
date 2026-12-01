@@ -1,0 +1,63 @@
+{
+  "document_id": "0e2d199bdf2ab12ad1b9f8bc9dcbafad27ac4f1e679e415bc446229b275c3d7d",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23646/self-regulatory-organizations-cboe-bzx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3051721e54d83e350e0feb189d611be6ffed9c5548552627487420373a7edf17",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_t3eneRaxmdJxucBxUdvveV",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cboe BZX amends rules for Global Trading Hours sessions",
+              "summary": "Cboe BZX Exchange filed a proposed rule change, effective immediately, to amend queuing period, order and quote entry, and opening auction times for its Global Trading Hours (GTH) sessions. This change to extended/overnight trading hours on a US equity exchange is relevant to settlement cycle considerations at NSCC/DTC.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "Cboe BZX Exchange, Inc."
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23646/self-regulatory-organizations-cboe-bzx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend Rules 21.2(a), 21.6(c), and 21.7(b)(1) and (c) for the Queuing Period, Order and Quote Entry, and Opening Auction Times Regarding the Global Trading Hours (\"GTH\") Sessions"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. The rule change is immediately effective (certainty 2). GTH session timing changes on a US equity exchange touch ECS-SET-01 (trading hours for US cash equities that settle at NSCC/DTC). Reach set to 1 (business_line) as this affects one exchange's extended-hours session rather than the full market. No detail on magnitude of change available from headline alone."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2042,
+    "outputTokens": 735,
+    "totalTokens": 7150,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5623
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

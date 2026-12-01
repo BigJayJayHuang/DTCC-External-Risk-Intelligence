@@ -88,12 +88,13 @@ def check_line_table(table, card_ids):
         rows = table.get(cid, [])
         if not rows:
             errors.append(f'{cid}: no business-line row')
-        if len({r['risk_family'] for r in rows}) > 1:
-            errors.append(f'{cid}: risk_family differs between its rows')
+        for k in ('risk_family', 'risk_subfamily'):     # display fields (§5); must agree across a card's rows
+            if len({r.get(k) or '' for r in rows}) > 1:
+                errors.append(f'{cid}: {k} differs between its rows')
         if len(rows) > 1 and (any(not r['id_suffix'] for r in rows) or len({r['id_suffix'] for r in rows}) < len(rows)):
             errors.append(f'{cid}: several rows need distinct non-empty id_suffix values')
         for r in rows:
-            if r['business_line'] not in DASHBOARD_LINES:
+            if r['business_line'] not in DASHBOARD_LINES | {'All'}:         # All = DTCC-wide card (Across DTCC view only)
                 errors.append(f"{cid}: business_line {r['business_line']!r} is not a dashboard line")
     errors += [f'{cid}: row for a card not in the final16 registry' for cid in table if cid not in card_ids]
     return errors

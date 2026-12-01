@@ -1,0 +1,64 @@
+{
+  "document_id": "9e7c354b37e8c1d31ef4e503d35a52ec263b1798b1402333f13cdcaa1fcc5568",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9dab45b370d72c831a134490d4ebf40975f78e4bd14db5060d2836549f11d533",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_jaz7oNVusUvO25QSyKmia0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank warns customers of cyberattack",
+              "summary": "Chase Bank has warned its customers of a cyberattack. As a major US bank and DTCC participant, this could disrupt participant systems and settlement operations.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase Bank"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "NBC 5 Chicago",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZUZDT09na19FdzJ4V0YzcndRNDFCazV1MzF2aU8weEo2MGJRTmtYZWVRQlUxcFRWSnYwREVtYWdFeTZtTF94M1ZMd1dTX1c2N1FSUVJHMlJkTHp4TEdkNEM1M3pYYUxHQ1NhTmVHd0t3ZUFxWHI3Y25sanZ1MWtBcWZIREN1Vk5zeWxOZVFkd1A3Mkk4RVpKWWtR0gGiAUFVX3lxTE5yZUpkQkVZVTh0OUJfelFkeGxLdC1lWFl2aGF3TnlOMTFfVXpoY0Q0VDI1RTQ4alV5Y2VObzdqb1lvSmNVZlFSNUFWY3JheFp3c2x3a3ZjZE5DRUZUblgteFptN3lnQXo0V1F5N3dObXljVXRaeFFfaElLWFhNd0Z6OE00djROU3RrUnJOVkkzOEdtWnhLWER4QkZHcDhKVThEdw",
+              "evidence_quotes": [
+                "Chase Bank warns customers of cyberattack"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. No details on scope, nature, or impact of the cyberattack. Chase (JPMorgan Chase) is a major US bank and DTCC participant; a cyberattack could affect participant systems and settlement. XE-MEMBER stage set to 1 (stress signal) as a precaution given the major participant status, though the headline does not confirm operational or financial stress beyond the cyber incident itself. Confidence lowered due to lack of detail."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2199,
+    "outputTokens": 980,
+    "totalTokens": 7552,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6156
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

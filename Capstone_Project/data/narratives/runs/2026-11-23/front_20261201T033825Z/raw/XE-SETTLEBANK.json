@@ -1,0 +1,36 @@
+{
+  "key": "XE-SETTLEBANK",
+  "request_sha256": "5df1be157b4ac7cefeb6a346f754142a1b5e1c5672de8b49db4aa1d375ffe662",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0SZnO7qGxAr5zm8TeT8Z1y",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "Chase Bank software bug: GSD and NSCC settlement at risk",
+              "headline_source": "driving_event",
+              "what_happened": "A Chase Bank software bug disrupted and then resumed transactions on Nov 16.",
+              "so_what_front": "A settling bank outage can prevent Fedwire payments and deliveries from completing, disrupting GSD and NSCC settlement.",
+              "action_id": "XE-SETTLEBANK.a2",
+              "so_now_what_front": "Verify with GSD and NSCC settlement operations that contingency procedures are ready to activate.",
+              "action_reason": "S is at its highest level due to a live settling-bank disruption; contingency readiness needs immediate confirmation."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1421,
+    "outputTokens": 257,
+    "totalTokens": 3166,
+    "cacheReadInputTokens": 1488,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.00942084"
+}

@@ -1,0 +1,62 @@
+{
+  "document_id": "5c8aa27dad058d77feeeb616d673d0f77ddc54eacc770a3b28298e5ec81d1da9",
+  "url": "https://files.dtcc.com/download/assets/GOV2313-26/8da7c68ee8ee11f1b9e806525de15cc9",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7e5f8948da89493e94d230f562f922fd0134a9c4091db49343efe8acd3080713",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_TtE4D3IY3IAGOykmUWjDE5",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "DTCC notice: sponsored member deletion update",
+              "summary": "DTCC issued notice GOV2313-26 on 2026-11-25 announcing a deletion of a Sponsored Member, with updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s). No further details are provided in the summary.",
+              "card_ids": [
+                "FICC-GSD-03",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [],
+              "announced_date": "2026-11-25",
+              "effect_date": "2026-11-25",
+              "stage": 3,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/GOV2313-26/8da7c68ee8ee11f1b9e806525de15cc9",
+              "evidence_quotes": [
+                "DELETE SPONSORED MEMBER Notice: GOV2313-26 Summary: Updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s) noted here."
+              ],
+              "confidence": 0.4,
+              "notes": "Summary-only DTCC notice. The notice title \"DELETE SPONSORED MEMBER\" indicates a sponsored member is being removed from FICC GSD's Sponsored Service, which is relevant to FICC-GSD-03 (GSD onboarding and Sponsored volume) and XE-MEMBER (member surveillance/default management). No firm name, reason, or magnitude is given. Stage set to 3 (DTCC ceases to act for the member) based on \"DELETE\" language, but confidence is low due to the sparse summary. Reach set to 0 (single participant) as no indication this is a major participant."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2528,
+    "outputTokens": 727,
+    "totalTokens": 7628,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6323
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

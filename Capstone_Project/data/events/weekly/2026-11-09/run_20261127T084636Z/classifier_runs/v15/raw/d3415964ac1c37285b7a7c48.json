@@ -1,0 +1,57 @@
+{
+  "document_id": "986dec4fbf2f45d1bd715335508635361842f8ebc6787b8a5799514f2b892d46",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVWNLelhfclpDRzBRT3JQRGZXQjZSdXFiaDhCanMyUUs0RV9LMU9vbkN5ek5JZVZYSGU3dTJkeUxsLTd1cXFNSDdYUHN5alN2X2RFQmRjTUFWUXRzQ2YwZm5pbndaSXF5M09KQzA3MEo5R2FFdUdPdC1ORG1Md0FRdUNPQ2VvQzVpRGMwU2Z5OVRmQlhVaGZSNERoaw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2654edac0f814ce5bf46038867187d6d972ab8910d0297cf466439e377ab5458",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_KKv05evwonCzzteaY4CYGw",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about a cyberattack on France's blood bank (a healthcare/medical supplies institution), not a US financial market participant, DTCC vendor, or US market infrastructure. No link to DTCC, FICC, NSCC, DTC, or any covered financial entity.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2036,
+    "outputTokens": 460,
+    "totalTokens": 6869,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3495
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

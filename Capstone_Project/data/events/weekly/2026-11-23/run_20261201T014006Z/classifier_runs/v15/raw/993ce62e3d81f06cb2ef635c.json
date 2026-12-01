@@ -1,0 +1,57 @@
+{
+  "document_id": "fc310f539bd2c146c34325b9cf51ed561d43c4b4c0a4759ea29ea8b5337f5b5f",
+  "url": "https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0c3e61575921527ec9c7f4cd26c3316828cc3ec6d6413cbd122a5414ce50d32a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_oQcbjE0tuiSAtieFIDLwbV",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "The article announces a routine SEC advisory committee meeting to discuss tokenized securities, bankruptcy, and accounting oversight. It describes no concrete market event, regulatory action, member stress, or operational incident matching any card's Step 1. It is a meeting notice/explainer with no new risk-relevant event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2591,
+    "outputTokens": 459,
+    "totalTokens": 7423,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3388
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

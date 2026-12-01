@@ -1,55 +1,106 @@
 {
-  "run_id": "2026-10-14T20:20:34+00:00_c971edcf",
-  "as_of_date": "2026-10-14",
-  "new_records": 0,
+  "run_id": "2026-12-01T01:34:49+00:00_f251dd89",
+  "as_of_date": "2026-11-30",
+  "new_records": 10,
   "revised_records": 0,
-  "unchanged_records": 1297,
+  "unchanged_records": 1472,
   "successful_sources": [
-    "fema",
     "fred_SOFR",
-    "dtcc_notice_feed"
+    "fred_EFFR",
+    "fred_BAA10Y",
+    "fred_MORTGAGE30US",
+    "fred_VIXCLS",
+    "fred_DGS10"
   ],
+  "partially_successful_sources": [],
   "failed_sources": [],
   "skipped_not_due": [],
   "source_results": [
     {
-      "source_id": "fema",
-      "counts": {
-        "unchanged": 12
-      },
-      "requests": [
-        {
-          "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?%24filter=declarationDate+ge+%272026-10-07T00%3A00%3A00.000Z%27+and+declarationDate+le+%272026-10-14T23%3A59%3A59.000Z%27&%24select=disasterNumber%2CdeclarationDate%2CincidentType%2Cstate%2CdeclarationType%2CincidentBeginDate&%24orderby=declarationDate&%24top=10000&%24skip=0",
-          "rows": 12,
-          "duplicates_merged": 116,
-          "status": "downloaded"
-        }
-      ]
-    },
-    {
       "source_id": "fred_SOFR",
       "counts": {
-        "unchanged": 286
+        "unchanged": 283,
+        "new": 2
       },
       "requests": [
         {
-          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2025-09-09&coed=2026-10-14",
-          "rows": 286,
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 285,
           "duplicates_merged": 0,
           "status": "downloaded"
         }
       ]
     },
     {
-      "source_id": "dtcc_notice_feed",
+      "source_id": "fred_EFFR",
       "counts": {
-        "unchanged": 999
+        "unchanged": 283,
+        "new": 2
       },
       "requests": [
         {
-          "url": "https://www.dtcc.com/rss-feeds/legal/all-important-notices",
-          "rows": 999,
-          "duplicates_merged": 1,
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 285,
+          "duplicates_merged": 0,
+          "status": "downloaded"
+        }
+      ]
+    },
+    {
+      "source_id": "fred_BAA10Y",
+      "counts": {
+        "unchanged": 282,
+        "new": 3
+      },
+      "requests": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 285,
+          "duplicates_merged": 0,
+          "status": "downloaded"
+        }
+      ]
+    },
+    {
+      "source_id": "fred_MORTGAGE30US",
+      "counts": {
+        "unchanged": 57
+      },
+      "requests": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 57,
+          "duplicates_merged": 0,
+          "status": "downloaded"
+        }
+      ]
+    },
+    {
+      "source_id": "fred_VIXCLS",
+      "counts": {
+        "unchanged": 284,
+        "new": 1
+      },
+      "requests": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 285,
+          "duplicates_merged": 0,
+          "status": "downloaded"
+        }
+      ]
+    },
+    {
+      "source_id": "fred_DGS10",
+      "counts": {
+        "unchanged": 283,
+        "new": 2
+      },
+      "requests": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2025-10-26&coed=2026-11-30",
+          "rows": 285,
+          "duplicates_merged": 0,
           "status": "downloaded"
         }
       ]
@@ -67,8 +118,8 @@
   "business_risk_scores_generated": false,
   "status": "success",
   "snapshot": {
-    "file": "capstone.sqlite3.gz",
-    "sha256": "26820bed016ebecb2137a777eb1e4e02ff509bb55401c011b1b6e8e5b189a094",
-    "bytes": 12392653
+    "file": "capstone_fred.sqlite3.gz",
+    "sha256": "aa7ca885862e229f7fa9a8b020589bbf14faff2e56605d1dbcaf8b546f9e08cd",
+    "bytes": 33292892
   }
 }

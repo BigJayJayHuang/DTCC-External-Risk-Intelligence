@@ -1,0 +1,57 @@
+{
+  "document_id": "e8444adf3ccda68b5a7603e74c1a3974975fdb6e1f6093fdc6d90ff340e04d7e",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23091/self-regulatory-organizations-nasdaq-texas-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e9425bbf322ef0f1b6b2c0d109cdefc2b7947b2bde7185cd2807755664f9a241",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_eoKHYSUydu2HyfLkvVW5bI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options regulatory fee change at Nasdaq Texas; options clear outside DTCC scope, and no link to FICC, NSCC, or DTC is stated. No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1915,
+    "outputTokens": 438,
+    "totalTokens": 6726,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2951
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

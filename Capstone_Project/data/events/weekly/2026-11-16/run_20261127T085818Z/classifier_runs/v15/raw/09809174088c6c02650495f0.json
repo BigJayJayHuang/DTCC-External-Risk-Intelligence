@@ -1,0 +1,63 @@
+{
+  "document_id": "08e828ffeda110a7a760e5dcb6ce8404311200e7a64513a50657feb20090a104",
+  "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9e03249cfbe3c9676080b19796c43ae91c9763c54406731a08b79acb0a91b396",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_pMrmQQpv8RMxa98WkSLE5H",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank software bug disrupts and then resumes transactions",
+              "summary": "Chase Bank experienced a transaction disruption caused by a software bug before resuming normal operations. As a major US bank and settling bank, an operational outage at Chase is relevant to money settlement processes at FICC, NSCC, and DTC.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank"
+              ],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-16",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "The New York Times",
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93dFVwN0t2YXBDbTFOQW9iRG5PSWg4U29fdkp4SlJLbUFiU1dOOHpTOE5FUVMwbDhRTGxrSWxkaWcxT0FrejhVUGFMS0hZODlNTk9FRTlFQ19ydGtIYW54Q3B5SmNKMEQ3dXVENw?oc=5",
+              "evidence_quotes": [
+                "Chase Bank Resumes Normal Operations After 'Software Bug' Disrupted Transactions"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The disruption has resolved (\"resumes normal operations\"), so certainty is 2 (confirmed event). Chase is a major US bank and a key settling bank; an operational outage is directly relevant to XE-SETTLEBANK. Reach set to 2 / major_participant given Chase's systemic role. No detail on duration or scope of the disruption is available from the headline alone."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1967,
+    "outputTokens": 746,
+    "totalTokens": 7086,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5177
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

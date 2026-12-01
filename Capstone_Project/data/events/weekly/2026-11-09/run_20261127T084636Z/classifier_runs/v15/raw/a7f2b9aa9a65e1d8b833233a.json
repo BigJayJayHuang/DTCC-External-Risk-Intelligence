@@ -1,0 +1,57 @@
+{
+  "document_id": "1ee6867cdbb6f3c3818c41cf816ecb3f04af48e3d69450ac807785387cf4fbaf",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2abaf8fb31f59caf677afe190616271dacdeb41f4fefe438df4740ea392fc353",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_OYGlRS1JWpb76PZVOgPN3o",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine Federal Reserve annual pricing announcement for its own payment services (check clearing, ACH, instant payments, wholesale settlement). No stress event, no DTCC-member credit/operational issue, no market disruption, and no link to DTCC/FICC/NSCC/DTC processes described in the catalog. The XE-SETTLEBANK card requires an operational or credit problem at a settling bank or a Fedwire disruption; a routine fee schedule update does not qualify.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2347,
+    "outputTokens": 504,
+    "totalTokens": 7224,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4450
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "b16c9d06309b01166cda1439a987ebf29446f29eeded7123d0f710172a03f1a2",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22853/horizon-investments-llc-and-horizon-funds",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "07eb8c374582e57675e9be2ee06625d45f9952e36a2331b712cd3a65267a1407",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_w7n1wvpZ1MAxresI7xF9dl",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Headline-only item; the text \"Horizon Investments, LLC and Horizon Funds\" states only a name with no event, action, stress signal, market move, or regulatory development. No concrete event matching any catalog card can be identified from the text alone."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1857,
+    "outputTokens": 454,
+    "totalTokens": 6684,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2935
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

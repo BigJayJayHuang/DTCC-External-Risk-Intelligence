@@ -1,0 +1,61 @@
+{
+  "document_id": "3258bff0ef98548434be2b07f1f9d2872e4c685a7c277ae1b6eddb39439e7278",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNGFsdEhjMUV0cTc5UHBqaGotcHpBWlZSczRPdGhRVmZrN0cxOWVMTEIydnB5RVlQaGpJZ0JfYzJ1Z1VUMjlCVHFkdmJCb3hFM2F1d2V4bmJqSk1kQ2E0UEdBUDVBQmVfTEttQmkxSk1BWDkzNnN5ZERhMnFpT3dKSEh0MWtMOE5YR3EtTkM5YmU?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9c9c13bffdba2c34cde8f91a1d6934725debec08f9e2661a78060307f2dd47c7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_CZHYMfhPuT15BEwCABVY1x",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "non_us_with_us_link",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "T+1 trade settlement cycle to begin in January",
+              "summary": "A headline-only article reports that a T+1 trade settlement cycle is set to begin in January, with no further detail on jurisdiction, authority, or scope.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 1,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-22",
+              "effect_date": "2027-01-01",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Financial Express",
+              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNGFsdEhjMUV0cTc5UHBqaGotcHpBWlZSczRPdGhRVmZrN0cxOWVMTEIydnB5RVlQaGpJZ0JfYzJ1Z1VUMjlCVHFkdmJCb3hFM2F1d2V4bmJqSk1kQ2E0UEdBUDVBQmVfTEttQmkxSk1BWDkzNnN5ZERhMnFpT3dKSEh0MWtMOE5YR3EtTkM5YmU?oc=5",
+              "evidence_quotes": [
+                "T+1 trade settlement cycle to begin in Jan"
+              ],
+              "confidence": 0.35,
+              "notes": "headline_only. The outlet is The Financial Express, an Indian financial newspaper, suggesting this may refer to India's T+1 transition rather than a US event. No jurisdiction, authority, or scope is stated in the text. The US T+1 go-live is already recorded as EV0002 (effect_date 2024-05-28), so this is likely a non-US event. Geography set to non_us_with_us_link is speculative; downgraded to non_us if no US link is confirmed. Effect date of 2027-01-01 is an approximation of \"Jan\" from the headline; no year is stated. Certainty lowered to 1 (announced but unconfirmed details). Reach set to 1 (business_line) given uncertainty about scope and jurisdiction."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2008,
+    "outputTokens": 868,
+    "totalTokens": 7249,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6054
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

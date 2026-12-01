@@ -1,0 +1,57 @@
+{
+  "document_id": "447933f85ce99ee24dd607f2f03d6fda03185beab171ce6962efcdaf717f46bc",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23659/bc-partners-lending-corp-et-al",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "61e3f8d14a43fe0b2f780d61abde03d4e00dc8860712df1474e471f25000eba5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Ojv40yBtPnPUv6NEJ7OmZM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only item (\"BC Partners Lending Corp., et al.\") from the Federal Register. The title alone names a lending entity with no stated event, no market or regulatory action described, and no link to any catalog card's Step 1 trigger. Insufficient information to establish relevance; treated as non-event filing notice.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1827,
+    "outputTokens": 468,
+    "totalTokens": 6668,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3284
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

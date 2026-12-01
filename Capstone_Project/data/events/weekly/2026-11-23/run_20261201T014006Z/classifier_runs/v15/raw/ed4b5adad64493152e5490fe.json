@@ -1,0 +1,61 @@
+{
+  "document_id": "dfbba9a08efbc0cdb4609813384519d5f76083450492f147b62bd08744269910",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24068/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d27015b4b14d485d79238127fc052b9ac7af903a52b2140567cbdae2c680f539",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_VNqgCnUurRhSJptHkIefs5",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "FINRA amends Rule 6190 for overnight price bands under Reg NMS",
+              "summary": "FINRA filed a rule change with immediate effectiveness to amend Rule 6190, incorporating overnight price bands established under the Regulation NMS Plan to Address Extraordinary Market Volatility. This relates to 24x5 or extended-hours trading circuit-breaker mechanisms for US equities.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-27",
+              "effect_date": "2026-11-27",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24068/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend FINRA Rule 6190 To Incorporate Overnight Price Bands Established Under the Regulation NMS Plan To Address Extraordinary Market Volatility"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The rule change introduces overnight price bands for US equities, which is directly relevant to extended-hours/24x5 trading and settlement at NSCC/DTC (ECS-SET-01). Immediate effectiveness means certainty=2. Confidence is limited by headline-only content; no detail on scope or go-live date beyond the filing date. Effect_date set to announced_date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2630,
+    "outputTokens": 693,
+    "totalTokens": 7696,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5111
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

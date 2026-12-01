@@ -1,0 +1,57 @@
+{
+  "document_id": "581027303f2f31e4c97ef2e7e92d576f726174c3765eebadcbf909ff848f692a",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23338/self-regulatory-organizations-24x-national-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "866e9f3fc205a25ba00dc078b352e05e53c3403f3d82356b13620bc24bfa884e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_uxlmeqjrRL2Q3sP5sOPUOb",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Internal exchange rule change amending a Warrant Performance Incentive Program at 24X National Exchange LLC. This is an exchange-internal incentive/compensation program amendment with no market disruption, settlement cycle change, or other Step 1 event matching any catalog card. Not relevant to DTCC processes.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1905,
+    "outputTokens": 462,
+    "totalTokens": 6740,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3421
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

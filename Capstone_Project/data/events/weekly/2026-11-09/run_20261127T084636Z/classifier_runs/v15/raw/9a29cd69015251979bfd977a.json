@@ -1,0 +1,57 @@
+{
+  "document_id": "173d31adb9ca0051fa3b7b3fe91318ce3f64c249bfc0168863f161e93ec64f3c",
+  "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdk1MRnU4TmhRQmdRbTVSR2hSaThuS25KWVF4MF9zWlRoUFdnMnhCRExwc0NwNmFNNUtSMnZlSUNvMTAweFc3ZWJ2cTRWSXg0VjZxRTZ0SFIzQkc4OEhIdVdPcTF2ejRlX1IwTGd4bmJFNmJRVGVQa1ZJZXNCN3AtYTVnbmhldFNTMkJBeW5EWThjbVpnYkp3WlRrc2s0Y2tVczlKTTlTQnZMVTh3YjBhTm1yTG5OZw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e8476646422730cae363c7bf7ca71b5057972a8704248d4754cf26134cb42bc4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_a3iTzLCApsq4rg2jMcRBdW",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Deutsche Bank downgrading Cognizant (CTSH) is a stock analyst rating action on a technology/IT services company, not a DTCC member or major financial market participant. This does not match any card's Step 1 scenario.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2068,
+    "outputTokens": 451,
+    "totalTokens": 6892,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3418
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

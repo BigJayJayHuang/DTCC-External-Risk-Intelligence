@@ -1,0 +1,66 @@
+{
+  "document_id": "328b3cbf3ba23db837d94a95703d1bc48ab9e331a8272152d1223f676964cd30",
+  "url": "https://files.dtcc.com/download/assets/25278-26/c8a24e82e77f11f19775c67365505b31",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "eab383836be92b251e384b88f28aa1ed11d7066b07960ba50628579025f411f1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_E30pmGtuo2vcggLmcU0K8k",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "TotalEnergies Capital commercial paper maturity payment refused at DTC",
+              "summary": "Deutsche Bank Trust Company Americas (DTC #1503), acting as Issuing Paying Agent for TotalEnergies Capital (TEC4, CUSIP 89158M), refused to pay maturity presentments for Corporate Commercial Paper due 11/23/26 through DTC. In accordance with DTC rules, the issuer's payment will not be completed on that date.",
+              "card_ids": [
+                "ECS-DTC-01",
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "single",
+              "named_participants": [
+                "TotalEnergies Capital",
+                "Deutsche Bank Trust Company Americas"
+              ],
+              "announced_date": "2026-11-23",
+              "effect_date": "2026-11-23",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/25278-26/c8a24e82e77f11f19775c67365505b31",
+              "evidence_quotes": [
+                "#1503 has refused to pay the maturity presentments for this Issuer's Corporate Commercial Paper that are due and payable on 11/23/26 through DTC",
+                "in accordance with DTC's rules and procedures, this issuer's payment will not be completed today"
+              ],
+              "confidence": 0.9,
+              "notes": "Structurally similar to EV0012 (BPCE commercial paper refusal at DTC) but involves a different issuer (TotalEnergies Capital) and a different IPA (Deutsche Bank Trust Company Americas). Not marked same_as_event_id as it is a distinct issuer/event. Reach set to 1 (single issuer/IPA) rather than 0 because the IPA is Deutsche Bank Trust Company Americas, a significant settling bank participant, though the direct impact is limited to this issuer's CP. ECS-DTC-01 is the primary card; XE-SETTLEBANK applies because the IPA/settling bank refused payment."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2558,
+    "outputTokens": 787,
+    "totalTokens": 7718,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5409
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

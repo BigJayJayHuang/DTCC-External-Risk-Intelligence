@@ -1,0 +1,57 @@
+{
+  "document_id": "84567f7e60800f300ca79c60629fe35bf0219ebd0074656737d3ef68da014c23",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPU213cXdaNWM3WlpFT285b1N5R2QyWFVLUjBGMWFwMDB3a1VlUXpMVU1XMGlFUzdoekRYRmdrSHpkMVgzYVVNTDBHNUozQVlPQ0NVTl9aZnJaajI2cTJob3VNeHRsLVU0SHlaME92Y2xUWmFNcXI5VTl1U19PQ3plTnRuaWljM3RWbDBJRnVEOTBtVDVUZ2lOajVhenRWSm52NExKZmV3?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "48aa43aed226a001e80fbf35f7bd51ec74b8126e0080b7d5899ecfc990769f99",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_efaT58otkNPeNn6RCfbGtg",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack targets Indonesian banks only. The article states no link to US markets, US firms, or DTCC participants. Geography is non-US with no stated US link, so no catalog card applies.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2015,
+    "outputTokens": 443,
+    "totalTokens": 6831,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3342
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

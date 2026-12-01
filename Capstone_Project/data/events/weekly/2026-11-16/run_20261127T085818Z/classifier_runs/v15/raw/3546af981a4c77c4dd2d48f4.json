@@ -1,0 +1,57 @@
+{
+  "document_id": "5113f52b53377827d4245713f7ce6f3c2bb012b6a10ea4d5154393d98bca1ebd",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSUd0endXNWRoTURUYmZNQ3k5dVBBOGt3MUxyTWc0N191VFVPQzVyVjJjQm4tOGlGMUZOTmpzQnBiTFcxRXpwU3N0RTY4RVMzRGktX3NMekhsUGNObm1CelFyRkxpYnU1RmdwVXc1QnVaNkN1LWpiRTJjOVFBUXd3YkFieFM0ZHRYOGRKXzctOVlwWGFRNVU4bEtMWGhVei16M1JyQW5JMURNcy1aWWNBWmpIdHM?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b25c4693f354a8e1f4bbe36b8d278f9f45501ba3b1f67100b7f8323fd04bf6f7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_DOFj4ou3xuVFuCqhthRfVz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "New World Development is a Hong Kong property developer, not a US bank, broker-dealer or DTCC member. A 54% share drop on a rights issue at a non-US, non-financial firm has no stated link to US markets or DTCC participants. No card matches.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2056,
+    "outputTokens": 459,
+    "totalTokens": 6888,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3832
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

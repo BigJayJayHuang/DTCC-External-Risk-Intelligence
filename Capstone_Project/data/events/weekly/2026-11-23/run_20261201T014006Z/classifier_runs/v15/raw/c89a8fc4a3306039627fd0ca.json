@@ -1,0 +1,61 @@
+{
+  "document_id": "9425beb96b5e6b497d5fefde2bf98d74b8c7f3b0e407743dbb6410c251c0486f",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmlzZ191RFhlME1kMTEwVEZycWJ4LWk4a2xocUIxQkxvQWFFNTc5V1ZsNTZPai1SNlpaTlBuUXJjVUlUaGhvUHcxOEpybGE0ZGRRaXNybWpPS2YtaGtLeVJQNV9EUm5zMGJTRW5yTFRiT3ZYQ3NVRnNBWFFrVF9xZUVxcVcyNUNYODgxVkE2VENqU2JjbzI2Uy03LTc0MV9YbW9MREluLXkxX1lsbVRhODBxdGo?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5faa3f9092993c9e3a1e356dc230ad7ae9cb8a1ee0e59e1f5174d6497b5441e5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_W5rIFnje0Fp0mxto0DJPIC",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff attributed to midterm election results",
+              "summary": "A stock market selloff is reported, with Trump attributing it to midterm election results. No magnitude or specific index levels are provided.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-26",
+              "effect_date": "2026-11-26",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "24/7 Wall St.",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmlzZ191RFhlME1kMTEwVEZycWJ4LWk4a2xocUIxQkxvQWFFNTc5V1ZsNTZPai1SNlpaTlBuUXJjVUlUaGhvUHcxOEpybGE0ZGRRaXNybWpPS2YtaGtLeVJQNV9EUm5zMGJTRW5yTFRiT3ZYQ3NVRnNBWFFrVF9xZUVxcVcyNUNYODgxVkE2VENqU2JjbzI2Uy03LTc0MV9YbW9MREluLXkxX1lsbVRhODBxdGo?oc=5",
+              "evidence_quotes": [
+                "Trump Blames the Midterm Election Results for the Stock Market Selloff"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; selloff confirmed as having occurred but no magnitude, index levels, or volume data provided; effect_date set to announced_date as no specific event date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2701,
+    "outputTokens": 760,
+    "totalTokens": 7834,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4498
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

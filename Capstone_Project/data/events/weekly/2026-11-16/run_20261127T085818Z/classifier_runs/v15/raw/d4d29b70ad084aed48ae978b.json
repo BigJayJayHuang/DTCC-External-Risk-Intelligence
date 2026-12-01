@@ -1,0 +1,64 @@
+{
+  "document_id": "77b06ff1aa680682476de2934d9df7f3fb3072d9216f93bafa65f7eceb506c64",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23339/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "cee17c245e43e0b6afa91a9a0f663909f17880716eb1d6ec660253c0ff04a409",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_1LtKGjSny7IcBEhBh9x0fL",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": true,
+              "same_as_event_id": "EV0003",
+              "title": "FINRA amends Rule 6121.02 for 23-hour trading circuit breaker resumption",
+              "summary": "FINRA filed a rule change with immediate effectiveness to amend Rule 6121.02, addressing how trading resumes following a Level 3 market-wide circuit breaker halt in the context of the industry's expansion to 23-hour, 5-day-per-week trading hours. This is a regulatory follow-on to the 24x5 trading hours expansion already recorded as EV0003.",
+              "card_ids": [
+                "ECS-SET-01",
+                "XE-DISRUPT"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [
+                "Financial Industry Regulatory Authority, Inc."
+              ],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23339/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-and",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend FINRA Rule 6121.02 Concerning the Resumption of Trading Following a Level 3 Market-Wide Circuit Breaker Halt in Connection With the Industry's Expansion of Trading Hours to 23 Hours Per Day, 5 Days Per Week"
+              ],
+              "confidence": 0.6,
+              "notes": "headline_only. Linked to EV0003 (NSCC 24x5 clearing go-live, effect_date 2026-06-28) as a regulatory follow-on: FINRA is updating circuit breaker resumption rules to accommodate the expanded 23h/5d trading session. Adds new information (specific FINRA rule amendment, announced 2026-11-17) not present in EV0003. ECS-SET-01 applies because the rule change directly concerns trading hours for US cash equities that settle at NSCC/DTC; XE-DISRUPT applies because the rule governs settlement timeframes under a market disruption (Level 3 circuit breaker halt). Effect date set to announced_date as no separate effective date is stated in the headline."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2068,
+    "outputTokens": 867,
+    "totalTokens": 7308,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6986
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

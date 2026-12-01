@@ -1,0 +1,63 @@
+{
+  "document_id": "8bbc45c57fc92e0754d2da37cc8c46214d1ee96c1a63e826b2d20f3509fbcfaf",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zWVd0VTRLTkFhaHlDLTNmZUNmLXkzd3ZLQVBULVd3Wk5GTDBPNzA1TkRGSmlzM0NlTURMX01hdmZHSHE2SW1zbE5OTE80ZjhfX1BZMTFJY2pyUGJjYktrVEJzT0VGelQxQmE5RjhlZkxEcjUwQ21KWnRTZS3SAYIBQVVfeXFMT3hWLTZLb043cWxGX05UYWkwT3dJRVRFV0NqN3pOMFVjLUdVT29LZDB5SXpGSXczejdKV2dxY05oSjVyWE1zZmVTNktfb2U3dDYzSVJQVUYwSFNNSzVZZnJ0LU5UOGxoV3FJUkRUeW1vOEZOal8wR1c0MGp5a2FxdndjUQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d80b2ab4cde705288f53569d010fb226bd674177a960d5165fd2c5bc16e13a63",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_eI5qWWo66eKi0LZ4xSejE8",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft 365 massive outage takes down Outlook and services",
+              "summary": "Microsoft experienced a massive outage affecting Outlook and other Microsoft 365 services, prompting an apology. As a major cloud/software provider widely used by US financial market participants, this outage could disrupt participant systems and messaging.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "CNBC",
+              "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zWVd0VTRLTkFhaHlDLTNmZUNmLXkzd3ZLQVBULVd3Wk5GTDBPNzA1TkRGSmlzM0NlTURMX01hdmZHSHE2SW1zbE5OTE80ZjhfX1BZMTFJY2pyUGJjYktrVEJzT0VGelQxQmE5RjhlZkxEcjUwQ21KWnRTZS3SAYIBQVVfeXFMT3hWLTZLb043cWxGX05UYWkwT3dJRVRFV0NqN3pOMFVjLUdVT29LZDB5SXpGSXczejdKV2dxY05oSjVyWE1zZmVTNktfb2U3dDYzSVJQVUYwSFNNSzVZZnJ0LU5UOGxoV3FJUkRUeW1vOEZOal8wR1c0MGp5a2FxdndjUQ",
+              "evidence_quotes": [
+                "Microsoft apologizes for massive outage that took down Outlook and other 365 services"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. The article confirms a completed, major outage at Microsoft affecting 365 services including Outlook. Microsoft is a major technology vendor widely used by US financial market participants (banks, broker-dealers, DTCC itself), making this relevant to XE-CYBER (participant system disruption). The article does not explicitly name any DTCC member or financial firm as affected, so reach is set to 1 (group) rather than 2. Certainty is 2 as the outage is confirmed and Microsoft has apologized. Effect date set to announced date per headline only."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2157,
+    "outputTokens": 955,
+    "totalTokens": 7485,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6253
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

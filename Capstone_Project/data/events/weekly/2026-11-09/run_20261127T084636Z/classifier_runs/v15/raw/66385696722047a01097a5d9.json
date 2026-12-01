@@ -1,0 +1,57 @@
+{
+  "document_id": "4083cb5058bf15985b58d77d0327b5fa0007c5f639d810c1bc7643aca927f79b",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUG9GQ1lDQmVlYnE3SGJDZW5EYWI2b0E5UDQyREpFUHhGSk5XQ0VSTXBxZzdpV0JlRFo3a3JPd3RlOTJQVVdmZEpJSTRfdTBRUmY5UzhJbFg5bUNzTmRaWDFzV3B0Vk4wQkNySkR3bkVWMVJIbHkxbjU4T09aNS14WDRoWm55dktJckdYcmZCZUcyMjlVNjk0bFhZdFV2c3M5dGpTQUtGc0U2YThFMHhsNkVVdDY?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ca8bf563f10b60120c9a3ece0f33bbe070c842f3391eaa7d688f3de54b9dc106",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_I8rDc0kjpoGgZA696FkM20",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes a hedge fund founder purchasing a personal London property. This is a personal real estate transaction with no connection to US Treasury/repo markets, DTCC processes, or any card Step 1 event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2068,
+    "outputTokens": 442,
+    "totalTokens": 6883,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3087
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

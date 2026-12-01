@@ -1,0 +1,64 @@
+{
+  "document_id": "cc6ecb233587e23f012c60f9bf375e9ae2f485c6c32e8a977c90c2ebba89ff03",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e79458e3cc7e862c8be1e9c8854ec5c644348d4105d152518c1183dea778f9cd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_MwoRUy0bOBxf4XKTv87QHj",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "SEC proceedings on FICC GSD Guaranty Fund rule change",
+              "summary": "The SEC has instituted proceedings to determine whether to approve or disapprove a proposed rule change by FICC, as modified by Partial Amendment No. 1, to establish a Guaranty Fund at the Government Securities Division. The proceedings indicate the proposal is under formal regulatory review and not yet finalized.",
+              "card_ids": [
+                "FICC-GSD-01",
+                "FICC-GSD-03"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [
+                "Fixed Income Clearing Corporation"
+              ],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22851/self-regulatory-organizations-fixed-income-clearing-corporation-order-instituting-proceedings-to",
+              "evidence_quotes": [
+                "Order Instituting Proceedings To Determine Whether To Approve or Disapprove a Proposed Rule Change, as Modified by Partial Amendment No. 1, To Establish a Guaranty Fund at the Government Securities Division"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The article is a Federal Register notice of SEC proceedings on a FICC GSD proposed rule change to establish a Guaranty Fund. A new Guaranty Fund at GSD would directly affect GSD margin/loss-mutualization mechanics (FICC-GSD-01) and GSD membership/clearing structure (FICC-GSD-03). Certainty set to 1 (formally proposed/announced but not yet approved). Effect date set to announced_date as no separate effective date is given. Confidence lowered due to headline-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1995,
+    "outputTokens": 734,
+    "totalTokens": 7102,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5327
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

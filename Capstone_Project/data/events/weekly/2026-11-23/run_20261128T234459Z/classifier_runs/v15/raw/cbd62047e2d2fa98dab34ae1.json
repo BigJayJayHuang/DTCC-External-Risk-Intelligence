@@ -1,0 +1,57 @@
+{
+  "document_id": "5ade7c158aaf792261a1c5144518c0815747052cad7979d148a87cab739307fa",
+  "url": "https://www.cftc.gov/PressRoom/PressReleases/9331-26",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "17b2e6c77cda6c2ea7786b4722f9d993fcaa33d020c9eab577385dc24ad35bae",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_v89WTWiKLytPbLl8rPhXXS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "CFTC staff advisory concerns crypto assets for financial resources requirements at swap execution facilities, designated contract markets, and derivatives clearing organizations. This is outside DTCC's scope (futures/derivatives/crypto clear elsewhere). No link to DTCC, FICC, NSCC, or DTC is stated in the article.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2560,
+    "outputTokens": 466,
+    "totalTokens": 7399,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3436
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

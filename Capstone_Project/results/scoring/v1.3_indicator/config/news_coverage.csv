@@ -2,3 +2,6 @@ week,news_coverage,run_id,review_sheet,note
 2026-10-19,manual_register_only,,,before the weekly news run
 2026-10-26,manual_register_only,,,before the weekly news run
 2026-11-02,headline_level_ai_screen,data/events/weekly/2026-11-02/run_20261109T203937Z,data/events/review/review_2026-11-02_run_20261109T203937Z.csv,prompt v1.6; every required row decided by Wenqi Cai
+2026-11-09,headline_level_ai_screen,data/events/weekly/2026-11-09/run_20261127T084636Z,data/events/review/review_2026-11-09.csv,prompt v1.6; every required row decided by Wenqi Cai
+2026-11-16,headline_level_ai_screen,data/events/weekly/2026-11-16/run_20261127T085818Z,data/events/review/review_2026-11-16.csv,prompt v1.6; every required row decided by Wenqi Cai
+2026-11-23,headline_level_ai_screen,data/events/weekly/2026-11-23/run_20261128T234459Z|data/events/weekly/2026-11-23/run_20261201T014006Z,data/events/review/review_2026-11-23.csv|data/events/review/review_2026-11-23_part2.csv,"prompt v1.6; completed in two parts (runbook 1b): part 1 = Mon Nov 23 ET, part 2 = rest of the UTC week (run review_2026-11-23_run_20261201T014006Z.csv renamed _part2); every required, auto and date_review row of both sheets decided by Wenqi Cai"

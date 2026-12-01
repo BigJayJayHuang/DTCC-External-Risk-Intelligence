@@ -1,0 +1,57 @@
+{
+  "document_id": "413dc01a8fb1f7fab55e5689a8d7da9a630dba1619652ab0c5b152d8c91e2cb0",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23553/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "20bc8a68bf5ffd4b0b25ae3415f7fd16b2441bd3b807f33b12bedfe0bafa0dc4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_XSDZXkiVGiwtRCjPSNrAVI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative rule change amending TXSE information circular requirements — a housekeeping/disclosure rule for a single exchange with no stated link to DTCC processes, settlement cycles, market disruption, or any other catalog Step 1 event.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1950,
+    "outputTokens": 448,
+    "totalTokens": 6771,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3506
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

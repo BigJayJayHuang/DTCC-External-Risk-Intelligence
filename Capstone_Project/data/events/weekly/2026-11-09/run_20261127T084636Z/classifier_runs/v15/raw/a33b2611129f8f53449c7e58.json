@@ -1,0 +1,57 @@
+{
+  "document_id": "9dec154f597042b28e65f9db7bd7976f227c18bcb3839451c7e631b90659bc3c",
+  "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWVZ5NTV3M1dJekZUNFA5SXJFM1FrNlE1SGgzckRBclFfeVlQUk02LXhvLTVHalNlXzNQOVNtUERYWW11MWtjU1JXbVZ0NDF3bEV5R3hYSnBQSzVMV3EtNUJjZEtQaDBRdWFWOXAyLXNkcDEtZVFaRzdGMld1VXczdnZER0kweEozNGVTZDlqcmQyZjBGNHF3czNJdw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "62e18cb9f47a03091185fe473f7dc9c7b6c830ea68d3785110815687e42fb4e6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iPkh9Ok0sfXMJJJFoJe0Ac",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes falling mortgage rates and rising purchase applications — a general real estate/consumer finance story with no stated stress, spread widening, margin impact, or link to DTCC/MBSD processes. A rate decline and volume uptick do not match FICC-MBSD-01's Step 1 trigger (mortgage rates jump, MBS spreads widen, heavy TBA pipeline stress). No catalog card is triggered.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2022,
+    "outputTokens": 490,
+    "totalTokens": 6885,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4194
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

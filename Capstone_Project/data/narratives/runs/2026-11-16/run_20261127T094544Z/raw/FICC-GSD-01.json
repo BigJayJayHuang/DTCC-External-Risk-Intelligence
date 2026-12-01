@@ -1,0 +1,50 @@
+{
+  "card_id": "FICC-GSD-01",
+  "request_sha256": "3ae4fd31f8d01d9d06e4902996412f78abe79e1009c3df29fa9c351bd4d68ec3",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_35a1Nu2IzzF0c2KeQJ0lVg",
+            "name": "submit_narrative",
+            "input": {
+              "so_what": "The daily move in the 10-year Treasury yield, bp reached the 85th percentile of 463 prior weeks; larger price moves on members' cleared positions change required margin at GSD; V 1 of 5 (low vs own history).",
+              "so_now_what": "Watch daily moves in the 10-year Treasury yield (Nov 20 peak: 12 bp) and the next quarterly PQD release; also note SEC proceedings on FICC GSD Guaranty Fund rule change (effective Nov 10, 2026).",
+              "facts_used": [
+                "S_set_by",
+                "signal.percentile",
+                "signal.prior_weeks",
+                "signal.daily_values",
+                "transmission_chain.mechanism",
+                "transmission_chain.dtcc_process",
+                "V_short",
+                "V_tier",
+                "driving_event.title",
+                "driving_event.effect_date",
+                "watch_sources",
+                "latest_available_pqd_quarter"
+              ],
+              "caveats": [
+                "chain_confidence is Medium, not High",
+                "S_source is market only; driving_event is noted context but does not set S",
+                "related_news is headline-level only and not used as scoring evidence"
+              ]
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1645,
+    "outputTokens": 336,
+    "totalTokens": 4308,
+    "cacheReadInputTokens": 2327,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.01174041"
+}

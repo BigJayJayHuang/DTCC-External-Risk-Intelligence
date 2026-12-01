@@ -1,0 +1,57 @@
+{
+  "document_id": "2c1955626fdecc3ebaa1aec637b74dc8dcc34ce5e8094919b780912808da84fc",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23652/self-regulatory-organizations-ice-clear-credit-llc-notice-of-filing-of-proposed-rule-change-relating",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1ad4f673474f76b4a4bc7f2591a54007809b39a0897d77b86b59d2b77e3b29ab",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_YUpGPbH9DpiG0xCXzoy9nY",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "ICE Clear Credit LLC is a CDS (credit default swap) clearinghouse, not a DTCC/FICC/NSCC/DTC entity. The proposed rule change concerns CDS clearing rules, end-of-day price discovery, and default auction procedures — none of which map to any card in the catalog covering US cash securities (Treasuries, agency MBS, US equities, money-market instruments). Out of scope.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1961,
+    "outputTokens": 493,
+    "totalTokens": 6827,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3601
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

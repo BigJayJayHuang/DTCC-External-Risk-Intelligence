@@ -1,0 +1,64 @@
+{
+  "document_id": "d05c828c72ccc68c8b05ace5ad60f1e0322c62c252a5a7f1101adb1c5c88b4ef",
+  "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3c6780eb5b318c591585a6ca81372b7e1ba8a197c6998b40b61743e7ba79ff8b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_oz42a73NF0gqGyceQkdRj5",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase attributes Monday banking outage to cyberattack",
+              "summary": "JPMorgan Chase has attributed a Monday banking outage to a cyberattack. No further details on scope or impact are provided in the headline.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "KTEN",
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSHRPc184TmxfcDdWbkJIODdSQVcxSWVOZlRlNzhkNVpybTJ3eHYtSkxfNVZmMzFFcWlJZWQ0RTVNelg1NEJuTk5jd3JoR0Uwc0VkUTZLWTFiamZ4QWx5eVA1YUkzR2tDamRzeDdUX3dIb2VlM2JNQ2NkWEFpZUZiTXpfS1kwaTBFWmp3Rkk1d3VWbDgtTEdTd3Y0cVd4aDVad0hKdkZtQVZvVzNNRF9hQmZSRmNiNWllT3ZSdUtoVHI4MkxKM3dWd2RB?oc=5",
+              "evidence_quotes": [
+                "Chase now blames cyberattack for Monday banking outage"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Chase (JPMorgan Chase) is a major DTCC participant and a key settling bank; a confirmed cyberattack causing a banking outage is relevant to XE-CYBER (participant system disruption) and XE-MEMBER (major participant under operational stress). Stage set to 1 (stress signal) for XE-MEMBER as no DTCC/regulatory action or default is indicated. Effect date set to announced_date as no specific outage date is given beyond \"Monday.\" Confidence lowered due to headline-only content and lack of detail on scope or duration."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2082,
+    "outputTokens": 887,
+    "totalTokens": 7342,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5698
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

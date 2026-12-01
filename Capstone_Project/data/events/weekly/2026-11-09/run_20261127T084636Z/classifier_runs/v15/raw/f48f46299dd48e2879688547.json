@@ -1,0 +1,61 @@
+{
+  "document_id": "771c6513844ed6fede83f4ca89f20c80e7e3a3d02441cdd63a04b993574e74ab",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWWJuRWlmNFR2TDdoVDFNWmd5Mng3Q2dtLW8ySlM5ekxFdHlXOWhJQXg3aDA3SjF4S2RJX3BEYUJCSXZwbTJoQzM4T0llOS04X0JjS0FjaW9mWm9Nbkh4TS1kR1B1RHVCSDB0Uk5CSlBLVXdpbUY4NmpPUG5wRV9TMEtyOVRmY3M4Slp5TUpaUnBRUWpTWnpWeDdjY0FwdGRNRzJRNnhfSWhHOHdocEdXclhjNDNGRFNPMWdabw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b951a799fa635c494e7bde2eaba2a395f384c838a13bd1dd0168380e8c32ffd3",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Me0rLDGPtRtHvRArVlzQEH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury yields surge on hot CPI data",
+              "summary": "US Treasury yields surged after a hotter-than-expected CPI reading revived expectations of Federal Reserve tightening. The sharp yield move raises GSD margin requirements for FICC members.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Investing.com",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWWJuRWlmNFR2TDdoVDFNWmd5Mng3Q2dtLW8ySlM5ekxFdHlXOWhJQXg3aDA3SjF4S2RJX3BEYUJCSXZwbTJoQzM4T0llOS04X0JjS0FjaW9mWm9Nbkh4TS1kR1B1RHVCSDB0Uk5CSlBLVXdpbUY4NmpPUG5wRV9TMEtyOVRmY3M4Slp5TUpaUnBRUWpTWnpWeDdjY0FwdGRNRzJRNnhfSWhHOHdocEdXclhjNDNGRFNPMWdabw?oc=5",
+              "evidence_quotes": [
+                "US Treasury yields surge as hot CPI revives Fed tightening bets"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; no magnitude given for the yield move; effect_date set to announced_date as no separate date provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2062,
+    "outputTokens": 761,
+    "totalTokens": 7196,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4657
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

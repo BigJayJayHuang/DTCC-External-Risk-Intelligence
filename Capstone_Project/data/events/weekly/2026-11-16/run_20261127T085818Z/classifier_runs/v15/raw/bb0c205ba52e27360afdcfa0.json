@@ -1,0 +1,57 @@
+{
+  "document_id": "0c440148aecd8e78236e2be6406828c4a088b2877b4239f3696fdfd3ff76bc96",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23331/self-regulatory-organizations-miax-pearl-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0baab8cc37daa8d70c04f7f7c7a2d72220ae4324317129f9a7b9af3ca126cd29",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ZrbfLfmIB9Bdd33c0M3Oan",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options exchange fee schedule amendment (MIAX PEARL) to exclude extended-hours options volume from fee/rebate calculations. This is an options market administrative fee rule; options clear outside DTCC scope and no link to FICC, NSCC or DTC is stated.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1998,
+    "outputTokens": 457,
+    "totalTokens": 6828,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3692
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,63 @@
+{
+  "document_id": "d639955c39cfd6f87a13d82c992195c1bbbd747d89a7542459e5c594889e81b0",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZWlZRm9kdXdaMDkwUWdXZVZPM2NTakFfZTFDa3Iwcm5yNXh4enZZVWRpWjBuc2ZpVERzOElVc0h5NjY4eXZnb0w5YUZ4Wm1nRmUwd04xQmNKZDQxOFlQWk12N0FCd3hSQTVLVFFWZmJKbm01S0pCM1AwRXVRZklpdWJfdkJ1N0FDdS1EZGNqTzd4WjZoUy1qZ1QwNktXdUlMWlBDYW9jYlozNEVDV01DSGZlVVc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fe6cec1234c263c89edac5f00ee6d91c220ec4a75d14b35dbcba01964db27a34",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_mq9EVc8z5Like6w2IHYDim",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft declares Code Red after historic outage",
+              "summary": "Microsoft reportedly declared an internal \"Code Red\" following a historic outage, according to internal memos. The scale and nature of the outage could affect US market participants relying on Microsoft infrastructure.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZWlZRm9kdXdaMDkwUWdXZVZPM2NTakFfZTFDa3Iwcm5yNXh4enZZVWRpWjBuc2ZpVERzOElVc0h5NjY4eXZnb0w5YUZ4Wm1nRmUwd04xQmNKZDQxOFlQWk12N0FCd3hSQTVLVFFWZmJKbm01S0pCM1AwRXVRZklpdWJfdkJ1N0FDdS1EZGNqTzd4WjZoUy1qZ1QwNktXdUlMWlBDYW9jYlozNEVDV01DSGZlVVc?oc=5",
+              "evidence_quotes": [
+                "Microsoft declares 'Code Red' after historic outage, internal memos show"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Article describes a major outage at Microsoft, a large technology vendor widely used by US financial market participants. Classified under XE-CYBER as a major outage at a large US market infrastructure vendor. The cause (cyber vs. operational) is not stated in the headline; \"Code Red\" and \"historic outage\" suggest significant severity. Reach set to 1 (group) rather than 2 because the article does not confirm impact on DTCC participants specifically. Certainty 2 because the outage is described as having already occurred."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2694,
+    "outputTokens": 844,
+    "totalTokens": 7911,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6860
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

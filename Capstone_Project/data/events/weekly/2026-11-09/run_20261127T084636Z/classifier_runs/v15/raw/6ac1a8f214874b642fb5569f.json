@@ -1,0 +1,57 @@
+{
+  "document_id": "0720617badcc4f043ebcf40c2c7f2cfb2f0d30cfc1032444e3c3f9fae0bdad21",
+  "url": "https://files.dtcc.com/download/assets/25268-26/4d85204ede1011f18fd85ea75293aa4f",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ead251198754170be55c0d5494f1f1ddf0fb61e34d5494fd027b13c24a45d290",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_H4rfZbyDl2Mwtum9zJXy60",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC operational notice about DTC eligibility and physical share procedures for Cadeler plc (a UK-listed issuer). This is a routine DTC product/eligibility notice with no risk event matching any card's Step 1 — no market move, no member stress, no regulatory milestone, no cyber/operational disruption. ECS-NSCC-08 (retail broker failure/ACATS) does not apply.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2033,
+    "outputTokens": 491,
+    "totalTokens": 6897,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4010
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

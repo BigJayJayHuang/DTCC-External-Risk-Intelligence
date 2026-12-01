@@ -1,0 +1,57 @@
+{
+  "document_id": "c0538cc5d11fa81dc6bdc0fd46234e49b05f948222f3df02391aa64e49d42234",
+  "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd2puT2c5Z1IzNW8tUkVsRGdGeWJXNTk2NG9ETEEtUVFUX1E0WndZeDlkLW1XdjhPN3pIUnJmd2RkOFkwd2FwQS1wbWY4dGtYanZzS3VFSGJRQ29TNUduREtvTGZyMnVvT0RZbkhOcEhCQkllVWRjQUp4aUV5cWF0bHdtamxEYklKVzU2aUVKQTlXd3NoVHFsQTkyQXZqZGc3T20xR2wzaGhxaENDWFJVNjBXdDNOdWZ2NkdYcm5uZHpnbndFN1VZTA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "628531c7d7832cf71cfa3b6a2975dd2cf4ab0edda3b5952c8287e70b43a03dfe",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_M1H0W5kOOEok0npL4eJG2t",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "ICICI Bank is a non-US bank with no stated link to US markets or DTCC participants. A hold downgrade by an analyst (valuation/technical concerns) at a non-US firm does not match any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2077,
+    "outputTokens": 451,
+    "totalTokens": 6901,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3575
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

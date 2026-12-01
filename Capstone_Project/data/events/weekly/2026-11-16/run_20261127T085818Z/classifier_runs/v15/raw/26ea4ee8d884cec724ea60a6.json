@@ -1,0 +1,57 @@
+{
+  "document_id": "133b34305946b95678fe3da8919ebf42ce468658c47beae4e933a0c83f909ba5",
+  "url": "https://files.dtcc.com/download/assets/GOV2306-26/4f4e2e68e1ec11f181e0368015458548",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3f1e92c6e05f8c48a5062c6de297dd3aa53c0ffa95d58653dcb3a9323fe9bc9d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_KoNdsxgm5gBfrjvU67BdoO",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC administrative notice (GOV2306-26) with no substantive content — the body is a boilerplate placeholder (\"Updates/changes impacting DTCC Participant(s)/Member(s)…\") that describes no concrete outside event matching any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1883,
+    "outputTokens": 459,
+    "totalTokens": 6715,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3307
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

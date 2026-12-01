@@ -1,0 +1,57 @@
+{
+  "document_id": "4b9813abbbbcba462a28480f698ccfc797eb48093f0b541668c0381e3b822176",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f4019734bebe868e542d59b0daaa7215d05c993208d83869274a96c315c73c75",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_XWcFwnZsqKwdOi0FLekOhz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Routine Fed survey release reporting on banks' reserve balance management strategies and practices. No concrete stress event, market disruption, member default, cyber incident, or regulatory action of a type described in any catalog card. This is a data/survey publication with no risk event."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2106,
+    "outputTokens": 453,
+    "totalTokens": 6932,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3611
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

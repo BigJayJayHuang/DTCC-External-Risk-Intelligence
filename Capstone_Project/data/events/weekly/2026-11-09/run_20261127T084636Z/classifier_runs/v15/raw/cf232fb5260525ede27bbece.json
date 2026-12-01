@@ -1,0 +1,57 @@
+{
+  "document_id": "ddcea5f860843fe624c69969bf3d7c01f665c139c8caa339242d3e0bcfcfeef5",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR1I0Qi1wcFhBMllPUVFCWjFfSEI0cjExbmQ1OF9BNUN5X3VNSGtOeFZxTElibU10SmlHRS1UZjFwbDlKZDBKR3hsbnZxbGtQWWoyZTNYNmlqaHlXWVZsOWZFdWNHaWpXSmRvVmpQU3Vla1RiWXdWSlFEQnRIbEs5WkljRVl3czg20gGOAUFVX3lxTE14X0FRRDVxMGhpeW9wRU4wN1g0bUIxWUw4UU9meWMwNVBHR3E2cEQ2aEVkb2hFOGFaTEhOel9MMUhIdzZ3LVdWamRiQkkzQUhncXJyOVdHNnRXak9FWWdmTERZcnpWMDA2UEZmY3BmSUd1NV9YRjNXbFl2WHd3SmgtQXBxZ1h0QmhmaFdKZVE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3ad2a4d2e664a1dc927dbcb5c3acbd013b8e8e9cb54b76b05fc542e4c470ae7f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_veTOpWJG6IMOsLdGYJQi2v",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only article about generic security/threat concerns in Europe (supermarket fridges, passenger flights). No named US financial firm, no US market infrastructure, no cyber incident at a DTCC participant or vendor, and no stated link to US markets or DTCC. Does not match any catalog card.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2176,
+    "outputTokens": 462,
+    "totalTokens": 7011,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3660
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

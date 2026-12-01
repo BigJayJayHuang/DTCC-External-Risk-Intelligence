@@ -1,0 +1,57 @@
+{
+  "document_id": "f2309006118e552a4266ba243e876c48cc4c7a9d847c365ff456733b178d79a7",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23904/change-in-bank-control-notices-acquisitions-of-shares-of-a-bank-or-bank-holding-company",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "38a154ac257a093ddd945b4b328df49a4508b5e21aef56c4166ab41865032d54",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_SLcfZ6b7hn3fQPEM6X76kd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Routine Federal Register notice of bank control/acquisition filings. No concrete stress event, no named firm under distress, no DTCC process touched. Generic regulatory notice with no new event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2521,
+    "outputTokens": 445,
+    "totalTokens": 7339,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3315
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

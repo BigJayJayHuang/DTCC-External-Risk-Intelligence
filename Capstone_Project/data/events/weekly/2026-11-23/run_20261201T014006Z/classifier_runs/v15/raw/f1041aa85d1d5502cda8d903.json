@@ -1,0 +1,57 @@
+{
+  "document_id": "2c53da8a39360e87113c28f0ad4c3697d16ea7389fc85990fc28e54d142f8d71",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNekFlN3E1SzB2ZDJjbnQyY3pOLWF0UFFlMEZmRERvTHlxUHlDakM0dFVPeU9vdm1mdUM4cXNUYUx4dWx0enJEeUdYTWJMV3J4XzJEYlJzcWhjRGpHaGNUbTVuZFYyLWF3NXR4VzRicmFHTEFFUTdRaUxuanVKdHdMaEE0MzRKZmpEdG8xTkV1c2ZhZHUxa1RyZTVERDV3eTNhZGc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c67a1e724b5f4aa45e9c2ca21802c1773404c51a943f81e12e545b935c2b5e0a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NxRVEX0YMEFS6smF1iV1UP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Analyst opinion piece on a single stock (GameStop) with a price target. No concrete market event, no DTCC process touched, no card match.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2687,
+    "outputTokens": 431,
+    "totalTokens": 7491,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3103
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

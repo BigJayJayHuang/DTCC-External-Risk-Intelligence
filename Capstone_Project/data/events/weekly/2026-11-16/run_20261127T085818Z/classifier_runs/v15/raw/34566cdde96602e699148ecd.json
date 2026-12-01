@@ -1,0 +1,57 @@
+{
+  "document_id": "80182600c03d7f21f96f7ad911f08a2d4a7098373aa2be6174fd51241e9dd0bc",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23336/self-regulatory-organizations-new-york-stock-exchange-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6282a7398cf990790d89d7642f197821b54adb8adbe53f2ef8342571908ba782",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iYnyPkkOahv84MvRyOAsW0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "NYSE routine price list amendment; no event matching any catalog card's Step 1 (no market move, clearing mandate, member stress, settlement change, cyber incident, or disruption). Irrelevant product/fee notice.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1923,
+    "outputTokens": 445,
+    "totalTokens": 6741,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3239
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

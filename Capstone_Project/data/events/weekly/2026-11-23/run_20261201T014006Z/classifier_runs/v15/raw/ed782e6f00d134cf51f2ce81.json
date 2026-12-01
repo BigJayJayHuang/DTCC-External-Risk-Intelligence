@@ -1,0 +1,57 @@
+{
+  "document_id": "bd1ba7073d7682e92e723b09f1a5250395d13874e6a6ac9c90991da449e514ce",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24070/ox-gamma-llc-notice-of-filing-of-application-as-amended-for-registration-as-a-national-securities",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "51d4b11d1a6ca3207f25188c9017fb7fbb0a349c74945a16848c487ab43ea4e0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_xjw8Tevuhfd2UsmOVwmgJX",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only notice of a new exchange registration application filing. This is a routine regulatory filing notice with no concrete event matching any card's Step 1 (no market move, no settlement disruption, no member stress, no cyber incident, no clearing mandate milestone). A new exchange applicant seeking registration does not by itself describe an event that touches DTCC processes.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2563,
+    "outputTokens": 474,
+    "totalTokens": 7410,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3675
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

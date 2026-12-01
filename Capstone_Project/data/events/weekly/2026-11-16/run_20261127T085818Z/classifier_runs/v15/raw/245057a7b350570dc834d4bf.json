@@ -1,0 +1,64 @@
+{
+  "document_id": "0e4a9cd7f1b9f41868ccb273a99d349f45bb41e47f43fa549c97b3a0e2e2469b",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "dedcede8231501fbfe9c22cc156111c1f2ceee015e9ac595c7ef3ab69b553415",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qHrAqeeDwLBkFF6CgGLCjq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan software bug slows transactions",
+              "summary": "JPMorgan reports a software bug that is slowing its transactions. As a major US bank and DTCC participant, an operational disruption of this kind could affect settlement flows.",
+              "card_ids": [
+                "XE-SETTLEBANK",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-16",
+              "stage": 1,
+              "source_tier": "major_media",
+              "outlet": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMmhqb0E4Q3hTMkFoVnU5d2Ffby1IUFhtMEROZ2pRZ2xva3dxZTVabklKVnJhRk9XWmxxX0hfM2ZIV1JjQ01yNXJCLXpaaXZmTmV6QkkycXcwV1pNbF91OXptLTA1QjZVM1RhOTN5WHUwTFRtRmNlbkkxc2Nod1oydmFJeV9TZkZfdjBqb1l5TWJXeUVkRVZDdjNzbW10dW80?oc=5",
+              "evidence_quotes": [
+                "JPMorgan says software bug slows its transactions"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Nature and severity of the slowdown are unknown; no detail on which transaction types are affected or whether settlement/clearing flows are impacted. XE-SETTLEBANK applies if JPMorgan is acting as a settling bank; XE-MEMBER applies as a major participant with an operational stress signal. Stage set to 1 (stress signal) for XE-MEMBER. Confidence is low due to headline-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2019,
+    "outputTokens": 795,
+    "totalTokens": 7187,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5504
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

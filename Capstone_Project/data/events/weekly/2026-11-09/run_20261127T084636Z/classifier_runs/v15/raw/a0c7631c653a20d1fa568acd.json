@@ -1,0 +1,59 @@
+{
+  "document_id": "9b608a9e8561ab8e522ec4d25756eb85bbe650891920076adb0e56381e4af717",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22740/order-under-section-36-of-the-securities-exchange-act-of-1934-the-exchange-act-granting-conditional",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "049953338724dac26025258f716adef917888faf6f2769b405d1e34a1ca13daf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_rhlaIP6xCVa6qtopOOngQd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": true,
+              "same_as_event_id": "EV0011",
+              "title": "SEC grants conditional exemptive relief for centrally cleared Treasury transactions",
+              "summary": "The SEC issued an order granting conditional exemptive relief from Section 15(c)(3) and Rule 15c3-3a Note H of the Exchange Act relating to certain centrally cleared U.S. Treasury transactions, published in the Federal Register on 2026-11-09.",
+              "card_ids": [
+                "FICC-GSD-03"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-09",
+              "effect_date": "2026-11-09",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22740/order-under-section-36-of-the-securities-exchange-act-of-1934-the-exchange-act-granting-conditional",
+              "evidence_quotes": "[\"Order Under Section 36 of the Securities Exchange Act of 1934 (the \"Exchange Act\") Granting Conditional Exemptive Relief From Section 15(c)(3) of and Rule 15c3-3a, Note H Under the Exchange Act Relating to Certain Centrally Cleared U.S. Treasury Transactions\"]",
+              "confidence": 0.6,
+              "notes": "headline_only. This is a new regulatory action (SEC exemptive order on customer protection rule for centrally cleared Treasuries) published 2026-11-09, closely related to EV0011 (SEC exemption for non-US/affiliated repo, same date range). Mapped to same_as_event_id EV0011 as it is another SEC exemptive action under the Treasury clearing mandate framework announced on the same date; new_information true as it adds a distinct exemptive order (Rule 15c3-3a Note H relief) not captured in EV0011. Effect date set to announced_date per notes as no separate effective date stated in headline."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2034,
+    "outputTokens": 781,
+    "totalTokens": 7188,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5750
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

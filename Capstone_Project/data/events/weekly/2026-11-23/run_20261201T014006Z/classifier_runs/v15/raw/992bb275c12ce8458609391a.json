@@ -1,0 +1,57 @@
+{
+  "document_id": "24464d54c3ba947b0498f3bf291e67f201e440f24c0b97f67a9079d5f82924bb",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydjNsTkFISVJfQ25uMnBRTnpqRHQ5T0JQTThyWGFFRHBUUzQ2X09uSGpDcEotckRTc2FROWpkcVhDdUdITnNvS3pKY19lRnhKS1ktWXVVQUg0ZUhNaFp1OVVuMmxRSVpwSHctZFA1SEJYWXJqU0t6Q1lUUdIBgAFBVV95cUxNOXEteS1fVlFPSUlxak1lQnh6b2ZtS2ZveVkwT25VX25lcTdfWkdpNDlmNTBqMV9fUjlLYWJrU2luVjFLWVpoVlZMZmF2ZHd2WHItSUgyWmNTWFh1VkphV3NsNTEwS3FmR1JNT1U2QkRKcTgxUTdHZ1kzY3NBT1N0cA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fed52a7c0b896ca764a19d22b3fc7e1ccdd77a0ef4192ca5660ff791548878a7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_cakewb03mbmdwPozQqOL7U",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cyberattack affects banks in Ghana — a non-US event with no stated link to US markets, DTCC participants, or US market infrastructure. XE-CYBER requires a large US market participant, a DTCC vendor, or US market infrastructure to be in scope.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2764,
+    "outputTokens": 458,
+    "totalTokens": 7595,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3317
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

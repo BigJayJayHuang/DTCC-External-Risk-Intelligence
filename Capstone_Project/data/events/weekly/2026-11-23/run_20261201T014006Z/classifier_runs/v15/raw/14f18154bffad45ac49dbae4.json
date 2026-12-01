@@ -1,0 +1,57 @@
+{
+  "document_id": "6a0aef0598ffabcb9dc03fe102afe2fcef0d57d1c303fbd50df7d42943c2140f",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9hQ0Qxb29EMmVRdF9VUUFqcXVlUDNyTDFHN2dORjdFdXpRQUFJY0dtdm9sejJEOVgwdzlqalYyYzVjXzF3RjVKMU15SldfdlBMRjRSS0dwU2NQZ25Na1pTYUdra0J4ODdISUFvTE92TmV3ZVIxbFE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d3e6056818d329624e6cdc539570280dd39be62e9707ec5ffb9ac067a2507277",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_l7WxBJovRnGYVSBxT17skd",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/commentary piece from a market analyst (Tom Lee) predicting a market bottom. No concrete new market event described — it is a forward-looking opinion with no stated selloff, volume spike, margin call, or other Step 1 trigger. Generic reference to a VIX spike does not constitute a reportable event without supporting facts.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2630,
+    "outputTokens": 473,
+    "totalTokens": 7476,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3751
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

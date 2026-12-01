@@ -1,0 +1,57 @@
+{
+  "document_id": "28e9e655b04481eeb24a6951e6410e2fec4ab37373fcc1ef968280d0ad18603d",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNUdhS1ZPRjlFcHpMNVlUTmRYa25RcW1id2tXVm1jS2R6X0JQV0hZUG5ydFJLVE5IMTFnQlZMVkRpLWtPY2JvRTAxOTI5UjROMXlVbWRCQlVSSHBqeFFsejBEcTBnbUxtSDFkcVBHVVFIOWo1Njg0bEZObTdvcmhRd3JaamR0VDFHTWFVVjd3dEN0UVlMaWdZaDR3NUUxU0o4b2pSWk1INm1QeDVQNkp4cjVwb2xva3JvcVZxc0E0MA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0227f71248c3a944a80d462c29c27adaf9d92091a1557827c43a6ff12ddb8dbf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_SUnBlhyT4EoAnnzRdL96nM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Life360 (LIF) is a consumer technology/family safety app company, not a financial firm or DTCC member. A stock downgrade of a non-financial issuer does not match any card's Step 1 trigger.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2070,
+    "outputTokens": 448,
+    "totalTokens": 6891,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3249
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

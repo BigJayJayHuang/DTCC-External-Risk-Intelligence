@@ -1,0 +1,61 @@
+{
+  "document_id": "b23ce7f36cb88c6b892f74dcc880d458fe3fcdda37b9b2a246d20af9ed2cc76e",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zdWFEQjdWNzhxT3RjZ2xlY29TLXZSX0xGWENmTFZfLTFvcTRuT0I4bmU2Znl6RFVrUW8wQXotWk1xRzFiRWU5cFpnTXBGakRGdXhZWHJRbjNUU21rSnZPZW1vN2pMNkxYaWEwUS1OMTFvNW85bkE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "dfeaf161e4afd39dec81777e00fe110c89a84904c6613834f53b9c9acf547920",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_cEoVEZTckCgR3ae0CpWraS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Treasury yields surge past 5% amid inflation pressure",
+              "summary": "Treasury yields surged past 5% as of November 11, 2026, with inflation pressure spreading beyond energy. Sharp yield swings of this magnitude can affect GSD margin requirements.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "finance.biggo.com",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zdWFEQjdWNzhxT3RjZ2xlY29TLXZSX0xGWENmTFZfLTFvcTRuT0I4bmU2Znl6RFVrUW8wQXotWk1xRzFiRWU5cFpnTXBGakRGdXhZWHJRbjNUU21rSnZPZW1vN2pMNkxYaWEwUS1OMTFvNW85bkE?oc=5",
+              "evidence_quotes": [
+                "Treasury Yields Surge Past 5%, Inflation Pressure Spreads Beyond Energy"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; yield level (>5%) is a concrete market event consistent with FICC-GSD-01 (sharp yield swings affecting GSD margin). No magnitude of move or specific date range given beyond the publication date."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2005,
+    "outputTokens": 705,
+    "totalTokens": 7083,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4473
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

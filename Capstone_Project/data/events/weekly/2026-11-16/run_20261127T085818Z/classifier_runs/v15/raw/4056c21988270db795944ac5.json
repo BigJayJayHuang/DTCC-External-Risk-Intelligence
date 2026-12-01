@@ -1,0 +1,63 @@
+{
+  "document_id": "92940fc54ebbf51e5706f04fbfde84efa2ecae8ea419f0ac8c7505fd9f9733dd",
+  "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQV92LTNpV24yUlM5Y0duUndsZktGTThyN0FzRXEwY2dDMmVlYlpjODBlZDVINEIyNDlQRURUYUk2SHB4NWs0Q0dMY0cwU3NwWi1vdTQ3eF93b2JaVktKX1M2S0FrUDBHMTVpQVJ1TlZvMzltbThDMmgxbjdMenE4cjY5TEFfYkJoRGNpUG9NcVU3d3F2NjJ4b1Q4SHl3REl1Z0FXdW95c05lWmptMTBCSGRnQmhYal9venVqSA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a4eb8835fc0f10a5e8396bc1ea7ffa1e360319cd21c89b05e5a374439e8179b8",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6I2nfXTZnbBKyRKi9vZuqR",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase software bug causing disruptions at major US banks",
+              "summary": "JPMorgan Chase has attributed disruptions at major U.S. banks to a software bug. The nature and extent of the disruptions are not detailed in the article.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 1,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-16",
+              "effect_date": "2026-11-16",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "MarketWatch",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQV92LTNpV24yUlM5Y0duUndsZktGTThyN0FzRXEwY2dDMmVlYlpjODBlZDVINEIyNDlQRURUYUk2SHB4NWs0Q0dMY0cwU3NwWi1vdTQ3eF93b2JaVktKX1M2S0FrUDBHMTVpQVJ1TlZvMzltbThDMmgxbjdMenE4cjY5TEFfYkJoRGNpUG9NcVU3d3F2NjJ4b1Q4SHl3REl1Z0FXdW95c05lWmptMTBCSGRnQmhYal9venVqSA?oc=5",
+              "evidence_quotes": [
+                "Chase says 'software bug' could be causing disruptions at major U.S. banks"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. Chase (JPMorgan) is a major settling bank; a software bug causing disruptions at major US banks is consistent with XE-SETTLEBANK (operational problem at a clearing/settling bank). The word \"could be\" introduces uncertainty, hence certainty 1. No detail on scope or whether settlement functions are affected. Effect date set to announced date per policy."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2068,
+    "outputTokens": 820,
+    "totalTokens": 7261,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5040
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

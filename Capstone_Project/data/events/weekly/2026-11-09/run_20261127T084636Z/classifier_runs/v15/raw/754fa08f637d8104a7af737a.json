@@ -1,0 +1,57 @@
+{
+  "document_id": "64f89dd548e3580a66925f8c4ffa02726587b7110375b98c1c61d235da6f9e52",
+  "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23060/federal-reserve-bank-capital-stock",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "38a2bf50c9d83d1d6a8df25436be9568216810bf5157514570d165cfde4b2333",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_7Qqad6EUUNDKhYCdoOfBM3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine annual inflation adjustment to the Federal Reserve Bank capital stock dividend threshold under Regulation I. This is an administrative/mechanical rule with no connection to any card's Step 1 event (no market move, no clearing mandate, no member stress, no cyber/operational event, no settlement cycle change).",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2027,
+    "outputTokens": 461,
+    "totalTokens": 6861,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3470
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

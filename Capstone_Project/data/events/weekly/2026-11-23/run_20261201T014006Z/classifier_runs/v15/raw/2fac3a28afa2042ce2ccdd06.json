@@ -1,0 +1,57 @@
+{
+  "document_id": "58287568a148b3714b94bf042f6ef1a7028d1dda89636065aaefacd1a74f79c5",
+  "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9tWVplNXI4NE5lQnNJb1BVLU5jNGRCVW1BVExnUGg0WVg5ZGUyelZiY1h6NEFjcGpUTWYyR0ttNksxcGctcTM3X3hrRFZndmR1Uk1oZnNMQ3RMdjlHdWhvRkktMNIBXEFVX3lxTE5ZUHhubFQwLTNXenlhbHBiQ0dHbkZsQV9Ha2Z6X3FwUEhmdHhQRTZYWjRKR0x5S3NPNllfY3hFOExvRzZ4TWRua1JQRV9hdmJHcWMyR1R5ZzNQZ2Rp?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "bc7e1b5b5cb06f8ab6582253d62d042d5e2715090ad8c7de8abd4816f8abcb80",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_7sN60L0oNuju1rw6L8qfZU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (Ghana) with no stated link to US markets, US firms, or DTCC participants. The cyberattack and transaction limit changes affect the Bank of Ghana and Ghanaian mobile money (MoMo) services only.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2711,
+    "outputTokens": 452,
+    "totalTokens": 7536,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3237
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

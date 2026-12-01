@@ -1,0 +1,57 @@
+{
+  "document_id": "873749557dc2d016311f208bada67128605eb49b02513d7f98a3b5293f0f48ba",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23649/self-regulatory-organizations-miami-international-securities-exchange-llc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "83f62ab0c9b0613f15d65b6f008dfbeee72e1087df7fb9e5656e0eb350d8d181",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5TGFpYMU0PzNTrFWTEme0C",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article concerns a Miami International Securities Exchange rule change to permit listing of binary options overlying key performance indicators. Binary options are out of scope for the card catalog (futures/options clear elsewhere and no link to DTCC, FICC, NSCC or DTC is stated). No card's Step 1 is matched.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1982,
+    "outputTokens": 466,
+    "totalTokens": 6821,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3574
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

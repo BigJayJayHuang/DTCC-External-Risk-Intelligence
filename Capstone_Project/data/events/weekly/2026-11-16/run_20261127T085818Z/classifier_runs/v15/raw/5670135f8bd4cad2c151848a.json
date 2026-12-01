@@ -1,0 +1,57 @@
+{
+  "document_id": "afcb9b5f30cea7dd976a6a5c72b9d59777610e24f5af031e194db6e8d7cbf559",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23645/self-regulatory-organizations-cboe-edgx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9d3d0ae98b7429dea5b837ce6187945b243227b738b993b33291d83381b5f6cb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_8Goxt2Yaw8D6rq23jAfS4J",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Cboe EDGX rule change concerns options exchange Global Trading Hours session timing (queuing period, order/quote entry, opening auction times under Rules 21.6(b) and 21.7). This is an options-market procedural rule change, not a US cash equities settlement cycle change, and options/futures clear outside DTCC scope. No card Step 1 is matched.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2031,
+    "outputTokens": 484,
+    "totalTokens": 6888,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3844
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

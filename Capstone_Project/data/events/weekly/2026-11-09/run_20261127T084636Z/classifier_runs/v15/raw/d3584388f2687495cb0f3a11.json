@@ -1,0 +1,64 @@
+{
+  "document_id": "8b9ec9f7e9f25db61f36c6ad8e7e530eab87ed4a4737332dd386e871d2b85922",
+  "url": "https://files.dtcc.com/download/assets/25256-26/301a15a8ddf411f18116b2b58d230330",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9a82643cbc1339c779b81c496093538a18bdaa1cf5a0d8727837ae4304ca4c21",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_3XR7TEbNunBWanbm6o9Fq0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "DTC retires Limited Participant Account for Direct Transfer LLC",
+              "summary": "DTCC issued notice 25256-26 announcing the retirement of the DTC Limited Participant Account (LPA) for Direct Transfer, LLC/DRS, participant #7922. This is a change impacting DTCC participants and members.",
+              "card_ids": [
+                "ECS-NSCC-08"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [
+                "Direct Transfer, LLC"
+              ],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/25256-26/301a15a8ddf411f18116b2b58d230330",
+              "evidence_quotes": [
+                "DTC Limited Participant Account (LPA) Retirement: Direct Transfer, LLC/DRS, #7922",
+                "Updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s) noted here."
+              ],
+              "confidence": 0.45,
+              "notes": "Summary-only notice. The retirement of a single DTC Limited Participant Account (LPA) for a DRS participant most closely maps to ECS-NSCC-08 (retail broker exits/abrupt departure triggering ACATS account transfers), though the notice does not explicitly describe a broker failure — it is an LPA retirement which may involve account transfers. Reach is 0 (single, small participant). Effect date set to announced date as no separate effective date is stated. Confidence is low due to summary-only content."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1913,
+    "outputTokens": 696,
+    "totalTokens": 6982,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5413
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

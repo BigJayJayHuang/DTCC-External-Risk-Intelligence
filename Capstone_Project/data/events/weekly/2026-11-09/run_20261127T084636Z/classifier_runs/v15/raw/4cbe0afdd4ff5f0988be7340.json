@@ -1,0 +1,57 @@
+{
+  "document_id": "4f7ba179a275bbb46bd3f67c6c843521f62073edb09e3c87b66f262a05f9abeb",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE81a0R3N1g0bTNIYWUtckF2UFZsRVNIM0haeUdwOFdGcmh2aXNlUEtfQnBiNTFsbnFOUHZleWtXcFY5R2JTYl9vMHJqRUlYOU80NU9kZHg1RVZQTG1xUERzTFI3cVU1aFZqRnVwcDhFME90UHFKc1ZqVGM3Zw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8703009727e0b37a5c90e1bd9e691a87ffffdd82d65b4fbd96776d499182aabd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_fqNdLkHAMWf3jedWFRcRtV",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about a Wall Street analyst's bullish view on GameStop stock due to card collecting. This is a single non-financial-infrastructure stock story with no event matching any catalog card (no market-wide move, no member stress, no settlement or clearing event). The query hint card ECS-NSCC-03 requires record trading volume, which is not described here.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1998,
+    "outputTokens": 480,
+    "totalTokens": 6851,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3722
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

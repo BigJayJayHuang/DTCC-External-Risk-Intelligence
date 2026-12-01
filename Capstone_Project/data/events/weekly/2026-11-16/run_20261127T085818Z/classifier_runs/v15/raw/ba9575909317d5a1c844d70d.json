@@ -1,0 +1,57 @@
+{
+  "document_id": "871cff952878abefd00eca9c91b968a90cce0a7b4d2b879627e00e16ed209d6b",
+  "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPT05rckw3X0ZzNVVOLW1CWTl0QXBpS1hKNVV4SmstTmRTd1lBUHVCRUVESHYzS09nRjFSMFhCajRicXJfOUlFcENRaUxqeGlzWlRCQTNYQ1JORWN5TXBoaW5IWlM3LU5VQVlkUGlBZlQtMFlPcEFRaHdEY1RGY0Q1b2I3UlZGRVIzZ1FrV0x6enpURkdzaTFpREdjdFhTSEQ1THVQLVBJUUo1bG85Yk5Ddlk0UGJEaHg0b051X3dGX2hIYnJzUXBxNFh3eEQ2TlNJdDRpLWViQ29GblFOU19n?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ef0f6e7eb3203959f65d3f7df286efa5c88cbc7bc68c158ad4e79144563a56f6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_s0dLNdrPk96QHQRCYktkKY",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Non-US event (Bank Negara Malaysia, a Malaysian central bank) with no stated link to US markets or DTCC participants. The headline is also a fact-check query rather than a confirmed event, and the subject firm is outside the catalog's scope.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2119,
+    "outputTokens": 453,
+    "totalTokens": 6945,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3480
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

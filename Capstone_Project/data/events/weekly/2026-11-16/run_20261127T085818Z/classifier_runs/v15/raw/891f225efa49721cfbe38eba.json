@@ -1,0 +1,57 @@
+{
+  "document_id": "956799c4df4ceb19afe7ac4eeff53055c2fc32566cfc6ced3328b7f3a942939d",
+  "url": "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8eaadc7d2be055a1c103aaf4994857baa2dc7e74a118301b7e834138f2d2393e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_J4F6uOM8b5Ua4m1olsstao",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Backward Hat Capital is an Indianapolis-based private firm charged with offering fraud; it is not identified as a DTCC member, broker-dealer, bank, or other participant in any DTCC-covered process. The SEC action (TRO, asset freeze) relates to a securities offering fraud, not to any market move, clearing/settlement disruption, Treasury clearing mandate, or other catalog Step 1 event. No card fits.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1970,
+    "outputTokens": 490,
+    "totalTokens": 6833,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3755
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

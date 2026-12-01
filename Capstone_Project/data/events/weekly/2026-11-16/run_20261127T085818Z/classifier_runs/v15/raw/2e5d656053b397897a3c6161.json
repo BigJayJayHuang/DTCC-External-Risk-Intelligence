@@ -1,0 +1,57 @@
+{
+  "document_id": "8ccc65b6c23c11c5e36e4514e62a356f92c2a0c075d2fd9a7b924efe9739f798",
+  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23329/self-regulatory-organizations-nasdaq-ise-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8025cde47bf2d4479794616c5367d75586a25658801dcb1dff0daed83baa8a26",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_QnAW9cY9RzeC5Tg0C7O4a7",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options fee/rebate rule change at Nasdaq ISE — covers options exchange fees only, no link to DTCC, FICC, NSCC, or DTC processes; no card in the catalog covers options exchange fee rules.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1939,
+    "outputTokens": 448,
+    "totalTokens": 6760,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4563
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

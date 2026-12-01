@@ -1,0 +1,57 @@
+{
+  "document_id": "750a971ccf5be57a3659275f6c5e8bee2a19cda6efe75d7eb885f661588be0c0",
+  "url": "https://files.dtcc.com/download/assets/25232-26/8886e6aadfaa11f1ad6e6a0379eaa557",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a43bdfba97c32bf820342c68eda0165542c654030a678c793add4ba194a00ae7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_By8bbAUhcxhtN40uBC9CPy",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine DTC Important Notice announcing a rights offering for Eureka Metals Corp. (a non-financial issuer). This is an administrative corporate-action notice with no event matching any card's Step 1 — no market move, no regulatory action, no member stress, no operational/cyber incident, and no settlement-cycle change.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1998,
+    "outputTokens": 469,
+    "totalTokens": 6840,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3558
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "dac4f0f44649d4261843621a4513cc4caca83301d8680a6d23c7c30a9c189bde",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aam9NQUlpb2MwX2xteFFaaHdjTGlfMUZ5OUpoTFNvc1Nhd2NoN28tYzlqcTM4aTZFT0VkcnpLT08wekVYeEtYQmN3RnB1Qy1Cb21FZWxhWFNReVFCOU5wdG1GcnVLcGFFWmRReXptYUY5dW1OZkE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e865a6e8d440db37bf6e1b5c2ec2ea528c2f46c04e40b1838001c12b887846c1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_JNQCtsXtpyp4IU12XKRnOE",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US event (South Korea retirement pensions frozen by Russian funds) with no stated link to US markets, DTCC participants, or any catalog card type. The query hint to ECS-NSCC-08 (retail broker failure/ACATS) is not supported by the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2625,
+    "outputTokens": 461,
+    "totalTokens": 7459,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3553
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

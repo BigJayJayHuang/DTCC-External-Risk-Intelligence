@@ -1,0 +1,57 @@
+{
+  "document_id": "455563571abdb22c65b3240ba3797fb3de0507a313b002b1980fc45e175d8bff",
+  "url": "https://www.federalregister.gov/documents/2026/11/20/2026-23662/agency-information-collection-activities-submission-for-omb-review-comment-request-extension",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "16c7779e900474624a0bdee17ff7e27c4ceddf4da18747692afe14b6359fbf5b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_gzi4whCA2iX01J9EfCzDZv",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Irrelevant: this is a routine OMB paperwork/information-collection notice for Securities Act Rule 192 (conflicts of interest in securitizations). It describes no market event, no regulatory action affecting DTCC processes, and no firm-specific stress. No card in the catalog covers OMB comment-request extensions for this rule."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1880,
+    "outputTokens": 472,
+    "totalTokens": 6725,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3629
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

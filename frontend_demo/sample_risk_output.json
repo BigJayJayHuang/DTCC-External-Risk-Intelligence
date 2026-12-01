@@ -35,12 +35,14 @@
         {
           "title": "CME Securities Clearing announces new sponsored-access participants",
           "risk_family": "Strategic",
+          "risk_category_legacy": "Strategic",
           "reason": "competitor impact not yet assessed",
           "snapshot": "2026-10-05"
         },
         {
           "title": "CISA advisory on a flaw in widely used trading software",
-          "risk_family": "Cyber",
+          "risk_family": "Cybersecurity and Information Protection",
+          "risk_category_legacy": "Cyber",
           "reason": "unclear whether FICC members use the affected product",
           "snapshot": "2026-10-05"
         }
@@ -65,6 +67,7 @@
         {
           "title": "Fintech announces a blockchain-based equity settlement pilot",
           "risk_family": "Strategic",
+          "risk_category_legacy": "Strategic",
           "reason": "early announcement; no regulatory filing found",
           "snapshot": "2026-10-05"
         }
@@ -76,6 +79,135 @@
       }
     }
   },
+  "risk_families": [
+    {
+      "family": "Business Continuity",
+      "short_label": "Business continuity",
+      "display_order": 1,
+      "coverage": "monitored",
+      "note": "Market-wide disruption that stops normal settlement (XE-DISRUPT)",
+      "cards": {
+        "2026-10-05": {
+          "ECS": 1
+        },
+        "2026-09-28": {
+          "ECS": 1
+        }
+      }
+    },
+    {
+      "family": "Cybersecurity and Information Protection",
+      "short_label": "Cybersecurity",
+      "display_order": 2,
+      "coverage": "monitored",
+      "note": "Cyber events at members or messaging rails (XE-CYBER)",
+      "cards": {}
+    },
+    {
+      "family": "Information Technology",
+      "short_label": "Information technology",
+      "display_order": 3,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (vendor and platform outages); no card yet",
+      "cards": {}
+    },
+    {
+      "family": "Data Management",
+      "short_label": "Data management",
+      "display_order": 4,
+      "coverage": "not_externally_monitored",
+      "note": "Internal data quality and governance; not visible in public data",
+      "cards": {}
+    },
+    {
+      "family": "Processing and Operations",
+      "short_label": "Processing & operations",
+      "display_order": 5,
+      "coverage": "monitored",
+      "note": "Settlement fails and delivery processing",
+      "cards": {
+        "2026-10-05": {
+          "ECS": 1
+        },
+        "2026-09-28": {
+          "ECS": 1
+        }
+      }
+    },
+    {
+      "family": "Clearing and Settlement Financial Risks",
+      "short_label": "Clearing & settlement financial",
+      "display_order": 6,
+      "coverage": "monitored",
+      "note": "Sub-families: Credit; Liquidity; Margin and Collateral",
+      "cards": {
+        "2026-10-05": {
+          "FICC": 2,
+          "ECS": 1,
+          "WIS": 1
+        },
+        "2026-09-28": {
+          "FICC": 1,
+          "ECS": 1
+        }
+      }
+    },
+    {
+      "family": "Corporate Financial",
+      "short_label": "Corporate financial",
+      "display_order": 7,
+      "coverage": "not_externally_monitored",
+      "note": "DTCC's own balance sheet and earnings; not monitored from external signals",
+      "cards": {}
+    },
+    {
+      "family": "Model",
+      "short_label": "Model",
+      "display_order": 8,
+      "coverage": "not_externally_monitored",
+      "note": "Internal margin and risk models; not visible in public data",
+      "cards": {}
+    },
+    {
+      "family": "Legal and Regulatory Compliance",
+      "short_label": "Legal & regulatory",
+      "display_order": 9,
+      "coverage": "monitored",
+      "note": "Rule changes and mandates",
+      "cards": {
+        "2026-10-05": {
+          "FICC": 1
+        },
+        "2026-09-28": {
+          "FICC": 1
+        }
+      }
+    },
+    {
+      "family": "Third Party Risk",
+      "short_label": "Third party",
+      "display_order": 10,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (vendor and service-provider events); no card yet",
+      "cards": {}
+    },
+    {
+      "family": "Human Capital and People",
+      "short_label": "Human capital",
+      "display_order": 11,
+      "coverage": "not_externally_monitored",
+      "note": "Internal staffing; not monitored from external signals",
+      "cards": {}
+    },
+    {
+      "family": "Strategic",
+      "short_label": "Strategic",
+      "display_order": 12,
+      "coverage": "chain_in_development",
+      "note": "Externally observable (competitors and market structure); no card yet",
+      "cards": {}
+    }
+  ],
   "items": [
     {
       "id": "ficc-mandate",
@@ -83,7 +215,8 @@
       "business_line": "FICC",
       "sub_line": "GSD",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_category_legacy": "Regulatory",
       "confidence": "High",
       "shock": 4,
       "vulnerability": 4,
@@ -141,7 +274,9 @@
       "business_line": "FICC",
       "sub_line": "GSD",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "confidence": "Medium",
       "shock": 5,
       "vulnerability": 3,
@@ -200,7 +335,9 @@
       "business_line": "FICC",
       "sub_line": "MBSD",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "confidence": "Medium",
       "shock": 2,
       "vulnerability": 5,
@@ -258,7 +395,9 @@
       "business_line": "ECS",
       "sub_line": "NSCC",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "confidence": "Medium",
       "shock": 5,
       "vulnerability": 3,
@@ -312,7 +451,8 @@
       "business_line": "ECS",
       "sub_line": "NSCC · DTC",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
+      "risk_category_legacy": "Operational",
       "confidence": "Medium",
       "shock": 3,
       "vulnerability": 4,
@@ -366,7 +506,8 @@
       "business_line": "ECS",
       "sub_line": "NSCC",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
+      "risk_category_legacy": "Operational",
       "confidence": "High",
       "shock": 3,
       "vulnerability": 3,
@@ -419,7 +560,9 @@
       "business_line": "WIS",
       "sub_line": "Fund/SERV",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "confidence": "Low",
       "shock": 3,
       "vulnerability": null,
@@ -469,7 +612,8 @@
       "business_line": "FICC",
       "sub_line": "GSD",
       "region": "US",
-      "risk_family": "Regulatory",
+      "risk_family": "Legal and Regulatory Compliance",
+      "risk_category_legacy": "Regulatory",
       "confidence": "High",
       "shock": 4,
       "vulnerability": 4,
@@ -527,7 +671,9 @@
       "business_line": "FICC",
       "sub_line": "GSD",
       "region": "US",
-      "risk_family": "Liquidity",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Liquidity",
+      "risk_category_legacy": "Liquidity",
       "confidence": "Medium",
       "shock": 3,
       "vulnerability": 3,
@@ -586,7 +732,8 @@
       "business_line": "ECS",
       "sub_line": "NSCC · DTC",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Business Continuity",
+      "risk_category_legacy": "Operational",
       "confidence": "Medium",
       "shock": 2,
       "vulnerability": 4,
@@ -640,7 +787,8 @@
       "business_line": "ECS",
       "sub_line": "NSCC",
       "region": "US",
-      "risk_family": "Operational",
+      "risk_family": "Processing and Operations",
+      "risk_category_legacy": "Operational",
       "confidence": "High",
       "shock": 3,
       "vulnerability": 3,
@@ -693,7 +841,9 @@
       "business_line": "ECS",
       "sub_line": "NSCC",
       "region": "US",
-      "risk_family": "Market",
+      "risk_family": "Clearing and Settlement Financial Risks",
+      "risk_subfamily": "Margin and Collateral",
+      "risk_category_legacy": "Market",
       "confidence": "Medium",
       "shock": 2,
       "vulnerability": 3,

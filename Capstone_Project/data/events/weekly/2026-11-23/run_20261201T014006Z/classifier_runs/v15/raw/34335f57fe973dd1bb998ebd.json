@@ -1,0 +1,57 @@
+{
+  "document_id": "051cde8ec158a67c16b2861637c05c0b68b2e3e619f792ff3bbef04c5bc5fbcf",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRalNRQXJscnR0UExUdkVTWHhCWjk2eXYxYXc1LVYwSW8yMy10ci1YMkZBY3FKT2tuUHZWaWtPc2Y3NVE1emZ5eWFLeklCWVVmYW1iVDJTSXZReEtZcWxlT3FCZWNBY25jeWZqRmt6WGlGcGxMTkE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d9a3d08816c8bdc456a147b585017952179e50bdaeb3677a32939b4f084ae671",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iz8O4Qsplw7vIS7Y6bKH5x",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US market move (Taiwan Stock Exchange) with no stated link to US markets or DTCC participants. The mention of Thanksgiving US market closure is incidental context, not a disruption event. No card match.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2652,
+    "outputTokens": 444,
+    "totalTokens": 7469,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3269
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

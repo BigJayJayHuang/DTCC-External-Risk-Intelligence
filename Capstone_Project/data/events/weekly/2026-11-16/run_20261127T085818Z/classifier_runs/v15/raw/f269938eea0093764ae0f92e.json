@@ -1,0 +1,57 @@
+{
+  "document_id": "050674339a33633282350aee9f64e1be2bcd2fe8cf60085736974c7f6eb49c8f",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1kMVM4WGlKeng4M3VUTndNWW1uMVRnS1RsQjU2ZkVpQTVUSnhDVUJRSmpMa2k1cnhjdGdkekhrZ3AxcWswRllrVHoybjBvbjFFSjg1a2d1QkhJYmVHZGNKVjNrZnRIRU1oTDJiVDJBNjYwTVlYRnc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "598ca44ecdac53c709268ce97361927e9a72b8cb8d0e4d1301f6d293207f18dd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_6VDiLM7qD03Ocbd89S5HJ2",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes a move in China's A-share market (non-US equities). No stated link to US markets, DTCC participants, or any catalog card's Step 1 event. Not relevant.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2009,
+    "outputTokens": 442,
+    "totalTokens": 6824,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3599
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

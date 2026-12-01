@@ -1,0 +1,57 @@
+{
+  "document_id": "b0e2c470d58f357c1933cc58ff24be6107ab6a5ecb9be3354d6e77f38b73da4c",
+  "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1jLUVMTFhwb2M2SnNBb0YwdUloT1FJSkE2Rm9kLVU1VnBiSFBfUGNIdW5DZU9PRGFRdG9JbXVxb2s1dkVuQ19UU0VUdzl3UFBkX0Ztc01wVkp2cWtLMFBDYVhrQU4zaGR2dDNSQ2piV0JNeUt3NlFZT1BB?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c4fe8cfa6bdedda29d302bf0cddf6eb4922531a625964e6a1b81531e7f9f6b54",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HJZ5qXCyoO5zwPSSwZpNDc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only explainer/opinion piece posing a generic question about AI agent recovery after cyberattacks. No concrete event, no named firm, no specific incident described. Does not match any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1990,
+    "outputTokens": 445,
+    "totalTokens": 6808,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3227
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

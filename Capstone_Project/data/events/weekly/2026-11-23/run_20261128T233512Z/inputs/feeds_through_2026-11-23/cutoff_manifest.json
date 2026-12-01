@@ -1,0 +1,33 @@
+{
+  "source": "data/events/weekly/2026-11-23/run_20261128T233512Z/inputs/feeds/classifier_input.csv",
+  "source_sha256": "66bc1df4d4806773c9db26afe56bee6fbd738113307c9236c4da2c1c14a92175",
+  "rule": "keep items published on or before 2026-11-23 23:59 America/New_York; published_at_utc converted to ET; rows with only publication_date (Federal Register) kept if dated <= 2026-11-23",
+  "input": 94,
+  "kept": 19,
+  "dropped": 75,
+  "kept_by_source": {
+    "official:federal_register": 5,
+    "google": 11,
+    "official:dtcc_notice_feed": 2,
+    "official:cftc_press": 1
+  },
+  "dropped_by_source": {
+    "official:federal_register": 15,
+    "google": 51,
+    "official:dtcc_notice_feed": 6,
+    "official:sec_press": 1,
+    "official:fed_press": 2
+  },
+  "kept_et_dates": {
+    "2026-11-23": 17,
+    "2026-11-22": 2
+  },
+  "dropped_et_dates": {
+    "2026-11-24": 30,
+    "2026-11-25": 23,
+    "2026-11-26": 9,
+    "2026-11-27": 10,
+    "2026-11-28": 3
+  },
+  "official_context_routed_rows": 0
+}

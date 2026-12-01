@@ -1,0 +1,63 @@
+{
+  "document_id": "c6aed80d60a169f11321afe96a0417c9679bd91ba8aea47eb3b07cdfa7e1edd8",
+  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "28a80c3e7d56cb6b966eea99a1806f7478b1175f1d386c3a6adc6e3e734d24c5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_cAl7kYKwkf2bxDS8kGs8TK",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase third-party vendors hit by cyberattack",
+              "summary": "JPMorgan Chase has confirmed that third-party vendors were targeted in a cyberattack. Chase is a major US bank and DTCC participant, making this relevant to participant system disruption.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "NBC10 Philadelphia",
+              "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3F3SzlZLWZPRHJKNFZackhCX1JwUzU5SllpNG1udUl6ejJLaHFmWDFOenFxdzllc1lXSEoyVjlqWkV1aUFJdmFONU1fZDdITVFUSTFfbnhQd2NDdGk1TWZmSEZMdFFvWHlacDA3bVNnZXNUVENLaE1Jc0lBTmkyQkNIRzFvcWRzS09BRUNiNmpWNWlZMVVpQW4yTTdGMWpETVE0N2FWTnU1d9IBsgFBVV95cUxPOHNOZEw4TjlJb0hmUFBYYUR3aVNUUVBlV2RtT2Fha0h2WUEtWjBZM0N4R1ZVaUVoUU5DOXdLT3Y0WktkQ2t3aVc0T05JcXN1VElhYTdhNFZMc29HZmJkUTJyMjJHSWhMNmZvcjRnMmdHVUprTmNYWFYxMUtPSUJya21fWFdKUWRUNWhlcUV5QWN6ampnekpCQnFXbUgwa3U0MkYyMlNpbnNkMmFid0hmQXNn",
+              "evidence_quotes": [
+                "Chase third-party vendors targeted in cyberattack, bank says"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The headline confirms Chase itself disclosed the cyberattack on its third-party vendors. Scope and operational impact on DTCC-connected systems are unknown. Reach set to 2 / major_participant because JPMorgan Chase is a globally systemically important bank and major DTCC participant; certainty 2 because the bank confirmed the event."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2252,
+    "outputTokens": 1007,
+    "totalTokens": 7632,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5995
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

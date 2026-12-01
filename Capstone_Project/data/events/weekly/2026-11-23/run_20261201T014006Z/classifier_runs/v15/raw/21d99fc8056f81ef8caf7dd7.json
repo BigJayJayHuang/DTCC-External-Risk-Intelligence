@@ -1,0 +1,63 @@
+{
+  "document_id": "bb9633520fee9bbbf6198f0dbda11799622a9030576bba192d258bfbf8279af6",
+  "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaUJDc0V5S2duN1AxSUpZSFpHcTd6Y2tPNEZUUHNUdl9hbGI3NDk0aVd3VG1BdUhHODBTZlliaW5RZDhNWDRCQXBHSVZseldEcXBWUjFTS3hoT0J6empkYlRMTUdrendkVWtndzg3NWpKdTY3a2RfcllGdXVibHdmWUVCYVpWVnhOZHM2ZnFNYkh5Vmh3bHYxUmp0NmFXQ2pGZFdLSkZ6TWtZSVVDRHhfVTBSQks0NTR6dmw3SXEwbEJhRndqeGhxSjdkRHdaRm14ZWRhRV9HV09oRmZxSkpERl8zZjBQbTk10gHuAUFVX3lxTE5OdHFoa0xPTGF4TGpFVmlJd25rTS1DSW9JM2o4OFN2VXdNa3RBaVFVdHUwZ1BhOHg2b1RMbmRYUWdYeWFUOF9DM25ISXFwdVlWcXphUzc1bDFfeHZ0SXRnWUpTWTVqclNUYTdpR3FWa3RUMnZKM2FoX1Z1ZklhMUUySk5jTUI1SnlwOUV0VkpzQ3NpYnVCUS1ESXZ4cjQ3T1VaZDVueU1WSC1HYkY0VmZkckliUzduOWZQTE5hYl9LSGtqaEVYXzJ1c2V4S1ZDLUdsV19HdndZOWJROEl3eW5QbEJBd21CRDBzMTlSdWc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1fe731cf8aa705879fc7ebd063dbbd761a2db6a6502384b046b5fa1fd6e23a8c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_GUWiXhihGky129zL6BAwNy",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft 24-hour outage hits Exchange Online, Teams, Copilot",
+              "summary": "Microsoft declared a \"Code Red\" after a 24-hour outage disrupted Exchange Online, Teams and Copilot. Microsoft is a major technology vendor to US financial market participants, making this a potential XE-CYBER event.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-25",
+              "effect_date": "2026-11-25",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Moneycontrol.com",
+              "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaUJDc0V5S2duN1AxSUpZSFpHcTd6Y2tPNEZUUHNUdl9hbGI3NDk0aVd3VG1BdUhHODBTZlliaW5RZDhNWDRCQXBHSVZseldEcXBWUjFTS3hoT0J6empkYlRMTUdrendkVWtndzg3NWpKdTY3a2RfcllGdXVibHdmWUVCYVpWVnhOZHM2ZnFNYkh5Vmh3bHYxUmp0NmFXQ2pGZFdLSkZ6TWtZSVVDRHhfVTBSQks0NTR6dmw3SXEwbEJhRndqeGhxSjdkRHdaRm14ZWRhRV9HV09oRmZxSkpERl8zZjBQbTk10gHuAUFVX3lxTE5OdHFoa0xPTGF4TGpFVmlJd25rTS1DSW9JM2o0OFN2VXdNa3RBaVFVdHUwZ1BhOHg2b1RMbmRYUWdYeWFUOF9DM25ISXFwdVlWcXphUzc1bDFfeHZ0SXRnWUpTWTVqclNUYTdpR3FWa3RUMnZKM2FoX1Z1ZklhMUUySk5jTUI1SnlwOUV0VkpzQ3NpYnVCUS1ESXZ4cjQ3T1VaZDVueU1WSC1HYkY0VmZkckliUzduOWZQTE5hYl9LSGtqaEVYXzJ1c2V4S1ZDLUdsV19HdndZOWJROEl3eW5QbEJBd21CRDBzMTlSdWc?oc=5",
+              "evidence_quotes": [
+                "Microsoft declares Code Red after 24-hour outage disrupts Exchange Online, Teams and Copilot"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. The article does not specify whether the outage is cyber-caused or purely operational, but \"Code Red\" language and the severity of a 24-hour multi-service disruption at a major cloud/infrastructure vendor to financial firms supports XE-CYBER. Reach set to 1 (group) because the article does not confirm DTCC-specific or named financial participant impact; Microsoft is a widely used vendor across the industry. Effect date set to announced_date as no separate incident date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 3055,
+    "outputTokens": 1215,
+    "totalTokens": 8643,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 7204
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

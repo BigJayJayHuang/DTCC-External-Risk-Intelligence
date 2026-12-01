@@ -1,0 +1,57 @@
+{
+  "document_id": "bde155c79ad49042e6500c2ced4eea628feff91bc34790f00d62968eb08e5968",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22850/self-regulatory-organizations-ice-clear-credit-llc-notice-of-filing-of-proposed-rule-change-relating",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ce679c2e60d971261799647a1e2beee8badf6a0ac8050f1d2996e6619c072110",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Txe8bn8m3PRjHpWiGbn9Tc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "ICE Clear Credit LLC is a CDS central counterparty, not a DTCC/FICC/NSCC/DTC entity. The proposed rule change concerns compliance monitoring for eligible secondary market transaction submission requirements at ICC — no card in the catalog covers CDS clearing or ICE Clear Credit, and there is no stated link to any DTCC process.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1953,
+    "outputTokens": 475,
+    "totalTokens": 6801,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3452
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

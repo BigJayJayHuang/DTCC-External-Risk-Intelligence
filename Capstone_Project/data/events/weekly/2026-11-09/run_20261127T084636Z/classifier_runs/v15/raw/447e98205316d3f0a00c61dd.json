@@ -1,0 +1,57 @@
+{
+  "document_id": "082b2e55100d5a11ec36aab3663ae4c03a06b8abd31d748dd9aad22faad41f37",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPanJPVkthQndZWWhOeUpwd3VSYnp5Mll3SUpJUXloYlUxUm0yZHpqSl9mb0hLa1pqak1oMmI5aTM1aEtySi1CdzR0QVZHRFp4MnJEOEp5UjhMVzVITE1Db0ZHZlFLQk1PUXdSbzRoNk9HdXprUUJTWmlPVU41M0tucVJHUXh6b2hJMjRkcTdRVTV4WU1ocEpZLU5Xd3gtYnlWWHBMN19hTzh3dkp0X1E?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "076cf53dc63394ac0903f7eecc49f738ff7d7bcae089b8282343c8cb561e0cae",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_XWNAccfkUzD6Lo8tQnc7TK",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "CME Group lean hog futures are commodity derivatives, not US cash securities. This event does not match any card in the catalog. The query hint card ECS-NSCC-03 covers record trading volume in US equities/cash securities settling at NSCC, not commodity futures at CME.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2037,
+    "outputTokens": 462,
+    "totalTokens": 6872,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3426
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

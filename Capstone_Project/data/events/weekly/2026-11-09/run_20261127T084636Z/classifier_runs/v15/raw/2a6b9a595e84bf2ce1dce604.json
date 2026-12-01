@@ -1,0 +1,61 @@
+{
+  "document_id": "07a9667e6a2f994b43142b04fcc45e0be590bdc63b62303b71f7738ea9a61140",
+  "url": "https://files.dtcc.com/download/assets/A9853/c832f826dd5b11f18a2586a449729e81",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2342cc63545069c42cc136eb17567bed4108cc3748b589712c317fcf6d438ac2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dLQS2pvNsLUb7C5DGtqMYb",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": false,
+              "same_as_event_id": "EV0003",
+              "title": "NSCC enhances UTC output with FIX Tag 336 for 24x5 trading",
+              "summary": "NSCC is enhancing its Universal Trade Capture (UTC) real-time output to include FIX Tag 336 (Trading Session ID) when provided on input, in order to support transaction processing in a 24x5 trading environment. This is an operational/technical enhancement tied to the previously recorded NSCC 24x5 clearing go-live.",
+              "card_ids": [
+                "ECS-SET-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/A9853/c832f826dd5b11f18a2586a449729e81",
+              "evidence_quotes": [
+                "NSCC is enhancing UTC real-time output to include FIX Tag 336 (Trading Session ID), when provided on input, to support transaction processing in a 24x5 trading environment"
+              ],
+              "confidence": 0.75,
+              "notes": "This is a DTCC operational notice describing a technical enhancement to NSCC's UTC system in support of the 24x5 trading environment already recorded as EV0003. No new dates or milestones are introduced; new_information is false. Effect date set to announced_date as no separate effective date is stated in the notice."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1943,
+    "outputTokens": 672,
+    "totalTokens": 6988,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4407
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

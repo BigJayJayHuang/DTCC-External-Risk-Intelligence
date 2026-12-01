@@ -1,0 +1,57 @@
+{
+  "document_id": "4eb82581a1113c6ab6d769efd788f0568d672f824c3b63f57e3a9a90f9eb645d",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23847/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "5d589bb6ae5888c526a9e7108d71585e262374281dcb382fa58b39c91b60b7b1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_VZ4PhBnQztJFKmEQ8Ssm7v",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes a routine fee schedule amendment by the Long-Term Stock Exchange (LTSE) modifying transaction fees and rebates. This is an internal exchange fee change with no stated link to DTCC processes, settlement cycles, clearing mandates, or any other catalog card's Step 1 event. It is a minor administrative/regulatory filing with no risk angle for DTCC.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2592,
+    "outputTokens": 478,
+    "totalTokens": 7443,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3683
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

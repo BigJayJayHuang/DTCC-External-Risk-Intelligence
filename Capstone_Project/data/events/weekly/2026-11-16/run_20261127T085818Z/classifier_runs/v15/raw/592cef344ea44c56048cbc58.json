@@ -1,0 +1,61 @@
+{
+  "document_id": "9401c55439d307372a165295a4a0a1fddcf1e3fac1ea1fb3b7db5080a5abb63d",
+  "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTnFZZ1AyMDBabjdUU0c2bWlFX0tkVDdrdWtpY0VIS2YyTlhKOHVwN3RMLW5YNDdzdVRyd2JXMnVXUXNQb2pkR2tpVWtyU1dvN04zMXllSjBRWFlESDdPV2dlTUh3RW53S1Y3UnJDN1YycHhxQnBHR25GMW80MUQ5aGZxX2plaS1ubDhpUFpxbWF5UkkxMFdGX0NFSWN1TmtaWGgyU3BiZWhxOTNtUlVxUUxyNnhEc0llV3RxU0pnLWRWN2ZCTldIYmYwNjZtUklqekU4V1hBV3FNNjJnMkcwUVVYTlJVTzZ4anl5bkFVUklDNU50NHpj?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7ac927b3c709f44e9d025ee4923090b6324e3c6bcd0805b8b1cad4b329ff2292",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_BtcgVeIzC1Z2OOry5V0HvI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Bank Outage Locks Customers Out, Delays Payments",
+              "summary": "An unnamed bank experienced an outage that locked thousands of customers out of their accounts and raised concerns over delayed payments. No specific bank or settlement system is named.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Erie News Now",
+              "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTnFZZ1AyMDBabjdUU0c2bWlFX0tkVDdrdWtpY0VIS2YyTlhKOHVwN3RMLW5YNDdzdVRyd2JXMnVXUXNQb2pkR2tpVWtyU1dvN04zMXllSjBRWFlESDdPV2dlTUh3RW53S1Y3UnJDN1YycHhxQnBHR25GMW80MUQ5aGZxX2plaS1ubDhpUFpxbWF5UkkxMFdGX0NFSWN1TmtaWGgyU3BiZWhxOTNtUlVxUUxyNnhEc0llV3RxU0pnLWRWN2ZCTldIYmYwNjZtUklqekU4V1hBV3FNNjJnMkcwUVVYTlJVTzZ4anl5bkFVUklDNU50NHpj?oc=5",
+              "evidence_quotes": [
+                "Bank Outage Locks Thousands Out of Accounts, Raises Concerns Over Delayed Payments"
+              ],
+              "confidence": 0.4,
+              "notes": "headline_only. Bank is unnamed; no indication it is a clearing or settling bank used by FICC, NSCC, or DTC. Reach set to 0/single due to lack of identifying information. Effect_date set to announced_date as no separate date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2143,
+    "outputTokens": 859,
+    "totalTokens": 7375,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5578
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

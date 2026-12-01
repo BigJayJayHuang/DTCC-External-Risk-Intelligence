@@ -1,0 +1,57 @@
+{
+  "document_id": "6daca87eb02e64db804c8f3cb1a5a001276a3a54a4aebc5061d613a2c5be3d27",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMUItYW43V3dkdkJ2M1pVbGpwYWVDQ0VlQUxVOVlxem4zSTFZeXdDSTNERF9JOUE3Nk1xSEs3VGZTR1hKcTU2X1R2QVBhZ1ZOZ1ZmT3A1WGtuM245YlZRTlFwNDZEM2Q5UEUxUDJ3T19ybW1xX19iZmZ6TDlxd1lXUTJIUWc5a3dhZTdmLWVsdTEtM0xNRjZHZi1SNnUxNzA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9f4acc026e7bce2add1ab5374de4c374f7761901b71a80ed57e6283a11c27057",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_W9UkezkPo2NxNeLNQPIQQs",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about Zillow's rent-vs-buy cost analysis. While mortgage rates are mentioned, the article is a consumer real estate comparison piece from Zillow with no concrete event touching MBS spreads, TBA pipeline, or any DTCC process. No actionable market event described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2039,
+    "outputTokens": 463,
+    "totalTokens": 6875,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3577
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

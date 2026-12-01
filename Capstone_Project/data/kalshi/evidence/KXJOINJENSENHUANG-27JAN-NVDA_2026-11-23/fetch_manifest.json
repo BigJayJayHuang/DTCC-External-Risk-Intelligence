@@ -1,0 +1,43 @@
+{
+  "fetched_at_utc": "2026-11-28T23:45:30Z",
+  "base_url": "https://external-api.kalshi.com/trade-api/v2",
+  "note": "Public Kalshi market-data API, no key. Files are the API responses as returned (candlesticks list / market object). Not used by scoring or the export.",
+  "files": {
+    "market.json": {
+      "request": "/markets/KXJOINJENSENHUANG-27JAN-NVDA",
+      "params": {},
+      "rows": null,
+      "sha256": "244bc436250973ba71d32e0aa805a2cf06f44e05830c5e1dcd200b86d529f0a7"
+    },
+    "candles_daily.json": {
+      "request": "/series/KXJOINJENSENHUANG/markets/KXJOINJENSENHUANG-27JAN-NVDA/candlesticks",
+      "params": {
+        "start_ts": 1794528000,
+        "end_ts": 1795521600,
+        "period_interval": 1440
+      },
+      "rows": 9,
+      "sha256": "60e7064de2c9f2fe1ca29944f7433e5fcfbec0fdb7fdbd8142427b8687c33dd3"
+    },
+    "candles_hourly.json": {
+      "request": "/series/KXJOINJENSENHUANG/markets/KXJOINJENSENHUANG-27JAN-NVDA/candlesticks",
+      "params": {
+        "start_ts": 1795366800,
+        "end_ts": 1795453200,
+        "period_interval": 60
+      },
+      "rows": 24,
+      "sha256": "f4634b43c85d48990ec7472160ab03f20417f5977bfe8e54694ad0b3d9bd5170"
+    },
+    "candles_minute.json": {
+      "request": "/series/KXJOINJENSENHUANG/markets/KXJOINJENSENHUANG-27JAN-NVDA/candlesticks",
+      "params": {
+        "start_ts": 1795366800,
+        "end_ts": 1795453200,
+        "period_interval": 1
+      },
+      "rows": 683,
+      "sha256": "b5d0bdedcab16bdbb21296d118b0bf2c3a02b8296e81e3c4d355307347ed12bc"
+    }
+  }
+}

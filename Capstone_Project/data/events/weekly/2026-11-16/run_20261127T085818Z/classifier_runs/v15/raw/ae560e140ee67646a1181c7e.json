@@ -1,0 +1,57 @@
+{
+  "document_id": "ee2f1be442ecb47f9bc5e8abecc4143da378da14288ad97dc98da5144287bcf6",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23548/self-regulatory-organizations-cboe-bzx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6daf715152d3103718a6306b79b7fde349556205604172a9e01d1198f32b4a94",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_uZRKhjT16te22eI9OhV3qK",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Crypto ETF rule change (Bitcoin/Ethereum) on Cboe BZX. Crypto assets clear outside DTCC scope; no stated link to FICC, NSCC, DTC or any covered US cash securities process. No card fits.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1934,
+    "outputTokens": 454,
+    "totalTokens": 6761,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3618
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

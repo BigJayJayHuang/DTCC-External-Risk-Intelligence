@@ -29,8 +29,31 @@ distribution/
 Capstone_Project/data/events/classifier_runs/*_dry_run/prepared_requests.jsonl
 Capstone_Project/data/events/daily_runtime/
 
+# Illustrative Enterprise-wide mock-up: built locally by frontend_demo/make_mock_enterprise.py, never published
+docs/data/mock_enterprise_output.json
+
+# Review page: local sign-in accounts and the generated review queues (unreviewed AI proposals) stay local
+docs/data/admin_users.local.json
+docs/data/review_queue*.json
+# Decisions downloaded from the review page, if saved inside the repo
+review_decisions_*.json
+
+# Kalshi point-in-time snapshots: only run_log.json and the reduced kalshi_candidates_committed.csv are committed
+# (rows with liquidity_ok == Y or on the watchlist); the full weekly lists stay local
+Capstone_Project/data/kalshi/*/kalshi_candidates.csv
+Capstone_Project/data/kalshi/**/raw/
+Capstone_Project/data/kalshi/_offline_demo/
+Capstone_Project/data/kalshi/_mapping_backup_*.csv
+Capstone_Project/data/kalshi/_errors/
+
 # Full article texts stay local only (never committed)
 Capstone_Project/data/events/fulltext_cache/
 **/*.fulltext.txt
-# Prepared requests of any dry run (may contain article text)
-**/*_dry_run/prepared_requests.jsonl
+# Prepared requests of any dry run (may contain article text): classifier *_dry_run folders and narratives
+# dry runs (data/narratives/runs/<week>/run_*), which are not named *_dry_run. Only dry runs write this file.
+**/prepared_requests.jsonl
+
+# "In the headlines": saved Google News RSS responses and the GDELT cache stay local (re-runs reuse them); candidates,
+# candidate_clusters.json, articles.csv, filtered_out.csv and run_log.json are committed
+Capstone_Project/data/headlines/*/raw/
+Capstone_Project/data/headlines/*/gdelt/

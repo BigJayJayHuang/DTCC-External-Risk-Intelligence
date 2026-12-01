@@ -1,0 +1,16 @@
+{
+  "notes": "Broad Google News searches for the 'In the headlines' strip (editable). Each group is either a plain list of queries or entities x combine_with (every entity paired with every word, e.g. 'Nvidia outage'). Separate from validation/news_queries.csv (the card news pipeline).",
+  "groups": {
+    "markets": {
+      "queries": ["stock market selloff", "Wall Street", "Treasury market", "bond market", "Federal Reserve", "market volatility"]
+    },
+    "big_companies": {
+      "entities": ["Nvidia", "Jensen Huang", "Microsoft", "Google", "Alphabet", "Amazon", "Apple", "Meta", "OpenAI", "JPMorgan"],
+      "combine_with": ["CEO", "outage", "selloff", "shares", "record", "cyberattack"]
+    },
+    "financial_system": {
+      "queries": ["bank outage", "bank cyberattack", "payment system outage", "clearing house", "settlement", "commercial paper",
+                  "stablecoin", "tokenization", "SEC", "CFTC"]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "b51e81247f738e0ee9c70ae5364e5ef36b5a2b2e647577b8005eb1df607e3db6",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22753/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b8cc59d0535dc242d97dfbca792c6761609367c3fce0593c44e90d994d03b197",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_5OjMuRHMyIwRvyuAhww8iv",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "IEX equities fee schedule amendment — routine exchange fee change with no market disruption, settlement cycle change, or other catalog-matching event. Does not match any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1941,
+    "outputTokens": 438,
+    "totalTokens": 6752,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2958
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

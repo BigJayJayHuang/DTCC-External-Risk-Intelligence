@@ -1,0 +1,61 @@
+{
+  "document_id": "660e7267667e7b45e2c973fbd545d147f86f287980aa6c0584064f77f380a086",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZ1ZXTDVEU29FWUtGNFJaQk13ckRwNjBRYXpXdmV1V3hKRzdsQUNsWE95aFBHenNRUlJ6eGNKNmlCa0thT0EtR285elg2VUpHZDRkcHAtUWZlaWRHOEt2TjJWY3pHRzROdFN6Q3EwZXAweWQ5LWJVZ1dROElKOFhrOGxEM0xBVk10TnF6aFJOOWUzbnVfZzNKNGtZOE1FR2ZfelRJTjV5SXBqX2E3amdtVHVnR2pIX0RWYng3OWxCakVEclk?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c4038e9ab4f6d74b6d70073d9f4c16aba2df2d24dccb98d7062a9301d081db79",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vaxdXlkQ8j6ne6O6Gh4aUb",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock-market selloff expected to worsen",
+              "summary": "A MarketWatch headline indicates an ongoing US stock-market selloff is expected to deteriorate further. No magnitude, named firms, or specific dates are provided.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-26",
+              "effect_date": "2026-11-26",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "MarketWatch",
+              "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZ1ZXTDVEU29FWUtGNFJaQk13ckRwNjBRYXpXdmV1V3hKRzdsQUNsWE95aFBHenNRUlJ6eGNKNmlCa0thT0EtR285elg2VUpHZDRkcHAtUWZlaWRHOEt2TjJWY3pHRzROdFN6Q3EwZXAweWQ5LWJVZ1dROElKOFhrOGxEM0xBVk10TnF6aFJOOWUzbnVfZzNKNGtZOE1FR2ZfelRJTjV5SXBqX2E3amdtVHVnR2pIX0RWYng3OWxCakVEclk?oc=5",
+              "evidence_quotes": [
+                "Why this stock-market selloff is probably going to get worse before it gets better"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; confirms an ongoing stock-market selloff but provides no magnitude, no named participants, and no specific dates. Certainty set to 2 (selloff is described as already occurring). Reach set to market_wide as \"stock-market selloff\" implies broad equity market impact. Confidence lowered due to headline-only content and opinion-leaning framing (\"probably going to get worse\")."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2703,
+    "outputTokens": 825,
+    "totalTokens": 7901,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5111
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

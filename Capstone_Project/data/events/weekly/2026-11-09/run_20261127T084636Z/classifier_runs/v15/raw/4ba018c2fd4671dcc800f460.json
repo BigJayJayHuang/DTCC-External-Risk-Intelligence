@@ -1,0 +1,57 @@
+{
+  "document_id": "be7f3bf0b2e0fd72ca09796f62c8be74d6a830b841a8fed3d30a0c4d6af60e16",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQVFkxSlZhWjVTWnVpcVE4a29tMTlNQkFNUUVHTnhYU3dFWENWZmV2VTN2d19IQ25XaGRDLWFYUWZsakVhdnFWTldTUjdxcXA5aUIwQ25NaG50VF9BRGxUeHFhMUpPbVpXOHI4UDhIalU2Vm1nWkw1bXhDSmd5clRZRVRBLTdocG1ydWFQNWpQZWtUOE0tOEl6Zk1XMGE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f0a17d0a6aa1ac5640c91d1eb5ae0a47db9ff5c0d6ef515036cc70dfb6849dfa",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_7mP5HYTbTnzILkI39VzHFi",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about a local UK business offering special deals during a Christmas Market closure in York, England. No connection to US markets, DTCC, or any catalog card type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2020,
+    "outputTokens": 434,
+    "totalTokens": 6827,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2993
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

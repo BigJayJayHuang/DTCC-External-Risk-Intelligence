@@ -1,0 +1,57 @@
+{
+  "document_id": "ef9bf2ff25dbd046fa4e0e093f6531b47338375331a6200bd93f68589450d21d",
+  "url": "https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6801d7ca01c1ad474fcec00013ab2f5289dc2a38cd8cc6e4c710ed8f8cc20d11",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_CsX9jiOtpbeRBbMiYKqsfk",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "The article concerns a proposed restructuring of the Consolidated Audit Trail (CAT) and rescission of Rule 613 of Regulation NMS. CAT is a trade reporting and surveillance system; it does not touch any of the DTCC clearing and settlement processes described in the card catalog. No card's Step 1 is triggered.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1922,
+    "outputTokens": 470,
+    "totalTokens": 6765,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3233
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

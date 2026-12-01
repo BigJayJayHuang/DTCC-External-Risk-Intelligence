@@ -1,0 +1,57 @@
+{
+  "document_id": "9c5c9c898d22e76d75eba49309faed43ac7730689d9ab14a55c64ea727f511b1",
+  "url": "https://files.dtcc.com/download/assets/CBRS026-26/8775ab16dc8511f1b5ba8a0134ff9791",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7c7903ac3c805b00f713a379630c0c86f3d4077318e42301fcb849a1a0c07b9d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_eF61Lrg64igFdgfXIyqbBo",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC administrative holiday schedule notice for CBRS 2027; no outside event, market move, regulatory action, or risk angle — purely an internal operational calendar notice.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1967,
+    "outputTokens": 434,
+    "totalTokens": 6774,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2833
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "e50675c95955465c897315197aee0e9c5066a47f026a792fafff3817f6a76330",
+  "url": "https://files.dtcc.com/download/assets/GOV2314-26/9b95c07cea9511f19cd8ee0395f383d1",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "dcc05a10db6bebc7e3229f83486769eaf5ce83fd68e293b74b5e5867b90ec9f1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_9lwztej0dbr9mzZ6gydK2K",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "DTCC internal holiday schedule notice for Christmas Day. This is a routine administrative notice about DTCC's own holiday observance, not an outside event matching any card's Step 1. No market move, regulatory action, member stress, cyber incident, or disruption described.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2576,
+    "outputTokens": 455,
+    "totalTokens": 7404,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3371
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

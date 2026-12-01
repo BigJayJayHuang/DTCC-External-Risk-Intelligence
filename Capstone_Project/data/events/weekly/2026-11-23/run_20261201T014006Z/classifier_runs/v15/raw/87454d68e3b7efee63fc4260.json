@@ -1,0 +1,57 @@
+{
+  "document_id": "8a0e87efc21ef4cd79ab2603391224b8bf2873fdcf939ded345ccc0573bda8eb",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOX0d5bkdfWWlsdm1rX0lpLXB6emFadGJvT25aMmhnSHc0UmdoLW5YSWtGd0RQTmxxdEdBY2hhcW5HNDF4eU1kYUZoU19oVFNtUDVQejZKcUNwZTlFeHVIQ2NtVjB3S09XSkozUnlRTWJwLTJHMU1PeDE2RGFWY3pycy1kSHlFMHAyYW1FUXR5YVZJczQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "46cc6568072463f1e7e42f9c3924ff8c9260423ca8eb0a2eb8115c737a9e38f5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_i1ZTYc5Hu5e81yI8ZNCWjs",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/analysis piece framing a VIX spike as a \"buying opportunity.\" No concrete market event is described — no magnitude, no named firm, no date of the spike. This is a generic market commentary/explainer with no new event stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2642,
+    "outputTokens": 454,
+    "totalTokens": 7469,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3542
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

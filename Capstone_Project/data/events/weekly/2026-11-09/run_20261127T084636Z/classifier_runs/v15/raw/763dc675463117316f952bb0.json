@@ -1,0 +1,57 @@
+{
+  "document_id": "3681c6c6d49c0bed28e2e495b088c6bc91f864eb57e4eb5e3316660a7123aef0",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQWpWeUZnbllhcFk4WktZS0s3T1N6T3k3Vnhhd3pfSE9SWF9iRmRIQUljdHZXN0UtWS1uZS1rbUNZSlVPd1NXLXRtVUVtc3NQNTgxMVFMWjVnT3pPb09EX1g1YUx3WkF2VHk0bUMwWlhkRHdpT0JFRE5SQ3pQRkdmSnpUOHNXLUo1dXNSY3lFdkpSdU5laDdwSlhWRDVnNjBFcUh2Y0FwMXNldE8tSFpPaw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "85d5e320bcc3c4fc6c61e1470d96f93a02c0f52ff602b553d965fa7a5c2a4f10",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_26oMLKiUMpA9g4NjeAmOgw",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Microsoft Outlook/Teams outage is a consumer/enterprise productivity software disruption. The article does not state any link to US market infrastructure, DTCC participants, or financial market operations. Microsoft is not identified as a DTCC vendor or major market participant in the text.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2059,
+    "outputTokens": 455,
+    "totalTokens": 6887,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3508
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,64 @@
+{
+  "document_id": "973fd6bddffc1c334cef048aa3cb57a71fca3aa7f9dedb96c640b8f235a37b73",
+  "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS3NZQmc0aFI?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "922808b03f90b5fb91a6462123ba72f2e3e3926a67a65c92e9a53537da716b39",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_jzto4ZnTp6BziJMzi0Q7Oa",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Cyberattack may have exposed Chase Bank and Mastercard customer data",
+              "summary": "A cyberattack may have exposed customer data at Chase Bank and Mastercard, two major US financial market participants. Details on scope and impact are not yet confirmed.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 0,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "Chase Bank",
+                "Mastercard"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "The Washington Post",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWw5Ml9NYmZNeTNiSlV4QUhBc0JuTzY1ZEVBX295eW5xYVlIeGpGY3J5Ulc0UEhvSW9iQnFtVVZNQ2p0UFdoLUJPTHh2OVNvTFlhRVlVV0ZMdU5rcE5pdzZtV0pYVnlDUENlNWlSMUhUbzBueWxIcHpEdWtJUmlXbjVhN1ZKOXFIa09HMGNsdTZtS01TbXJDdFBfTlVocDAxXzhsNkRiVzVQVWRRS25ZQmc0aFI?oc=5",
+              "evidence_quotes": [
+                "Cyberattack may have exposed Chase Bank and Mastercard customer data"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; \"may have\" indicates unconfirmed/speculative — certainty set to 0. Chase Bank (JPMorgan Chase) and Mastercard are major US financial participants; reach set to 2 with reach_basis major_participant. Effect date set to announced_date as no separate incident date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2054,
+    "outputTokens": 805,
+    "totalTokens": 7232,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5066
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

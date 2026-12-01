@@ -1,0 +1,64 @@
+{
+  "document_id": "629322aaf8c6953ae6d5561c66d81919c6f5abaa1137fafad5835de82549537f",
+  "url": "https://files.dtcc.com/download/assets/25275-26/141f3a14e50f11f18733aa0a35d89959",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3bf70ab28f2a976d6d8649191365b10b657ecdaac94d084953a476cf3d14536d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vlBIqWFCwbWliXxQ53ookH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Wilson-Davis & Co. name change notice at DTCC",
+              "summary": "DTCC Notice 25275-26 announces a name change affecting Wilson-Davis & Co., Inc. and various accounts, impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s).",
+              "card_ids": [
+                "ECS-NSCC-08"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [
+                "Wilson-Davis & Co., Inc"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/25275-26/141f3a14e50f11f18733aa0a35d89959",
+              "evidence_quotes": [
+                "Name Change: Wilson-Davis & Co., Inc, Various Accounts",
+                "Updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s) noted here."
+              ],
+              "confidence": 0.45,
+              "notes": "Summary-only notice. A name change at a retail broker could affect ACATS account transfers (ECS-NSCC-08), but the notice provides no detail on the nature or scale of the change. Wilson-Davis & Co. is a small regional broker-dealer, not a major participant. Reach set to 0 (single, small participant). Effect date set to announced date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1898,
+    "outputTokens": 665,
+    "totalTokens": 6936,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5016
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

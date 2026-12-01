@@ -1,0 +1,61 @@
+{
+  "document_id": "f324679f44b44c09a6bed3427552870534d2058dda5b1acd5fb8e23118b7ad32",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ2ZhWlU1djVkUWZKd2FoSllrV1NqVUdQcGNrdGlUWmZieTczU3hvYmtKekNfb0NqeUdwR0x6b05xREtBcFh0R04tWGpOejl1ZEN6VkFUZ0s4M0lDSWYxR21EaWJJQXhMbzh6YjFsdkF3TWhGbUdDek40Y3Z5RDlmSXoxX25RWUw0UnBxX1l2TQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0f1f8d23c254f09177d0615dc27cb61738dd26cba14aaaa2ee0c5b682b4e585c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NCUtiKIHmtbqH0qHS4aVMs",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Mortgage rates post notable jump on November 13",
+              "summary": "Mortgage rates rose significantly on Friday, November 13, 2026, described as \"kind of a big jump.\" No magnitude or specific rate level is provided in the headline-only text.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-13",
+              "effect_date": "2026-11-13",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "NerdWallet",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ2ZhWlU1djVkUWZKd2FoSllrV1NqVUdQcGNrdGlUWmZieTczU3hvYmtKekNfb0NqeUdwR0x6b05xREtBcFh0R04tWGpOejl1ZEN6VkFUZ0s4M0lDSWYxR21EaWJJQXhMbzh6YjFsdkF3TWhGbUdDek40Y3Z5RDlmSXoxX25RWUw0UnBxX1l2TQ?oc=5",
+              "evidence_quotes": [
+                "Mortgage Rates Today, Friday, November 13: Kind of a Big Jump"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; no magnitude or rate level given; \"kind of a big jump\" implies a notable move in mortgage rates which could affect MBSD margin and variation margin, but severity is unclear. Reach set to 1 (business_line) rather than 2 given lack of detail on scale."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2011,
+    "outputTokens": 749,
+    "totalTokens": 7133,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5324
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

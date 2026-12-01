@@ -1,0 +1,57 @@
+{
+  "document_id": "0764200a7ecfe1060919b941fef86a7ef0a520d1ea48657fad2868520a66709d",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGpJcU9zemphU2ZJMTlSeVc0VTIzUm9TU3hRZDhGTF9OdERaMkNvTmExRTNOeGg5cHFsSHhPZHlwOGgzYWg5dDhkdm1oNHVjU2dYMU9uSkxvWExzUjhYX2llTHFkLUc4VzhHd05nZm5MS0t3aTdCMzZxOWVHeGtyUVNuN0FIcmxCb2JwSUk2RzBET0JGTEZ6aXphYklXSXE2eXlEWEZR?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6bbf0b7a1e440ab3917dd71bcd3ae7d14874232c46a6574a2451b68e18e76d23",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_PRIPu3Ou3gwrjXz552rvhM",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Lloyds Bank is a UK retail bank, not a US clearing or settling bank. The outage is described as disrupting UK logins and bill payments with no stated link to US markets, DTCC participants, Fedwire, or any DTCC settling bank. Non-US event with no stated US link.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2672,
+    "outputTokens": 467,
+    "totalTokens": 7512,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3364
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

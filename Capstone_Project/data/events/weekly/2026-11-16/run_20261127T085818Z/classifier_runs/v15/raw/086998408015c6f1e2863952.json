@@ -1,0 +1,57 @@
+{
+  "document_id": "bd7454721d6659256b27dd4a00fa2b35fea1e932aea05baf8bb26cc1b3161aa1",
+  "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zd2RnNUY1ajdZa1I3eHhudk5YWHRUcjNRMV9DUzdFTG8wOVlLWHFWQjRyRG90YlBlQlp2U2ZVTlNRYkdVWUZQQ282RjRWR0lQcGcxbHNzYy0zVHgxOUZ0eXQ5M241STlTM1NwR0pLU0w?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2ac3497800109c94611275604a7b43d4e69e084dfd6eb3e4be9ab8aa07ec920b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_peSfGdOlpLPZjzOMyYlvOG",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Microsoft Exchange Online is a general-purpose email service, not a US market participant, DTCC vendor, or financial market infrastructure. An outage there does not match any card's Step 1 (XE-CYBER requires a cyberattack or major outage at a large US market participant, DTCC vendor, or US market infrastructure). No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1963,
+    "outputTokens": 477,
+    "totalTokens": 6813,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3741
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

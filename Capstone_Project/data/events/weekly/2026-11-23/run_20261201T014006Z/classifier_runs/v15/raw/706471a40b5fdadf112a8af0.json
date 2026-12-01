@@ -1,0 +1,57 @@
+{
+  "document_id": "3217dbe0fa6ce52c099405d875283e5ba382e62b7d23ed3996b41aee967c48df",
+  "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYUNxREhfMURJNG92dUZKcEsySlZja1BmSjI3LVpyRUNvZjU5ZmJpbWZ6Z2ItRVBNTUk5MmROZWFsQmtWbVJ6VDdTU0Q5cVFZUVM5MmtOeDdzU09TR1hwN3ZmX2NfcDVfUlRMZWFJTGYxc3oxRzhuS1E3bDhmYWdMaHFjaC1yUVVzNVZ3d1hGbVJzMWxfWGpVci1Ub3UzcWhOc1lGbWRxVTZQeUg4ZWJfZjZ1X0UxZDFtMmJ3V3VNMEE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e715f8314bae6a108c086b3dc3a184f8b02976ce0f0971f9a21ab8d55242d81c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_SGGxCfGYwc9g1msQ4AKlfu",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Macro Bank (NYSE: BMA) is Banco Macro, an Argentine bank. The downgrade is from a minor analyst service (Wall Street Zen), not a major rating agency. The article is headline-only and names no US market or DTCC participant link. A non-US bank downgraded by a minor analyst does not meet the XE-MEMBER threshold (which requires a US bank, broker-dealer or other DTCC member/major participant under stress or downgraded by a rating agency).",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2709,
+    "outputTokens": 509,
+    "totalTokens": 7591,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5098
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

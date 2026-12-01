@@ -1,0 +1,57 @@
+{
+  "document_id": "87a784bdd6110f05671301f1fadf45673c2809d596d5e7db1470d9a74c249ca1",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "12b8cd96d8a16009fa0c972e25a551fdb27d30dcfe9cc07070a7e65714c97507",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_a6CELsJuhePOXCbO21BJYF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "The article announces only a revised tentative schedule of FOMC meeting dates for 2027. It describes no market move, regulatory rule, member stress, operational outage, or other event matching any card's Step 1. A calendar of meeting dates is an administrative notice with no direct risk angle for any DTCC process."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2057,
+    "outputTokens": 466,
+    "totalTokens": 6896,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3396
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

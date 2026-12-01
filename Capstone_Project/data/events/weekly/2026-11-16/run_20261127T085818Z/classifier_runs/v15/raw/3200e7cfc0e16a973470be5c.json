@@ -1,0 +1,57 @@
+{
+  "document_id": "33113355090cd8bf52b723aef1245d3e41c04593cbd61c33a2cee7a200a54a41",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23547/self-regulatory-organizations-the-options-clearing-corporation-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "dc10b4af78713c250c55f2363e33bdc3bd9081e9c8f7f67aa5bb0ac28ee62e82",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_qaPM7ftBxR4fb4uelTTb9P",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "OCC fee holiday for options clearing (Dec 2026). OCC is out of scope — the card catalog covers DTCC processes for US cash securities (Treasuries, agency MBS, US equities, money-market instruments); futures and options clear elsewhere and no link to DTCC/FICC/NSCC/DTC is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1955,
+    "outputTokens": 474,
+    "totalTokens": 6802,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4020
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,62 @@
+{
+  "document_id": "04eff5db264bfa81281e61f8ec0e0009dcec7e7f74c854e6a28d3a6435e153ca",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObkx0Ui1ETVZ4bWFDSFFjckd6Y1l3LWxkWHdGNUZmVFdXMUVVN0pQc0loVlBXTnlMUUtJY2xWalhvenhwckQySldVV2xTRlhQRDJqckRRdGlOOWFXTXVIa0RBNUl0bWxFOEt5MmItRHY1MGZEMTg2dWJ5QVJlQTVJR2YtTm1fcmZEUXk4Z0pTODZQZGs?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fd1fc49948c42a3deb492c8491aa3cee19b7cfdcfc986bc93d067065857a967b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_8xQuuIFNPza5dpGUfsv1A9",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff pushes mortgage rates down",
+              "summary": "A stock market selloff has driven mortgage rates lower, suggesting broad equity market weakness. The headline implies a market-wide equity decline relevant to NSCC liquidity and margin, and falling mortgage rates may signal MBS spread/margin implications.",
+              "card_ids": [
+                "ECS-NSCC-LIQ",
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-21",
+              "effect_date": "2026-11-21",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "RealEstateNews.com",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObkx0Ui1ETVZ4bWFDSFFjckd6Y1l3LWxkWHdGNUZmVFdXMUVVN0pQc0loVlBXTnlMUUtJY2xWalhvenhwckQySldVV2xTRlhQRDJqckRRdGlOOWFXTXVIa0RBNUl0bWxFOEt5MmItRHY1MGZEMTg2dWJ5QVJlQTVJR2YtTm1fcmZEUXk4Z0pTODZQZGs?oc=5",
+              "evidence_quotes": [
+                "Stock market selloff pushes mortgage rates down"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only; no magnitude or named participants given. Stock market selloff maps to ECS-NSCC-LIQ (equity market-wide decline). Falling mortgage rates following a selloff may indicate MBS spread/margin movement relevant to FICC-MBSD-01, but this is inferred from the headline alone — confidence is low. Effect date set to announced date as no separate date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2010,
+    "outputTokens": 796,
+    "totalTokens": 7179,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5267
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -40,8 +40,13 @@ a{color:var(--brand-2)}
 .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand h1{font-family:var(--f-display);font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:uppercase;color:var(--brand);margin:0;line-height:1}
 .brand span{color:var(--muted);font-size:14.5px}
-.snap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
+.snap{margin-left:auto;justify-content:flex-end;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
 .snap select{max-width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+.adminbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);color:var(--brand);background:var(--bg);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.adminbtn:hover{background:var(--brand);color:var(--on-brand)}
+.livenote{background:var(--brand-soft);border:1px solid var(--brand-2);color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;margin:0 0 14px}
+.chip.appr{background:var(--brand-soft);border:1px solid var(--brand-2);color:var(--brand);font-weight:700}
+.chip.prev,.tag.prev{background:var(--high-soft);color:var(--high-ink);font-weight:700;white-space:normal}
 .sample{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--note-ink);background:var(--note);border:1px solid var(--note-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 
 /* tabs */
@@ -66,6 +71,67 @@ a{color:var(--brand-2)}
 .coming{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
 .coming b{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--note-ink);margin-right:2px}
 .date{background:var(--bg);border:1px solid var(--note-line);border-radius:7px;padding:3px 9px;font-variant-numeric:tabular-nums}
+/* summary: top this week / watch next */
+.sumgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 18px;align-items:start}
+.sumcol h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--note-ink);margin:0 0 6px}
+.sumcol .none{font-size:14px;color:var(--muted);margin:0}
+.topc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--note-line);background:var(--bg);border-radius:9px;padding:7px 10px;cursor:pointer;margin:0 0 6px}
+.topc:hover{border-color:var(--brand-2)}
+.sc{flex:none;min-width:34px;height:28px;padding:0 6px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.sc.High{background:var(--high);color:var(--on-high)}.sc.Medium{background:var(--med);color:var(--on-med)}.sc.Low{background:var(--low);color:var(--on-low)}.sc.Pending{background:var(--pend);color:var(--on-pend)}
+.topc .ttl,.xcard .ttl{font-weight:600;font-size:14.5px;line-height:1.3;min-width:0}
+.watch{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{display:inline-flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;border:1px solid var(--note-line);background:var(--bg);border-radius:8px;padding:5px 10px;font-size:13.5px;font-variant-numeric:tabular-nums;max-width:100%;min-width:0}
+.wchip .src{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--note-ink)}
+.wchip .up{color:var(--high-ink);font-weight:700}
+.hzlink{border:0;background:none;color:var(--brand-2);font-weight:700;font-size:14px;cursor:pointer;padding:6px 0 0}
+/* risk-family chips (filter bar): "<short label> · <cards> · <band>"; families without cards behind "+N" */
+.famchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.fchip{display:inline-flex;gap:6px;align-items:center;max-width:100%;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.fchip:hover:not(:disabled){border-color:var(--brand-2)}
+.fchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.fchip .b{font-weight:400}
+.fchip:disabled{cursor:default;background:var(--surface);border-style:dashed;color:var(--muted);font-weight:500}
+.fchip.na:disabled{background:var(--pend);border:1px solid var(--pend);color:var(--on-pend)}
+.fmore{border:0;background:none;color:var(--brand-2);font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 2px}
+/* "On the horizon" panel (below the cards) and the Across DTCC view */
+.horizon{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--bg)}
+.hzhead{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;width:100%;text-align:left;border:0;background:var(--surface);border-radius:12px;padding:12px 16px;cursor:pointer;font-size:15px;color:var(--ink)}
+.horizon.open .hzhead{border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.hzhead b{color:var(--brand)}
+.hzhead .x{margin-left:auto;color:var(--brand-2);font-weight:700;font-size:14px;white-space:nowrap}
+.hzbody{padding:12px 16px 14px;display:grid;gap:14px}
+.hzrows{list-style:none;margin:0;padding:0}
+.hzrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.hzrow:first-child{border-top:0;padding-top:2px}
+.hzt{display:block;font-weight:600;font-size:14.5px;line-height:1.3}
+.hzmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:4px}
+.hzmeta a{font-weight:700}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--mint);color:var(--brand-soft-ink);white-space:nowrap}
+.tag.o{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.tag.big{background:var(--high-soft);color:var(--high-ink);font-weight:700}
+.tag.far{background:var(--note);color:var(--note-ink)}
+.tag.il{background:var(--note);color:var(--note-ink);border:1px solid var(--note-line)}
+.hzp{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hzp b{display:block;font-size:18px;line-height:1.15}
+.hzp .c{font-size:13px;color:var(--muted)}
+.cardlink{border:0;background:none;padding:0;color:var(--brand-2);font-weight:700;font-size:13px;cursor:pointer;text-align:left}
+.hznote{font-size:13px;color:var(--muted);margin:0}
+.hzmore{justify-self:start;border:0;background:none;color:var(--brand-2);font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
+.viewseg{margin:0 0 12px}
+.xhead{background:var(--note);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.xhead h2{font-size:18px;margin:0 0 4px;color:var(--brand)}
+.xhead p{margin:0;font-size:14.5px;color:var(--note-ink)}
+.xfam{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.xfam>h3{margin:0 0 10px;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.xfam.na{background:var(--pend);border-color:var(--pend);color:var(--on-pend)}
+.xcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.xcol>.lab{margin-bottom:6px}
+.xcard{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;cursor:pointer;margin:0 0 6px}
+.xcard:hover{border-color:var(--brand-2)}
+.xcard .sub{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:400}
+.xsub{font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 2px}
+.xsub span{font-weight:500;color:var(--note-ink)}
 
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 8px;font-size:14px}
@@ -109,6 +175,7 @@ a{color:var(--brand-2)}
 .chip.chg{background:var(--high-soft);color:var(--high-ink)}
 .chip.new{background:var(--brand);color:var(--on-brand)}
 .chip.wk{background:var(--note);color:var(--note-ink)}
+.chip.fam{white-space:normal;overflow-wrap:anywhere}       /* long DTCC family · sub-family labels wrap on narrow screens */
 .cline{margin:0 0 4px;font-size:15px;max-width:76ch}
 .cline b{color:var(--brand);font-weight:700}
 .cfoot{margin-top:6px}
@@ -132,6 +199,8 @@ a{color:var(--brand-2)}
 .dhead h2{font-size:22px;line-height:1.25;margin:0 0 9px;text-wrap:balance}
 .stamp{font-size:13.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 .calc span,.srcs li,.related li,.cnews{overflow-wrap:anywhere}   /* long source URLs (e.g. Google News links) must not widen the page */
+.analyst,.analyst *,.dhead,.dhead *,.sec p{overflow-wrap:anywhere;word-break:normal}   /* long URLs and words wrap everywhere in the detail view */
+details.allsrc{margin-top:2px}details.allsrc>summary{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14px}details.allsrc ul{margin-top:4px}
 .sec{margin-bottom:18px}
 .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--note-ink);margin:0 0 8px}
 .sec p{margin:0;max-width:72ch}
@@ -170,6 +239,10 @@ details.json pre{overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line
 .fbox .box{display:block;padding:10px 12px;font-size:14.5px;line-height:1.45}
 .fbox .lab{display:block;margin:0 0 4px}
 .fbox .ph{display:block;border:0;background:none;padding:0;font-size:14px}
+.sevcol{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+.chip.kchip{background:var(--note);color:var(--note-ink);border:1px solid var(--note-line);font-weight:700}
+.chip.kside{display:none;white-space:normal;text-align:center;font-size:11px;line-height:1.25;padding:3px 4px;border-radius:8px}
+.mktsec .mkt{max-width:720px}
 .srcline{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .srcline b{color:var(--ink);font-weight:600}
 .flabel{font-size:12px;font-weight:600;color:var(--note-ink);background:var(--note);border:1px solid var(--note-line);border-radius:4px;padding:0 6px;white-space:nowrap}
@@ -202,9 +275,53 @@ details.morenews{margin-top:8px}
 details.morenews>summary{cursor:pointer;font-weight:700;color:var(--brand-2);font-size:14.5px}
 details.morenews ul{margin-top:6px}
 
+/* prediction-market box (Kalshi): YES left, NO right, bar in the middle; display only unless the factor is applied */
+.mkt{display:block;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:14px}
+.mkt .lab{display:block;margin:0 0 2px}
+.mkt .mq{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.mkt .mtop{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+.mkt .mtop b{font-size:20px;line-height:1}
+.mkt .my{color:var(--brand)} .mkt .mn{color:var(--muted)}
+.mkt .mbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 6px;background:var(--pend)}
+.mkt .mbar .yes{background:var(--brand)} .mkt .mbar .no{background:#C9D3CF}
+.mkt .mf{display:block;font-size:13px;color:var(--muted)}
+.mkt .mag{font-weight:700}.mkt .mag.agrees{color:var(--brand-2)}.mkt .mag.disagrees{color:var(--high-ink)}
+.mkt a{font-weight:700}
+.mkt .mrow{display:block}.mkt .mrow+.mrow{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.mkt.multi .mq{font-size:13.5px}.mkt.multi .mtop b{font-size:16px}.mkt .mfoot{margin-top:6px}
+/* "In the headlines" strip (top of both views; display only, never scored) and its pop-up */
+.hlstrip{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 8px 9px;margin:0 0 12px}
+.hlhead{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 6px;font-size:13px;color:var(--muted)}
+.hlhead b{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--note-ink)}
+.hltiles{display:flex;gap:6px;align-items:stretch}
+/* tile = title + one-row footer pinned to the bottom (own class names: the global .t / .m rules belong to other views) */
+.hltile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 7px;cursor:pointer}
+.hltile:hover{border-color:var(--brand-2)}
+.hltile .hlt{display:block;font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.hltile .hlm{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:auto;font-size:11.5px;line-height:18px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.hltile .hlm b{flex:none;color:var(--ink);font-weight:600}
+/* only the line tag may shorten (ellipsis) if a long date range leaves no room: the footer always stays on one row */
+.hltile .hlm .ln{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:600;line-height:15px;padding:0 4px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.hltile .hlm .dt{flex:none;margin-left:auto}
+dialog.hldlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--bg);overflow:auto}
+dialog.hldlg::backdrop{background:rgba(30,43,40,.45)}
+.hldlg .in{padding:16px 18px 14px;display:grid;gap:12px;overflow-wrap:anywhere}
+.hldlg .hdr{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:0;margin:0;padding:0}
+.hldlg h2{font-size:19px;line-height:1.3;margin:0;color:var(--ink);text-wrap:balance}
+.hldlg .x{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
+.hldlg .sub{font-size:14px;color:var(--muted);margin:0}
+.hldlg p{margin:0}
+.hldlg .lab{margin:0 0 4px}
+.hldlg ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.hldlg .cardlink{font-size:14px}
+.hldlg .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 @media (max-width:640px){
   .wrap{padding-inline:16px}
+  .hltiles{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .hltile{flex:0 0 72%;scroll-snap-align:start}
+  .hldlg .in{padding:14px 14px 12px}
   .fbox{grid-template-columns:minmax(0,1fr)}
+  .chip.ktag{display:none}.chip.kside{display:block}
   .card{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:14px}
   .sev{height:58px}.sev .n{font-size:24px}.sev .l{font-size:10px}.sev.Pending .n{font-size:18px}.sev.Unscanned .n,.sev.Incomplete .n{font-size:12px}
   .sev.NoNews{height:auto;min-height:58px;padding:5px 3px}.sev.NoNews .n{font-size:10.5px}.sev.NoNews .q{font-size:9px}
@@ -215,6 +332,9 @@ details.morenews ul{margin-top:6px}
   .two,.time{grid-template-columns:minmax(0,1fr)}
   .t{border-right:0;border-bottom:1px solid var(--line)}.t:last-child{border-bottom:0}
   .saved,.showing{margin-left:0}
+  .sumgrid,.xcols{grid-template-columns:minmax(0,1fr)}
+  .watch{flex-direction:column;align-items:stretch}
+  .hzrow{grid-template-columns:minmax(0,1fr)}.hzp{text-align:left}.hzp b{display:inline;margin-right:8px}
 }
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 </style>
@@ -229,7 +349,10 @@ details.morenews ul{margin-top:6px}
    (format: docs/data/README.md). This page just reads and shows it.
    ===================================================================== */
 const PARAMS=new URLSearchParams(location.search);
-const DATA_URL=PARAMS.get("data")||"data/risk_output.json";
+/* ?data=mock_enterprise: illustrative Enterprise-wide mock-up (docs/data/mock_enterprise_output.json, built by
+   frontend_demo/make_mock_enterprise.py). Mock mode only adds the Enterprise-wide tab, a banner and "Illustrative" tags. */
+const MOCK=PARAMS.get("data")==="mock_enterprise";
+const DATA_URL=MOCK?"data/mock_enterprise_output.json":(PARAMS.get("data")||"data/risk_output.json");
 const UNSCORED={news_not_scanned:"Unscanned",data_incomplete:"Incomplete",no_relevant_news:"NoNews"};
 const LVL_TEXT={Pending:"V pending",Unscanned:"Not scanned",Incomplete:"Data incomplete",NoNews:"No relevant news"};
 const UNSCORED_LVLS=["Pending","Unscanned","Incomplete","NoNews"];
@@ -242,7 +365,7 @@ const phFor=i=>i.analysis==="pending_review"?PH_REVIEW:
   (NARR_START&&i.analysis!=="ai_reviewed"&&i.analysis!=="template"?`<span class="ph">Narrative analysis starts from the week of ${esc(fmtDay(NARR_START))}.</span>`:PH);
 const AI_LABEL="AI-classified, not reviewed";
 const NEWS_NOTE="headline-level news, not scored";
-const LABEL_SUMMARY={"membership/onboarding":(n,i)=>`${n} new ${i.cardId.startsWith("ECS")?"NSCC":"FICC"} member${n===1?"":"s"} this week`};
+const LABEL_SUMMARY={"Analyst-approved":n=>`${n} article${n===1?"":"s"} approved by an analyst in the review queue`,"membership/onboarding":(n,i)=>`${n} new ${i.cardId.startsWith("ECS")?"NSCC":"FICC"} member${n===1?"":"s"} this week`};
 const COLLAPSED={no_relevant_news:1,news_not_scanned:1};   /* unscored cards folded into one block on the list view */
 
 /* All 10 DTCC business lines, always shown as tabs (order = tab order). */
@@ -258,13 +381,19 @@ const LINE_META={
   "Data Services":{full:"DTCC Data Services"},
   "Consulting":{full:"DTCC Consulting Services"}
 };
+if(MOCK) LINE_META["Enterprise-wide"]={full:"Enterprise-wide (NSCC, DTC, FICC) · illustrative mock-up"};   /* mock mode only, after the 10 lines */
 const LINE_KEYS=Object.keys(LINE_META);
-const FAMILIES=["Credit","Liquidity","Market","Operational","Cyber","Regulatory","Strategic"];
+/* DTCC's 12 risk families, from the file's risk_families table (config/risk_families.csv): short label, order, coverage
+   and card counts per week and line. Files without the table list only the families on their cards and show no strip. */
+let FAMS=[];
+const famMeta=f=>FAMS.find(x=>x.family===f);
+const famShort=f=>(famMeta(f)||{}).short||f;
+const famLabel=(f,sub)=>famShort(f)+(sub?" · "+sub:"");
 const RANGES=[{k:"week",t:"Selected week"},{k:"30",t:"Last 30 days"},{k:"90",t:"Last 90 days"},{k:"all",t:"All time"}];
 const SORTS=[{k:"score",t:"Score: high → low"},{k:"score-asc",t:"Score: low → high"},{k:"newest",t:"Newest first"},{k:"oldest",t:"Oldest first"}];
 
 let DATA=null, SNAPS=[], LOAD_ERR=null;
-const state={line:"FICC",snap:null,range:"week",sort:"score",sev:"All",fam:"All",region:"All",othersOpen:false};
+const state={view:"line",line:"FICC",snap:null,range:"week",sort:"score",sev:"All",fam:"All",region:"All",othersOpen:false};
 try{const s=localStorage.getItem("rh-line"); if(s&&LINE_META[s]) state.line=s;}catch(e){}
 try{const s=localStorage.getItem("rh-sort"); if(s&&SORTS.some(x=>x.k===s)) state.sort=s;}catch(e){}
 
@@ -287,11 +416,13 @@ function relatedNews(v){const seen=new Set(); return asArr(v).map((n,idx)=>({n,i
 function norm(raw){
   const snap=snapObj(raw.snapshot);
   const S=isNum(raw.shock)?raw.shock:null, V=isNum(raw.vulnerability)?raw.vulnerability:null;
-  const score=S!=null&&V!=null?S*V:null;
+  const mv=raw.market_view&&raw.market_view.ok?raw.market_view:null;            /* prediction-market box (Kalshi) */
+  const Sm=mv&&mv.applied&&isNum(raw.shock_adjusted)?raw.shock_adjusted:null;  /* only when the export applied the reviewed factor */
+  const score=S!=null&&V!=null?(Sm!=null?Math.round(Sm*V):S*V):null;
   const status=raw.status||"scored";
   const upd=toDate(raw.updated_at)||(snap&&snap.date)||null;
   return {raw,id:String(raw.id),snapshot:raw.snapshot,snapDate:snap?snap.date:upd,line:raw.business_line,sub:raw.sub_line||"",
-    region:raw.region||"US",family:raw.risk_family||"Unassigned",conf:raw.confidence||"Not rated",S,V,score,
+    region:raw.region||"US",family:raw.risk_family||"Unassigned",subfamily:raw.risk_subfamily||"",conf:raw.confidence||"Not rated",S,V,score,mv,Sm,
     lvl:UNSCORED[status]||level(score),status,statusReason:raw.status_reason||"",vTier:raw.V_tier||"",
     review:raw.review_status||"",needsReview:raw.needs_human_signoff===true,cardId:raw.card_id||"",shared:asArr(raw.shared_signal),
     upd,title:raw.title||"(untitled)",line1:raw.summary_line||"",what:raw.what_happened||"",
@@ -301,6 +432,8 @@ function norm(raw){
     shockMethod:raw.shock_method||"",shockText:raw.shock_basis||"",vulnText:raw.vulnerability_basis||"",
     whyLine:raw.why_this_line||"",unknowns:asArr(raw.key_unknowns),stand:raw.where_we_stand||"",share:raw.shareable_line||"",
     sources:asArr(raw.sources).map(s=>typeof s==="string"?{name:s,url:""}:{name:s.name||s.url||"Source",url:s.url||""}),
+    evSources:asArr(raw.event_sources).filter(s=>s&&httpUrl(s.url)).map(s=>({eventId:String(s.event_id||""),outlet:String(s.outlet||"Source"),headline:String(s.headline||""),url:String(s.url)})),
+    evSignal:raw.event_signal&&raw.event_signal.event_id?raw.event_signal:null,
     analysis:raw.analysis_status||"",reviewLabel:raw.narrative_review_label||"",
     aiFields:asArr(raw.ai_generated_fields),related:relatedNews(raw.related_news),newsDisplay:asArr(raw.related_news_display).filter(e=>e&&Number.isInteger(e.index)),aiEvents:asArr(raw.ai_unreviewed_events).map(String),
     aiLabel:raw.ai_review_label||raw.event_review_label||(asArr(raw.ai_unreviewed_events).length?AI_LABEL:""),
@@ -308,9 +441,12 @@ function norm(raw){
     fStatus:raw.front_status||"none",fHead:raw.front_headline||"",fWhat:raw.front_what_happened||"",fSoWhat:raw.front_so_what||"",
     fNowWhat:raw.front_so_now_what||"",fSources:raw.front_sources_line||"",fAi:asArr(raw.front_ai_fields),fLabel:raw.front_review_label||"",
     fChain:Array.isArray(raw.front_chain_short)&&raw.front_chain_short.length===3?raw.front_chain_short.map(String):null,
-    playbookReviewed:!!raw.playbook_reviewer,daily:asArr(raw.signal&&raw.signal.daily_values).filter(d=>d&&d.date&&isNum(d.value))};
+    playbookReviewed:!!raw.playbook_reviewer,illustrative:MOCK&&raw.illustrative===true,preview:raw._provisional===true,daily:asArr(raw.signal&&raw.signal.daily_values).filter(d=>d&&d.date&&isNum(d.value))};
 }
 const FRONT_LABEL="AI-drafted · analyst-reviewed";
+const PREVIEW="Preview — not the published score";   /* review page "Live view": would-be score from the review queue */
+function approvedChip(i){return (i.raw._approved?`<span class="chip appr">New · analyst-approved</span>`:"")+(i.preview?`<span class="chip prev">${PREVIEW}</span>`:"");}
+const previewTag=i=>i.preview?`<span class="tag prev">${PREVIEW}</span>`:"";
 const frontTitle=i=>i.fHead||i.title;                 /* headline when reviewed; the card name otherwise (and for unscored cards) */
 const fmtVal=v=>Math.abs(v)>=1e6?(v/1e9).toFixed(1)+" bn":String(Number(v.toFixed(4)));
 let FRONT_START=null;
@@ -336,15 +472,22 @@ function change(it,all){
   return null;
 }
 
-/* items for a line, honouring snapshot + time range (wider ranges keep the latest version of each item) */
+/* Time range window: the N days ending on the selected week's Sunday (same window as the export's headline strip), never
+   today's date. A week counts when any of its days (Mon–Sun) is in the window; a week after the selected one never does. */
+function rangeWindow(){
+  const sel=snapObj(state.snap); if(!sel) return null;
+  const end=sel.date.getTime()+6*dayMs;
+  return {end,start:state.range==="week"?sel.date.getTime():state.range==="all"?-Infinity:end-(Number(state.range)-1)*dayMs};}
+const weekInWindow=(i,w)=>{const t=(i.snapDate||i.upd||new Date(0)).getTime(); return t<=w.end&&t+6*dayMs>=w.start;};
+/* items for a line, honouring snapshot + time range (wider ranges: each card once, its latest week in the window) */
 function itemsForLine(line){
   const all=ALL();
   const sel=snapObj(state.snap); if(!sel) return [];
   let pool=all.filter(i=>i.line===line);
   if(state.range==="week") pool=pool.filter(i=>i.snapshot===state.snap);
   else{
-    const ref=sel.date.getTime(), from=state.range==="all"?-Infinity:ref-Number(state.range)*dayMs;
-    pool=pool.filter(i=>{const t=(i.snapDate||i.upd||sel.date).getTime(); return t<=ref+6*dayMs&&t>=from;});
+    const w=rangeWindow();
+    pool=pool.filter(i=>weekInWindow(i,w));
     const best={}; pool.forEach(i=>{const b=best[i.id]; if(!b||(i.snapDate||0)>(b.snapDate||0)) best[i.id]=i;});
     pool=Object.values(best);
   }
@@ -364,36 +507,121 @@ function sortItems(a){
 function lineInfo(line){return (DATA&&DATA.lines&&DATA.lines[line])||{};}
 function lineSummary(line){const s=lineInfo(line).summary; if(!s) return ""; return typeof s==="string"?s:(s[state.snap]||"");}
 function lineList(line,key){return asArr(lineInfo(line)[key]).filter(x=>!x.snapshot||x.snapshot===state.snap);}
-function countdownRef(){
-  const s=snapObj(state.snap); if(!s) return null;
-  if(SNAPS[0]&&s.id===SNAPS[0].id){const t=new Date(); return {ref:new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate(),12)),asOf:null};}
-  const fri=new Date(s.date.getTime()+4*dayMs); return {ref:fri,asOf:fri};
+/* ---------- horizon data (display only; never used in scoring) ----------
+   scheduled: dated items per week with days left from the week's as-of date (its Sunday); market_odds: the week's own
+   Kalshi prices for the analyst-approved watchlist. Both follow the selected week; a week without a Kalshi file has none. */
+const KALSHI_NOTE="Kalshi prediction-market prices: market-implied probabilities, not a DTCC assessment; not used in scoring.";
+const ALL_LINES="All";                                   /* business_lines value for "all business lines" / DTCC-wide cards */
+function weekAsOf(snap){
+  const w=asArr(DATA&&DATA.week_as_of).find(x=>x&&x.snapshot===snap);
+  if(w&&toDate(w.as_of)) return {asOf:toDate(w.as_of),kalshi:w.kalshi_as_of_utc||null};
+  const s=snapObj(snap); return s?{asOf:new Date(s.date.getTime()+6*dayMs),kalshi:null}:null;}
+function scheduledFor(snap){
+  if(Array.isArray(DATA&&DATA.scheduled)) return DATA.scheduled.filter(x=>x&&x.snapshot===snap&&toDate(x.date)&&x.title)
+    .map(x=>({...x,lines:asArr(x.business_lines),d:toDate(x.date),n:isNum(x.days_left)?x.days_left:null,far:x.beyond_12m===true})).sort((a,b)=>a.d-b.d);
+  const wa=weekAsOf(snap), out=[];                       /* older files: lines.*.coming, counted from the week's Sunday */
+  if(!wa) return out;
+  Object.entries((DATA&&DATA.lines)||{}).forEach(([L,e])=>asArr(e&&e.coming).forEach(x=>{const d=toDate(x.date); if(!d) return;
+    const n=Math.round((d-wa.asOf)/dayMs); if(n>=0) out.push({...x,lines:[L],d,n,far:n>365,risk_family:null,related_card_ids:[]});}));
+  return out.sort((a,b)=>a.d-b.d);}
+const byOdds=(a,b)=>(b.big_move===true)-(a.big_move===true)||b.prob_as_of-a.prob_as_of;
+function oddsFor(snap){return asArr(DATA&&DATA.market_odds).filter(r=>r&&r.snapshot===snap&&isNum(r.prob_as_of))
+  .map(r=>({...r,lines:asArr(r.business_lines),cards:asArr(r.related_card_ids)})).sort(byOdds);}
+const onLine=(x,L)=>x.lines.includes(ALL_LINES)||x.lines.includes(L);
+const horizonOdds=(snap,L)=>oddsFor(snap).filter(r=>(r.placement==="horizon"||r.placement==="both")&&onLine(r,L));
+const pct=p=>Math.round(p*100)+"%";
+const ptsTxt=n=>`${n} pt${n===1?"":"s"}`;
+const chgTxt=r=>{if(!isNum(r.change_7d_pts)) return ""; const n=Math.round(Math.abs(r.change_7d_pts)); return n===0?"no change":`${r.change_7d_pts>0?"▲":"▼"} ${ptsTxt(n)}`;};
+const linesTxt=x=>x.lines.includes(ALL_LINES)?"All lines":x.lines.join(" · ");
+const daysTxt=n=>n===0?"today":n===1?"1 day":n+" days";
+const oddsTitle=r=>r.short_title||[r.event_title,r.market_title].filter(Boolean).join(" · ");
+/* the card a market or scheduled item points to, in the selected week (an XE card: its row on line L, else the first) */
+function cardFor(cid,snap,L){const c=ALL().filter(i=>i.cardId===cid&&i.snapshot===snap); return c.find(i=>i.line===L)||c[0]||null;}
+function schedRow(x){
+  return `<li class="hzrow"><div style="min-width:0"><span class="hzt">${esc(x.title)}</span>
+    <span class="hzmeta">${esc(fmtDay(x.d))}${x.risk_family?`<span class="tag">${esc(famLabel(x.risk_family,x.risk_subfamily))}</span>`:""}<span class="tag o">${esc(linesTxt(x))}</span>${x.far?`<span class="tag far">More than 12 months out</span>`:""}</span></div>
+    <div class="hzp"><b>${x.n}</b><span class="c">day${x.n===1?"":"s"} left</span></div></li>`;}
+function oddsRow(r,L){
+  const cards=r.cards.map(cid=>cardFor(cid,state.snap,L)).filter(Boolean);
+  return `<li class="hzrow"><div style="min-width:0"><span class="hzt">${esc(oddsTitle(r))}</span>
+    <span class="hzmeta"><span class="tag">${esc(famLabel(r.risk_family,r.risk_subfamily))}</span><span class="tag o">${esc(linesTxt(r))}</span>${r.big_move?`<span class="tag big">Big move</span>`:""}${r.draft?`<span class="tag far">Draft mapping</span>`:""}</span>
+    <span class="hzmeta">${r.close_time?`<span>closes ${esc(fmtDay(toDate(r.close_time)))}</span>`:""}${httpUrl(r.kalshi_url)?`<a href="${esc(r.kalshi_url)}" target="_blank" rel="noopener">See on Kalshi ›</a>`:""}${cards.map(c=>`<button class="cardlink" data-open="${esc(c.id)}" data-snap="${esc(c.snapshot)}">→ ${esc(frontTitle(c))}</button>`).join("")}</span></div>
+    <div class="hzp"><b>${pct(r.prob_as_of)}</b><span class="c">${esc(chgTxt(r))||"&nbsp;"}</span></div></li>`;}
+
+/* ---------- "In the headlines" (display only; never used in scoring) ----------
+   headline_strip: per snapshot and Time range, up to 5 analyst-approved stories ranked by heat (the export merges the
+   same story across weeks and never uses anything after the selected week's Sunday). Hidden when there are none. */
+const HL_NOTE="Headlines are context for the brief; not scored.";
+const tileTag=t=>t==="DTCC-wide"?"DTCC":t;         /* tiles only (short); the pop-up keeps "DTCC-wide" */
+function hlTiles(){const e=asArr(DATA&&DATA.headline_strip).find(x=>x&&x.snapshot===state.snap&&x.range===state.range);
+  return e?asArr(e.tiles).filter(t=>t&&t.title):[];}
+const shortDay=d=>d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
+function hlDate(t){const a=toDate(t.date_from), b=toDate(t.date_to); if(!a) return ""; if(!b||t.date_from===t.date_to) return shortDay(a);
+  /* same month "Nov 16–23"; across months "Oct 30–Nov 4" (en dash, no spaces) so tile footers stay on one row */
+  return a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear()?`${shortDay(a)}–${b.getUTCDate()}`:`${shortDay(a)}–${shortDay(b)}`;}
+const hlN=t=>Math.max(isNum(t.outlets)?t.outlets:0,isNum(t.gdelt_outlets)?t.gdelt_outlets:0);
+function headlineStrip(){
+  const tiles=hlTiles(); if(!tiles.length) return "";
+  const r=RANGES.find(x=>x.k===state.range), s=snapObj(state.snap);
+  const label=state.range==="week"?(s?s.label:"Selected week"):(r?r.t:"");
+  return `<section class="hlstrip" aria-label="In the headlines"><div class="hlhead"><b>In the headlines</b><span>${esc(label)} · context for the brief, not scored</span></div>
+  <div class="hltiles">${tiles.map((t,n)=>`<button class="hltile" data-hl="${n}" aria-haspopup="dialog"><span class="hlt">${esc(t.title)}</span><span class="hlm"><b>${hlN(t)} outlets</b>${t.line_tag?`<span class="ln">${esc(tileTag(t.line_tag))}</span>`:""}<span class="dt">${esc(hlDate(t))}</span></span></button>`).join("")}</div></section>`;}
+const srcLink=s=>httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.outlet)} — ${esc(s.headline)}</a>`:`${esc(s.outlet)} — ${esc(s.headline)}`;
+function openHeadline(t,opener){
+  if(!t) return;
+  let d=document.getElementById("hl-dialog");
+  if(!d){d=document.createElement("dialog"); d.id="hl-dialog"; d.className="hldlg"; d.setAttribute("aria-labelledby","hl-title"); document.body.appendChild(d);
+    d.addEventListener("click",e=>{if(e.target===d) d.close();}); d.addEventListener("close",()=>{if(d._opener&&document.body.contains(d._opener)) d._opener.focus();});}
+  d._opener=opener;
+  const sub=[`${hlN(t)} independent outlet${hlN(t)===1?"":"s"}`,
+    isNum(t.peak_vs_prior)&&t.peak_vs_prior_day?`coverage ${Number(t.peak_vs_prior).toFixed(1)}× its prior-week average on ${shortDay(toDate(t.peak_vs_prior_day))}`:"",
+    t.risk_family?famLabel(t.risk_family,t.risk_subfamily):""].filter(Boolean).join(" · ");
+  const L=state.view==="line"?state.line:"";
+  const cards=asArr(t.related_card_ids).map(cid=>cardFor(cid,state.snap,L)).filter(Boolean);
+  const k=t.kalshi&&isNum(t.kalshi.prob_as_of)?t.kalshi:null;
+  const all=asArr(t.all_sources), top=asArr(t.top_sources);
+  d.innerHTML=`<div class="in">
+    <div class="hdr"><h2 id="hl-title">${esc(t.title)}</h2><button class="x" data-hlclose aria-label="Close">×</button></div>
+    <p class="sub">${esc(sub)} <span>· ${esc(hlDate(t))}${t.line_tag?" · "+esc(t.line_tag):""}</span></p>
+    ${t.why_it_matters?`<section><h3 class="lab">Why it matters</h3><p>${esc(t.why_it_matters)}</p></section>`:""}
+    ${cards.length?`<section><h3 class="lab">On the dashboard</h3><ul>${cards.map(c=>`<li><button class="cardlink" data-hlopen="${esc(c.id)}" data-snap="${esc(c.snapshot)}">→ ${esc(frontTitle(c))}</button></li>`).join("")}</ul></section>`:""}
+    ${k?`<section><h3 class="lab">Market expects</h3><p><b>${pct(k.prob_as_of)}</b> ${esc(k.short_title||k.market_ticker)}${chgTxt(k)?` · ${esc(chgTxt(k))} in 7 days`:""}${k.as_of_utc?` · as of ${esc(fmtStamp(toDate(k.as_of_utc)))}`:""}${httpUrl(k.kalshi_url)?` · <a href="${esc(k.kalshi_url)}" target="_blank" rel="noopener">See on Kalshi ›</a>`:""}</p><p class="sub">${esc(KALSHI_NOTE)}</p></section>`:""}
+    ${top.length?`<section><h3 class="lab">Top sources</h3><ul>${top.map(s=>`<li>${srcLink(s)}</li>`).join("")}</ul>
+      <p class="sub">Google News: ${t.outlets} outlet${t.outlets===1?"":"s"} (syndicated copies counted once)${isNum(t.gdelt_outlets)?` · GDELT: ${t.gdelt_outlets} news site${t.gdelt_outlets===1?"":"s"}`:""}</p>
+      ${all.length>top.length?`<details class="allsrc"><summary>All sources (${all.length})</summary><ul>${all.map(s=>`<li>${srcLink(s)}</li>`).join("")}</ul></details>`:""}</section>`:""}
+    <p class="foot">${HL_NOTE}</p></div>`;
+  d.querySelector("[data-hlclose]").onclick=()=>d.close();
+  d.querySelectorAll("[data-hlopen]").forEach(b=>b.onclick=()=>{d._opener=null; d.close(); setHash("item/"+encodeURIComponent(b.dataset.hlopen)+"/"+encodeURIComponent(b.dataset.snap));});
+  if(typeof d.showModal==="function"){ if(!d.open) d.showModal(); } else d.setAttribute("open","");
+  d.scrollTop=0;
 }
-function daysFrom(d,ref){const dd=toDate(d); return dd&&ref?Math.round((dd-ref)/dayMs):null;}
 
 /* ---------- list view ---------- */
+const famMatch=i=>{if(state.fam==="All") return true; const [f,s]=state.fam.split("›"); return i.family===f&&(!s||i.subfamily===s);};
+function viewToggle(){
+  return `<div class="seg viewseg" role="group" aria-label="View"><button data-view="line" aria-pressed="${state.view==="line"}">By business line</button><button data-view="dtcc" aria-pressed="${state.view==="dtcc"}">Across DTCC</button></div>`;}
 function renderList(){
+  state.view="line";
   const L=state.line, meta=LINE_META[L]||{full:L};
   const all=sortItems(itemsForLine(L));
-  const shown=all.filter(i=>(state.sev==="All"||i.lvl===state.sev)&&(state.fam==="All"||i.family===state.fam)&&(state.region==="All"||i.region===state.region));
+  const shown=all.filter(i=>(state.sev==="All"||i.lvl===state.sev)&&famMatch(i)&&(state.region==="All"||i.region===state.region));
   const c={High:0,Medium:0,Low:0,Pending:0,Unscanned:0,Incomplete:0,NoNews:0}; all.forEach(i=>c[i.lvl]++);
-  const fams=[...new Set(all.map(i=>i.family))];
-  const famOpts=[...FAMILIES,...fams.filter(f=>!FAMILIES.includes(f))];
   const regions=["All",...new Set(["US","Global",...ALL().map(i=>i.region)])];
-  const review=lineList(L,"review"), summary=lineSummary(L), cd=countdownRef();
-  const coming=lineList(L,"coming").map(x=>({...x,n:cd?daysFrom(x.date,cd.ref):null})).filter(x=>x.n!=null&&x.n>=0);
+  const review=lineList(L,"review");
   const filtered=state.sev!=="All"||state.fam!=="All"||state.region!=="All";
   const counts=Object.fromEntries(LINE_KEYS.map(k=>[k,itemsForLine(k).length]));
   const rangeT=RANGES.find(r=>r.k===state.range).t;
   document.getElementById("app").innerHTML=`
   ${header()}
+  ${headlineStrip()}
+  ${viewToggle()}
   <div class="tabs" role="tablist" aria-label="Business line">
     ${LINE_KEYS.map(k=>`<button class="tab" role="tab" aria-selected="${k===L}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${counts[k]} items">${counts[k]}</span></button>`).join("")}
     <span class="saved">✓ Opens on ${esc(L)} next time</span>
   </div>
   <section class="summary" aria-label="Summary">
-    <div class="sumhead"><h2>${esc(L)} — the few things that matter ${state.range==="week"?"this week":"in this period"}</h2>${summary&&lineInfo(L).summary_ai===true?`<span class="ai">AI-WRITTEN</span>`:""}</div>
-    ${summary?`<p>${esc(summary)}</p>`:`<p class="none">${esc(meta.full)}. ${all.length?"No written summary for this run.":"No scored items for this line in this run."}</p>`}
+    <div class="sumhead"><h2>${esc(L)} — the few things that matter ${state.range==="week"?"this week":"in this period"}</h2></div>
+    ${all.length?"":`<p class="none">${esc(meta.full)}. No scored items for this line in this run.</p>`}
     <div class="sumrow">
       <span class="cnt"><span class="dot" style="background:var(--high)"></span>${c.High} High</span>
       <span class="cnt"><span class="dot" style="background:var(--med)"></span>${c.Medium} Medium</span>
@@ -401,7 +629,7 @@ function renderList(){
       ${UNSCORED_LVLS.filter(k=>c[k]).map(k=>`<span class="cnt"><span class="dot" style="background:var(--pend);border:1px solid var(--line)"></span>${c[k]} ${k==="Unscanned"?"not scanned for news":k==="NoNews"?"no relevant news found":LVL_TEXT[k].toLowerCase()}</span>`).join("")}
       <span class="cnt" style="color:var(--muted)">${review.length} awaiting review</span>
     </div>
-    ${coming.length?`<div class="coming"><b>Coming up</b>${cd.asOf?`<span class="asof">as of ${esc(fmtDay(cd.asOf))}</span>`:""}${coming.map(x=>`<span class="date">${fmtDay(toDate(x.date))} · ${esc(x.title)} · ${x.n===0?"today":x.n===1?"1 day":x.n+" days"}</span>`).join("")}</div>`:""}
+    ${summaryCols(L,all)}
   </section>
   <div class="filters" role="group" aria-label="Time and sort">
     <label for="f-range">Time <select id="f-range">${RANGES.map(r=>`<option value="${r.k}" ${state.range===r.k?"selected":""}>${r.t}</option>`).join("")}</select></label>
@@ -409,31 +637,107 @@ function renderList(){
   </div>
   <div class="filters" role="group" aria-label="Filters">
     <span class="seg" aria-label="Severity">${["All","High","Medium","Low",...UNSCORED_LVLS.filter(k=>c[k])].map(s=>`<button data-sev="${s}" aria-pressed="${state.sev===s}">${LVL_TEXT[s]||s}</button>`).join("")}</span>
-    <label for="f-fam">Risk family <select id="f-fam"><option>All</option>${famOpts.map(f=>`<option ${state.fam===f?"selected":""} ${fams.includes(f)?"":"disabled"}>${esc(f)}</option>`).join("")}</select></label>
     <label for="f-reg">Region <select id="f-reg">${regions.map(r=>`<option ${state.region===r?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
     ${filtered?`<button class="clear" id="clear">Clear filters</button>`:""}
     <span class="showing">Showing ${shown.length} of ${all.length}${state.range==="week"?"":" · "+rangeT.toLowerCase()}</span>
   </div>
+  ${famChips(all)}
   <div class="list">
   ${shown.length?listHtml(shown):emptyHtml(all.length)}
   </div>
+  ${horizonPanel(L)}
   ${review.length?`<section class="review" aria-label="Awaiting review">
     <h3>${review.length} potential connection${review.length>1?"s":""} awaiting analyst review</h3>
-    <ul>${review.map(r=>`<li><b>${esc(r.title)}</b>${r.risk_family?` · ${esc(r.risk_family)}`:""} · not scored: ${esc(r.reason)}</li>`).join("")}</ul>
+    <ul>${review.map(r=>`<li><b>${esc(r.title)}</b>${r.risk_family?` · ${esc(famLabel(r.risk_family,r.risk_subfamily))}`:""} · not scored: ${esc(r.reason)}</li>`).join("")}</ul>
   </section>`:""}
   ${footer()}`;
   bindCommon();
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.line=b.dataset.line;state.sev="All";state.fam="All";state.region="All";try{localStorage.setItem("rh-line",state.line)}catch(e){};setHash(lineHash(state.line));});
   document.querySelectorAll("[data-sev]").forEach(b=>b.onclick=()=>{state.sev=b.dataset.sev;renderList();});
-  document.getElementById("f-fam").onchange=e=>{state.fam=e.target.value;renderList();};
+  document.querySelectorAll("[data-fam]").forEach(b=>b.onclick=()=>{state.fam=b.dataset.fam==="All"||state.fam===b.dataset.fam?"All":b.dataset.fam;renderList();});
+  const fm=document.getElementById("fam-more"); if(fm) fm.onclick=()=>{famChipsOpen=!famChipsOpen;renderList();};
   document.getElementById("f-reg").onchange=e=>{state.region=e.target.value;renderList();};
   document.getElementById("f-range").onchange=e=>{state.range=e.target.value;renderList();};
   document.getElementById("f-sort").onchange=e=>{state.sort=e.target.value;try{localStorage.setItem("rh-sort",state.sort)}catch(x){};renderList();};
   const cl=document.getElementById("clear"); if(cl) cl.onclick=resetFilters;
   const r=document.getElementById("reset"); if(r) r.onclick=resetFilters;
-  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>setHash("item/"+encodeURIComponent(b.dataset.open)+"/"+encodeURIComponent(b.dataset.snap)));
   const ot=document.getElementById("others"); if(ot) ot.addEventListener("toggle",()=>{state.othersOpen=ot.open;});
+  const hz=document.getElementById("hz-toggle"); if(hz) hz.onclick=()=>{setHorizon(!hzOpen);renderList();};
+  document.querySelectorAll("[data-hzmore]").forEach(b=>b.onclick=()=>{hzMore[b.dataset.hzmore]=!hzMore[b.dataset.hzmore];renderList();});
+  const hj=document.getElementById("hz-jump"); if(hj) hj.onclick=()=>{setHorizon(true);renderList();
+    const el=document.getElementById("horizon"); if(el){el.scrollIntoView({behavior:"smooth",block:"start"}); const h=document.getElementById("hz-toggle"); if(h) h.focus({preventScroll:true});}};
 }
+/* Summary box, right of the counts: "Top this week" (up to 2 highest-severity scored cards of the selected week) and
+   "Watch next" (the nearest scheduled item and one Kalshi market for this line: big moves first, else highest probability). */
+function summaryCols(L,all){
+  const top=all.filter(i=>i.snapshot===state.snap&&i.status==="scored"&&i.score!=null).sort((a,b)=>b.score-a.score).slice(0,2);
+  const sched=scheduledFor(state.snap).filter(x=>onLine(x,L)), odds=horizonOdds(state.snap,L);
+  const s=sched[0], m=odds[0], n=sched.length+odds.length;
+  return `<div class="sumgrid">
+    <div class="sumcol"><h3>${state.range==="week"?"Top this week":"Top in this period"}</h3>${top.length?top.map(i=>`<button class="topc" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}, severity ${i.score}"><span class="sc ${i.lvl}">${i.score}</span><span class="ttl">${esc(frontTitle(i))}${i.preview?` ${previewTag(i)}`:""}</span></button>`).join("")
+      :`<p class="none">No scored card this week.</p>`}</div>
+    <div class="sumcol"><h3>Watch next</h3>${s||m?`<div class="watch">
+      ${s?`<span class="wchip"><b>${esc(fmtDay(s.d))}</b><span>${esc(s.title)}</span><span>· ${esc(daysTxt(s.n))}</span></span>`:""}
+      ${m?`<span class="wchip"><span>${esc(oddsTitle(m))}</span><b>${pct(m.prob_as_of)}</b>${chgTxt(m)?`<span class="${m.big_move?"up":""}">${esc(chgTxt(m))}</span>`:""}<span class="src">KALSHI</span></span>`:""}</div>
+      <button class="hzlink" id="hz-jump" aria-controls="horizon">All ${n} on the horizon ›</button>`
+      :`<p class="none">Nothing scheduled or market-implied for ${esc(L)} this week.</p>`}</div>
+  </div>`;}
+/* Risk-family chips in the filter bar: "All" first, then each family with cards in the current view ("<short label> ·
+   <cards> · <band>", by band then count). Families without cards (and planned sub-families such as Strategic › AI
+   adoption) sit behind "+N" with their coverage text. A chip sets the family filter; click it again to clear. */
+const BAND_ORDER=["High","Medium","Low"], BAND_COLOR={High:"var(--high)",Medium:"var(--med)",Low:"var(--low)"};
+const COVERAGE_TEXT={chain_in_development:"chain planned",not_externally_monitored:"Not applicable"};   /* display text; the codes stay as in risk_families.csv */
+const HIDDEN_ORDER={monitored:0,chain_in_development:1,not_externally_monitored:2};
+let famChipsOpen=false;                                /* "+N" toggle; kept for the session across re-renders */
+function famInfo(cards,f){
+  const band=BAND_ORDER.find(b=>cards.some(i=>i.lvl===b));
+  return {n:cards.length,band,rank:band?BAND_ORDER.indexOf(band):BAND_ORDER.length,pending:!band&&cards.some(i=>i.lvl==="Pending")};}
+const bandTxt=x=>x.band?x.band:x.pending?"V pending":"no signal";
+function famChips(all){
+  const fams=FAMS.length?FAMS:[...new Set(all.map(i=>i.family))].map((f,k)=>({family:f,short:f,order:k,coverage:"monitored",note:"",subs:[]}));
+  if(!fams.length) return "";
+  const key=(f,s)=>s?`${f.family}›${s}`:f.family;
+  const chips=[];
+  fams.forEach(f=>{
+    const mine=all.filter(i=>i.family===f.family);
+    chips.push({key:key(f),label:f.short,f,...famInfo(mine,f)});
+    asArr(f.subs).filter(s=>s.planned).forEach(s=>{const sub=mine.filter(i=>i.subfamily===s.name);
+      chips.push({key:key(f,s.name),label:`${f.short} › ${s.name}`,f,planned:true,...famInfo(sub,f)});});
+  });
+  const on=chips.filter(x=>x.n>0).sort((a,b)=>a.rank-b.rank||b.n-a.n||a.f.order-b.f.order);
+  const off=chips.filter(x=>x.n===0).sort((a,b)=>(HIDDEN_ORDER[a.f.coverage]??3)-(HIDDEN_ORDER[b.f.coverage]??3)||a.f.order-b.f.order);
+  const tip=x=>esc(x.f.family+(x.f.note?" — "+x.f.note:""));
+  const chip=x=>`<button class="fchip" data-fam="${esc(x.key)}" aria-pressed="${state.fam===x.key}" title="${tip(x)}">${x.band?`<span class="dot" style="background:${BAND_COLOR[x.band]}"></span>`:""}${esc(x.label)}<span class="b">· ${x.n} · ${esc(bandTxt(x))}</span></button>`;
+  const offTxt=x=>x.planned?"chain planned":COVERAGE_TEXT[x.f.coverage]||"no card here";
+  const offChip=x=>`<button class="fchip${x.f.coverage==="not_externally_monitored"?" na":""}" disabled title="${tip(x)}">${esc(x.label)}<span class="b">· ${esc(offTxt(x))}</span></button>`;
+  return `<div class="famchips" role="group" aria-label="Risk family filter">
+    <button class="fchip" data-fam="All" aria-pressed="${state.fam==="All"}">All</button>${on.map(chip).join("")}
+    ${off.length?`<button class="fmore" id="fam-more" aria-expanded="${famChipsOpen}">${famChipsOpen?"Fewer":"+"+off.length}</button>`:""}
+    ${famChipsOpen?off.map(offChip).join(""):""}</div>`;}
+/* "On the horizon" (below the cards, collapsed by default; open/closed kept for the session): scheduled items for this
+   line (next 12 months first, the rest behind "Show all") and Kalshi watchlist markets placed on the horizon for this
+   line or all lines (big moves first, then probability; 4, then "Show all"). Follows the selected week. */
+let hzOpen=false; try{hzOpen=sessionStorage.getItem("rh-horizon")==="1";}catch(e){}
+const hzMore={sched:false,odds:false};
+function setHorizon(open){hzOpen=open; try{sessionStorage.setItem("rh-horizon",open?"1":"0");}catch(e){}}
+function horizonPanel(L){
+  const wa=weekAsOf(state.snap);
+  const sched=scheduledFor(state.snap).filter(x=>onLine(x,L)), odds=horizonOdds(state.snap,L);
+  const near=sched.filter(x=>!x.far), far=sched.filter(x=>x.far);
+  const head=`<button class="hzhead" id="hz-toggle" aria-expanded="${hzOpen}"${hzOpen?` aria-controls="hz-body"`:""}><b>On the horizon</b><span>${sched.length} scheduled · ${odds.length} market-implied (Kalshi)</span><span class="x">${hzOpen?"Collapse ‹":"Expand ›"}</span></button>`;
+  if(!hzOpen) return `<section class="horizon" id="horizon" aria-label="On the horizon">${head}</section>`;
+  const sList=hzMore.sched?[...near,...far]:near, oList=hzMore.odds?odds:odds.slice(0,4);
+  return `<section class="horizon open" id="horizon" aria-label="On the horizon">${head}
+  <div class="hzbody" id="hz-body">
+    <p class="hznote">As of ${esc(fmtDay(wa&&wa.asOf))}</p>
+    <div><h3 class="lab">Scheduled</h3>${sched.length?`${sList.length?`<ul class="hzrows">${sList.map(schedRow).join("")}</ul>`:""}
+      ${far.length?`<button class="hzmore" data-hzmore="sched">${hzMore.sched?"Show the next 12 months only":`Show all (${sched.length})`}</button>`:""}`
+      :`<p class="hznote">No scheduled dates for ${esc(L)} after this week.</p>`}</div>
+    <div><h3 class="lab">Market-implied (Kalshi)</h3>${odds.length?`<ul class="hzrows">${oList.map(r=>oddsRow(r,L)).join("")}</ul>
+      ${odds.length>4?`<button class="hzmore" data-hzmore="odds">${hzMore.odds?"Show fewer":`Show all (${odds.length})`}</button>`:""}`
+      :`<p class="hznote">${wa&&wa.kalshi?`No watchlist market for ${esc(L)} this week.`:"No Kalshi snapshot for this week."}</p>`}</div>
+    <p class="hznote">${KALSHI_NOTE}</p>
+  </div></section>`;}
 /* Scored (and data-incomplete) cards in full; "no relevant news" / "news not scanned" cards in one collapsed block,
    unless that filter is selected, which shows them as full cards. */
 function listHtml(shown){
@@ -460,7 +764,22 @@ function sevBox(i,showChg=true){
   if(i.lvl==="Unscanned") return `<span class="sev Unscanned"><span class="n">News not scanned</span></span>`;
   if(i.lvl==="Incomplete") return `<span class="sev Incomplete"><span class="n">Data incomplete</span></span>`;
   if(i.lvl==="NoNews") return `<span class="sev NoNews" aria-label="No relevant news found (headline-level scan)"><span class="n">No relevant news found</span><span class="q">(headline-level scan)</span></span>`;
-  return `<span class="sev ${i.lvl}">${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${showChg?chgMark(i):""}</span>`;}
+  return `<span class="sev ${i.lvl}"${i.preview?` title="${PREVIEW}"`:""}>${i.score!=null?`<span class="n">${i.score}</span><span class="l">${i.lvl.toUpperCase()}</span>`:`<span class="n">S${i.S??"–"}</span><span class="l">V PENDING</span>`}${i.preview?`<span class="d">PREVIEW</span>`:showChg?chgMark(i):""}</span>`;}
+/* Register-event sources: "<Outlet> — <headline>" links, one per source, never a raw URL or the joined outlet string.
+   The export ranks them (regulator / DTCC / official / issuer filing, then major media, then other) and gives one per URL. */
+const TOP_SOURCES=3, LABEL_MAX=100;
+function evSourceLink(s,i){
+  const multi=new Set(i.evSources.map(x=>x.eventId)).size>1;
+  const label=s.outlet+(s.headline?" — "+s.headline:""), long=label.length>LABEL_MAX;
+  const shown=long?label.slice(0,LABEL_MAX-1).replace(/[\s,;:—-]+\S*$/,"")+"…":label;     /* cut at a word, full label in the tooltip */
+  return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${long?` title="${esc(label)}"`:""}>${esc(shown)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
+/* "Signal this week" for an event-scored card: "<kind> EV0015: <title> (effective <date>) · N outlets: A, B, C +k more",
+   with the title linked to the top-ranked source. */
+function signalLine(i){
+  const s=i.evSignal, eff=fmtDay(toDate(s.effective));
+  const title=httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title);
+  const outl=s.outlets?` · ${s.outlets} outlet${s.outlets===1?"":"s"}: ${esc(asArr(s.top_outlets).join(", "))}${s.more_outlets?` +${s.more_outlets} more`:""}`:"";
+  return `${s.market_text?esc(s.market_text)+"; ":""}${esc(s.kind)} ${esc(s.event_id)}: ${title} (effective ${esc(eff)})${outl}`;}
 function vText(i){return `Vulnerability ${i.V??"pending"}${i.vTier?` (${esc(TIER_TEXT[i.vTier]||i.vTier)})`:""}`;}
 function scoreChip(i){return `<span class="chip o">${i.S!=null?`Shock ${i.S} × `:"Shock not scored · "}${vText(i)}</span>`;}
 function reviewChip(i){return i.needsReview?`<span class="chip rev">Pending review</span>`:"";}
@@ -480,8 +799,34 @@ function relatedSection(i){
   const seen=new Set(disp.map(e=>e.index));
   const ordered=[...disp.map(e=>({n:byIdx[e.index],why:e.reason||"",pin:!!e.pinned})),...i.related.filter(n=>!seen.has(n.idx)).map(n=>({n,why:"",pin:false}))];
   const top=disp.filter(e=>e.top).map(e=>({n:byIdx[e.index],why:e.reason||"",pin:!!e.pinned}));
-  return head+`${top.length?`<p class="rrule">Top ${top.length}: items the card summary cites first; then major outlets with the card's search keywords, keywords only, major outlets only, each newest first. Political, crypto, commodity and currency headlines are listed only under "Show all", unless the card summary cites them.</p><ul class="rtop">${top.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul>`:""}
+  const rule=i.win?`${esc(i.win.label)} (${esc(fmtDay(new Date(i.win.start)))} – ${esc(fmtDay(new Date(i.win.end)))}): news from every week in the window, newest first; "Cited in the summary" marks what the selected week's card summary cites. Political, crypto, commodity and currency headlines are listed only under "Show all".`
+    :`Top ${top.length}: items the card summary cites first; then major outlets with the card's search keywords, keywords only, major outlets only, each newest first. Political, crypto, commodity and currency headlines are listed only under "Show all", unless the card summary cites them.`;
+  return head+`${top.length?`<p class="rrule">${rule}</p><ul class="rtop">${top.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul>`:""}
     ${ordered.length>top.length?`<details class="morenews"><summary>Show all ${ordered.length}</summary><ul class="rall">${ordered.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul></details>`:""}</section>`;}
+/* Details in a wider Time range: the related news of every week of the card in the window (published in the window, one
+   entry per link, newest first; "Cited in the summary" only for the selected week's card) and the register-event sources
+   of those weeks (newest week first). Score, text and the Kalshi box stay the selected week's. "Selected week": unchanged. */
+const WIN_TOP=5;
+function windowed(it){
+  if(state.range==="week") return it;
+  const w=rangeWindow(); if(!w) return it;
+  const weeks=ALL().filter(x=>x.id===it.id&&weekInWindow(x,w)&&x.snapDate<=it.snapDate).sort((a,b)=>b.snapDate-a.snapDate);
+  const seen=new Set(), news=[];
+  weeks.forEach((x,wk)=>{const rank=Object.fromEntries(x.newsDisplay.map((e,k)=>[e.index,{e,k}]));
+    x.related.forEach((n,k)=>{const r=rank[n.idx]||{e:{},k:1e6+k}, d=toDate(r.e.published)||x.snapDate, key=n.url||n.title;
+      if(!d||d.getTime()<w.start||d.getTime()>w.end||seen.has(key)) return;
+      const own=x.snapshot===it.snapshot, pin=own&&!!r.e.pinned;
+      seen.add(key); news.push({n,d,wk,r:r.k,pin,ex:!pin&&!!r.e.excluded,
+        why:own?r.e.reason||"":`from the week of ${fmtDay(x.snapDate)}; published ${d.toISOString().slice(0,10)}`});});});
+  news.sort((a,b)=>b.d-a.d||a.wk-b.wk||a.r-b.r);
+  /* top: the 5 newest that are not excluded (political, crypto, … only under "Show all"), plus anything the summary cites */
+  const topSet=new Set([...news.filter(x=>!x.ex).slice(0,WIN_TOP),...news.filter(x=>x.pin)]);
+  const srcSeen=new Set(), evSources=[];
+  weeks.forEach(x=>x.evSources.forEach(s=>{if(!srcSeen.has(s.url)){srcSeen.add(s.url); evSources.push(s);}}));
+  const label=(RANGES.find(r=>r.k===state.range)||{t:""}).t;
+  return {...it,related:news.map((x,k)=>({...x.n,idx:k})),evSources,
+    newsDisplay:news.map((x,k)=>({index:k,top:topSet.has(x),pinned:x.pin,published:x.d.toISOString().slice(0,10),snapshot:weeks[x.wk].snapshot,excluded:x.ex,reason:x.why||`published ${x.d.toISOString().slice(0,10)}`})),
+    win:{label,start:Math.max(w.start,weeks.length?weeks[weeks.length-1].snapDate.getTime():w.start),end:w.end,weeks:weeks.length}};}
 function sharedNote(i){
   if(!i.shared.length) return "";
   const names=i.shared.map(cid=>{const o=ALL().find(x=>x.cardId===cid&&x.snapshot===i.snapshot); return o?`${o.title} (${cid})`:cid;});
@@ -491,18 +836,60 @@ function frontBoxes(i){
   return `<span class="fbox two">
     <span class="box"><span class="lab">So what</span>${i.fSoWhat?esc(i.fSoWhat):frontPh(i)}</span>
     <span class="box now"><span class="lab">So now what</span>${i.fNowWhat?esc(i.fNowWhat):frontPh(i)}</span></span>`;}
-function frontLabel(i){return i.fAi.length?`<span class="flabel">${esc(i.fLabel||FRONT_LABEL)}</span>`:"";}
+/* Card-front hint: when one of the card's Kalshi markets made a big move (|7-day change| >= 15 pts or crossed 50%), one
+   small chip "Kalshi · Big move ▲/▼ <pts> ›" (the largest move) at the end of the tag row; the card opens Details,
+   where the markets are listed in full. On a phone the tag row already wraps, so the chip sits under the score box. */
+function bigMove(i){
+  const rows=i.mv&&Array.isArray(i.mv.rows)?i.mv.rows.filter(r=>r&&r.big_move===true&&isNum(r.change_pp)):[];
+  if(!rows.length) return null;
+  const r=rows.reduce((a,b)=>Math.abs(b.change_pp)>Math.abs(a.change_pp)?b:a);
+  return {arrow:r.change_pp>0?"▲":r.change_pp<0?"▼":"",pts:Math.round(Math.abs(r.change_pp)),q:r.question||""};}
+function kalshiChip(i,cls){
+  const b=bigMove(i); if(!b) return "";
+  return `<span class="chip kchip ${cls}" title="${esc(b.q)}: big move in the week before; see Details">Kalshi · Big move ${b.arrow} ${ptsTxt(b.pts)} ›</span>`;}
+/* "What the market expects": up to 3 markets, each with YES left, NO right, a bar in the middle and the values on top.
+   Prices are point in time (as of the end of the card's week). Links only in the detail view (cards are buttons).
+   Sits as a third column next to So what / So now what on scored cards. Vetted topics may show a proposed factor;
+   subject matches ("auto") are context only. */
+function marketAsOf(m){
+  const t=Date.parse(m.as_of||""); if(isNaN(t)) return "";
+  return new Date(t-60000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"America/New_York"});}
+function marketRow(r,detail){
+  const y=Math.round(r.p_yes*100), n=100-y;
+  const ch=r.change_pp==null||r.p_yes_week_ago==null?"":`${r.change_pp>0?"▲ up":r.change_pp<0?"▼ down":"no change,"} ${Math.abs(Math.round(r.change_pp))} pts in the week before`;
+  const bits=[ch, r.big_move?"Big move":"", r.resolves?`resolves ${fmtDay(toDate(r.resolves))}`:""].filter(Boolean).join(" · ");
+  return `<span class="mrow"><span class="mq">${esc(r.question)}</span>
+    <span class="mtop"><span class="my"><b>${y}%</b> YES</span><span class="mn">NO <b>${n}%</b></span></span>
+    <span class="mbar" aria-hidden="true"><span class="yes" style="width:${y}%"></span><span class="no" style="width:${n}%"></span></span>
+    <span class="mf">${esc(bits)}${detail&&httpUrl(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">See the market ›</a>`:""}</span></span>`;}
+function marketBox(i,detail){
+  const m=i.mv; if(!m) return "";
+  const rows=(Array.isArray(m.rows)&&m.rows.length?m.rows:[m]).slice(0,3);
+  const ag={agrees:"Market agrees with this article",disagrees:"Market disagrees with this article",split:"Market is split on this article's view",
+            no_lean:"Article takes no side",auto_matched:"Matched to the news by subject · context only",
+            analyst_mapped:"Analyst-mapped market · context only, not used in scoring"}[m.agreement]||"";
+  const f=m.factor&&m.factor!==1?` · ${m.applied?"applied":"proposed"} ×${Number(m.factor).toFixed(2)}`:"";
+  const asof=marketAsOf(m);
+  const arts=detail&&Array.isArray(m.articles)?m.articles.filter(a=>a.article_title).map(a=>`${esc(a.article_title)}${a.forward_quote?` · “${esc(a.forward_quote)}”`:""}`):[];
+  return `<span class="mkt${rows.length>1?" multi":""}" role="group" aria-label="What the market expected${asof?" as of "+esc(asof):""}: ${rows.map(r=>`${esc(r.question)} Yes ${Math.round(r.p_yes*100)} percent`).join("; ")}">
+    <span class="lab">What the market expects · Kalshi${asof?` · as of ${esc(asof)}`:""}</span>
+    ${rows.map(r=>marketRow(r,detail)).join("")}
+    <span class="mf mfoot">${m.analyst_rows&&m.agreement!=="analyst_mapped"?`<span class="mag">${m.analyst_rows===1?"First market analyst-mapped":`First ${m.analyst_rows} markets analyst-mapped`} (context only) · </span>`:""}<span class="mag ${esc(m.agreement)}">${esc(ag)}</span>${esc(f)}</span>
+    ${arts.length?`<span class="mf">Article${arts.length>1?"s":""}: ${arts.join(" | ")}</span>`:""}
+  </span>`;
+}
+function frontLabel(i){return i.illustrative?`<span class="flabel">Illustrative</span>`:i.fAi.length?`<span class="flabel">${esc(i.fLabel||FRONT_LABEL)}</span>`:"";}   /* mock cards: "Illustrative" replaces the review label */
 function cardHtml(i){
   const otherWeek=state.range!=="week"&&i.snapshot!==state.snap;
   const scored=i.status==="scored";
   return `<button class="card" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}">
-    ${sevBox(i,!otherWeek)}
+    <span class="sevcol">${sevBox(i,!otherWeek)}${kalshiChip(i,"kside")}</span>
     <span style="min-width:0;display:block">
       <span class="ctitle" style="display:block">${esc(frontTitle(i))}</span>
       <span class="chips">
         ${otherWeek?`<span class="chip wk">Week of ${esc(fmtDay(i.snapDate))}</span>`:""}
-        <span class="chip">${esc(i.family)}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span>
-        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}
+        <span class="chip fam">${esc(famLabel(i.family,i.subfamily))}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span>
+        <span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}${approvedChip(i)}${kalshiChip(i,"ktag")}
       </span>
       ${i.fWhat?`<span class="fwhat"><b>What happened ·</b> ${esc(i.fWhat)}</span>`:""}
       ${scored?frontBoxes(i):""}
@@ -512,6 +899,7 @@ function cardHtml(i){
   </button>`;
 }
 function emptyHtml(total){
+  if(LOAD_ERR&&MOCK) return `<div class="empty"><b>The illustrative mock-up is not available here.</b><br>Its data file (<code>${esc(DATA_URL)}</code>) is not published and was not found. Build it locally with <code>python3 frontend_demo/make_mock_enterprise.py</code>, then run <code>python3 -m http.server</code> inside <code>docs/</code> and reopen this link. Without <code>?data=mock_enterprise</code> the page shows the real data.</div>`;
   if(LOAD_ERR) return `<div class="empty"><b>Couldn't load model output.</b><br>${esc(LOAD_ERR)}<br><br>Opening the file directly from disk blocks data loading. Run <code>python3 -m http.server</code> inside <code>docs/</code>, or use the GitHub Pages link.</div>`;
   if(!SNAPS.length) return `<div class="empty"><b>No model output yet.</b><br>The risk model hasn't written <code>docs/data/risk_output.json</code> yet.</div>`;
   if(total) return `<div class="empty">No items match these filters.<br><button id="reset">Clear filters</button></div>`;
@@ -520,43 +908,110 @@ function emptyHtml(total){
 
 function header(){
   const badge=LOAD_ERR?`<span class="sample">Load error</span>`:!SNAPS.length?`<span class="sample">No data yet</span>`:DATA.sample?`<span class="sample">Sample data</span>`:"";
-  return `<div class="banner" role="note">Prototype – scores from market indicators and reviewed events; news is screened weekly at headline level by AI, with high-impact items reviewed by an analyst.</div>
+  return `${MOCK?`<div class="banner" role="note">Illustrative mock-up — Enterprise-wide cards are illustrative examples for discussion; scores are not real.</div>`:""}<div class="banner" role="note">Prototype – scores from market indicators and reviewed events; news is screened weekly at headline level by AI, with high-impact items reviewed by an analyst.</div>
 <header class="top">
   <div class="brand"><h1>Risk Horizon</h1><span>External risk brief for the business-line GM</span></div>
   <div class="snap">${badge}${SNAPS.length?`<label for="snap">Snapshot</label>
-  <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}</div>
-</header>`}
+  <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}
+  <a class="adminbtn" href="review.html${PARAMS.get("data")?"?data="+encodeURIComponent(DATA_URL):""}">${ADMIN?"Review queue ›":"Admin login"}</a></div>
+</header>${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (saved in this browser only). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
 function footer(){
   const gen=DATA&&toDate(DATA.generated_at);
   return `<footer class="method">
   <span><b>Severity (1–25) = External Shock (1–5) × Internal Vulnerability (1–5).</b> Shock comes from a market indicator's percentile against its own history, or the event rubric for reviewed register events. Vulnerability comes from the card's latest published DTCC PQD or, where no PQD field fits the card, a public proxy series; each card shows its V tier (PQD or public proxy). Cards with no market indicator and no active register event show "No relevant news found (headline-level scan)" in weeks covered by the weekly news screen, and "News not scanned" in earlier weeks, instead of a score, and are grouped in one collapsed block under the scored cards (shown in full with the "No relevant news" or "Not scanned" filter); where V is missing the card shows "V pending". Related news is headline-level and never scored. High 15–25 · Medium 8–14 · Low 1–7. Each card compares with the previous weekly run. Confidence is shown beside the score, never multiplied in. Card fronts (headline, what happened, so what, one action from an approved per-card playbook) are AI-drafted and shown only after analyst review; scores, percentiles and the detailed narrative are in each card's analyst view.</span>
   <span>Prototype for the DTCC × Duke capstone. Public data only.${DATA&&DATA.sample?" Everything on this page is sample data for layout testing.":""}${gen?" Model output generated "+esc(fmtStamp(gen))+".":""}${DATA&&DATA.model_version?" Model "+esc(DATA.model_version)+".":""}</span>
 </footer>`}
-function bindCommon(){const s=document.getElementById("snap"); if(s) s.onchange=e=>{
+function bindCommon(){
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>setHash("item/"+encodeURIComponent(b.dataset.open)+"/"+encodeURIComponent(b.dataset.snap)));
+  document.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>openHeadline(hlTiles()[Number(b.dataset.hl)],b));
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setHash(b.dataset.view==="dtcc"?DTCC_HASH:lineHash(state.line)));
+  const s=document.getElementById("snap"); if(s) s.onchange=e=>{
   state.snap=e.target.value;
   const h=decodeURIComponent((location.hash||"").slice(1));
   if(h.startsWith("item/")){ /* on a detail page: jump to the same item in the new week, or back to the list */
     const id=h.split("/")[1];
-    return setHash(ALL().some(i=>i.id===id&&i.snapshot===state.snap)?"item/"+encodeURIComponent(id)+"/"+encodeURIComponent(state.snap):lineHash(state.line));
+    return setHash(ALL().some(i=>i.id===id&&i.snapshot===state.snap)?"item/"+encodeURIComponent(id)+"/"+encodeURIComponent(state.snap):backHash());
   }
   route();};}
+
+/* ---------- Across DTCC view (#across-dtcc): one section per risk family for the selected week ----------
+   Now: scored cards from every line, incl. cross-entity (XE) cards once and DTCC-wide ("All") cards; 2, then "+ N more".
+   Ahead: the family's scheduled items and Kalshi watchlist markets from any line (big moves first, then dates, then
+   probability), at most 3. Families are ordered by the highest band in Now; a big move in a market moves the family up one band.
+   Families with nothing sit behind "Show N more families", "Not applicable" ones last and greyed. */
+const xMore=new Set(); let xFamOpen=false;
+function xCards(snap){
+  const groups={};
+  ALL().filter(i=>i.snapshot===snap&&i.status==="scored").forEach(i=>{const k=i.cardId||i.id; (groups[k]=groups[k]||[]).push(i);});
+  return Object.values(groups).map(g=>{const best=g.slice().sort((a,b)=>(b.score??-1)-(a.score??-1))[0]; return {...best,lines:[...new Set(g.map(x=>x.line))]};});}
+function xCard(i){
+  const where=i.lines.includes(ALL_LINES)?"DTCC-wide":i.lines.join(" · ");
+  return `<button class="xcard" data-open="${esc(i.id)}" data-snap="${esc(i.snapshot)}" aria-label="Open details: ${esc(frontTitle(i))}"><span class="sc ${i.lvl}">${i.score??"–"}</span>
+    <span style="min-width:0"><span class="ttl">${esc(frontTitle(i))}</span><span class="sub"><span>${esc(where)}${i.subfamily?" · "+esc(i.subfamily):""}</span>${i.illustrative?`<span class="tag il">Illustrative</span>`:""}${previewTag(i)}</span></span></button>`;}
+function renderAcross(){
+  state.view="dtcc";
+  const snap=state.snap, wa=weekAsOf(snap), s=snapObj(snap);
+  const cards=xCards(snap), sched=scheduledFor(snap), odds=oddsFor(snap);
+  const fams=FAMS.length?FAMS:[...new Set(cards.map(i=>i.family))].map((f,k)=>({family:f,short:f,order:k,coverage:"monitored",note:"",subs:[]}));
+  const secs=fams.map(f=>{
+    const now=cards.filter(c=>c.family===f.family).sort((a,b)=>(b.score??-1)-(a.score??-1));
+    const aS=sched.filter(x=>x.risk_family===f.family), aO=odds.filter(r=>r.risk_family===f.family);
+    const band=BAND_ORDER.find(b=>now.some(c=>c.lvl===b));
+    let rank=band?BAND_ORDER.indexOf(band):BAND_ORDER.length;
+    if(aO.some(r=>r.big_move)&&rank>0) rank-=1;              /* a big move in a market moves the family up one band */
+    const ahead=[...aO.filter(r=>r.big_move).map(r=>({k:"o",r})),...aS.map(x=>({k:"s",x})),...aO.filter(r=>!r.big_move).map(r=>({k:"o",r}))];
+    return {f,now,ahead,rank,band,big:aO.some(r=>r.big_move),empty:!now.length&&!ahead.length};
+  });
+  const shown=secs.filter(x=>!x.empty).sort((a,b)=>a.rank-b.rank||b.now.length-a.now.length||a.f.order-b.f.order);
+  const hidden=secs.filter(x=>x.empty).sort((a,b)=>(a.f.coverage==="not_externally_monitored")-(b.f.coverage==="not_externally_monitored")||a.f.order-b.f.order);
+  const aheadRow=a=>a.k==="s"?schedRow(a.x):oddsRow(a.r,"");
+  const sec=x=>{
+    const f=x.f, na=f.coverage==="not_externally_monitored", open=xMore.has(f.family);
+    const nowList=open?x.now:x.now.slice(0,2), top3=x.ahead.slice(0,3);
+    const planned=asArr(f.subs).filter(s=>s.planned);
+    const subOf=a=>(a.k==="s"?a.x.risk_subfamily:a.r.risk_subfamily)||"";
+    const main=top3.filter(a=>!planned.some(s=>s.name===subOf(a)));
+    const subs=planned.map(s=>{const rows=top3.filter(a=>subOf(a)===s.name), hasCard=x.now.some(c=>c.subfamily===s.name);
+      return `<p class="xsub">${esc(s.name)}${hasCard?"":` <span>· chain planned</span>`}</p>${rows.length?`<ul class="hzrows">${rows.map(aheadRow).join("")}</ul>`:""}`;}).join("");
+    const nowEmpty=na?"Not applicable: not visible in public data.":f.coverage==="chain_in_development"?"No card yet · chain planned.":"No scored card this week.";
+    return `<section class="xfam${na?" na":""}" aria-label="${esc(f.family)}">
+      <h3>${esc(f.short)}${x.band?` <span class="tag o"><span class="dot" style="background:${BAND_COLOR[x.band]}"></span> ${x.band}</span>`:""}${x.big?` <span class="tag big">Big move</span>`:""}</h3>
+      <div class="xcols">
+        <div class="xcol"><h4 class="lab">Now</h4>${x.now.length?nowList.map(xCard).join("")+(x.now.length>2?`<button class="hzmore" data-xmore="${esc(f.family)}">${open?"Show fewer":`+ ${x.now.length-2} more`}</button>`:""):`<p class="hznote">${nowEmpty}</p>`}</div>
+        <div class="xcol"><h4 class="lab">Ahead</h4>${main.length?`<ul class="hzrows">${main.map(aheadRow).join("")}</ul>`:(planned.length&&top3.length?"":`<p class="hznote">Nothing scheduled or market-implied.</p>`)}${subs}
+          ${x.ahead.length>3?`<p class="hznote">Showing 3 of ${x.ahead.length}.</p>`:""}</div>
+      </div></section>`;};
+  document.getElementById("app").innerHTML=`
+  ${header()}
+  ${headlineStrip()}
+  ${viewToggle()}
+  <section class="xhead" aria-label="Across DTCC"><h2>Across DTCC — risk families ${s?esc(s.label.replace(/^Week of/,"in the week of")):""}</h2>
+    <p>Scored cards from every business line, with what is scheduled or market-implied ahead · as of ${esc(fmtDay(wa&&wa.asOf))}</p></section>
+  ${shown.map(sec).join("")||`<div class="empty">No scored cards, scheduled items or markets this week.</div>`}
+  ${hidden.length?`<button class="hzmore" id="xfam-more" aria-expanded="${xFamOpen}">${xFamOpen?"Hide":`Show ${hidden.length} more famil${hidden.length===1?"y":"ies"}`}</button>${xFamOpen?hidden.map(sec).join(""):""}`:""}
+  <p class="hznote" style="margin-top:12px">${KALSHI_NOTE}</p>
+  ${footer()}`;
+  bindCommon();
+  document.querySelectorAll("[data-xmore]").forEach(b=>b.onclick=()=>{const k=b.dataset.xmore; xMore.has(k)?xMore.delete(k):xMore.add(k); renderAcross();});
+  const xm=document.getElementById("xfam-more"); if(xm) xm.onclick=()=>{xFamOpen=!xFamOpen; renderAcross();};
+}
 
 /* ---------- detail view ---------- */
 function renderDetail(id,snap){
   const all=ALL();
   let it=all.find(i=>i.id===id&&i.snapshot===snap)||all.filter(i=>i.id===id).sort((a,b)=>(b.snapDate||0)-(a.snapDate||0))[0];
-  if(!it){ setHash(lineHash(state.line)); return; }
-  it={...it,chg:change(it,all)};
+  if(!it){ setHash(backHash()); return; }
+  it=windowed({...it,chg:change(it,all)});
   state.line=LINE_META[it.line]?it.line:state.line;
   const i=it, ai=f=>i.aiFields.includes(f)?` <span class="ai">AI-WRITTEN</span>`:"";
   document.getElementById("app").innerHTML=`
   ${header()}
-  <button class="back" id="back">‹ Back to ${esc(state.line)} brief</button>
+  <button class="back" id="back">‹ Back to ${state.view==="dtcc"?"Across DTCC":esc(state.line)+" brief"}</button>
   <div class="dhead">
     ${sevBox(i)}
     <div style="min-width:0">
       <h2>${esc(frontTitle(i))}</h2>
-      <div class="chips">${i.chg?`<span class="chip ${i.chg.k}">${esc(i.chg.t)}</span>`:""}<span class="chip">${esc(i.family)}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span><span class="chip o">Region: ${esc(i.region)}</span><span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}</div>
+      <div class="chips">${i.chg?`<span class="chip ${i.chg.k}">${esc(i.chg.t)}</span>`:""}<span class="chip fam" title="${esc(i.family)}">${esc(famLabel(i.family,i.subfamily))}</span><span class="chip">${esc(i.line)}${i.sub?" · "+esc(i.sub):""}</span><span class="chip o">Region: ${esc(i.region)}</span><span class="chip o">Confidence: ${esc(i.conf)}</span>${reviewChip(i)}${aiChip(i)}</div>
       ${i.fWhat?`<div class="fwhat" style="margin:0"><b>What happened ·</b> ${esc(i.fWhat)}</div>`:""}
     </div>
   </div>
@@ -573,18 +1028,19 @@ function renderDetail(id,snap){
       <div class="step"><div class="k">2 · Mechanism</div>${esc(i.chain[1])}</div><div class="arrow" aria-hidden="true">→</div>
       <div class="step end"><div class="k">3 · DTCC process touched</div>${esc(i.chain[2])}</div>
     </div>`):""}
-    ${i.fChain&&i.playbookReviewed?`<div class="stamp">Short chain: <span class="flabel">${FRONT_LABEL}</span></div>`:""}
+    ${i.fChain&&(i.playbookReviewed||i.illustrative)?`<div class="stamp">Short chain: <span class="flabel">${i.illustrative?"Illustrative":FRONT_LABEL}</span></div>`:""}
   </section>
   ${i.status==="scored"?`<section class="sec">${frontBoxes(i)}
     ${i.fSources?`<span class="srcline"><b>Sources</b> · ${esc(i.fSources)}</span>`:""}
-    ${i.fAi.length?`<div style="margin-top:6px">${frontLabel(i)}</div>`:""}</section>`:""}
+    ${frontLabel(i)?`<div style="margin-top:6px">${frontLabel(i)}</div>`:""}</section>`:""}
+  ${i.mv?`<section class="sec mktsec">${marketBox(i,true)}</section>`:""}
   <section class="analyst" aria-label="Analyst view">
   <h2>Analyst view</h2>
   <p class="sub">Scores, data and the detailed narrative behind the card.</p>
   <div class="chips">${scoreChip(i)}${i.chg?`<span class="chip ${i.chg.k}">${esc(i.chg.t)}</span>`:""}</div>
   ${sharedNote(i)}
   ${aiNote(i)}
-  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${esc(i.what)}</p>
+  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${i.evSignal?signalLine(i):esc(i.what)}</p>
     ${i.daily.length?`<div class="daily" aria-label="Daily values">${i.daily.map(d=>`<span>${esc(fmtDay(toDate(d.date)).replace(/, \d{4}$/,""))}: ${esc(fmtVal(d.value))}</span>`).join("")}</div>`:""}</section>`:""}
   <section class="sec two">
     <div class="box"><h3 class="lab">So what · detailed${i.sowhat?tagFor(i,"so_what"):""}</h3>${i.sowhat?`<p>${esc(i.sowhat)}</p>`:phFor(i)}</div>
@@ -596,7 +1052,8 @@ function renderDetail(id,snap){
     <div class="box"><h3 class="lab">How the score was built</h3><div class="calc">
       <span><b>${i.S!=null?`Shock ${i.S}`:"Shock not scored"}</b>${i.shockMethod?" · "+esc(i.shockMethod):""}${i.shockText?(i.S!=null?": ":" · ")+esc(i.shockText):""}</span>
       <span><b>${vText(i)}</b>${i.vulnText?" · "+esc(i.vulnText):i.V==null?" · no vulnerability reading for this card yet":""}</span>
-      <span class="eq">${i.score!=null?`${i.S} × ${i.V} = ${i.score} → ${i.lvl}`:i.lvl==="Unscanned"?"Not scored · news not yet scanned":i.lvl==="NoNews"?"Not scored · no relevant news found (headline-level scan)":i.lvl==="Incomplete"?"Not scored · market data incomplete":`Shock ${i.S??"–"} only · score waits on V`}</span>
+      ${i.mv&&i.mv.factor&&i.mv.factor!==1?`<span><b>Market check ×${Number(i.mv.factor).toFixed(2)}</b> · ${i.Sm!=null?`applied: shock ${i.S} → ${i.Sm}`:/event/.test(i.raw.S_source||"")?"proposed, not applied yet (needs analyst review)":"context only: this card's shock comes from a market indicator, so the factor is not applied"}</span>`:""}
+      <span class="eq">${i.score!=null?`${i.Sm!=null?i.Sm:i.S} × ${i.V} = ${i.score} → ${i.lvl}${i.preview?` · ${PREVIEW}`:""}`:i.lvl==="Unscanned"?"Not scored · news not yet scanned":i.lvl==="NoNews"?"Not scored · no relevant news found (headline-level scan)":i.lvl==="Incomplete"?"Not scored · market data incomplete":`Shock ${i.S??"–"} only · score waits on V`}</span>
       ${i.whyLine?`<span style="color:var(--muted);font-size:14px">${esc(i.whyLine)}</span>`:""}</div></div>
     <div class="box"><h3 class="lab">${i.unknowns.length?"Confidence and key unknowns":"Confidence"}</h3><ul><li><b>${esc(i.conf)}</b> confidence</li>${i.unknowns.map(u=>`<li>${esc(u)}</li>`).join("")}</ul></div>
   </section>
@@ -604,13 +1061,14 @@ function renderDetail(id,snap){
   ${i.share?`<section class="sec share"><div style="min-width:0"><h3 class="lab" style="margin-bottom:4px">Shareable line${ai("shareable_line")}</h3><q id="shareText">${esc(i.share)}</q></div><button class="copy" id="copy">Copy line</button></section>`:""}
   ${relatedSection(i)}
   <section class="srcs"><h3 class="lab" style="margin:0">Sources</h3>
-    ${i.sources.length?`<ul>${i.sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</li>`).join("")}</ul>`:`<span class="rv">No sources listed.</span>`}
+    ${i.evSources.length||i.sources.length?`<ul>${i.evSources.slice(0,TOP_SOURCES).map(s=>`<li>${evSourceLink(s,i)}</li>`).join("")}${i.sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</li>`).join("")}</ul>`:`<span class="rv">No sources listed.</span>`}
+    ${i.evSources.length>TOP_SOURCES?`<details class="allsrc"><summary>All sources (${i.evSources.length})</summary><ul>${i.evSources.map(s=>`<li>${evSourceLink(s,i)}</li>`).join("")}</ul></details>`:""}
     <span class="rv">Week of ${esc(fmtDay(i.snapDate))}${i.upd?" · updated "+esc(fmtStamp(i.upd)):""}${i.review?" · Review: "+esc(i.review):""}</span></section>
   <details class="json"><summary>Structured record behind this card</summary><pre>${esc(JSON.stringify(i.raw,null,2))}</pre></details>
   </section>
   ${footer()}`;
   bindCommon();
-  document.getElementById("back").onclick=()=>setHash(lineHash(state.line));
+  document.getElementById("back").onclick=()=>setHash(backHash());
   const cp=document.getElementById("copy");
   if(cp) cp.onclick=()=>{const t=i.share;
     const ok=()=>{cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy line",1600)};
@@ -619,15 +1077,47 @@ function renderDetail(id,snap){
   window.scrollTo(0,0);
 }
 
-/* ---------- routing: #ecs  |  #item/<id>/<snapshot> ---------- */
+/* ---------- routing: #ecs  |  #across-dtcc  |  #item/<id>/<snapshot> ---------- */
 const lineHash=l=>l.toLowerCase().replace(/\s+/g,"-");
+const DTCC_HASH="across-dtcc";                        /* a view, not a business line */
+const backHash=()=>state.view==="dtcc"?DTCC_HASH:lineHash(state.line);
 function setHash(h){ if(location.hash.slice(1)===h) route(); else location.hash=h; }
 function route(){
   const h=decodeURIComponent((location.hash||"").slice(1));
   if(h.startsWith("item/")){const [,id,snap]=h.split("/"); return renderDetail(id,snap);}
+  if(h.toLowerCase()===DTCC_HASH) return renderAcross();
   const L=LINE_KEYS.find(k=>lineHash(k)===h.toLowerCase());
   if(L&&L!==state.line){state.line=L;try{localStorage.setItem("rh-line",L)}catch(e){}}
   renderList();
+}
+
+/* ---------- live view: news an analyst approved on review.html (demo; kept in this browser's localStorage) ----------
+   Each approved article is added to its cards' related news for that week, pinned at the top, and the card gets a
+   "New" chip. Nothing is written to the data file; Export decisions on the review page saves them for the repo. */
+let ADMIN=false; const LIVE={n:0};
+function applyApprovals(){
+  try{ ADMIN=!!sessionStorage.getItem("rh-admin"); }catch(e){}
+  let d={}; try{ d=(JSON.parse(localStorage.getItem("rh-review-v1")||"{}").decisions)||{}; }catch(e){}
+  const items=asArr(DATA.items);
+  Object.entries(d).forEach(([id,x])=>{
+    if(!x||x.decision!=="approved") return;
+    let hit=false;
+    asArr(x.cards).forEach(cid=>items.filter(i=>i.card_id===cid&&i.snapshot===x.week).forEach(it=>{   /* XE cards appear once per line */
+      it.related_news=asArr(it.related_news).slice(); it.related_news_display=asArr(it.related_news_display).slice();
+      const src=asArr(x.sources)[0]||{};
+      const idx=it.related_news.push({title:x.title,outlet:src.outlet||"",url:src.url||"",label:"Analyst-approved"})-1;
+      if(it.related_news_display.length) it.related_news_display.unshift({index:idx,top:true,pinned:false,reason:`Approved by ${x.by||"an analyst"}`});
+      /* a card with no scored news this week goes on the board with the queue's would-be score, labelled "Preview — not the published score" */
+      const V=x.sev&&x.sev[cid]&&isNum(x.sev[cid].V)?x.sev[cid].V:it.vulnerability;
+      if(it.status!=="scored"&&isNum(x.S)&&isNum(V)){
+        Object.assign(it,{status:"scored",shock:x.S,vulnerability:V,_provisional:true,
+          front_what_happened:`${x.title}${src.outlet?` (${src.outlet})`:""}`,
+          status_reason:"Preview — not the published score: the review queue's would-be shock × vulnerability; the weekly scoring run sets the published score."});
+      }
+      it._approved=(it._approved||0)+1; hit=true;
+    }));
+    if(hit) LIVE.n++;
+  });
 }
 
 /* ---------- load ---------- */
@@ -637,6 +1127,12 @@ async function load(){
     if(!r.ok) throw new Error("HTTP "+r.status+" for "+DATA_URL);
     DATA=await r.json();
   }catch(e){ DATA={items:[],snapshots:[]}; LOAD_ERR=e.message||String(e); }
+  FAMS=asArr(DATA.risk_families).filter(f=>f&&f.family).map(f=>({family:String(f.family),short:String(f.short_label||f.family),
+    order:isNum(f.display_order)?f.display_order:999,coverage:f.coverage||"monitored",note:f.note||"",cards:f.cards&&typeof f.cards==="object"?f.cards:{},
+    planned:asArr(f.planned_chains).filter(c=>c&&c.label).map(c=>({label:String(c.label),name:String(c.name||c.label)})),
+    subs:asArr(f.subfamilies).filter(s=>s&&s.name).map(s=>({name:String(s.name),planned:s.planned===true}))}))
+    .sort((a,b)=>a.order-b.order);
+  applyApprovals();                                    /* review page "Live view" (this browser only; preview scores) */
   SNAPS=asArr(DATA.snapshots).map(s=>({id:String(s.id),date:toDate(s.date||s.id),label:s.label||("Week of "+fmtDay(toDate(s.date||s.id)))}))
     .filter(s=>s.date).sort((a,b)=>b.date-a.date);
   /* snapshots referenced by items but not listed are added automatically */

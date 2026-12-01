@@ -1,0 +1,57 @@
+{
+  "document_id": "e8b89c72699469cf0b9bdf4bbd3534d4338d7dc3604d7acd0800ccceaaefd7fc",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4walNUNmNTYjVMUFlzMUVhbk9ESHZOdFppaTB4RUJORWFvNnNwa1d2UEp1SkNZNGx3eWNzd2xYUmlJcXo5RmtPNjYxNEFCRVh4bUxaWVVsMGcyRkl3clRQZmJ5TlU5RmgyemU3UTZmTGxTZUpEeTQybGN3UTQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "621b8a811fba0454ef2060468b78ba8abbdbda3f42b9ce84e07baf4436526834",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_NPpSR4iY4VYn8RWpmae1t6",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Nvidia is a technology/semiconductor company, not a US bank, broker-dealer, or DTCC member/major participant. A brokerage downgrade of Nvidia on AI uncertainty does not describe any event matching a catalog card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1986,
+    "outputTokens": 451,
+    "totalTokens": 6810,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3415
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

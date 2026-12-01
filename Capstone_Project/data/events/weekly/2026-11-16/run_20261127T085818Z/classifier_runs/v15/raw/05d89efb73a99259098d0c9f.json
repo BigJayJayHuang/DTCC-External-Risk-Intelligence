@@ -1,0 +1,57 @@
+{
+  "document_id": "3876c703d2c3fda30e718585e6e5a0302a50a68ede42f478862d299e399edd62",
+  "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNa1VRU3RFRkFlQVFaaHEwM2hTUHQ0djlTM0xEQ3Mzb0tCc0huMk5NNFg3UlZOYW03UWhPVEFIdERURV9pTmFxWkRXeTVmYkk1aWVBWENjWlFiMFFTVDl1QUlvRVRTRW9meThPaGxLTVhZdWpFUUoxRmNldDJhcFRORXlDR3Y5dDNOMkU4ZDVta0c3REpLQTdQYzBsb3J5ZnNwVVZRXzJ6QmhkVmRWUjJZQ0NueGgxNEYwdkZ6UGVfOA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f7c3a410138a80161b8c1f1a61b53d5362d9db4a7457a05617c55f820aa63ad9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_VdyuUaTiVFowA7VgQzsWoe",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/commentary piece. No concrete event described — a named individual speculating that outages may increase in the future. No specific firm, market, or infrastructure incident stated. Generic forward-looking opinion with no new event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2080,
+    "outputTokens": 454,
+    "totalTokens": 6907,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3832
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

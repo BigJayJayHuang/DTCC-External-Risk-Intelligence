@@ -1,0 +1,57 @@
+{
+  "document_id": "ec00a4708348b58fdf9da85726a3baacf7192b64968bdc10948e50b401c936a4",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23422/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "9628818b6830b495befdebc3cd06e20e5453e7a01678f43fc8d9171d4946d37f",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ZSl8JdBmjJk549nIRzfkby",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nasdaq rule change concerns transparency in selecting an initial trading date for new listings — a procedural/administrative exchange rule with no stated link to settlement cycle changes, clearing mandates, market disruption, or any other catalog Step 1 event. No card fits.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1975,
+    "outputTokens": 452,
+    "totalTokens": 6800,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3656
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

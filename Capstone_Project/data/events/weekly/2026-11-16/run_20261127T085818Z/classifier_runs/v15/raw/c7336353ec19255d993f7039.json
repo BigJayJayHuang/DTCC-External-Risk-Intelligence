@@ -1,0 +1,57 @@
+{
+  "document_id": "9c9b6e1ac8350040c4bc4babe6a1395b986ac698da822f2711e4ee569c701c91",
+  "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVm1ZLU1YMGEyZ2lWRFZzZzJtenNVTEZWMXJHem1XY1V4ZmNnTkIxX005TjdwVl9GdGFnUzNPNXRGYkt3RVMzajRtNzc5MldXZERkR3hud09DZ1pxQ1U3TjBUb3cxOTdWSVQxdjlUT0wwV0JtSTV1d2lNRms2TzE4dmZyMHB4SHBjTVZwZ05CXy01c1hkZmZoMkxxMnBYenZuN0tqdW9IOG5jbGxIZWI1OGNfdVBweHFSMjBpZkVldTNlXzNtNUF1eVVRWGtwR0lLOXZTbw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "06ac968e1668095fa7ef699ec368144215fae6c4502f626fed21f98232f6233e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Ak2cfRhWSGdAqTLP5AYvug",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article is about a Microsoft Windows activation fix and a Microsoft Exchange outage. This is an IT/software issue at a general technology company, not a cyberattack or outage at a US market participant, DTCC vendor, or market infrastructure. No link to DTCC, FICC, NSCC, DTC, or any financial market participant is stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2088,
+    "outputTokens": 476,
+    "totalTokens": 6937,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3885
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

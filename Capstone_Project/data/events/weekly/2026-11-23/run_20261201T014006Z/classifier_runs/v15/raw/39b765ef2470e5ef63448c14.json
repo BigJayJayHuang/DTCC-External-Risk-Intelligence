@@ -1,0 +1,63 @@
+{
+  "document_id": "6ac6c4ff8aa5d9b2792f74af077ec67cbee67c274c8a123ec4cc8f55cdecd0e6",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV3FaVXNjeEtuMmVORkJWWk1YaEJKTnR0VG41ZkF6cl84c0IyZUlYS29SVGdrVnR6SnZheWRKV2tOVUViVEhCSzNndlkzUHBRMWZJZ3VjWmZhM0s2OUVTaDlKT0RuSU5kbEJSYTVkT3M5cjE4M2YwQlI0eG1RejViN19CczdIRkZiRkhGRndPUEFBSE1ZOHZiMm1ZZGlVSUpvV3o2TA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fd74d595ad8e8e4369b087cb1824bf0f629b840fbbf8f48715d603d288e1f2fb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_C0z7Ivv4v8czEyOGjl6O4b",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Microsoft Exchange Online suffers worst-ever outage",
+              "summary": "Microsoft declared a \"Code Red\" following what is described as its worst Exchange Online outage. Exchange Online is a widely used email and messaging platform for US financial market participants, raising potential disruption risk to participant communications and operations.",
+              "card_ids": [
+                "XE-CYBER"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "group",
+              "named_participants": [
+                "Microsoft"
+              ],
+              "announced_date": "2026-11-25",
+              "effect_date": "2026-11-25",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Technology Org",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV3FaVXNjeEtuMmVORkJWWk1YaEJKTnR0VG41ZkF6cl84c0IyZUlYS29SVGdrVnR6SnZheWRKV2tOVUViVEhCSzNndlkzUHBRMWZJZ3VjWmZhM0s2OUVTaDlKT0RuSU5kbEJSYTVkT3M5cjE4M2YwQlI0eG1RejViN19CczdIRkZiRkhGRndPUEFBSE1ZOHZiMm1ZZGlVSUpvV3o2TA?oc=5",
+              "evidence_quotes": [
+                "Microsoft Declares Code Red After Its Worst Exchange Online Outage, Memos Show"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. The article does not specify whether this is a cyberattack or a purely operational outage; \"Code Red\" and \"worst outage\" suggest a major incident. XE-CYBER is used as the best fit (major outage at a large US market infrastructure vendor). Reach set to 1/group rather than 2 because the article does not confirm impact on DTCC participants specifically. Certainty 2 because the outage is described as having occurred. Effect date set to announced_date per notes convention."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2676,
+    "outputTokens": 828,
+    "totalTokens": 7877,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5745
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

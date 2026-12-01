@@ -1,0 +1,57 @@
+{
+  "document_id": "f7155cae6dbca838b076c5d1b4b66cd414764672c0878cab7323b2d4ae0fbeb2",
+  "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23950/order-granting-exemptive-relief-pursuant-to-section-36a1-of-the-securities-exchange-act-of-1934-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "01a3d75f3758902f92670066cbef6dbeb953848893ea679676d8959d3122e45e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_YUOyFMUJAdvyejbMorvD7Q",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "The article concerns exemptive relief from the Consolidated Audit Trail (CAT) cost-recovery requirements under Regulation NMS. CAT is a trade reporting/audit trail system; this order relates to financial accountability milestones for CAT cost recovery, not to any DTCC clearing or settlement process described in the card catalog.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2723,
+    "outputTokens": 468,
+    "totalTokens": 7564,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3428
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

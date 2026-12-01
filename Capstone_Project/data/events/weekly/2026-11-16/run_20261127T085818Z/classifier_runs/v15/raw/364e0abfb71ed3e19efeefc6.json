@@ -1,0 +1,57 @@
+{
+  "document_id": "0407a1cac63f7d22c92904bca6faeaf0ec0973690aa6131ce5c9f0d526497bcb",
+  "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaHBNcERtdnQwcjYyN3laVmN0V283bktUNWtDdmFLRXRNbWRqSGYwc09Ob0tvY2JCeFNkNWZaVUdVdW52Y0ZPVEQwdUgyMXgxbzNhWVpxREFHdmNMZFFrN0xuYjhfMU5Bd1V6TDc0U0w2b09JM0RiS0NIV1lBY3BIZ05DS2pzVlVJOTAzV3FFd3d2dC1YYkszRUhjNVF4SFY4Y0FTMGdHZmlId1ljVUc1aEkwWERIMTZDR1Z3S3hYQ0h2eTN6MXBBMXdmc3gwV1lNQXkzWjJwLVFmdVRhbVBtb1JNa2Q?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a83e5867ecf25145fc60d6f4dd80a423623dfaa42c9d6ed7b280e1285d9fe21b",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vH2BP7D1Reehpw7sb3Nv9X",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Bank of Montreal is a Canadian bank listed on the TSX (TSE:BMO); the article describes a stock price move below a technical indicator following an analyst downgrade. No stress, default, margin call, or DTCC-member-level event is described, and no US-market link is stated. Does not meet XE-MEMBER threshold (technical moving-average cross and analyst downgrade of a non-US-listed stock is not a stress signal for a DTCC member). Irrelevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2133,
+    "outputTokens": 507,
+    "totalTokens": 7013,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4391
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

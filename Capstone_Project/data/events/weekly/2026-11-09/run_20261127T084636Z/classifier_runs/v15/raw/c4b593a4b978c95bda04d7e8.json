@@ -1,0 +1,57 @@
+{
+  "document_id": "7134849f3c75b27de06f1e1a369d1fd257fe429406b8240aef9af4ba64b37986",
+  "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5fVTVkNEs4LVQwLUNYdVFyczIwalgyMFhSMmthWFFLbEUwb2thXzlwX2QxVkw2cjhfTUNGeWxiczZISTJ6S2YyOWw3TjVHUnNua1lnZWRUZ0dpUlBYNHFjQVExb0hRcmRiZnBhNW4zRmpsUmx6?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6ff73d331be4bc8da29772adb7df7665f401438649afa645676bce883277ecdb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_MD0dX0QsOGZsb7fTjKtGio",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Bitcoin basis trade unwind on CME is a crypto/futures event with no stated link to DTCC, FICC, NSCC, DTC or US cash securities. FICC-GSD-11 covers Treasury/repo basis trades, not Bitcoin. Out of scope.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1975,
+    "outputTokens": 459,
+    "totalTokens": 6807,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3305
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

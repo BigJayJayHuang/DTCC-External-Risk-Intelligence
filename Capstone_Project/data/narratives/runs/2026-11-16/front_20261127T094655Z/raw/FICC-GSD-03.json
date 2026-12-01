@@ -1,0 +1,36 @@
+{
+  "key": "FICC-GSD-03",
+  "request_sha256": "4832ea1fa70ff5e77035c4946dc460cb5e061af9050e25ab81004858174d2649",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iy9tXzohPDiigM4lmHmPrP",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "Treasury clearing deadline: firms onboarding to GSD now",
+              "headline_source": "driving_event",
+              "what_happened": "The SEC's Treasury clearing compliance date for eligible cash transactions is set for Dec 31, 2026.",
+              "so_what_front": "Approaching deadlines can drive firms to rush or delay GSD onboarding, affecting Sponsored clearing volume.",
+              "action_id": "FICC-GSD-03.a2",
+              "so_now_what_front": "Confirm onboarding operations teams are ready to handle demand surges or slowdowns.",
+              "action_reason": "S is elevated at 4 with a hard deadline approaching; ops readiness for demand swings is the priority risk to address now."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1725,
+    "outputTokens": 259,
+    "totalTokens": 3472,
+    "cacheReadInputTokens": 1488,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.01045704"
+}

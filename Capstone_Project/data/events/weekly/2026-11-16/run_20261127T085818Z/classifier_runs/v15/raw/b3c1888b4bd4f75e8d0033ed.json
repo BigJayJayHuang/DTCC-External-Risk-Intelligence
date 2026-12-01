@@ -1,0 +1,57 @@
+{
+  "document_id": "3f23af4490721da702a7b5b197eb8d92764d8178685ce971affdeaeefe78000f",
+  "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQaFFyQTdqamZYLTdzVy1kdGhyVmJXRThscTNrMzN2cFpLb1hMdndGTDAxa19RUkhFbU5ieUhhQzFHM1JqUWFXdXZpUVRkc2c4bk5nVklIdjhYclN5dy1kSk9ZUjgzcHJZRzhfSWxleldCNzRMTi1lUHNkOVdWSWlYUW9vZnRkamxkZmRVSjI0djlzZEJueF8wcFlGTmQtNlFINXpwdnhvamc4OXMtRFN0OEljbnR6VHN6LTItQTVRUE51Q2JpY3hnSWZqOA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "351517a05aee92c10dd73e652014f5e8661876b8889b59f3bd490693cf304d1a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_AIEwcLGgwQA40G5g3FSRMU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Enovix (ENVX) is a battery technology company, not a financial firm or DTCC member. A Bank of America analyst downgrade of a non-financial issuer does not match any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2083,
+    "outputTokens": 447,
+    "totalTokens": 6903,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3646
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

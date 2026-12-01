@@ -1,0 +1,57 @@
+{
+  "document_id": "b0606967596ea2a97602a531f5287e8b58d6811873b3224bfd8bd760a140ace5",
+  "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPZXZLS3lCRUgwTktELURJUkNzd3ZsQ2htTnFLYTdXOVFZQW5JdW5qSEw0NDc0ZXp2U2RvalctVmk4SkRtdlF5b2EyNFkyVV80QzlEVmNHVVR5YXd6cXljSjFuWVJKZmJOaVdkRE5UTmJOUThtV2ItN3NILWl1RmpHNWVlMmlzY19tR1pxeDkxT21TcS1QNXdtdkZDajhVQUlPVzNEZ0xhSHBDb2puOE9UQ1ZidUJiQ2I2czF4aENwd2pKX1EzT0pXTHotN240dDZYNnFEMHZkUDRpSTBPMUQzbU45SGUtOHFjS041aG1VTG1uYWpQMUE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "e200682df10274208ea72dd927890743764fb44cd4a71e6d525d9238fa5696d4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_vOUmYtqUs6bjssBjCB2ajI",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Canadian Imperial Bank of Commerce (CIBC) is a non-US bank listed on the TSX. The article reports only a share price move below a technical indicator following an analyst downgrade — no stress, default, margin call, or stated link to US markets or DTCC participants. A technical/price signal on a non-US bank with no US-market link does not match any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2147,
+    "outputTokens": 485,
+    "totalTokens": 7005,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4257
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

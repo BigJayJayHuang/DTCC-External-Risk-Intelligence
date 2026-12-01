@@ -1,0 +1,57 @@
+{
+  "document_id": "de7b87d3c5a2ba8a344bd3e4475a1faeca4b1d98b63be8fcf007b614524877d8",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNlRWTmU1NlRGMjRnb2JGWUVrSTk4V3dTRWgyb2hlSXF6Y0FtVi1tREhvSUFPby1IVkphYVlXdGtpR2pvYmltRnpaUkI3RFBMeG05aExMWUs4Yi1rb05oTlBvNWpRUFhSNWc2NlRER205T1QzZU5PbVcwaTJEU1hpM1M2ZDFtd2RNamMtS2trTGtjWThBTXZ3MFJ6bEYxTTdxMmExQ1cwRXVTYk9OOENzTA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "7bc2cde6f39cd7c4fd4b08315bf791b62c61cf70f917db96ec7831c7edc78adb",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_MgfHr3bk8EPVgfVV2wFmMv",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline describes an AI sector market event (Anthropic IPO turmoil, $4 trillion AI wipeout) involving a non-financial technology firm. No concrete market-wide equity selloff framing that maps to a DTCC card, and the subject company (Anthropic) is not a DTCC member or financial market participant. Insufficient basis to classify under ECS-NSCC-LIQ from headline alone — the framing is sector/single-company, not a broad equity market move.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2070,
+    "outputTokens": 510,
+    "totalTokens": 6953,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4344
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

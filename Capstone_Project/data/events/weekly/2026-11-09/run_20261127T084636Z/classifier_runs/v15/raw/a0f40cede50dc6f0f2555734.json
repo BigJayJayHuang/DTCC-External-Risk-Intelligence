@@ -1,0 +1,57 @@
+{
+  "document_id": "fa49e3848b4268b9170949fba61bbb6b31d713246f399c185ed67d3d13e9112d",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22889/agency-information-collection-activities-notice-of-intent-to-extend-collection-3038-0026-gross",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0be9edb4ededa4f06d03212d1805141a92599fddbdb4fb7b1291eff63391337a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_F6Cp0J33idYfcxUOm6R5CG",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "CFTC Paperwork Reduction Act notice for routine renewal of information collection on exchange-set margins for futures omnibus accounts. This covers futures margin reporting under CFTC Regulation 1.58, which is out of scope — futures clear outside DTCC/FICC/NSCC/DTC and the text states no link to any DTCC process."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2082,
+    "outputTokens": 479,
+    "totalTokens": 6934,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3694
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

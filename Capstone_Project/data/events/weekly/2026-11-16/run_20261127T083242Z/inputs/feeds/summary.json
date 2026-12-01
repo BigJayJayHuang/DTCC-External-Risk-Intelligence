@@ -1,0 +1,192 @@
+{
+  "collected_utc": "2026-11-27T08:34:55+00:00",
+  "user_agent": "DTCC-External-Risk-Intelligence-capstone/0.1 (research prototype; +https://github.com/BigJayJayHuang/DTCC-External-Risk-Intelligence)",
+  "sec_user_agent_override": false,
+  "per_source": {
+    "cnbc_top_news": {
+      "robots_disallowed_feed": 1
+    },
+    "cnbc_finance": {
+      "robots_disallowed_feed": 1
+    },
+    "cnbc_economy": {
+      "robots_disallowed_feed": 1
+    },
+    "cnbc_investing": {
+      "robots_disallowed_feed": 1
+    },
+    "marketwatch_top_stories": {
+      "robots_disallowed_feed": 1
+    },
+    "marketwatch_market_pulse": {
+      "robots_disallowed_feed": 1
+    },
+    "marketwatch_realtime": {
+      "robots_disallowed_feed": 1
+    },
+    "yahoo_finance_news": {
+      "feed_http_404": 1
+    },
+    "nasdaq_markets": {
+      "robots_disallowed_feed": 1
+    },
+    "nasdaq_stocks": {
+      "robots_disallowed_feed": 1
+    },
+    "fed_press_all": {
+      "feed_http_200": 1,
+      "fetched": 20,
+      "kept_prefilter": 12,
+      "outside_requested_window": 10
+    },
+    "sec_press_releases": {
+      "robots_disallowed_feed": 1
+    },
+    "google_news_existing": {
+      "fetched": 100,
+      "kept_prefilter": 100,
+      "scope_headline_only": 100,
+      "fulltext_no_publisher_url": 100
+    },
+    "official:federal_register": {
+      "kept_prefilter": 45,
+      "outside_requested_window": 322,
+      "scope_headline_only": 42,
+      "fulltext_paywalled_or_forbidden_http_403": 45,
+      "scope_summary": 3
+    },
+    "official:dtcc_notice_feed": {
+      "kept_prefilter": 5,
+      "outside_requested_window": 1283,
+      "scope_summary": 5,
+      "fulltext_pdf_extractor_unavailable": 5
+    },
+    "official:cftc_press": {
+      "kept_prefilter": 1,
+      "outside_requested_window": 42,
+      "scope_full_text": 1,
+      "fulltext_ok_paragraphs": 1
+    },
+    "official:fed_press": {
+      "kept_prefilter": 2,
+      "outside_requested_window": 43,
+      "scope_full_text": 2,
+      "fulltext_ok_paragraphs": 2
+    },
+    "official:sec_press": {
+      "kept_prefilter": 3,
+      "outside_requested_window": 42,
+      "scope_summary": 3,
+      "fulltext_robots_disallowed": 3
+    },
+    "official:ecb_press": {
+      "outside_requested_window": 62
+    },
+    "official:bis_press": {
+      "outside_requested_window": 19
+    },
+    "official:fca_rss": {
+      "outside_requested_window": 56
+    },
+    "official:esma_news": {
+      "outside_requested_window": 20
+    },
+    "official:dtcc_insight_20261014": {
+      "outside_requested_window": 1
+    }
+  },
+  "duplicates_merged": 2,
+  "items_to_classifier": 156,
+  "scope_totals": {
+    "headline_only": 142,
+    "summary": 11,
+    "full_text": 3
+  },
+  "published_range": [
+    "2026-11-16",
+    "2026-11-22"
+  ],
+  "requests": [
+    {
+      "kind": "robots",
+      "status": 200,
+      "n": 5
+    },
+    {
+      "kind": "robots",
+      "status": 403,
+      "n": 3
+    },
+    {
+      "kind": "feed",
+      "status": 404,
+      "n": 1
+    },
+    {
+      "kind": "robots",
+      "status": 404,
+      "n": 2
+    },
+    {
+      "kind": "feed",
+      "status": 200,
+      "n": 1
+    },
+    {
+      "kind": "article",
+      "status": 200,
+      "n": 8
+    },
+    {
+      "kind": "article",
+      "status": 403,
+      "n": 45
+    }
+  ],
+  "robots": {
+    "https://search.cnbc.com": "parsed",
+    "https://feeds.content.dowjones.io": "disallow_all",
+    "https://finance.yahoo.com": "parsed",
+    "https://www.nasdaq.com": "disallow_all",
+    "https://www.federalreserve.gov": "allow_all",
+    "https://www.sec.gov": "disallow_all",
+    "https://files.dtcc.com": "allow_all",
+    "https://www.federalregister.gov": "parsed",
+    "https://unblock.federalregister.gov": "parsed",
+    "https://www.cftc.gov": "parsed"
+  },
+  "official_input": {
+    "input_rows": 2023,
+    "kept": 56,
+    "filtered_out": 71,
+    "non_us_official_without_us_term": 14,
+    "amendment_g": {
+      "override": 6,
+      "skipped": 26,
+      "membership_routed": 5
+    },
+    "kept_strict_all_terms": 1,
+    "kept_broad_keyword_fallback": 55,
+    "input_sha256": "492835326dcc7ad39e94034b4042ded0029b6fbc3a9ba866682d2b3419ec9242",
+    "window": [
+      "2026-11-16",
+      "2026-11-22"
+    ],
+    "unsupported_source_rows": 1
+  },
+  "alphavantage": {
+    "input": null,
+    "prefilter_dropped": 0,
+    "duplicates_with_other_sources": 0,
+    "kept_alphavantage_version": 0
+  },
+  "requested_window": [
+    "2026-11-16",
+    "2026-11-22"
+  ],
+  "window_exclusions": {
+    "outside_requested_window": 1900
+  },
+  "config_sha256": "3936b51225a3f1f3a7122ce0b498579ab0f8252a1727c3f689649cfbe336c362",
+  "queries_sha256": "ec2598cf556c95cb9206be2a515168f4a83d5b27a3e4a3dc1e038dab94843bad"
+}

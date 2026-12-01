@@ -1,0 +1,57 @@
+{
+  "document_id": "228c864f390fd6284cf0240d9d1201bc6d97f0a9440dfa9e3f36af57c11c3ff2",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYjhDajlFQXE4V0NYWDF1MlUxTHB6YlJyV05zRnk2b0pvZjM3bkJrR2M0eGgzSFhsM1oyWWZrb2gxMW01THd1bmQ0bjBqNF95X0dPQmk4cDBJWkV3emJnVlU0M0FUUkF6cFhRaDVBTm5MSGdqVFdMMkZPalN3S2ZnU00tYjFxNGtoN0JsOVY2TG01ZmM1d0kweHBJWEN2ZngtQ2J4R0Z1eWhYUWVSYXc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "22223b69a2b6bf6f4eb758e291f9f05920bf3ff1113b838eec979a9232324f66",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_sKZpnAPPoJToT9JjQ7BOm1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only article about AQR's tax strategy and a regulatory threat from Treasury Secretary Bessent. No concrete event matching any card's Step 1 — no Treasury/repo market stress, no hedge fund deleveraging in US Treasury markets, no margin calls, no regulatory action on clearing. This is a tax/policy opinion piece with no stated link to DTCC processes.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2692,
+    "outputTokens": 479,
+    "totalTokens": 7544,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3858
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

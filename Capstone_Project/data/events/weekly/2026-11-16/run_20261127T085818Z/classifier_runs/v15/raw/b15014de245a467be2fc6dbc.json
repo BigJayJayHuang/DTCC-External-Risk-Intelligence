@@ -1,0 +1,57 @@
+{
+  "document_id": "4c8f198c6dbbc8b0fb0414bedef7bf43ecdf7c11ef72c0f9154ce3f32c2765ca",
+  "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23551/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d7a3f83552937a1232110e19f89d5798e68185c1f924129b92e7ccb87ba3a7f7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_yOsxnuvTluWC8pF9CitMtz",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Routine exchange fee schedule and market-maker program rule change at Texas Stock Exchange LLC. No event matching any card's Step 1: no market move, no settlement cycle change, no clearing mandate milestone, no member stress, no cyber/operational incident, no disruption. Internal exchange housekeeping with no stated link to DTCC processes.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1990,
+    "outputTokens": 469,
+    "totalTokens": 6832,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4088
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

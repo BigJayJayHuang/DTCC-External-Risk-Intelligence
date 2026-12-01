@@ -1,0 +1,62 @@
+{
+  "document_id": "0ccc20eecc9d135309d9f3e574d86438c02bc6cd612d795f66a6073973f264ec",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1yeDJhT3p2M3EyQXhHMVZFQURJVlNZRWgzdkhIV1JzNlREWG5WN2pfTmlLWHNuRlh3bkJMa3N4T293dGYxZnRzd2VFSTdoMXBON3Z2ZUpPaFdrWmNrU1BSY1gxallvLXE1bzNmSm1Od2NfS3prc2c?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "305974049dd7def81237d395a467a24beb751ed8220b5d2f8f7e7592ece99a07",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Gv10TBEK92OAYj3XoYgYyp",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US October CPI beats expectations; 10-year yield tops 5%",
+              "summary": "A hotter-than-expected US October CPI print triggered a bond market selloff, with the 10-year Treasury yield briefly exceeding 5%. Sharp yield swings of this magnitude raise GSD margin requirements and can stress repo funding conditions.",
+              "card_ids": [
+                "FICC-GSD-01",
+                "FICC-GSD-02"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1yeDJhT3p2M3EyQXhHMVZFQURJVlNZRWgzdkhIV1JzNlREWG5WN2pfTmlLWHNuRlh3bkJMa3N4T293dGYxZnRzd2VFSTdoMXBON3Z2ZUpPaFdrWmNrU1BSY1gxallvLXE1bzNmSm1Od2NfS3prc2c?oc=5",
+              "evidence_quotes": [
+                "U.S. October CPI Beats Expectations, Sparking Bond Market Selloff; 10-Year Yield Briefly Tops 5%"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Bond market selloff with 10-year yield briefly above 5% is consistent with FICC-GSD-01 (sharp yield swings → GSD margin) and FICC-GSD-02 (funding/repo stress). No magnitude of yield move or repo rate detail provided beyond the headline; effect_date set to announced_date as no separate event date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2011,
+    "outputTokens": 781,
+    "totalTokens": 7165,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5235
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

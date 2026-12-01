@@ -1,0 +1,61 @@
+{
+  "document_id": "1433a1dc7ec27d8517e99af7642c9e3bfc32d0b4db39aac998acdf6df1b723ee",
+  "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM3R6R05CVTZHOEg5LTBzV0hxQ1BpQjY2cTZ4c19feUMyUmdJY1BBa1U4d1gtclpkT050QlZRaFR4dnpDWkV1U053Rk5GSUJvY0c0R2hyWmJlRGN2LUcteE84T3lERU5sc3JWTW01bkxTeTZJUjBhQk9RRlNHNmF3YWlrUUd3V1R6eFpnSlpHSmptbmpW?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "239ff6fa117ffa4b233396c96fb89ffbe77f4c074569d04b7040072ea349275a",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_QsMMxPrVWQZiHbrEaJTYEg",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US mortgage rates jump after inflation data",
+              "summary": "US mortgage rates rose following inflation data, pressuring housing demand. A jump in mortgage rates can widen MBS spreads and increase MBSD margin requirements.",
+              "card_ids": [
+                "FICC-MBSD-01"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [],
+              "announced_date": "2026-11-11",
+              "effect_date": "2026-11-11",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Traders Union",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQM3R6R05CVTZHOEg5LTBzV0hxQ1BpQjY2cTZ4c19feUMyUmdJY1BBa1U4d1gtclpkT050QlZRaFR4dnpDWkV1U053Rk5GSUJvY0c0R2hyWmJlRGN2LUcteE84T3lERU5sc3JWTW01bkxTeTZJUjBhQk9RRlNHNmF3YWlrUUd3V1R6eFpnSlpHSmptbmpW?oc=5",
+              "evidence_quotes": [
+                "U.S. mortgage rates jump after inflation data, pressuring housing demand"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or spread data provided; effect_date set to announced_date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2010,
+    "outputTokens": 697,
+    "totalTokens": 7080,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4088
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

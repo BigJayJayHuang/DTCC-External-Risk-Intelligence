@@ -1,0 +1,64 @@
+{
+  "document_id": "cf350a88096fcf690fda59a7b8ff70df430b0fa8b701863c734e50c9222e4769",
+  "url": "https://files.dtcc.com/download/assets/MBS1616-26/0fcae0a2e82b11f18893f2e8db47531c",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "989f4f0e36ebe4fe6c9700f03b505353895ddba2146982246137f416e36f14a2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_oUgv4hT6MajN1GQqoy1jBG",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "J.P. Morgan Securities LLC DTCC participant activation notice MBS1616-26",
+              "summary": "DTCC issued activation notice MBS1616-26 referencing updates/changes impacting J.P. Morgan Securities LLC across 13 participant/member IDs. No further operational detail is provided in the summary.",
+              "card_ids": [
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "J.P. Morgan Securities LLC"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": 1,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/MBS1616-26/0fcae0a2e82b11f18893f2e8db47531c",
+              "evidence_quotes": [
+                "J.P. Morgan Securities LLC [JMAX, JMAY, JMAZ, JMOB, JMOC, JMOD, JMOE, JNCA, JNCB, JNCC, JNCD, JNCE, JNCG] – Activation Notice: MBS1616-26",
+                "Updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s) noted here."
+              ],
+              "confidence": 0.4,
+              "notes": "Summary-only DTCC notice. The text confirms J.P. Morgan Securities LLC is the named participant and that there are updates/changes impacting its DTCC membership, but provides no detail on the nature of the change (operational update, status change, restriction, etc.). Stage set to 1 (stress signal / action on member) as the lowest applicable stage given the absence of detail; confidence is low accordingly. Effect date set to announced date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2612,
+    "outputTokens": 750,
+    "totalTokens": 7735,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5300
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

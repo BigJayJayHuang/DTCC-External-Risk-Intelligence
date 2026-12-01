@@ -1,0 +1,57 @@
+{
+  "document_id": "5d99beaad0c8893e816ad159a8345cd0939fade34aaa5bd0aceb0cb04ba4c354",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU0tscE5SbUR3RHhLTTdyVloxLXFuNHNRZGhzRDd3SnJkRlotU2pHTWlycy1WRnRDRGdyd3AzTlpBNlFRS3l1RUZ2cU82TWY1OHp6UkI4MWhtaTBtTUtDcnpsSzlqZndkR2tCMFNZYTdpVFBPS0hXM0dHeHZCVUNsX2pPZFhsN1hodU81UGY2QmU3OG0tSmtCOGthR2FPQ3g3YnRoWFBIUQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "410108cdbffe9d33053f5fc29dc1fa90632664c6a30aabbe5b110d631e674f05",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ISJLq3C15zIjgJ5geLlRIW",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only opinion/analysis piece (\"Complacency's Bill Coming Due. What Happens Now?\") with no concrete market event stated. A VIX spike is referenced in the title but no specific magnitude, date, or market-wide selloff event is described. This is an explainer/opinion piece, not a report of a concrete event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2045,
+    "outputTokens": 480,
+    "totalTokens": 6898,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3482
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

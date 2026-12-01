@@ -23,6 +23,8 @@ Rules:
 - llm-auto rows are inserted only once SCORING_SPEC_v1.3.md has an approved Amendment C (unreviewed AI events kept
   off the main page and labelled "AI-classified, not reviewed").
 - Idempotent: each register row records its proposal_id; proposals already present are skipped.
+- stage is written only when every card of the event is a member card (MEMBER_CARDS); otherwise it is left blank,
+  because scoring discards it and the extra review reason would block the event's sign-off.
 The register is rewritten atomically (temporary file, then replace). Never touches event_signoffs.csv.
 """
 import argparse, csv, json, os, re, tempfile
@@ -38,6 +40,10 @@ EXTRA_COLUMNS = ["review_status", "proposal_id"]
 TIER_ORDER = ["regulator", "dtcc", "official", "issuer_filing", "major_media", "other"]
 REACH_BASES = {"market_wide", "business_line", "major_participant", "group", "single"}
 CHANGELOG = PROJECT / "data/events/register_changelog.csv"
+# Cards on which a member-stress stage (1-4) applies. Same set as validation/scoring.py MEMBER_CARDS (checked by a test;
+# copied because this script runs without pandas). Scoring discards a stage on any other event and adds a review reason
+# that would block the event's sign-off, so the stage is written only when every card of the event is a member card.
+MEMBER_CARDS = {"XE-MEMBER", "FICC-GSD-04", "ECS-NSCC-04"}
 
 
 def corrected_sources(r: dict):
@@ -112,7 +118,7 @@ def register_row(r: dict, event_id: str, today: str) -> dict:
             "certainty": certainty, "reach": reach, "evidence_quote": " || ".join(json.loads(r["evidence_quotes"])),
             "source_url": " ; ".join(s["url"] for s in sources), "entered_by": r["reviewer"].strip() if reviewed else "llm-auto",
             "needs_review": "N" if reviewed else "Y", "notes": note, "card_ids": "|".join(cards),
-            "stage": r.get("stage", ""), "source_tier": min((s["source_tier"] for s in sources), key=TIER_ORDER.index),
+            "stage": r.get("stage", "") if set(cards) <= MEMBER_CARDS else "", "source_tier": min((s["source_tier"] for s in sources), key=TIER_ORDER.index),
             "outlet": "; ".join(dict.fromkeys(s["outlet"] for s in sources)), "llm_confidence": r["confidence"],
             "named_participants": r.get("named_participants", ""), "reach_basis": pick("reach_basis"), "updated_date": today,
             "prompt_version": r.get("prompt_version", ""), "model": r.get("model", ""), "article_file": "",

@@ -1,0 +1,57 @@
+{
+  "document_id": "c6ac996fae8a803581eaa30b93892f9c47b206af0b6304c21225ca5510f1a63e",
+  "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNbk1VSUk1STYxY3lMN2h0V0NaWjF6NDl0cDlIQTFIVS1vSmpXMXgtWVpzUG1HVlhxeW53WENKV1YtaXEydDVmajhWZEhKTTJxQlZjTzktd1BGQ3M2SUpLLXZHWXZMdEpqOTZhUzBnR2Z6Q05Mdk1nTXlMUE1MNDNyUC1CNjdVUmtnOUR2X3FNbDVQT1JfY0N2QVl5OXE2RUpsX3JGdXExcmEwU0FRT29EZGNGS0V1RTc2Y0ctSFpkZ2F1enlfcWRBMFlOQVJLeUlPYnNZVUNPTGtZOFd2UGFwRXFGbS1EeHZWSkE2ZUVDSlRDVWI0S1RmQlg1TWNQZW9ncm8zRVd6Zmt4TE1NTTR3ZUgzOTM0U1lJejkzdU05VFVGX2pSV1RMM0diN19rRGZqT1FN0gG4AkFVX3lxTE9Ib2VwcGM2eUMwSVhtVkE1UjRTUUNXSndhd3pUaUxjMW1nNmxNMDF2NDZMTXJFZHd1MHU2M3I3bkdGMk1MYWlGVVdPa1pzejdfT214X3lnSTZjOENnOVhtS2JNaEpUY1ZGTFpsZnFPQS1XbHZWMzF1RklPZEgzYU9idUhGOHNIdUFYQl9EZTFiWmZpRjNuYzNLdHlhUXpSZW5USE9JYlIwRjcybkE5enNJdXYxZVhWWkdMRi12eTNsWTdXeEY2RHN1aEZZdnVCdURNRmtHUGJBazhZMUtsNktodUZ4WV9oNVQyb0pNcHI4anVzTFMwc3RfMXU4Qi1NNFFWZGRYczhPYWlrUlNIYUJQSklGenFQcVBQZ2tMaTFNMWQxRnJKQnRGaGtMQlA1Z1hlSEFITmlZMg?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "321b911d2fbc701b09f28c3b9ed1508c2595edab40d634923d8b371ff3b58caa",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_wNbzriSYdRJWSE1jhBT5PO",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Microsoft 365 is a general productivity software suite, not a US market participant, DTCC vendor, or financial market infrastructure. An outage affecting Exchange/Excel/login does not describe a cyberattack or disruption at a large US market participant, DTCC vendor, or US market infrastructure as required by XE-CYBER or XE-DISRUPT. No link to DTCC processes is stated.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2645,
+    "outputTokens": 487,
+    "totalTokens": 7505,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3926
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

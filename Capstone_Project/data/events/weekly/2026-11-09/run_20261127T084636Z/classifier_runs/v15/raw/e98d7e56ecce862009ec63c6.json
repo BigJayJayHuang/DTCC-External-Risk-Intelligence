@@ -1,0 +1,57 @@
+{
+  "document_id": "84f0cdc30739cfc5319f679c177106a78ed1c3744c68a88f78300d415308c161",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNT3VYaE1QeFBvZVVhdTZFZlBWT3pGRE9kRldBX0drMHlDRFc2Xy1hcTU4cUoxRWd1VDBSaFpWWUhjTmFEQ2JMbzA0eFZMNVdwa2NqVU5fYjZfX1hTUFdhT25HQldXQnozeW5TUGIxeTdTcVBxYUcwQktTX1ZhbjlyUVkyX0otQm9MVUJMYWJ3UXlqd295cE1wakJXMnA4dG43SGs1bQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6cab5867ec1ff82d34958a2d2975fb0664cd7aeeaed5bece71ca255521f07b9c",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_mbKENGHA0sURMz1XPq6S2k",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cognizant Technology is an IT services company, not a US bank, broker-dealer or DTCC member/major participant. A Deutsche Bank price target downgrade on a non-financial technology firm does not match any card's Step 1 event.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2024,
+    "outputTokens": 452,
+    "totalTokens": 6849,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3439
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

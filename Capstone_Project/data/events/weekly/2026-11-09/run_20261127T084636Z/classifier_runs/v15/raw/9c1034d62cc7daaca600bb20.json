@@ -1,0 +1,57 @@
+{
+  "document_id": "e1434d0852c8b43876c018d4c75e20f1813a81628b1b14054011391cdd7de1ad",
+  "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU1QydXpidDFJNXEwMENTRnNrVFM2Ujg4RmVwUjlUTkxDOFNuT21iT1B5M2RoZVVMMENrQUZGUWZvdzZtMVp1UmE5LWFvVjZsNFFlNFkxeHM4a0lXdlpEck82aFd0bGlFbkMwNm9lRlNqdU9vT3ZwOWJMdi1FWGxBYkF1OTl4cjRLek1ONFpVSE90aUhWc1gxaGNoQURGeEpiTm1YTWxjRFVxckFHYThkODVPeV9MckVWN1E3ZEowd24zaTA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "43c2ceb69ca3fdbebd952f39d761d15e3e1ed9b6d2810474c6b8dcf10d64c436",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_n9CW3ShaD9vdBQSCuHwdeg",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Non-US sovereign rating event (Paraguay). No stated link to US markets, DTCC participants, or any catalog card type. The \"ueno collapse\" referenced appears to be a Paraguayan entity with no stated connection to US financial markets or DTCC members.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2079,
+    "outputTokens": 454,
+    "totalTokens": 6906,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3408
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

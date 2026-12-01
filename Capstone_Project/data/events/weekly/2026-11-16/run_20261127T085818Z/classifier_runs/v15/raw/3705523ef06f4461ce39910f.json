@@ -1,0 +1,57 @@
+{
+  "document_id": "caaf658c7e7225cb10cc3a43619dd62d90d6e224ddd8679ce442397f9ddc2952",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTzAzODZ2ZUh6d3hrZkY3RFJTR3JiMGdqU05nS2VyaGFHY3FpYjBPZDgtQUlibF9SejZCUlVKZEJsQk9DU0hmV2tMVG92RVpsWkN1SlBCUEl4aW5oQUtaMk04MHBUWmp1SER1aEc4VlJLcUxTQTlVeWtyZTViNlNaNGl3Vnp1SjJXRF9hSXVZMWNCNkZEc1ZyNWNSRlpzM0FaWnVsMUFETDRGLTA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "226cbe003cbf1ca5aa5009188eea39838488c05ac6376281ae35a16670aff581",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_xG1f2nnPhBYCnFkhcxchWr",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Explainer/historical analysis piece asking how long VIX spikes last. No concrete new market event, no named participant, no regulatory action — purely analytical commentary. Does not describe any Step 1 event from the card catalog.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2052,
+    "outputTokens": 447,
+    "totalTokens": 6872,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3387
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

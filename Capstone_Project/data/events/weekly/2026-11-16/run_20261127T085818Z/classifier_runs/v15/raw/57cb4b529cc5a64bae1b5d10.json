@@ -1,0 +1,57 @@
+{
+  "document_id": "a9b60e90955178a47f2ef04392d4c6a850a317f43c1ce37ce45af2b426e44f21",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23423/self-regulatory-organizations-new-york-stock-exchange-llc-order-instituting-proceedings-to-determine",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "b6a661c9fec59a91983cdda6d0546da95f59927974f9f0161512f3955359844e",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_jdFXGEcsLLUEwtL9wnCBy3",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "NYSE corporate governance rule change (amending Listed Company Manual sections 303A.00 and 303A.07 on board/committee standards) — no event matching any catalog card's Step 1. No market move, no settlement cycle change, no clearing mandate, no member stress, no cyber/operational disruption. Irrelevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1981,
+    "outputTokens": 470,
+    "totalTokens": 6824,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4689
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

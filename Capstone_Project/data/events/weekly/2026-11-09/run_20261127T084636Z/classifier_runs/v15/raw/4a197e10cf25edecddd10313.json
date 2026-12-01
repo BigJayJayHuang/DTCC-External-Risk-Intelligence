@@ -1,0 +1,57 @@
+{
+  "document_id": "8a1cc75cbab71f49f70aff7b20533937a03bd62debb9922e49caff64a5929fe7",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23187/self-regulatory-organizations-investors-exchange-llc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2baa6128d92889a1e9b27e994737609b8b527eb6feeaa7a52b57f975fc6af144",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_fOIzgPgxVWt3UrhlQYbLpC",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Headline-only item. IEX (Investors Exchange LLC) is extending the implementation timeframe of an unspecified prior rule filing. No concrete event described that matches any card's Step 1: no market disruption, no settlement cycle change, no DTCC/FICC/NSCC/DTC process touched, and no detail about what rule is being extended. XE-DISRUPT requires an exchange halt, moratorium, or declared emergency — a routine rule-filing extension does not qualify."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1902,
+    "outputTokens": 507,
+    "totalTokens": 6782,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3974
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

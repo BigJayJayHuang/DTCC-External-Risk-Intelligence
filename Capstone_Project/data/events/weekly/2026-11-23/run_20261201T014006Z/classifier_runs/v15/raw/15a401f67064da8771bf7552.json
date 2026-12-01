@@ -1,0 +1,57 @@
+{
+  "document_id": "c34f47219011119c54423836cd8c90385c5df84e4f9fe8c794d081976f8c91de",
+  "url": "https://www.federalregister.gov/documents/2026/11/24/2026-23848/self-regulatory-organizations-miami-international-securities-exchange-llc-notice-of-filing-and",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8765a2bcb2e06f325af1afde4c49a6eb97b865ab2fce3bbf778cb9ebf58d4f96",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_47MBI2pmjd4peLnyeHu1dU",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article concerns a rule change permitting listing and trading of binary options on broad-based indexes at Miami International Securities Exchange. Options clear outside DTCC scope (futures/options clear elsewhere), and the text states no link to DTCC, FICC, NSCC, or DTC processes. No catalog card applies.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2593,
+    "outputTokens": 465,
+    "totalTokens": 7431,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3655
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

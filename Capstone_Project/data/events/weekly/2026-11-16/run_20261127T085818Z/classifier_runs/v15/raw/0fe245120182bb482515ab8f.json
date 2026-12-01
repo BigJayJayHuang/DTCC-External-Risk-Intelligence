@@ -1,0 +1,57 @@
+{
+  "document_id": "4937e23268c5a733addfcab01ad4ee33d7d0c03172e2e4d5a9ee752e0ac2854b",
+  "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbWJTME1ZbnZ6cl9QQkl0bTZTTjN2X1ZGVjRPN0tmVGktb1hRS2Zsa3puMjJzSUI0MF92eVNwTWh6QW1tNWptVDVDcXRvdHM5S2Z4bkJBTWJZTHB0YmZkcTBmY3ZtMno3YUtQdnNQNzRmemdSUkpLSFplcDhzMEdRTlF5VUt1MGw5Z0l0b1VKYmtJYlJEMFQwdXNyQjZKQWktNFpuazJxOS1mRWd3cDdkUUYzd2FTMEpzaFE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "823e5870fd58d03e565b88958aa6a0007133e3f9d4768731a70f99ff0cd28f25",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_fRFWAf9bUWQbTW5uUkZiOS",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Analyst opinion piece about GameStop's business transformation. No concrete market event, no trading volume spike, no DTCC process touched. Not relevant to any catalog card.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2073,
+    "outputTokens": 433,
+    "totalTokens": 6879,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3489
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

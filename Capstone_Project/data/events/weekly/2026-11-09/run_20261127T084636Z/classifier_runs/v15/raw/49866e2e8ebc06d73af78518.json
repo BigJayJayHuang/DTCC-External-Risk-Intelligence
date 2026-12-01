@@ -1,0 +1,57 @@
+{
+  "document_id": "4a89d29b2f7d384846f1cfe5ad128bdf5c1a534c96a3c537ce5477b40a4b27de",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB6MTRSb2lJQTYwaGI3RkJKQU5RYktUU2lvdXhTdEkxcTRJem1YQ1ZkU21EbjlUTGJzeG1CVjdNeVBDbUdtcjN2bXp3RS14dV9PZG5aa2h4blcwdkxjMktiY1hCNjRwQ0pHb194bC1wVElmWGJjaHc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4131694bdbf0c5eeb2451be83fa69879ae50c96f6844d7885db2ba15d11c92ba",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_igpgUnY2JV2pzRXyMtNwLF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes Chinese equity market activity (volume surge, ETF inflows in CNY). Non-US event with no stated link to US markets, DTCC participants, or any catalog card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2019,
+    "outputTokens": 442,
+    "totalTokens": 6834,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3151
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

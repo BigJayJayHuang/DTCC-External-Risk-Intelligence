@@ -1,0 +1,62 @@
+{
+  "document_id": "3022bc5c7274f1ece8d33196d67f39a20e6ec95b258877ac2b5775feb46a92b3",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR2c4ZVNmcHBzVFctOTBkRUd2d0VHTklseUhCcEtZT2VHbU1WbWprMUk2aDZSQ2tkZHNYVE9EWUgyaEkxeWtyN0M2V2NzR2ZCTHFmMEhvbHFDeExTNUdTeDF3WkxJZ2RSdmZ2cHBxWlFjTXdoa1hXdlZQRWtyTFFKVlJjMA?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fd2b1483554ff2c6f3515008a88611b31bb57f183257743633d39affe2304959",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_ATLd9GyEWEmoGFsmSjDjou",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Wall Street rallies, Treasury yields rise on Nvidia news",
+              "summary": "Wall Street surged and Treasury yields rose following news related to Nvidia's Jensen Huang. Rising Treasury yields indicate a selloff in Treasuries, which could affect FICC GSD margin requirements, while the equity rally touches NSCC liquidity dynamics.",
+              "card_ids": [
+                "FICC-GSD-01",
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-23",
+              "effect_date": "2026-11-23",
+              "stage": null,
+              "source_tier": "major_media",
+              "outlet": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNR2c4ZVNmcHBzVFctOTBkRUd2d0VHTklseUhCcEtZT2VHbU1WbWprMUk2aDZSQ2tkZHNYVE9EWUgyaEkxeWtyN0M2V2NzR2ZCTHFmMEhvbHFDeExTNUdTeDF3WkxJZ2RSdmZ2cHBxWlFjTXdoa1hXdlZQRWtyTFFKVlJjMA?oc=5",
+              "evidence_quotes": [
+                "Wall Street soars on Huang's return to Nvidia, Treasury yields rise"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. The headline confirms both an equity market rally (\"Wall Street soars\") and rising Treasury yields, but provides no magnitude or detail. Reach set to 1 (market_wide basis but low certainty on magnitude); confidence lowered accordingly. The equity move is positive (soars), which is less stressful for NSCC-LIQ than a selloff, but still a market-wide move touching NSCC processes."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2492,
+    "outputTokens": 791,
+    "totalTokens": 7656,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5878
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

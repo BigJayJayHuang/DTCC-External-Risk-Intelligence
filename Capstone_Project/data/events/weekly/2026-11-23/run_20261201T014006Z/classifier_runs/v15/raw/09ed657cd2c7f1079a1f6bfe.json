@@ -1,0 +1,64 @@
+{
+  "document_id": "51a539abdb374f28ac4b099d9ca1a6013edacc99b1988665fa75fa5a8130ef15",
+  "url": "https://files.dtcc.com/download/assets/25282-26/8d78c752e81311f195542a60a404a379",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "1d6f39afe39772994292b3891d86fc860b57a5bb18ec5a022b4ea172a5c6fec9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_sYBGPqRy33fBWEBha4EKEF",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "firm_specific",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "DTCC retires Tradelink Securities LLC participant account",
+              "summary": "DTCC notice 25282-26 announces the account retirement of Tradelink Securities LLC (participant #4230), indicating the firm is exiting or being removed as a DTCC participant/member.",
+              "card_ids": [
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 0,
+              "reach_basis": "single",
+              "named_participants": [
+                "Tradelink Securities LLC"
+              ],
+              "announced_date": "2026-11-24",
+              "effect_date": "2026-11-24",
+              "stage": 3,
+              "source_tier": "dtcc",
+              "outlet": "DTCC",
+              "url": "https://files.dtcc.com/download/assets/25282-26/8d78c752e81311f195542a60a404a379",
+              "evidence_quotes": [
+                "Account Retirement: Tradelink Securities LLC, #4230",
+                "Updates/changes impacting DTCC Participant(s)/Member(s) and/or Sponsored Member(s) noted here."
+              ],
+              "confidence": 0.72,
+              "notes": "DTCC official notice of account retirement for a single, apparently small broker-dealer. No indication of financial stress or default cause given in the text; retirement could be voluntary or involuntary. Stage set to 3 (DTCC ceases to act for the member) as the account is being retired. Reach set to 0 as Tradelink Securities LLC is not a major participant. effect_date set to announced_date as no separate effective date is stated."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2552,
+    "outputTokens": 664,
+    "totalTokens": 7589,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5057
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

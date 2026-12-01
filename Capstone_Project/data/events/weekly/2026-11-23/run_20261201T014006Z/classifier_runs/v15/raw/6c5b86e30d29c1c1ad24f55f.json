@@ -1,0 +1,64 @@
+{
+  "document_id": "74d2d7b355961e5c6d42015f4df5c4b86b58d385f43da83878a6427b425ca0ba",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24073/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "799a39bc767abe3dd437905d2a85b4facc09748f80bd6d6abc20216c8fa75faa",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_O8gy34nm5nRmH1fHWOWN2P",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "regulatory",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Texas Stock Exchange amends circuit breaker rules for 23-hour trading",
+              "summary": "Texas Stock Exchange LLC filed a rule change (immediately effective) to amend TXSE Rule 11.021 governing resumption of trading after a Level 3 market-wide circuit breaker halt, in connection with its expansion of trading hours to 23 hours per day, 5 days per week. This touches both extended-hours settlement implications (ECS-SET-01) and market disruption/circuit breaker procedures (XE-DISRUPT).",
+              "card_ids": [
+                "ECS-SET-01",
+                "XE-DISRUPT"
+              ],
+              "certainty": 2,
+              "reach": 1,
+              "reach_basis": "business_line",
+              "named_participants": [
+                "Texas Stock Exchange LLC"
+              ],
+              "announced_date": "2026-11-27",
+              "effect_date": "2026-11-27",
+              "stage": null,
+              "source_tier": "official",
+              "outlet": "Federal Register",
+              "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24073/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+              "evidence_quotes": [
+                "Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend TXSE Rule 11.021 Concerning the Resumption of Trading Following a Level 3 Market-Wide Circuit Breaker Halt in Connection With the Expansion of Trading Hours to 23 Hours per Day, 5 Days per Week"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Immediately effective rule change. Touches ECS-SET-01 because the 23-hour trading expansion affects the settlement cycle/trading hours for US cash equities that settle at NSCC/DTC. Touches XE-DISRUPT because the rule directly governs resumption of trading after a Level 3 market-wide circuit breaker halt, which is a declared market disruption scenario. Texas Stock Exchange is a newer, smaller exchange so reach is set to 1 (business_line) rather than market_wide. Effect date set to announced_date as no separate effective date is stated (immediate effectiveness)."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2697,
+    "outputTokens": 806,
+    "totalTokens": 7876,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5871
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

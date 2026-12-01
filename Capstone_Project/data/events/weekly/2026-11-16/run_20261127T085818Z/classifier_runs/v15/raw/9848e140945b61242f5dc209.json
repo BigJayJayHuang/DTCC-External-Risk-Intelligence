@@ -1,0 +1,64 @@
+{
+  "document_id": "c709b0c8f77054603883dcab4e2a219736bb7e10d0a948c13ae6b63e29daa333",
+  "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "72fb1ac0a10a0b9f6bcd76f202251c305681128ed68ba9c53787c92182231ab4",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_m2hCEr9cNnvikZtR0DKzPJ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "cyber",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase Bank warns customers of cyberattack and data breach",
+              "summary": "JPMorgan Chase has issued a warning to customers about a cyberattack and data breach. As a major US bank and DTCC participant, this event could disrupt participant systems and settlement operations.",
+              "card_ids": [
+                "XE-CYBER",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-19",
+              "effect_date": "2026-11-19",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Yahoo",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamF6VnlJQUxjVGNLTTZtTGV0eU56ZjliTkxGcFFzSkVUb1ljM1BGU1hwX0p1MzlXOEFQUWhEZlVNLVBXUmhpdWdzRkVMSDY0R2JrUVh2T1d3dnQ4WEVvSTQtdk8xNjdGSmJWdlFSUFpsbnp3dXFzSlJ1Vjh0MVYtb3QxRkI2dnd2RnRmNkRMSURkNGc?oc=5",
+              "evidence_quotes": [
+                "Chase bank issues warning to customers of cyberattack, data breach"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only. \"Chase bank\" interpreted as JPMorgan Chase, a major US bank and DTCC participant. No details on scope, nature or operational impact of the breach. XE-MEMBER stage set to 1 (stress signal) as a precaution given the cyber event at a major participant; certainty and confidence are limited by headline-only content. Effect date set to announced date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2002,
+    "outputTokens": 787,
+    "totalTokens": 7162,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5748
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

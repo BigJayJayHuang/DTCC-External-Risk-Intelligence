@@ -1,0 +1,61 @@
+{
+  "document_id": "25bb1d94251f3aa0fa08a2c1dc5a486cd8d0fe273193c6113e3e77e9fcc91272",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOd2V2QVpqNS1RQ3BvdjRCaHB0emNSTmhSLXJCRnY4Z3ljd3pTVllGeXJsaGxkZHRyRFpUYUNjWkFLVlBkTVFnam10UWdZczM3Vjc3LWFPZFJFSGtTM25HWXZXWllpQ1VhV0hERkRNZUxpamkxTDhqS3lfNDRiVVppRERDbUQzOGlSNFJ6X2tXTTZ6MGpxQTVZMFFjR0NzOUQwUERRb3FvdWRraVk2aXc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "96be8a00e11c6a1b90f54423f79124666f82bc30b7b9a74c556fdb0006dd53e7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_q2ej6pH4vWuVweRXUbjuRP",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Stock market selloff: stocks, Bitcoin and gold fall together",
+              "summary": "A broad market selloff is reported with stocks, Bitcoin, and gold falling simultaneously. No magnitude or specific trigger is provided beyond the headline.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Benzinga",
+              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOd2V2QVpqNS1RQ3BvdjRCaHB0emNSTmhSLXJCRnY4Z3ljd3pTVllGeXJsaGxkZHRyRFpUYUNjWkFLVlBkTVFnam10UWdZczM3Vjc3LWFPZFJFSGtTM25HWXZXWllpQ1VhV0hERkRNZUxpamkxTDhqS3lfNDRiVVppRERDbUQzOGlSNFJ6X2tXTTZ6MGpxQTVZMFFjR0NzOUQwUERRb3FvdWRraVk2aXc?oc=5",
+              "evidence_quotes": [
+                "Stock Market Selloff: Why Stocks, Bitcoin And Gold Are Falling Together"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude or specific trigger provided; broad equity selloff implied by \"Stock Market Selloff\"; Bitcoin and gold are out of scope but the equity component maps to ECS-NSCC-LIQ; effect_date set to announced_date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2054,
+    "outputTokens": 776,
+    "totalTokens": 7203,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4748
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "57eb5f961bf19894bc502e0e4bd81dc53d88762cf1f4acf8614ed995f50ededa",
+  "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMGtoNUQ4XzNzS3lfX25Gc3kzdnktTjY4eXZBRG1EOU9pb19GU2J0SUxqNnh3SW5lRnVEOFRnZmtSTDZqTWh5MENGRC1ZN0xkWWlUcG5nWGZvNlU4Y3VGNXBFRUx1QWxIMUNlWnNvOUpONWh2UzFXa0xwdEtxNVdrS3FNaGFlVmRvbWRNc0l1QnlMQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "250396dbaf619e953934551ac30bbaab6b55c7beeab29f03e71c25b0c2d729cf",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_kPWl1Zrthbkp8wAftxJOV1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Headline-only item describing a generic warning from a Dutch (non-US) financial watchdog about future cyberattacks on banks. No specific cyber incident is reported, no US market or DTCC participant link is stated, and the text is a forward-looking generic warning rather than a concrete event matching any card's Step 1.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2014,
+    "outputTokens": 469,
+    "totalTokens": 6856,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3517
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "25330a7983eee3abea3ca176713d67b0fb01440959a6ca1e5b45f33d1ed72f8a",
+  "url": "https://files.dtcc.com/download/assets/25243-26/1bc95d78dc7f11f1bddf0ae2e4272629",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "17eb7b8ac2c086b8e283c3fabc34cd33411c3d5351db1c17d8448f1fd04300d6",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Yab2HTZWn10bkNQzqoKdD0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC routine administrative notice publishing the 2027 holiday schedule; no outside risk event described, no market move, regulatory change, member stress, or operational disruption. Does not match any card's Step 1.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1943,
+    "outputTokens": 444,
+    "totalTokens": 6760,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3048
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

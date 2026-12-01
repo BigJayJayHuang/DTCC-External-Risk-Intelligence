@@ -1,0 +1,57 @@
+{
+  "document_id": "27492ad983ff63537affe207768c10e813c0fd4289d9d3331fc2ba70dee6c9a8",
+  "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNR3pNMm90ZXpkTGwxck1SendhVGVkT2NyZzMyNUhKVEkycEVzakhLb0tEaEdLSG9aTGk2MEl6QzRhNDFTaHdUVGNHMXJiMEhMb1oyZXVtM0lsU2IyVkJFY200Q1JCZ1hYYUFTUTZ6YndXRFpTMWIxNGlpbUp5WmlZaWZsbi15SHk5NEN2LW5OQ2dNcTVoeEhoRVZHQVZIcGNIRkdWTDhSanpMbk5XdFYyNzhET1pqUnRQdWZXWlFBYlhobElYRng1V0JSdDY?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "8d4923f3cf57801c1410663f3526cab848c1c274e5b94292677bafb8b17f1865",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_evipnSJBENyVChyrWrCgzB",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Nvidia is a non-financial technology company; bank analyst downgrades of a single tech stock do not touch any DTCC process. XE-MEMBER requires a US bank, broker-dealer or other DTCC member under stress — the downgrading banks are acting as analysts, not as stressed members. Not relevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2099,
+    "outputTokens": 467,
+    "totalTokens": 6939,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3688
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

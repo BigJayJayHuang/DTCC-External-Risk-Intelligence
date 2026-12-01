@@ -1,0 +1,61 @@
+{
+  "document_id": "c4efc1da2acf4c80d52597e0dd6cf44710652f606bdd2b984e29b4f1e72c3535",
+  "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EYVlYLW5IQklleGExOGtvYloyeHpfQnI4ZjdJV3ZTNTdFXzQyaXQzdTgtcUc0RUwzUWFBOUhBcmswa01jZUhWMTVMYmdTQWdfYTdhS0JlcVhWUDlKeGthT29oQWxoTnVy?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6f00759255f325ebd93ddf8ee60f0de61d0393794babb000880b4a18b8a823e5",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_Z3kq9Eb7pEYVvlxQ8oZfnh",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Treasury yields surge above 5% as oil prices climb",
+              "summary": "Treasury yields have risen above 5% alongside climbing oil prices, indicating a sharp move in US government bond markets that could affect GSD margin requirements.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-12",
+              "effect_date": "2026-11-12",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "SuaraGarut.ID",
+              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EYVlYLW5IQklleGExOGtvYloyeHpfQnI4ZjdJV3ZTNTdFXzQyaXQzdTgtcUc0RUwzUWFBOUhBcmswa01jZUhWMTVMYmdTQWdfYTdhS0JlcVhWUDlKeGthT29oQWxoTnVy?oc=5",
+              "evidence_quotes": [
+                "Treasury Yields Surge Above 5 Percent as Oil Prices Climb"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; no magnitude detail or named participants beyond the market-wide yield move; effect_date set to announced_date as no separate event date is given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1969,
+    "outputTokens": 663,
+    "totalTokens": 7005,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4184
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

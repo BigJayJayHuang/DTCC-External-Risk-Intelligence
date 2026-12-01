@@ -1,0 +1,57 @@
+{
+  "document_id": "659c7f17b22c8219a4dc3add60d43735cdea0b0d76eecfda37694b7f18daf52e",
+  "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTjZTQWhnQlVDVElycFVpaTVCaktnUDgyODduNC1DTTFFNUFUNVBLbVNfTUZGYW4zVTFab2s0dldxbUJBcWFfN3pNbFRIeDlnSHM0RkFEWkR1Y3dma2ZtaElEZWQ0OTYyTTNxc090SEdaMXhvbHBCTTFXZHA1VC05LWlNV2ptazdHNllnUG1fdzA0VnlYd3hfUW1WeElNaS1DQlE?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "13ab8d5cd22e60a2dd9f5d584d98114130ec38f84d36b3fbbe7987c15d00cbf9",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0IHLjo5m0ZVaCtE4kZAgFq",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Cognizant (CTSH) is an IT services company, not a US bank, broker-dealer or DTCC member/major participant. A Deutsche Bank analyst downgrade of a technology firm does not match any card's Step 1 event type.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2032,
+    "outputTokens": 453,
+    "totalTokens": 6858,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3535
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

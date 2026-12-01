@@ -1,0 +1,64 @@
+{
+  "document_id": "19761be305432fe0383cb86a910b35731fe51fbca90f158b75a338522db376f2",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "89a3f47f5a321a12cfe1b3ffbd634a30752af65ab2ae3a871acf9ce9e73531cc",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dAQ5qZWry4kbDYoeIj5B88",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "JPMorgan software glitch disrupts payments across major lenders",
+              "summary": "A software glitch at JPMorgan caused a payment outage affecting multiple major lenders. The operational disruption at a systemically important bank could affect money settlement processes at FICC, NSCC, and DTC.",
+              "card_ids": [
+                "XE-SETTLEBANK",
+                "XE-MEMBER"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan"
+              ],
+              "announced_date": "2026-11-20",
+              "effect_date": "2026-11-20",
+              "stage": 1,
+              "source_tier": "other",
+              "outlet": "Gulf Business",
+              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYUhFdUNpZ2pvSnVrczdWdzNtczc2bXZ3UWRCdGg4a0lVOG0yVGdxYWJrY2VVSWVfQlFtOUJBMmVDT3Q1NWkxamJRRzN2eG9nNzRGTXRsYV9CZ1VtSXZvRlpjUHlVTVdHM0ZFYllwMnFYZzU1X1U2RFJ5TlM0S0w0eHZpZlNCLXhj?oc=5",
+              "evidence_quotes": [
+                "JPMorgan software glitch disrupts payments across major lenders"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. JPMorgan is a major settling bank and DTCC participant; a payment disruption spreading across major lenders is relevant to XE-SETTLEBANK (settling bank operational problem) and XE-MEMBER (major participant under operational stress). Stage set to 1 (stress signal) for XE-MEMBER as no default or DTCC action is mentioned. No detail on severity, duration, or whether Fedwire or DTCC settlement was directly affected; confidence and certainty capped accordingly. Effect date set to announced date per notes convention."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2006,
+    "outputTokens": 824,
+    "totalTokens": 7203,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 7989
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

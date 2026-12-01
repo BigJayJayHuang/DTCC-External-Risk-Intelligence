@@ -1,0 +1,57 @@
+{
+  "document_id": "0f6319c88bc5f34f538116b118de2c22d0d143bd5452b36fd89cf119f3b4e002",
+  "url": "https://files.dtcc.com/download/assets/MBS1614-26/0e779e4aded811f1acf95ea75293aa4f",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "fce22677fd0ee5db3cff2c8d2148f5e3bb27c3b3d974a7934f08a826a2745f52",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_j0g7SjVIAQRjoujR77VWPh",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "DTCC internal administrative notice (EPN Sub-Accounts Addition Notice MBS1614-26) with no substantive event content — only a generic placeholder summary stating \"Updates/changes impacting DTCC Participant(s)/Member(s)\". No outside event matching any card's Step 1 is described.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1903,
+    "outputTokens": 466,
+    "totalTokens": 6742,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3220
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

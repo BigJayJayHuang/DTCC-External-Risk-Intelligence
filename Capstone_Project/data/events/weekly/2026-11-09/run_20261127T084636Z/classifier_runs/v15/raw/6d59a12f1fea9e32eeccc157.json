@@ -1,0 +1,57 @@
+{
+  "document_id": "952f0a5b1f7e493a451bfec25e1a2a7d58478fd615937e8c050d0152481a3468",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22848/order-cancelling-registrations-of-certain-municipal-advisors-pursuant-to-section-15bc3-of-the",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "f521566d6777d35afdfb139450d0c3521983ab07693ae93252481f9f94b0df35",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_dTJugbhE0MTYfmOHDeR76v",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Municipal advisor registration cancellations under Section 15B(c)(3) do not touch any DTCC process in the card catalog. Municipal advisors are not DTCC members or participants in GSD, MBSD, NSCC or DTC processes; no card covers this event type.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1926,
+    "outputTokens": 461,
+    "totalTokens": 6760,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3098
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

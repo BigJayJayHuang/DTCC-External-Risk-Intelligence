@@ -7,7 +7,7 @@ docs/data/risk_output.json
 ```
 
 - The file is built from the scoring v1.3-indicator weekly outputs (`Capstone_Project/results/scoring/v1.3_indicator/`) by `python3 docs/data/export_risk_output.py`.
-- To test any other file, use `?data=data/your_file.json`. Demo layout data lives outside `docs/`, in `frontend_demo/`, because everything under `docs/` is published.
+- To test any other file, use `?data=data/your_file.json`. `?data=mock_enterprise` opens the illustrative Enterprise-wide mock-up (`data/mock_enterprise_output.json`, built by `frontend_demo/make_mock_enterprise.py`): it adds an Enterprise-wide tab, a banner and "Illustrative" tags. The mock file is git-ignored (never published); see `frontend_demo/README.md`. Demo layout data lives outside `docs/`, in `frontend_demo/`, because everything under `docs/` is published.
 
 To publish a new week:
 
@@ -33,14 +33,64 @@ To publish a new week:
     "ECS": {
       "summary": {"2026-10-26": "One-paragraph brief for the week"},  // or a plain string
       "summary_ai": false,                                             // true adds an AI-WRITTEN tag to the summary
-      "coming":  [{"date": "2026-12-18", "title": "Triple witching"}],  // latest week: days from the viewer's today; older weeks: from that Friday ("as of"); past dates hidden
+      "coming":  [{"date": "2026-12-18", "title": "Triple witching"}],  // from config/scheduled_items.csv; older files only (the page prefers "scheduled")
       "review":  [{"title": "...", "risk_family": "Strategic", "reason": "why not scored", "snapshot": "2026-10-26"}]
     }
   },
 
+  "risk_families": [                              // optional; DTCC's 12 risk families (see "Risk families" below)
+    {"family": "Business Continuity", "short_label": "Business continuity", "display_order": 1, "coverage": "monitored",
+     "note": "...", "cards": {"2026-11-02": {"ECS": 1, "FICC": 1}}}   // cards per week and business line
+  ],
+  "events": [                                     // optional; active register events and the families they inherit
+    {"event_id": "EV0006", "snapshot": "2026-11-02", "title": "...", "record_ids": ["ficc-gsd-03"], "card_ids": ["FICC-GSD-03"],
+     "risk_families": ["Legal and Regulatory Compliance"], "risk_subfamilies": []}
+  ],
+
+  "week_as_of": [                                 // optional; each week's as-of date (its Sunday) and Kalshi snapshot time (null: no Kalshi file)
+    {"snapshot": "2026-11-02", "as_of": "2026-11-08", "kalshi_as_of_utc": "2026-11-09T05:00Z"}
+  ],
+  "scheduled": [                                  // optional; dated items per week (config/scheduled_items.csv), display only
+    {"snapshot": "2026-11-02", "as_of": "2026-11-08", "date": "2026-12-18", "title": "Triple witching", "business_lines": ["ECS"],
+     "risk_family": "Processing and Operations", "risk_subfamily": null, "related_card_ids": ["ECS-NSCC-03"],
+     "days_left": 40, "beyond_12m": false}       // days from the week's as-of date; items before it are dropped
+  ],
+  "market_odds": [                                // optional; the week's own Kalshi prices for the approved watchlist, display only
+    {"snapshot": "2026-11-02", "market_ticker": "KXGOVTSHUTDOWN-26DEC12", "event_title": "...", "market_title": "Yes", "short_title": "...",
+     "prob_as_of": 0.36, "prob_7d_before": 0.36, "change_7d_pts": 0.0, "close_time": "2026-12-12T15:00Z", "kalshi_url": "https://kalshi.com/markets/...",
+     "as_of_utc": "2026-11-09T05:00Z", "result": "", "settled_at": "",          // outcome fields: never shown on the main page
+     "open_interest": 12345, "liquidity_ok": true,
+     "risk_family": "Legal and Regulatory Compliance", "risk_subfamily": null, "business_lines": ["All"], "related_card_ids": [],
+     "placement": "horizon", "why_it_matters": "...", "approved": "Y", "added_by": "...", "added_on": "2026-11-26",
+     "draft": false, "big_move": false}          // "Big move": |change_7d_pts| >= 15 either way, or the probability crossed 50% in the 7 days
+  ],
+
+  "headlines": [                                  // optional; analyst-approved "In the headlines" stories per week, display only
+    {"snapshot": "2026-11-16", "cluster_id": "HL20261116-1858d8", "story_id": null, "title": "≤ 10 words, analyst wording",
+     "why_it_matters": "One sentence.", "top_headline": "...", "outlets": 77, "gdelt_outlets": 180, "heat": 180,
+     "peak_day": "2026-11-19", "peak_vs_prior": 6.2, "first_seen": "2026-11-16", "last_seen": "2026-11-22",
+     "top_sources": [{"outlet": "Reuters", "headline": "...", "url": "https://...", "date": "2026-11-19", "tier": "major_media"}],
+     "sources_count": 77, "all_sources": [ /* one per outlet, same ranking */ ],
+     "risk_family": "Cybersecurity and Information Protection", "risk_subfamily": null, "line_tag": "DTCC-wide",
+     "related_card_ids": ["XE-CYBER"], "kalshi_ticker": null, "kalshi": null,   // that week's own market_odds price, else null
+     "added_by": "...", "added_on": "2026-11-30"}
+  ],
+  "headline_strip": [                             // optional; what the strip shows per snapshot and Time range
+    {"snapshot": "2026-11-16", "range": "30", "window_start": "2026-10-24", "window_end": "2026-11-22",
+     "tiles": [{"title": "...", "why_it_matters": "...", "outlets": 80, "gdelt_outlets": 200, "heat": 200,
+                "peak_vs_prior": 6.2, "peak_vs_prior_day": "2026-11-19", "date_from": "2026-11-12", "date_to": "2026-11-19",
+                "weeks": ["2026-11-09", "2026-11-16"], "cluster_ids": ["..."], "story_id": "...", "risk_family": "...",
+                "risk_subfamily": null, "line_tag": "ECS", "related_card_ids": [], "top_sources": [], "sources_count": 0,
+                "all_sources": [], "kalshi": null}]}
+  ],
+
   "items": [ /* one record per risk card per snapshot (see below) */ ]
 }
 ```
+
+Weeks without their own Kalshi file (`Capstone_Project/data/kalshi/<week>/`) get no `market_odds`; prices are never borrowed from another week. The watchlist is `Capstone_Project/prediction_markets/config/kalshi_watchlist.csv` (one row per market; `approved` = Y to publish; `python3 Capstone_Project/prediction_markets/watchlist.py check` validates it; `watchlist_todo.py --week <Monday>` lists liquid markets of the same series that are not on it). `export_risk_output.py --kalshi-drafts` also exports unapproved rows, marked `draft`, for review only.
+
+"In the headlines" (`headlines`, `headline_strip`) is display only and never scored. It is built by `Capstone_Project/headlines/` (its own Google News + GDELT pipeline, separate from the card news run; see that folder's README) from `headlines/config/headlines_approved.csv` rows with `approved` = Y, at most 5 per week. Ranges are the page's Time filter keys (`week`, `30`, `90`, `all`). A tile's date is its peak day. N-day ranges keep rows dated within the N days ending at the snapshot's Sunday and never anything later. The same story (same `story_id` or headline overlap) shows once with outlets combined. The validator checks the windows, the ordering by heat, the source ranking, and that every Kalshi price is that week's own.
 
 ### One item = one card
 
@@ -50,7 +100,10 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 |---|---|---|---|
 | `id` | yes | string | Stable across weeks for the same risk, e.g. `ecs-volatility` |
 | `snapshot` | yes | string | Must match a `snapshots[].id` |
-| `business_line` | yes | string | One of: `FICC`, `ECS`, `RDS`, `WIS`, `ITP`, `Asset Services`, `DAS`, `DDA`, `Data Services`, `Consulting` |
+| `business_line` | yes | string | One of: `FICC`, `ECS`, `RDS`, `WIS`, `ITP`, `Asset Services`, `DAS`, `DDA`, `Data Services`, `Consulting`, or `All` for a DTCC-wide card (shown only in the Across DTCC view, never under a line tab) |
+| `event_sources` | no | object[] | Register-event sources, one per source: `event_id`, `outlet`, `headline`, `url`, `tier`, `redirect` (a Google News link that could not be resolved). Reviewed events (entered through `promote_reviewed`) take the review sheet's per-source list by `proposal_id`; hand-entered rows split their joined outlet / URL fields (labelled with the domain when the counts differ). Ranked regulator / DTCC / official / issuer filing, then major media, then other; the review sheet's order within a tier; the driving event first; one entry per URL. The page shows the top 3 as "<Outlet> — <headline>" links and the rest under "All sources (N)" |
+| `event_signal` | no | object | For event-scored cards: `kind` ("Reviewed event", "Hand-entered event" or "AI-classified event (not reviewed)"), `event_id`, `title`, `effective`, `url` (top-ranked source), `outlets`, `top_outlets`, `more_outlets`, `market_text`. "Signal this week" reads "<kind> EV0015: <title> (effective <date>) · 15 outlets: A, B, C +12 more" with the title linked; `what_happened` holds the same line without links |
+| `market_view` | no | object | The card's "What the market expects" box, shown in the card's Details (the card front shows only a "Kalshi · Big move ▲/▼ <pts> ›" chip, the largest move, when a market has `big_move`): a classifier match (prompt v1.7, `market_views_<week>.json`) or, otherwise, up to 3 watchlist markets placed on the card (`agreement` `analyst_mapped`, `factor` 1.0, box only). Never changes the score unless the export runs with `--apply-market-factor` (classifier views on event-scored cards only) |
 | `title` | yes | string | Card headline |
 | `shock` | yes | int 1–5, or `null` when `status` is `news_not_scanned`, `no_relevant_news` or `data_incomplete` | External score S |
 | `vulnerability` | no | int 1–5 or `null` | Internal score V from PQD or a public proxy (`V_tier`). `null` shows "V pending" with no score. Never use 0. |
@@ -60,7 +113,9 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 | `analysis_status` | no | string | `pending_llm`: no narrative step for the week. `pending_review`: an AI draft exists but is not approved, so the text is null and the page shows "Analysis pending review". `template`: fixed non-AI text for cards without a scored shock. `ai_reviewed`: AI-drafted text approved or edited by an analyst |
 | `shared_signal` | no | string[] | card_ids of other cards whose S comes from the same signal field (e.g. `sofr_effr_adjusted`); shows "Signal shared with …" |
 | `card_id` | no | string | final16 card id; the validator checks each card/business-line pair against `card_lines.csv` |
-| `risk_family` | yes | string | Credit, Liquidity, Market, Operational, Cyber, Regulatory, Strategic |
+| `risk_family` | yes | string | One of DTCC's 12 risk families (exact names): Business Continuity, Cybersecurity and Information Protection, Information Technology, Data Management, Processing and Operations, Clearing and Settlement Financial Risks, Corporate Financial, Model, Legal and Regulatory Compliance, Third Party Risk, Human Capital and People, Strategic. From `card_lines.csv`; display only |
+| `risk_subfamily` | no | string or `null` | Clearing and Settlement Financial Risks: Credit, Liquidity or Margin and Collateral; Strategic: AI adoption. The card tag reads "<short label> · <sub-family>" |
+| `risk_category_legacy` | no | string | The earlier label (Market, Liquidity, Credit, Regulatory, Operational, Cyber), kept for reference |
 | `sub_line` | no | string | e.g. `NSCC`, `GSD`, `NSCC · DTC` |
 | `region` | no | string | Default `US` |
 | `confidence` | no | string | High / Medium / Low-Medium / Low |
@@ -98,6 +153,15 @@ The page calculates these itself, so the model should not send them:
 - level: High 15–25, Medium 8–14, Low 1–7
 - change versus the previous week
 
+## Risk families
+
+`risk_family`, `risk_subfamily` and `risk_category_legacy` follow DTCC's risk taxonomy. They are display fields only and never change S, V, severity, status or order.
+
+- `Capstone_Project/results/scoring/v1.3_indicator/config/card_lines.csv` gives each card its family (and sub-family). The export reads the families from this file, not from the weekly scoring records, so earlier weeks show the current labels.
+- `Capstone_Project/results/scoring/v1.3_indicator/config/risk_families.csv` (hand-edited) lists the 12 families with `short_label`, `display_order`, `coverage` and a `note`. `coverage` is `monitored` (at least one card), `chain_in_development` (externally observable, no card yet) or `not_externally_monitored` (shown as "Not applicable"; the code is kept). A family with a card must be `monitored`; the export refuses the file otherwise.
+- The export writes that table as `risk_families`, adding `cards`: the number of cards per week and business line. Families with sub-families also get `subfamilies` (`name`, `planned`, `cards`); a planned one (Strategic › AI adoption) shows "AI adoption · chain planned" until a card carries it. `events` lists each active register event per week with the cards it is attached to; an event on cards of two families carries both.
+- `validate_output.py` rejects a `risk_family` outside the 12 names, a `risk_subfamily` that its family does not allow (Clearing and Settlement Financial Risks: Credit, Liquidity, Margin and Collateral; Strategic: AI adoption), and a family or sub-family that differs from `card_lines.csv`.
+
 ## Card front and detail view
 
 - **Card front** (the list), in order: score box with level and change arrow (▲/▼ from the previous score, or NEW); `front_headline` as the title (the card name when there is no reviewed front); chips for risk family, business line and confidence (plus "Pending review" and "AI-classified, not reviewed" when they apply); a "What happened" line; two boxes, "So what" and "So now what"; a sources line; the small footer "AI-drafted · analyst-reviewed" when the front text is reviewed AI text. Unscored cards show the card name and only the line "No market signal or relevant news this week."
@@ -112,7 +176,10 @@ The page calculates these itself, so the model should not send them:
   - "Selected week" shows only that run.
   - "Last 30 days", "Last 90 days" and "All time" show the latest version of each item within that window, counting back from the selected week. Older items get a "Week of …" chip.
 - **Sort:** score high→low (default), score low→high, newest first, oldest first. "Newest" uses `updated_at`. Items with V pending sort last when sorting by score. Unscored cards ("News not scanned", "Data incomplete") always sort last.
-- **Filters:** severity, risk family and region.
+- **View:** "By business line | Across DTCC" above the tabs (`#across-dtcc` in the URL). Across DTCC has one section per risk family for the selected week: *Now* = scored cards from every line (cross-entity cards once, DTCC-wide cards as "DTCC-wide"; 2, then "+ N more"), *Ahead* = that family's scheduled items and watchlist markets from any line (big moves first, at most 3). Families are ordered by their highest band; a market with a big move moves the family up one band. Families with nothing sit behind "Show N more families", "Not applicable" ones last and greyed. Strategic shows "AI adoption" as a sub-heading ("chain planned" until a card exists).
+- **Summary box** (per line): the coloured counts; "Top this week" (up to 2 highest-severity scored cards; click opens the card); "Watch next" (the nearest scheduled item with days left, and one Kalshi market for the line, big moves first, else the highest probability), then "All N on the horizon ›", which opens and scrolls to the panel below the cards.
+- **Filters:** severity and region; then one row of risk-family chips ("<short label> · <cards> · <band>", "All" selected by default). Families without a card in the current view (and planned sub-families such as Strategic › AI adoption) sit behind "+N" with their coverage text ("chain planned", "Not applicable"). A chip sets the family filter; click it again to clear.
+- **On the horizon** (below the cards; collapsed by default, open/closed kept for the session): "Scheduled" (next 12 months first, the rest behind "Show all") and "Market-implied (Kalshi)" (watchlist markets placed `horizon` or `both` for this line or all lines; big moves first, then probability; 4, then "Show all"). Each market row shows the short title, family and line tags, probability, 7-day change, close date, a Kalshi link and "→ card" links. Follows the selected week; "as of" is the week's Sunday. Kalshi prices are market-implied probabilities, not a DTCC assessment, and are never used in scoring.
 - **Tabs:** all 10 business lines are always shown, each with its item count.
 - **Related news:** in the detail view's analyst view: one summary line per label (e.g. "7 new FICC members this week"), the top 5 items by `related_news_display`, and every item under "Show all N". It is not shown on the card front.
 
@@ -124,3 +191,12 @@ Browsers block `fetch()` when the page is opened from disk (`file://`). Serve th
 cd docs && python3 -m http.server 8000
 # open http://localhost:8000/
 ```
+
+## Review page (news review sheets)
+
+`docs/review.html` is the review screen for a week's news review sheet (`Capstone_Project/data/events/review/review_<Monday>.csv`).
+
+1. `python3 docs/data/export_review_queue.py --week <Monday>` writes `docs/data/review_queue_<Monday>.json` (rows with `review_tier` required, date_review or auto: tier, would-be S and severity per card, cards, independent outlets, sources, evidence quotes) and `review_queue_index.json` for the week selector. These files contain unreviewed AI proposals and are git-ignored. For a week completed in parts (runbook section 1b), `--week <Monday> --part 2` exports the supplementary sheet `review_<Monday>_part2.csv` as `review_queue_<Monday>_part2.json`, shown as "Week of <Monday> · part 2"; with no `--week`, every main and supplementary sheet is exported.
+2. Sign in. The page uses `docs/data/admin_users.local.json` when it exists (a git-ignored local account; the login says "Local review account"), else `admin_users.json`. Accounts are made with `docs/data/create_admin_user.py`; the check runs in the browser, so this is not real security.
+3. Pick the week, approve (keeping or changing the cards) or deny each item, add a note, and tick "Certainty or reach needs a change" when the rubric values are wrong. "Live view" shows approved news on the board in this browser only; a card scored only from the queue is labelled "Preview — not the published score".
+4. "Export decisions" downloads `review_decisions_<Monday>.json`. Apply it with `python -m validation.apply_review_decisions --decisions <file> --sheet data/events/review/review_<Monday>.csv --dry-run` (from `Capstone_Project/`), then again without `--dry-run`. It writes decision (approve, or edit when the cards changed, or reject), reviewer, corrected_card_ids and reviewer_notes; refuses unknown proposal or card ids; never overwrites a decided row without `--force`; and lists the rows to edit by hand in the CSV (certainty / reach). Then run `python -m validation.promote_reviewed --sheet ... --dry-run` as usual.

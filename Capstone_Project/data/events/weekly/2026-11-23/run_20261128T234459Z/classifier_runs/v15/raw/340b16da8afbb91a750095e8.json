@@ -1,0 +1,57 @@
+{
+  "document_id": "e30ac1074707a89b3ad318083d99e95c8f352675e5395b7ecdc9a6fed4db5464",
+  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbFV5a1BwbDZWSmt4b1A4Rk81MkdGNURvNWRMMFBvZUpFNWZBdy1VU2w0b0VCcFVBZi02cG5EMkVUR0U3TkFQWm5FTEY4Z2R0Y0pkb1VYWXZEM004LTZ2bi1FSEdDVnJfRW1iRGxFQ0lOVG45WXo1Umxxb19idGI4eWlMOXlDaGhwWXBnWC1ZWnV0Q3VSdTlpRkhkNEFYQQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "01a95213f0a58ec86b9be9f5b8513ad7e5ab24c89a9c30e0a4b12661a8a7f4be",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_CskcVagbH6wlbXtTu1F0r1",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Oman's capital market settlement cycle change is a non-US event with no stated link to US markets, DTCC, or any DTCC participant. ECS-SET-01 covers changes to the US cash equity settlement cycle only.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2516,
+    "outputTokens": 450,
+    "totalTokens": 7339,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3489
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

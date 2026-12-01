@@ -1,0 +1,57 @@
+{
+  "document_id": "6e5b68ca344d81db39e235a73da33e4f8ad4185530dc2bd91b8f0e060ac489fd",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQkNMSGJsYVViWlF3ekw0Y0Zka1JXcnJFbHZOREhoQTZXUzdneHBhQV9zbG9ENnhzSi1TTEd2Mk90ancyTUZxOVFCb3lTWjhLV3VzT0ZhRVR3SnlOMkY0aTV3M1VTSXVkZFc0XzZnRjItMGxHQkE0T2FURXhGSDFCQnVmMmpTVW9vMHFka2R1NnFmTlpUbzZZQkJCemhZbHd4aWxaUFZGM1pkMnBkcF8zLWtQYw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "6d95f38bf0b04674c33bcbdfeda812035d12f5ce9ffb798d76b9b0b06ad5ce0d",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_tqxcWrIKekxPcqVLq7Qpf0",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null,
+              "notes": "Non-US event (Muscat Clearing and Depository, Oman) with no stated link to US markets, DTCC, FICC, NSCC or DTC. ECS-SET-01 covers changes to the US cash equity settlement cycle only."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2058,
+    "outputTokens": 458,
+    "totalTokens": 6889,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3640
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

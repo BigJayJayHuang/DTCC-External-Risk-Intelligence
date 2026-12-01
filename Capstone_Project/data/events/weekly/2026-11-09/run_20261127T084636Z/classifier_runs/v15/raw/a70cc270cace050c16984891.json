@@ -1,0 +1,57 @@
+{
+  "document_id": "f07bd981a5f2cb7ea8af91036c48b81b6468024f555899b3d7403003e1ee27bf",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23089/self-regulatory-organizations-nasdaq-mrx-llc-notice-of-filing-and-immediate-effectiveness-of-a",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2e04aa2094666249418846330b7d10d03d1d14029fe6c92adc9f3fc38dd78add",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_hZaUxLMhxr3i5EXlf7sl0F",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Options regulatory fee change at Nasdaq MRX (an options exchange); options clear outside DTCC scope and no link to FICC, NSCC, or DTC is stated. No catalog card applies.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1915,
+    "outputTokens": 443,
+    "totalTokens": 6731,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2991
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

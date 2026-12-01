@@ -1,0 +1,47 @@
+{
+  "mode": "refresh",
+  "model_calls": 0,
+  "scoring_outputs_changed": false,
+  "cboe_refresh": {
+    "source": "cboe",
+    "url": "https://cdn.cboe.com/resources/us/equities/market-statistics/historical-market-volume/market_history_2026.csv",
+    "local_file": "data/raw/cboe/market_history_2026.csv",
+    "downloaded_utc": "2026-12-01T01:35:12+00:00",
+    "http_status": 200,
+    "bytes": 912743,
+    "sha256": "0d557f87aec2b411bb94e000016a23854f91c032b6f14ee6b45ae521d8cc11cb",
+    "coverage_start": "2026-01-02",
+    "coverage_end": "2026-11-27",
+    "status": "OK",
+    "note": "Validated current-year refresh; per-venue rows incl FINRA TRFs; historical annual files retained",
+    "changed": true,
+    "previous_sha256": "d8774814a0ba4b85d6c167ebcf244782386da9baeb8af1387f8dc6b124457993",
+    "rows": 4659,
+    "new_venue_day_rows": 21,
+    "revised_venue_day_rows": 0,
+    "removed_venue_day_rows": 0
+  },
+  "as_of": "2026-11-30",
+  "last_observation_dates": {
+    "SOFR": "2026-11-27",
+    "EFFR": "2026-11-27",
+    "DGS10": "2026-11-27",
+    "BAA10Y": "2026-11-27",
+    "VIXCLS": "2026-11-27",
+    "MORTGAGE30US": "2026-11-25",
+    "CBOE_CONSOLIDATED": "2026-11-27"
+  },
+  "observation_age_calendar_days": {
+    "SOFR": 3,
+    "EFFR": 3,
+    "DGS10": 3,
+    "BAA10Y": 3,
+    "VIXCLS": 3,
+    "MORTGAGE30US": 5,
+    "CBOE_CONSOLIDATED": 3
+  },
+  "note": "Observation dates only. Scoring must retain its per-series complete-week/release-date coverage guard.",
+  "audit_errors": [],
+  "failed_sources": [],
+  "status": "ok"
+}

@@ -1,0 +1,61 @@
+{
+  "document_id": "a30cc763016a38a256f3f0a7ff544fa1c775aa53c65973f9c74df40e97e6c547",
+  "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaDhCNmtXaUlKWkNBZUZBbTE0aURDTHBxdnZpTjFJNUs2cWpGYVJpek5IeWFsRXBWUXFwblpsY01SRm5ydFkwZGN1UmpvZnlnLUtJWE5NdDIzZ1lMQzROOHJ6RmY1MGZBQnFfeVB5WGNJR21iejFBOWFIT1UtWnV5eUtDNmFkUVc1dThFcnpxaw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "0f8fabb723df9f37067c4c4c8b5278640a179bfd46b8e1ec07400e6ad298dd98",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_EVaRoQNdilUiBo20pXNX7D",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "US Treasury yields surge on hotter-than-expected October CPI",
+              "summary": "US Treasury yields surged after October CPI inflation came in above forecasts, indicating a sharp yield move in the Treasury market.",
+              "card_ids": [
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-10",
+              "effect_date": "2026-11-10",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Beinsure",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNaDhCNmtXaUlKWkNBZUZBbTE0aURDTHBxdnZpTjFJNUs2cWpGYVJpek5IeWFsRXBWUXFwblpsY01SRm5ydFkwZGN1UmpvZnlnLUtJWE5NdDIzZ1lMQzROOHJ6RmY1MGZBQnFfeVB5WGNJR21iejFBOWFIT1UtWnV5eUtDNmFkUVc1dThFcnpxaw?oc=5",
+              "evidence_quotes": [
+                "US Treasury yields surge as October CPI inflation exceeds forecasts"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only; no magnitude or specific yield levels given; event confirmed as already occurred (published date 2026-11-10); effect_date set to announced_date as no separate date provided."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2004,
+    "outputTokens": 712,
+    "totalTokens": 7089,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 4286
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "0155213727b4353fba3816f239f9f2aaf5f784fd871b2f8a254d862c4a2a39d0",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23099/self-regulatory-organizations-cboe-byx-exchange-inc-notice-of-filing-and-immediate-effectiveness-of",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "51aca26430af9f10810bd2acdb64325a18fb5b6f3dcbd34aa111bbfe92d75540",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_JalZkxZFplZEAEoVqn3Gas",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative rule change amending the description of a market data feed (Cboe One) in an exchange rule. No event matching any catalog card's Step 1 — no market move, clearing mandate, member stress, settlement disruption, or cyber incident. Pure exchange housekeeping/product description update.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1989,
+    "outputTokens": 461,
+    "totalTokens": 6823,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3375
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

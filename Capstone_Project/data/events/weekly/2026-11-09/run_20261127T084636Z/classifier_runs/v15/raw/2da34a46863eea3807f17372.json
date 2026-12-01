@@ -1,0 +1,57 @@
+{
+  "document_id": "8cd7f8d953741e89b5a15980a788ad3ff56d34fd1bfe33540660cba3031057a1",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22847/self-regulatory-organizations-cboe-byx-exchange-inc-notice-of-designation-of-longer-period-for",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "a79e8800126113d6d6e4d70f45c1d8fabaf00ace14db5550c1009e460ea1b477",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_0PXqHTjW0jGg8rE8wX9rmn",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Cboe BYX Exchange rule change concerns periodic auction order types and time-in-force instructions on that exchange. This is an internal exchange rule amendment with no stated link to DTCC settlement, clearing, margin, or any other catalog card's Step 1 event. Not relevant.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2085,
+    "outputTokens": 459,
+    "totalTokens": 6917,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3554
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

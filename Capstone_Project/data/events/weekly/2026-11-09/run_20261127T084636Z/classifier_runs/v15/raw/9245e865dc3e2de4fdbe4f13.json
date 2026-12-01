@@ -1,0 +1,64 @@
+{
+  "document_id": "ff5fb22595a38b9f816a51036f6edb02c332792378ecfd5dc25695f618e17e73",
+  "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNMlpTZmZ4M3EtLUpsczhwZTlRN3ZvbmVERTU4QXpXQU5DdmxDX2tMcFBtdW1nc0RETm5sSzZsM2R1UGF6VGhRMFk0ZDNjQUhTU0RTR0Eta1pSd3BqWUI2RHpYSXBjdXl2SnhHS3dGaHk3Nkp6dkVST3oydUtQa09RU2pPckVtQnpSMlM3a2VCbkhjblBzUk02bmtJNTh5N0ZjMGNKREhYYnFNWHRhdFFoNVFGNGkyaFNjeUNxTHJPZWVmNjdLXzZEdV9QSjN5dnJqc1Z3WGs2OWw2NnllNlZaMENZWnNDZ3BoeHc?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "2be54f0bf2b22b3520abaaf804ff917d09a9340d2d7924f6c8da25b46cee04ac",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_xpRJMhouMrrYYfvgGqyvxs",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Nasdaq plunges, Treasury yields hit 5% amid Nvidia turmoil",
+              "summary": "On November 13, 2026, the Nasdaq fell sharply as Nvidia-related turmoil deepened and US Treasury yields reached 5%, signaling simultaneous equity and fixed-income market stress.",
+              "card_ids": [
+                "ECS-NSCC-LIQ",
+                "FICC-GSD-01"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [
+                "Nvidia"
+              ],
+              "announced_date": "2026-11-13",
+              "effect_date": "2026-11-13",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "The Motley Fool",
+              "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNMlpTZmZ4M3EtLUpsczhwZTlRN3ZvbmVERTU4QXpXQU5DdmxDX2tMcFBtdW1nc0RETm5sSzZsM2R1UGF6VGhRMFk0ZDNjQUhTU0RTR0Eta1pSd3BqWUI2RHpYSXBjdXl2SnhHS3dGaHk3Nkp6dkVST3oydUtQa09RU2pPckVtQnpSMlM3a2VCbkhjblBzUk02bmtJNTh5N0ZjMGNKREhYYnFNWHRhdFFoNVFGNGkyaFNjeUNxTHJPZWVmNjdLXzZEdV9QSjN5dnJqc1Z3WGs2OWw2NnllNlZaMENZWnNDZ3BoeHc?oc=5",
+              "evidence_quotes": [
+                "Nasdaq Plunges as Nvidia Turmoil Deepens and Treasury Yields Hit 5%"
+              ],
+              "confidence": 0.55,
+              "notes": "headline_only. Nasdaq broad selloff triggers ECS-NSCC-LIQ; Treasury yields hitting 5% triggers FICC-GSD-01 for GSD margin requirements. Nvidia named as a driver of equity turmoil but is not a DTCC member/major participant; reach is market_wide due to broad index move and market-wide yield spike. No magnitude given for Nasdaq drop; confidence reduced accordingly."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2159,
+    "outputTokens": 928,
+    "totalTokens": 7460,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 6043
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -12,8 +12,9 @@ MONDAY = date(2026, 11, 2)
 
 
 class Fakes:
-    def __init__(self, estimate="0.50", cands=None):
+    def __init__(self, estimate="0.50", cands=None, prompt=None):
         self.estimate, self.cands, self.calls = Decimal(estimate), cands or [], []
+        self.prompt = prompt or W.PROMPT_VERSION
         self.feed_args=[]
 
     def google(self, config, queries, monday, out):
@@ -28,7 +29,7 @@ class Fakes:
 
     def classify(self, args):
         self.calls.append(args)
-        assert (args.prompt_version, args.response_schema, args.prompt_cache, args.budget) == (W.PROMPT_VERSION, "flat", "on", Decimal("1.00"))
+        assert (args.prompt_version, args.response_schema, args.prompt_cache, args.budget) == (self.prompt, "flat", "on", Decimal("1.00"))
         if args.dry_run:
             return {"estimated_full_run_cost_with_cache_usd": str(self.estimate), "estimated_full_run_cost_usd": "9", "coverage": {"selected_articles": 3}}
         with (args.output_dir / f"candidates_{args.run_date.isoformat()}.csv").open("w", newline="") as f:
@@ -126,6 +127,30 @@ class WeeklyRun(unittest.TestCase):
         with (self.root / "context_news.csv").open() as fh:
             self.assertEqual([(r["card_id"], r["event_type"]) for r in csv.DictReader(fh)], [("ECS-NSCC-LIQ", "market_move")])
         self.assertIn("promote_reviewed --sheet", res["next_step"])
+
+    def test_market_box_runs_after_classifier_and_never_stops_the_week(self):
+        cands = [cand("C", "SEC sets new compliance date for Treasury repo clearing", "FICC-GSD-03", "SEC", tier="regulator", etype="regulatory")]
+        for c in cands:
+            c["article_file"] = ""
+        seen = []
+        ok = lambda path, monday: seen.append((path.name, monday)) or {"status": "ok", "cards": 1, "skipped": 0}
+        res = self.run_week(Fakes(cands=cands), attach_markets=ok)                 # default prompt v1.6: no market tags
+        self.assertEqual((res["status"], res["market_box"]["status"]), ("complete", "skipped"))
+        self.assertEqual(seen, [])
+        res = W.run_week(MONDAY, Decimal("1.00"), today=date(2026, 11, 9), run_id="t1", weekly_dir=self.root / "weekly",
+                         review_dir=self.root / "review", context_path=self.root / "c.csv", collect_google=Fakes().google,
+                         collect_feeds=Fakes().feeds, classify=Fakes(cands=cands, prompt="v1.7").classify, official_news=self.official,
+                         attach_markets=ok, prompt_version="v1.7")
+        self.assertEqual((res["status"], res["market_box"]["status"]), ("complete", "ok"))
+        self.assertEqual(seen, [("candidates_2026-11-09.csv", MONDAY)])
+        def boom(path, monday):
+            raise ConnectionError("Kalshi unreachable")
+        res = W.run_week(MONDAY, Decimal("1.00"), today=date(2026, 11, 9), run_id="t2", weekly_dir=self.root / "weekly",
+                         review_dir=self.root / "review", context_path=self.root / "c.csv", collect_google=Fakes().google,
+                         collect_feeds=Fakes().feeds, classify=Fakes(cands=cands, prompt="v1.7").classify, official_news=self.official, attach_markets=boom,
+                         prompt_version="v1.7")
+        self.assertEqual((res["status"], res["market_box"]["status"]), ("complete", "failed"))
+        self.assertIn("attach_market_views.py", res["market_box"]["retry"])
 
     def test_refuses_unfinished_week_and_keeps_existing_sheet(self):
         with self.assertRaises(SystemExit):

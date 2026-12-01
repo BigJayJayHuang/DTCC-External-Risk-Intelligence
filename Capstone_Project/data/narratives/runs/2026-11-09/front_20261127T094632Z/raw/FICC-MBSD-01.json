@@ -1,0 +1,36 @@
+{
+  "key": "FICC-MBSD-01",
+  "request_sha256": "0db130e1f3acfd99f92ee5744bbd3529c2a5304a05f6ecd6b4232fe3e6b54d76",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_mEZps2qJ1Q0HU521gwYtR4",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "Mortgage spreads surge: elevated MBSD margin calls possible",
+              "headline_source": "signal",
+              "what_happened": "The 30-year mortgage rate minus 10-year Treasury yield spread moved 33 basis points this week.",
+              "so_what_front": "Large TBA price swings can shift marked-to-market positions and raise MBSD variation margin and margin requirements.",
+              "action_id": "FICC-MBSD-01.a2",
+              "so_now_what_front": "Confirm MBSD operations teams are ready to process elevated variation margin activity.",
+              "action_reason": "S is at its highest level; confirming operational readiness is the most time-sensitive priority before margin calls are processed."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1755,
+    "outputTokens": 258,
+    "totalTokens": 3501,
+    "cacheReadInputTokens": 1488,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.01053954"
+}

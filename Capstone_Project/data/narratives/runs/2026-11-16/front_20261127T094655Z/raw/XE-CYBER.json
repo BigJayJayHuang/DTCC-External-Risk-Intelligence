@@ -1,0 +1,36 @@
+{
+  "key": "XE-CYBER",
+  "request_sha256": "24322031648b8a5a8b0c8db46f3dec501d404782d2264c85cdf92e9978735db7",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_iv9uAbPvQRoYuQctRkQkgR",
+            "name": "submit_card_front",
+            "input": {
+              "headline": "Chase Bank cyberattack: member connectivity and submissions at risk",
+              "headline_source": "driving_event",
+              "what_happened": "Chase Bank was hit by a cyberattack affecting marketing data, reported Nov 19.",
+              "so_what_front": "A cyber event at a large member can impair its connectivity to DTCC, disrupting submissions and triggering participant system disruption procedures at MBSD and DTC.",
+              "action_id": "XE-CYBER.a2",
+              "so_now_what_front": "Confirm participant system disruption procedures are ready to invoke across MBSD and DTC.",
+              "action_reason": "S is elevated at 4 and V is at its highest level; procedures should be verified and ready before any connectivity impact materialises."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1518,
+    "outputTokens": 268,
+    "totalTokens": 3274,
+    "cacheReadInputTokens": 1488,
+    "cacheWriteInputTokens": 0
+  },
+  "estimated_cost_usd": "0.00992244"
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "f352fc130e515cf6bf4b2ad57d5966c4a8a1ec57f60283ec6b307aa0b0636269",
+  "url": "https://www.cftc.gov/PressRoom/PressReleases/9324-26",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "ea3e5136d0e40e24b812e63fe7cbc80712f8696ddb8b3ba7c0e756a1caa63d61",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_QTxrtI644dehZMVuCCQsSH",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "CFTC enforcement action against eight individuals acting as unregistered associated persons of foreign introducing brokers in off-exchange retail forex/commodities. No connection to US cash securities, DTCC processes, FICC, NSCC, or DTC. Futures/forex enforcement is out of scope per catalog scope note.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2176,
+    "outputTokens": 467,
+    "totalTokens": 7016,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3575
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

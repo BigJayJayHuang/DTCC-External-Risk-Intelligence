@@ -1,0 +1,57 @@
+{
+  "document_id": "403e324aea399b09b1bee6624d3f52f5d28b5969700bc9f582954e40eb534970",
+  "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOajQ5VGt6Qklpa1p6N0p5TnhRT2VTUDk3aHFDRHJvRklkVktITkw4a2lpM2pCTllFaXZtNXRPbWV1ZGd5Sl9DOEJDUHZld3hVeW9tcHZYYmhMdHR4UlJENE52MWdyLVhkaXpSSDFkYnhZMWZSckVFVkhXTmpaaFhtaHpmTW9zTWZWUl9MY0xvQk9pcFNJd09YWjdpODZpZw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "c4b467e1177bbb27dce289f80f86ce098100e18b1618f42bf84456bf92589769",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_GQNRCyTxRj9yEF4IBw8cg7",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Article describes hedge funds unwinding Bitcoin basis trades on CME. Bitcoin/crypto futures are out of scope for DTCC's covered processes (US cash securities: Treasuries, agency MBS, US equities, money-market instruments). No stated link to DTCC, FICC, NSCC or DTC. FICC-GSD-11 covers Treasury/repo basis trades, not crypto.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2025,
+    "outputTokens": 486,
+    "totalTokens": 6884,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3796
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

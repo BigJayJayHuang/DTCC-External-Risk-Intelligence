@@ -1,0 +1,57 @@
+{
+  "document_id": "2b02256e980f02eafaa7b6b5ac9e43f093c222f1ce92911c598e2d3787515657",
+  "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQOXljZHFwbndHR0VwYnF6WWJVUjBRLXNVQjJIMlhfbk1ZQ0VhUUtibkVRSGpWUXhvY0JCZXJqdGs0Q29oVzlhSkJ3aVpSYjJid1ptNzBrRWRXOUlMX3l6UVVpUzhLRzlDTVJvcE0wZlUxVlpjeEtvZ0gzajYwZFVFQW5ka05zYlBFcnRBQXF5REZDYjFnTGpwMVQ4SjVycVVHMnJCV0JxR01HY3EwVGFrNnViZTBia00zVDZkQVUyYlh5cWJITWl2WFNIT0V4aFBoQ1lTZUhSMnY2eTgwVmJ3dUN4aw?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "41569f5efe7575a3dd53cb625ccd63307c0dad7a6f6a09b2cbc363cc55fffecd",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_WYtmwJ1271eqpHXbEkGNXZ",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "notes": "Union Bank of India is a non-US bank with no stated link to US markets or DTCC participants. The downgrade is a non-US firm-specific event outside the catalog's scope.",
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2759,
+    "outputTokens": 439,
+    "totalTokens": 7571,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3070
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

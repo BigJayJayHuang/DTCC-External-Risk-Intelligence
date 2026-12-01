@@ -1,0 +1,63 @@
+{
+  "document_id": "ea0928d31b33cf0cf789daef3a88e92be1ada9a2732da9b7dd15052a1233d689",
+  "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "29d26ed32a69284971d31ce03a69d247072c57790441a005329daf7fb5bffdb1",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_SPzRheAROsHVoenmWeMqqm",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "operational",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "Chase outage delays Zelle payments broadly",
+              "summary": "JPMorgan Chase experienced an outage that caused Zelle payment delays, affecting users even at other banks. The operational disruption at a major US bank could touch money settlement processes.",
+              "card_ids": [
+                "XE-SETTLEBANK"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "major_participant",
+              "named_participants": [
+                "JPMorgan Chase"
+              ],
+              "announced_date": "2026-11-17",
+              "effect_date": "2026-11-17",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Brewtiful Living",
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Ga3JmMF9QVi1GTF85eFd0WDl3QTczOTg5Ql83NWV6c2pveEgtQVUxWmFjLXI0TGRvLVhXalpwLVpBMVBEVUxhbV9za281MWZVRUFLcnZPazNQQ2xDSjhTMTVqRE5VM1VqX2c",
+              "evidence_quotes": [
+                "Chase Outage Explained: Why Zelle Payments Were Delayed Even If You Don't Bank at Chase"
+              ],
+              "confidence": 0.45,
+              "notes": "headline_only. Chase (JPMorgan Chase) is a major settling bank and DTCC participant; an outage causing payment delays is consistent with XE-SETTLEBANK. However, Zelle is a retail payment network, not a clearing/settling bank function for DTCC. Confidence is low due to headline-only content and uncertainty about whether this outage affected DTCC-relevant settlement functions. Reach set to major_participant given Chase's systemic role."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1981,
+    "outputTokens": 747,
+    "totalTokens": 7101,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5677
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

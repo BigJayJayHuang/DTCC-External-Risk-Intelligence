@@ -1,0 +1,57 @@
+{
+  "document_id": "6077b5d38d26a675abda1f9153b60aca1a0791c737320e9ff5989163c7505211",
+  "url": "https://www.federalregister.gov/documents/2026/11/13/2026-23183/self-regulatory-organizations-texas-stock-exchange-llc-notice-of-filing-and-immediate-effectiveness",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "d1032c64cf700014f3fd629f8c77dd3b1c61f4ec2f2602344f65f04ecc474cd2",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_D2DZnAwUSuWGNPjOfwmh3p",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Headline-only item describing a Texas Stock Exchange rule change on trade report treatment. This is an internal exchange policy/administrative rule with no stated link to DTCC settlement cycles, NSCC/DTC processes, or any catalog Step 1 event. No concrete market, member stress, cyber, or settlement disruption event is described.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1948,
+    "outputTokens": 469,
+    "totalTokens": 6790,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 3825
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

@@ -1,0 +1,57 @@
+{
+  "document_id": "e3d7be500b7d84a1d7768f9b744894dac4e55128b85da2c4cbdecac51039f38f",
+  "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22885/deregistration-under-section-8f-of-the-investment-company-act-of-1940-correction",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "3871ee598126963f3b8802c5e9b40dc4c83ff909239651030a440ae3e695b9db",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2939D7d198L4bFdmQdlhtc",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": false,
+              "same_as_event_id": null,
+              "title": null,
+              "summary": null,
+              "card_ids": null,
+              "certainty": null,
+              "reach": null,
+              "reach_basis": null,
+              "named_participants": null,
+              "announced_date": null,
+              "effect_date": null,
+              "stage": null,
+              "source_tier": null,
+              "outlet": null,
+              "url": null,
+              "evidence_quotes": null,
+              "confidence": null,
+              "notes": "Administrative correction to a Federal Register notice fixing an incorrect address for a fund deregistration filing; no market event, no DTCC process touched.",
+              "event_type": null,
+              "geography": null,
+              "new_information": null
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1966,
+    "outputTokens": 428,
+    "totalTokens": 6767,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 2928
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}

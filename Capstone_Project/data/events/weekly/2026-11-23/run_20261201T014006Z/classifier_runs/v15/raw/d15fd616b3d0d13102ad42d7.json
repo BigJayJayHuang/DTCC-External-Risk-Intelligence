@@ -1,0 +1,61 @@
+{
+  "document_id": "fc68c6c1e1c4afcd73fe07a29220c703adfdea281957569a1eef0e35aa813195",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbTF6R0czNkZSYVo5UHZTbTlDUDc3aVdxNTFpaE5mRXVHdUkxUzRjUDBnY2JOYXo1eEJTVFJnVGFyV1MwcXQ2YU5wSENNNVhVWFdVYkZnSDY5aWhtM0x0Ql9XeEdGQ2ZpSkJuSEc4dHBsNkNac1VpcFloUlJSd0RLdURydDFQSWlHcGpOYQ?oc=5",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "prompt_version": "classifier-prompt-v1.6:0ed6cdbf0b01",
+  "request_sha256": "4f086caa26a4a883440b9833239b6b74ecfdd2e6de9b1df97a2c19481490acc0",
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_KnM0XGkH9CiPfvLs6BUq4s",
+            "name": "submit_event_classification",
+            "input": {
+              "is_relevant": true,
+              "event_type": "market_move",
+              "geography": "us",
+              "new_information": null,
+              "same_as_event_id": null,
+              "title": "VIX spikes above 30 signaling stock market fear",
+              "summary": "The stock market fear index VIX spiked above 30, indicating a sharp rise in equity market volatility. This level of VIX elevation is consistent with broad equity stress that could affect NSCC variation margin and liquidity requirements.",
+              "card_ids": [
+                "ECS-NSCC-LIQ"
+              ],
+              "certainty": 2,
+              "reach": 2,
+              "reach_basis": "market_wide",
+              "named_participants": [],
+              "announced_date": "2026-11-29",
+              "effect_date": "2026-11-29",
+              "stage": null,
+              "source_tier": "other",
+              "outlet": "Pluang",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbTF6R0czNkZSYVo5UHZTbTlDUDc3aVdxNTFpaE5mRXVHdUkxUzRjUDBnY2JOYXo1eEJTVFJnVGFyV1MwcXQ2YU5wSENNNVhVWFdVYkZnSDY5aWhtM0x0Ql9XeEdGQ2ZpSkJuSEc4dHBsNkNac1VpcFloUlJSd0RLdURydDFQSWlHcGpOYQ?oc=5",
+              "evidence_quotes": [
+                "Stock market fear index VIX spikes above 30"
+              ],
+              "confidence": 0.5,
+              "notes": "headline_only; title is truncated (\"si...\"). VIX above 30 is a concrete market event consistent with sharp equity volatility/selloff triggering NSCC margin and liquidity stress. No magnitude of equity move or named participants provided. Effect date set to announced date as no separate date given."
+            },
+            "type": "tool_use"
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2643,
+    "outputTokens": 763,
+    "totalTokens": 7779,
+    "cacheReadInputTokens": 4373,
+    "cacheWriteInputTokens": 0
+  },
+  "metrics": {
+    "latencyMs": 5059
+  },
+  "attempts": 1,
+  "sdk_retry_attempts": 0
+}
