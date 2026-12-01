@@ -472,15 +472,22 @@ function change(it,all){
   return null;
 }
 
-/* items for a line, honouring snapshot + time range (wider ranges keep the latest version of each item) */
+/* Time range window: the N days ending on the selected week's Sunday (same window as the export's headline strip), never
+   today's date. A week counts when any of its days (Mon–Sun) is in the window; a week after the selected one never does. */
+function rangeWindow(){
+  const sel=snapObj(state.snap); if(!sel) return null;
+  const end=sel.date.getTime()+6*dayMs;
+  return {end,start:state.range==="week"?sel.date.getTime():state.range==="all"?-Infinity:end-(Number(state.range)-1)*dayMs};}
+const weekInWindow=(i,w)=>{const t=(i.snapDate||i.upd||new Date(0)).getTime(); return t<=w.end&&t+6*dayMs>=w.start;};
+/* items for a line, honouring snapshot + time range (wider ranges: each card once, its latest week in the window) */
 function itemsForLine(line){
   const all=ALL();
   const sel=snapObj(state.snap); if(!sel) return [];
   let pool=all.filter(i=>i.line===line);
   if(state.range==="week") pool=pool.filter(i=>i.snapshot===state.snap);
   else{
-    const ref=sel.date.getTime(), from=state.range==="all"?-Infinity:ref-Number(state.range)*dayMs;
-    pool=pool.filter(i=>{const t=(i.snapDate||i.upd||sel.date).getTime(); return t<=ref+6*dayMs&&t>=from;});
+    const w=rangeWindow();
+    pool=pool.filter(i=>weekInWindow(i,w));
     const best={}; pool.forEach(i=>{const b=best[i.id]; if(!b||(i.snapDate||0)>(b.snapDate||0)) best[i.id]=i;});
     pool=Object.values(best);
   }
@@ -791,8 +798,34 @@ function relatedSection(i){
   const seen=new Set(disp.map(e=>e.index));
   const ordered=[...disp.map(e=>({n:byIdx[e.index],why:e.reason||"",pin:!!e.pinned})),...i.related.filter(n=>!seen.has(n.idx)).map(n=>({n,why:"",pin:false}))];
   const top=disp.filter(e=>e.top).map(e=>({n:byIdx[e.index],why:e.reason||"",pin:!!e.pinned}));
-  return head+`${top.length?`<p class="rrule">Top ${top.length}: items the card summary cites first; then major outlets with the card's search keywords, keywords only, major outlets only, each newest first. Political, crypto, commodity and currency headlines are listed only under "Show all", unless the card summary cites them.</p><ul class="rtop">${top.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul>`:""}
+  const rule=i.win?`${esc(i.win.label)} (${esc(fmtDay(new Date(i.win.start)))} – ${esc(fmtDay(new Date(i.win.end)))}): news from every week in the window, newest first; "Cited in the summary" marks what the selected week's card summary cites. Political, crypto, commodity and currency headlines are listed only under "Show all".`
+    :`Top ${top.length}: items the card summary cites first; then major outlets with the card's search keywords, keywords only, major outlets only, each newest first. Political, crypto, commodity and currency headlines are listed only under "Show all", unless the card summary cites them.`;
+  return head+`${top.length?`<p class="rrule">${rule}</p><ul class="rtop">${top.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul>`:""}
     ${ordered.length>top.length?`<details class="morenews"><summary>Show all ${ordered.length}</summary><ul class="rall">${ordered.map(x=>newsLi(x.n,x.why,x.pin)).join("")}</ul></details>`:""}</section>`;}
+/* Details in a wider Time range: the related news of every week of the card in the window (published in the window, one
+   entry per link, newest first; "Cited in the summary" only for the selected week's card) and the register-event sources
+   of those weeks (newest week first). Score, text and the Kalshi box stay the selected week's. "Selected week": unchanged. */
+const WIN_TOP=5;
+function windowed(it){
+  if(state.range==="week") return it;
+  const w=rangeWindow(); if(!w) return it;
+  const weeks=ALL().filter(x=>x.id===it.id&&weekInWindow(x,w)&&x.snapDate<=it.snapDate).sort((a,b)=>b.snapDate-a.snapDate);
+  const seen=new Set(), news=[];
+  weeks.forEach((x,wk)=>{const rank=Object.fromEntries(x.newsDisplay.map((e,k)=>[e.index,{e,k}]));
+    x.related.forEach((n,k)=>{const r=rank[n.idx]||{e:{},k:1e6+k}, d=toDate(r.e.published)||x.snapDate, key=n.url||n.title;
+      if(!d||d.getTime()<w.start||d.getTime()>w.end||seen.has(key)) return;
+      const own=x.snapshot===it.snapshot, pin=own&&!!r.e.pinned;
+      seen.add(key); news.push({n,d,wk,r:r.k,pin,ex:!pin&&!!r.e.excluded,
+        why:own?r.e.reason||"":`from the week of ${fmtDay(x.snapDate)}; published ${d.toISOString().slice(0,10)}`});});});
+  news.sort((a,b)=>b.d-a.d||a.wk-b.wk||a.r-b.r);
+  /* top: the 5 newest that are not excluded (political, crypto, … only under "Show all"), plus anything the summary cites */
+  const topSet=new Set([...news.filter(x=>!x.ex).slice(0,WIN_TOP),...news.filter(x=>x.pin)]);
+  const srcSeen=new Set(), evSources=[];
+  weeks.forEach(x=>x.evSources.forEach(s=>{if(!srcSeen.has(s.url)){srcSeen.add(s.url); evSources.push(s);}}));
+  const label=(RANGES.find(r=>r.k===state.range)||{t:""}).t;
+  return {...it,related:news.map((x,k)=>({...x.n,idx:k})),evSources,
+    newsDisplay:news.map((x,k)=>({index:k,top:topSet.has(x),pinned:x.pin,published:x.d.toISOString().slice(0,10),snapshot:weeks[x.wk].snapshot,excluded:x.ex,reason:x.why||`published ${x.d.toISOString().slice(0,10)}`})),
+    win:{label,start:Math.max(w.start,weeks.length?weeks[weeks.length-1].snapDate.getTime():w.start),end:w.end,weeks:weeks.length}};}
 function sharedNote(i){
   if(!i.shared.length) return "";
   const names=i.shared.map(cid=>{const o=ALL().find(x=>x.cardId===cid&&x.snapshot===i.snapshot); return o?`${o.title} (${cid})`:cid;});
@@ -967,7 +1000,7 @@ function renderDetail(id,snap){
   const all=ALL();
   let it=all.find(i=>i.id===id&&i.snapshot===snap)||all.filter(i=>i.id===id).sort((a,b)=>(b.snapDate||0)-(a.snapDate||0))[0];
   if(!it){ setHash(backHash()); return; }
-  it={...it,chg:change(it,all)};
+  it=windowed({...it,chg:change(it,all)});
   state.line=LINE_META[it.line]?it.line:state.line;
   const i=it, ai=f=>i.aiFields.includes(f)?` <span class="ai">AI-WRITTEN</span>`:"";
   document.getElementById("app").innerHTML=`
