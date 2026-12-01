@@ -6,7 +6,7 @@ Risk Horizon screens external information every week, links each signal to a doc
 
 | Quick links | |
 |---|---|
-| Dashboard (static site) | [`docs/index.html`](docs/index.html) — published with GitHub Pages from `docs/` |
+| Live dashboard | [bigjayjayhuang.github.io/DTCC-External-Risk-Intelligence](https://bigjayjayhuang.github.io/DTCC-External-Risk-Intelligence/) (GitHub Pages, served from [`docs/`](docs/index.html)) |
 | Analyst review page | [`docs/review.html`](docs/review.html) — approve or reject AI-proposed news before it reaches the board |
 | Project index | [`Capstone_Project/README.md`](Capstone_Project/README.md) |
 | Transmission chain board | [`Capstone_Project/TRANSMISSION_CHAIN_INDEX.md`](Capstone_Project/TRANSMISSION_CHAIN_INDEX.md) |
@@ -46,8 +46,10 @@ This README is the hand-over document for the repository. It explains what the p
 | Project name | Risk Horizon — DTCC External Risk Intelligence |
 | Program | Duke University FinTech capstone, in partnership with DTCC |
 | Term | Fall 2026 |
-| Team | Duke FinTech capstone student team |
+| Team | Olivia Cai — Business Analyst (dashboard and risk-card design) · Jason Huang — Software Engineer & Product Manager · Peiyuan Shan — Data Analyst (data collection and processing) |
+| Faculty | Prof. John Fimbel (instructor) · Rebeca Hechtman (teaching assistant) |
 | Sponsor | The Depository Trust & Clearing Corporation (DTCC) |
+| Sponsor contact / Scrum master | David Chu, Director, IT Risk Management, DTCC |
 | Summary | A reproducible pipeline and dashboard that detect external events relevant to DTCC's clearing, settlement and adjacent businesses, explain the path by which they could matter, and score them consistently with human review at every publishing step. |
 
 ## 3. Business context and objective
@@ -143,7 +145,7 @@ The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/
 **In scope**
 
 - Public, non-confidential data only: news, regulator releases, market series, DTCC public disclosures and public prediction markets.
-- FICC (GSD, MBSD) and ECS (NSCC, DTC) as the scored business lines; research and data-requirement mapping for all ten DTCC business lines.
+- FICC (GSD, MBSD) and ECS (NSCC, DTC) as the scored business lines, plus DAS transmission chains; research and data-requirement mapping for all ten DTCC business lines.
 - The weekly pipeline, scoring rules, review workflow, dashboard and supporting validation research.
 
 **Out of scope**
@@ -163,7 +165,9 @@ The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/
 | **Complete** | Review page with business-line tabs, decision history and undo; demo admin sign-in |
 | **Complete** | Daily public-data database job, release packaging and offline test suites (validation 396 tests, database 39 tests, plus prediction-market and quarterly-vulnerability suites) |
 | **Partial** | Validation of the 31 newer chains: 10 partial numerical tests, 4 case reviews, 17 lacking dedicated data |
-| **Partial** | Business lines beyond FICC/ECS: data requirements mapped, cards not yet built (DAS, DDA and Consulting lack public KPIs) |
+| **Complete** | Transmission chains for DAS (DTC Digital Asset Solutions / tokenization), prepared for the final presentation |
+| **Partial** | DAS is defined at chain level but not yet scored on the dashboard |
+| **Not started** | Cards for the remaining seven business lines (RDS, WIS, ITP, Asset Services, DDA, Data Services, Consulting); data requirements are mapped, and DDA and Consulting lack public KPIs |
 | **Partial** | Review decisions are stored in the reviewer's browser; promotion back to the register is still a manual step |
 | **Not started** | Production hosting, single sign-on, and integration with DTCC internal data |
 
@@ -180,7 +184,7 @@ The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/
 | Architecture and workflow diagram | `Capstone_Project/reports/workflow_report_2026_10_15/output/` (report, PNG and SVG) and §4 above |
 | Research studies and notebooks | `Capstone_Project/risk_business_ml/` (one dated folder per study, each with its own README) |
 | Shared database and daily job | `Capstone_Project/capstone_database/`, `.github/workflows/daily-data.yml` |
-| Presentation material | `Capstone_Project/reports/` (speaking script, slide preview, data request list) |
+| Presentations | Leadership preview demo (Nov 11, 2026); final presentation (Dec 3, 2026), deck to be added under `Capstone_Project/reports/`; speaking script, slide preview and data request list in `Capstone_Project/reports/` |
 
 ## 8. Frameworks and standards
 
@@ -207,7 +211,7 @@ All sources are public. No paid data or DTCC-internal data is used.
 | DTCC Public Quantitative Disclosures and financial statements | Vulnerability (V) inputs | Public downloads |
 | DTCC market and operations pages | Business-line activity and scale | Public web pages |
 | Kalshi | Prediction-market prices for the market box | Public API, no key |
-| AWS Bedrock (Anthropic model) | News classification and narrative drafting | Team AWS account; not included in this repository |
+| AWS Bedrock (Anthropic model) | News classification and narrative drafting | DTCC-provided Bedrock API access; credentials are not stored in this repository |
 
 ## 10. Repository and documentation guide
 
@@ -291,7 +295,7 @@ python3 query.py --sql "SELECT * FROM market_daily WHERE series_id='SOFR' ORDER 
 
 **Environment assumptions.**
 
-- Live classification uses AWS Bedrock through an AWS SSO profile (`BEDROCK_PROFILE`, default `devx-bedrock`). Credentials are never stored in the repository.
+- Live classification uses DTCC-provided AWS Bedrock access through an AWS SSO profile (`BEDROCK_PROFILE`, default `devx-bedrock`). Credentials are never stored in the repository; a new team needs its own authorized access.
 - SEC downloads require `SEC_USER_AGENT="Organisation contact@email"` in the environment (SEC fair-access policy).
 - Kalshi, FRED, OFR and the RSS sources need no key.
 
@@ -310,6 +314,7 @@ python3 query.py --sql "SELECT * FROM market_daily WHERE series_id='SOFR' ORDER 
 | Fully automated publishing of AI-classified news | Classification errors on financial news are costly to trust; a reviewer approves every proposal. |
 | An E (exposure) multiplier in the score | Exposure is checked qualitatively at the chain-entry step instead; a numeric E would imply member-level data the project does not have. |
 | Filling data gaps with simulated values | Simulation is limited to links that have no observable data, and simulated V is excluded from the main ranking. |
+| A social-media "hype" signal (X/Reddit chatter as a multiplier on the shock score) | Dropped for this phase: noisy, hard to source reliably and hard to validate. Kalshi prediction markets were used instead as a forward-looking, priced view of the same events. Kept as a future option (see §13). |
 | Prediction markets as a direct score input | Market prices are shown as context and the factor stays off by default; only vetted topics with a clear lean may use it. |
 | A database server or hosted backend | A static site plus a versioned SQLite snapshot keeps the system free to run, easy to audit and safe for a public repository. |
 
@@ -318,10 +323,10 @@ python3 query.py --sql "SELECT * FROM market_daily WHERE series_id='SOFR' ORDER 
 | # | Recommendation | Effort |
 |---|---|---|
 | 1 | **Connect DTCC internal vulnerability data** (margin coverage, liquidity resources, operational KPIs) behind the existing V interface, replacing public proxies and enabling true point-in-time backtests. | High — data access and governance |
-| 2 | **Extend cards to the remaining business lines** (RDS, WIS, ITP, Asset Services, DAS) using the mapped data requirements and the 31 newer chains once each has a validated test. | Medium |
+| 2 | **Extend scoring to the remaining business lines**: score DAS from its completed chains, then build chains and cards for RDS, WIS, ITP, Asset Services, DDA, Data Services and Consulting using the mapped data requirements. | Medium |
 | 3 | **Move the review workflow server-side**: real sign-in (SSO), shared decision storage, and automatic promotion of approved items to the event register with an audit trail. | Medium |
 
-Further options: keep collecting weekly runs to build an out-of-sample record for the classifier and chains; recalibrate thresholds annually; add a scheduled weekly job once the cost-reconciliation step is automated.
+Further options: add social-media sentiment (X/Reddit) as an extra news-enhancement signal alongside Kalshi, once it can be validated; keep collecting weekly runs to build an out-of-sample record for the classifier and chains; recalibrate thresholds annually; add a scheduled weekly job once the cost-reconciliation step is automated.
 
 ## 14. Limitations and responsible use
 
