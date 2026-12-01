@@ -61,6 +61,15 @@ a{color:var(--brand-2)}
 .tab .ct{font-size:12px;font-weight:700;border-radius:999px;padding:0 7px;background:var(--bg);color:var(--muted);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .tab[aria-selected="true"] .ct{background:transparent;color:var(--on-brand);border-color:currentColor}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+/* business-line status dots: live (has cards) · chains built (scoring next) · planned */
+.ldot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;box-sizing:border-box}
+.ldot.live{background:var(--brand-2)}.tab[aria-selected="true"] .ldot.live{background:var(--on-brand)}
+.ldot.build{border:2px solid var(--med);background:linear-gradient(90deg,var(--med) 50%,transparent 50%)}
+.ldot.plan{border:2px solid #B8C6C1}
+.tab.plan:not([aria-selected="true"]){opacity:.72}
+.llegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-8px 0 16px}
+.llegend span{display:inline-flex;gap:6px;align-items:center}
 .tab:hover:not([aria-selected="true"]){border-color:var(--brand-2);color:var(--ink)}
 .saved{margin-left:auto;font-size:13.5px;color:var(--brand-2);font-weight:600}
 
@@ -452,7 +461,7 @@ function norm(raw){
 }
 const FRONT_LABEL="AI-drafted · analyst-reviewed";
 const PREVIEW="Preview — not the published score";   /* review page "Live view": would-be score from the review queue */
-function approvedChip(i){return (i.raw._approved?`<span class="chip appr">New · analyst-approved</span>`:"")+(i.preview?`<span class="chip prev">${PREVIEW}</span>`:"");}
+function approvedChip(i){return (i.raw._adjusted?`<span class="chip appr" title="${esc(i.raw._adjusted)}">Analyst-adjusted</span>`:"")+(i.raw._approved?`<span class="chip appr">New · analyst-approved</span>`:"")+(i.preview?`<span class="chip prev">${PREVIEW}</span>`:"");}
 const previewTag=i=>i.preview?`<span class="tag prev">${PREVIEW}</span>`:"";
 const frontTitle=i=>i.fHead||i.title;                 /* headline when reviewed; the card name otherwise (and for unscored cards) */
 const fmtVal=v=>Math.abs(v)>=1e6?(v/1e9).toFixed(1)+" bn":String(Number(v.toFixed(4)));
@@ -607,6 +616,14 @@ function openHeadline(t,opener){
 const famMatch=i=>{if(state.fam==="All") return true; const [f,s]=state.fam.split("›"); return i.family===f&&(!s||i.subfamily===s);};
 function viewToggle(){
   return `<div class="seg viewseg" role="group" aria-label="View"><button data-view="line" aria-pressed="${state.view==="line"}">By business line</button><button data-view="dtcc" aria-pressed="${state.view==="dtcc"}">Across DTCC</button></div>`;}
+/* Business-line status on the tabs: a line with cards this week is live; otherwise its stage from LINE_STAGE (else planned).
+   Counts show only where there are cards. */
+const LINE_STAGE={"DAS":"build","Asset Services":"build"};
+const STAGE_TEXT={live:"Live · scored weekly",build:"Chains built · scoring next",plan:"Planned"};
+function lineTab(k,L,n){
+  const s=n>0?"live":(LINE_STAGE[k]||"plan");
+  return `<button class="tab${s==="plan"?" plan":""}" role="tab" aria-selected="${k===L}" data-line="${esc(k)}" title="${esc(k)}: ${STAGE_TEXT[s]}"><i class="ldot ${s}" aria-hidden="true"></i>${esc(k)}${n>0?`<span class="ct" aria-label="${n} items">${n}</span>`:`<span class="sr-only">${STAGE_TEXT[s]}</span>`}</button>`;
+}
 function renderList(){
   state.view="line";
   const L=state.line, meta=LINE_META[L]||{full:L};
@@ -623,9 +640,10 @@ function renderList(){
   ${headlineStrip()}
   ${viewToggle()}
   <div class="tabs" role="tablist" aria-label="Business line">
-    ${LINE_KEYS.map(k=>`<button class="tab" role="tab" aria-selected="${k===L}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${counts[k]} items">${counts[k]}</span></button>`).join("")}
+    ${LINE_KEYS.map(k=>lineTab(k,L,counts[k])).join("")}
     <span class="saved">✓ Opens on ${esc(L)} next time</span>
   </div>
+  <div class="llegend" aria-label="Business line status"><span><i class="ldot live"></i>Live · scored weekly</span><span><i class="ldot build"></i>Chains built · scoring next</span><span><i class="ldot plan"></i>Planned</span></div>
   <section class="summary" aria-label="Summary">
     <div class="sumhead"><h2>${esc(L)} — the few things that matter ${state.range==="week"?"this week":"in this period"}</h2></div>
     ${all.length?"":`<p class="none">${esc(meta.full)}. No scored items for this line in this run.</p>`}
@@ -921,7 +939,7 @@ function header(){
   <div class="snap">${badge}${SNAPS.length?`<label for="snap">Snapshot</label>
   <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}
   <a class="adminbtn" href="review.html${PARAMS.get("data")?"?data="+encodeURIComponent(DATA_URL):""}">${ADMIN?"Review queue ›":"Admin login"}</a></div>
-</header>${LIVE.p&&!LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p} card${LIVE.p===1?"":"s"} moved off the board for analyst review. <a href="review.html">Review queue ›</a></div>`:""}${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p?`${LIVE.p} card${LIVE.p===1?"":"s"} moved to analyst review · `:""}${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (${window.RHLive&&RHLive.enabled?"shared with everyone viewing the board":"saved in this browser only"}). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
+</header>${LIVE.e||LIVE.dn?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.e?`${LIVE.e} card${LIVE.e===1?"":"s"} adjusted by an analyst (tagged “Analyst-adjusted”)`:""}${LIVE.e&&LIVE.dn?" · ":""}${LIVE.dn?`${LIVE.dn} card${LIVE.dn===1?"":"s"} denied and taken off the board`:""}. <a href="review.html">Review cards ›</a></div>`:""}${LIVE.p&&!LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p} card${LIVE.p===1?"":"s"} moved off the board for analyst review. <a href="review.html">Review queue ›</a></div>`:""}${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p?`${LIVE.p} card${LIVE.p===1?"":"s"} moved to analyst review · `:""}${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (${window.RHLive&&RHLive.enabled?"shared with everyone viewing the board":"saved in this browser only"}). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
 function footer(){
   const gen=DATA&&toDate(DATA.generated_at);
   return `<footer class="method">
@@ -1142,7 +1160,7 @@ async function load(){
     .sort((a,b)=>a.order-b.order);
   BOARD_RAW=JSON.stringify(asArr(DATA.items));        /* untouched copy, so shared decisions can be re-applied */
   applyApprovals();                                    /* review page "Live view" (preview scores) */
-  applyPulls();
+  applyPulls(); applyCardReviews();
   SNAPS=asArr(DATA.snapshots).map(s=>({id:String(s.id),date:toDate(s.date||s.id),label:s.label||("Week of "+fmtDay(toDate(s.date||s.id)))}))
     .filter(s=>s.date).sort((a,b)=>b.date-a.date);
   /* snapshots referenced by items but not listed are added automatically */
@@ -1165,6 +1183,21 @@ function applyPulls(){
   const p=pulledMap(); LIVE.p=new Set(asArr(DATA.items).filter(i=>p[i.snapshot+"|"+i.card_id]).map(i=>i.snapshot+"|"+i.card_id)).size;
   if(LIVE.p) DATA.items=asArr(DATA.items).filter(i=>!p[i.snapshot+"|"+i.card_id]);
 }
+/* card reviews from the review page's Cards tab: "denied" takes the card off the board; "edited" shows the analyst's
+   S, V, risk family and So what / So now what, tagged "Analyst-adjusted" (the weekly scoring run still sets the published score) */
+LIVE.e=0; LIVE.dn=0;
+function applyCardReviews(){
+  const c=window.RHLive?(RHLive.state().cards||{}):{}; LIVE.e=0; LIVE.dn=0; if(!Object.keys(c).length) return;
+  const seen={e:new Set(),d:new Set()};
+  DATA.items=asArr(DATA.items).filter(i=>{const r=c[i.snapshot+"|"+i.card_id]; if(!r) return true;
+    if(r.decision==="denied"){seen.d.add(i.snapshot+"|"+i.card_id); return false;}
+    if(r.decision==="edited"){seen.e.add(i.snapshot+"|"+i.card_id);
+      Object.assign(i,{shock:r.S,vulnerability:r.V,shock_adjusted:null,risk_family:r.family||i.risk_family,
+        front_so_what:r.soWhat,so_what:r.soWhat,front_so_now_what:r.nowWhat,so_now_what:r.nowWhat,front_review_label:"Analyst-edited",
+        _adjusted:`Adjusted by ${r.by||"an analyst"}: ${r.S} × ${r.V} = ${r.S*r.V} (model ${r.model?`${r.model.S} × ${r.model.V} = ${r.model.severity}`:"n/a"})`});}
+    return true;});
+  LIVE.e=seen.e.size; LIVE.dn=seen.d.size;
+}
 function pullWrap(i,html){
   if(!ADMIN||!window.RHLive||i.illustrative) return html;
   const cid=i.cardId||(i.raw&&i.raw.card_id); if(!cid) return html;
@@ -1179,9 +1212,9 @@ function bindPulls(){
 /* re-apply shared approvals and pulled cards to the untouched data, then redraw the current view */
 function refreshLive(){
   if(BOARD_RAW==null) return;
-  const before=JSON.stringify([pulledMap(),(()=>{try{return localStorage.getItem("rh-review-v1")}catch(e){return ""}})()]);
+  const before=JSON.stringify([pulledMap(),window.RHLive?RHLive.state().cards:null,(()=>{try{return localStorage.getItem("rh-review-v1")}catch(e){return ""}})()]);
   if(refreshLive.last===before) return; refreshLive.last=before;
-  DATA.items=JSON.parse(BOARD_RAW); LIVE.n=0; applyApprovals(); applyPulls(); route();
+  DATA.items=JSON.parse(BOARD_RAW); LIVE.n=0; applyApprovals(); applyPulls(); applyCardReviews(); route();
 }
 load();
 </script>

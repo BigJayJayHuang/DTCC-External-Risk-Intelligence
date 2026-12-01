@@ -7,7 +7,7 @@ Risk Horizon screens external information every week, links each signal to a doc
 | Quick links | |
 |---|---|
 | Live dashboard | [bigjayjayhuang.github.io/DTCC-External-Risk-Intelligence](https://bigjayjayhuang.github.io/DTCC-External-Risk-Intelligence/) (GitHub Pages, served from [`docs/`](docs/index.html)) |
-| Analyst review page | [`docs/review.html`](docs/review.html) — approve or reject AI-proposed news before it reaches the board |
+| Analyst review page | [`docs/review.html`](docs/review.html) — review the week's cards (score, text, chain feedback) and the AI-proposed news before they reach the board |
 | Project index | [`Capstone_Project/README.md`](Capstone_Project/README.md) |
 | Transmission chain board | [`Capstone_Project/TRANSMISSION_CHAIN_INDEX.md`](Capstone_Project/TRANSMISSION_CHAIN_INDEX.md) |
 | Weekly operating runbook | [`Capstone_Project/data/events/WEEKLY_RUNBOOK.md`](Capstone_Project/data/events/WEEKLY_RUNBOOK.md) |
@@ -120,7 +120,18 @@ The weekly run is one command per Monday–Sunday week (`python -m validation.we
 
 A reviewer then approves or rejects proposals (spreadsheet or [`docs/review.html`](docs/review.html)); approved events are promoted to the register, cards are scored, plain-English narratives are drafted and reviewed, and `docs/data/export_risk_output.py` rebuilds the single file the dashboard reads, `docs/data/risk_output.json`. `docs/data/validate_output.py` checks it before it is pushed.
 
-### 4.2 Scoring model
+### 4.2 Analyst review page and live board
+
+[`docs/review.html`](docs/review.html) has two tabs behind a sign-in:
+
+- **Cards** — the week's scored cards. The reviewer sees the model's S × V next to their own review (sliders for S and V, risk family), the transmission chain, signal and vulnerability details, and editable *So what / So now what*. Each card is **approved as is**, **approved with edits** (reason code required) or **denied** (reason code or comment required). Right/Wrong marks on each chain step, reason codes and a training checkbox feed a **feedback export for the model** (JSONL), and a *Feedback & learning* view summarises the week.
+- **News queue** — the AI-proposed news from the weekly run, approved onto cards or denied; its export is imported by `Capstone_Project/validation/apply_review_decisions.py`.
+
+Decisions are shared through [`docs/live_sync.js`](docs/live_sync.js): they apply instantly in the reviewer's browser and are committed in the background to `docs/data/live_decisions.json` with the reviewer's fine-grained GitHub token, so every viewer's board updates (about a minute on other devices, once GitHub Pages republishes). On the board, an edited card is tagged **Analyst-adjusted**, a denied card is removed, and a signed-in analyst can send any card back to review with **Move to review**. History with undo covers every decision. The weekly scoring run still sets the official score.
+
+The board's business-line tabs show each line's stage: ● live (scored weekly), ◐ chains built (DAS, Asset Services), ○ planned.
+
+### 4.3 Scoring model
 
 | Component | Meaning | Source |
 |---|---|---|
@@ -131,7 +142,7 @@ A reviewer then approves or rejects proposals (spreadsheet or [`docs/review.html
 
 Scoring specifications are written and committed **before** any score is computed (`Capstone_Project/results/scoring/`), protected files are hash-checked by the test suite, and every published number records the spec and prompt version that produced it.
 
-### 4.3 Research foundation
+### 4.4 Research foundation
 
 The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/` and `Capstone_Project/reports/`:
 
@@ -162,13 +173,14 @@ The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/
 | **Complete** | Weekly news pipeline with cost controls and frozen prompts (v1.6 default, v1.7 with market tags) |
 | **Complete** | Scoring v1.3-indicator for 16 proposed cards; dashboard with six published weeks (Oct 19 – Nov 23, 2026) for FICC and ECS |
 | **Complete** | Point-in-time Kalshi market box with candidate lists, outcome tracking and tests |
-| **Complete** | Review page with business-line tabs, decision history and undo; demo admin sign-in |
+| **Complete** | Review page: Cards tab (score review, editable text, chain-step feedback, reason codes, model-feedback export) and News queue; business-line tabs, history with undo; demo admin sign-in |
+| **Complete** | Live sharing of review decisions through GitHub; analyst-adjusted and denied cards reflected on the board; "Move to review" from the board |
 | **Complete** | Daily public-data database job, release packaging and offline test suites (validation 396 tests, database 39 tests, plus prediction-market and quarterly-vulnerability suites) |
 | **Partial** | Validation of the 31 newer chains: 10 partial numerical tests, 4 case reviews, 17 lacking dedicated data |
 | **Complete** | Transmission chains for DAS (DTC Digital Asset Solutions / tokenization), prepared for the final presentation |
-| **Partial** | DAS is defined at chain level but not yet scored on the dashboard |
-| **Not started** | Cards for the remaining seven business lines (RDS, WIS, ITP, Asset Services, DDA, Data Services, Consulting); data requirements are mapped, and DDA and Consulting lack public KPIs |
-| **Partial** | Review decisions are stored in the reviewer's browser; promotion back to the register is still a manual step |
+| **Partial** | DAS and Asset Services have chains built but are not yet scored (shown as "chains built" on the board) |
+| **Not started** | Cards for RDS, WIS, ITP, DDA, Data Services and Consulting (shown as "planned"); DDA and Consulting lack public KPIs |
+| **Partial** | Review decisions are shared through a GitHub file; importing them into the event register and scoring files is still a manual step |
 | **Not started** | Production hosting, single sign-on, and integration with DTCC internal data |
 
 ## 7. Key deliverables
@@ -176,7 +188,7 @@ The cards rest on a body of research kept in `Capstone_Project/risk_business_ml/
 | Deliverable | Location |
 |---|---|
 | Source code (pipeline, scoring, export, tests) | `Capstone_Project/validation/`, `Capstone_Project/headlines/`, `Capstone_Project/prediction_markets/`, `docs/data/*.py` |
-| Dashboard and review page | `docs/index.html`, `docs/review.html` |
+| Dashboard and review page | `docs/index.html`, `docs/review.html`, `docs/live_sync.js` (shared decisions: `docs/data/live_decisions.json`) |
 | Published dashboard data | `docs/data/risk_output.json` |
 | Scoring specifications and outputs | `Capstone_Project/results/scoring/` (v1.2 frozen; v1.3-indicator current) |
 | Chain validation report | `Capstone_Project/results/chain_tests/REPORT.md` |
@@ -224,7 +236,8 @@ All sources are public. No paid data or DTCC-internal data is used.
 ├── README.md                     ← this document
 ├── docs/                         ← published site (GitHub Pages)
 │   ├── index.html                ← Risk Horizon dashboard
-│   ├── review.html               ← analyst review page
+│   ├── review.html               ← analyst review page (Cards and News queue)
+│   ├── live_sync.js              ← shares review decisions through docs/data/live_decisions.json
 │   └── data/                     ← risk_output.json, export and validation scripts, data contract
 ├── frontend_demo/                ← sample and illustrative data for the dashboard (not published)
 ├── .github/workflows/            ← daily data update and offline test workflows
@@ -298,6 +311,7 @@ python3 query.py --sql "SELECT * FROM market_daily WHERE series_id='SOFR' ORDER 
 - Live classification uses DTCC-provided AWS Bedrock access through an AWS SSO profile (`BEDROCK_PROFILE`, default `devx-bedrock`). Credentials are never stored in the repository; a new team needs its own authorized access.
 - SEC downloads require `SEC_USER_AGENT="Organisation contact@email"` in the environment (SEC fair-access policy).
 - Kalshi, FRED, OFR and the RSS sources need no key.
+- Sharing review decisions with every board needs a fine-grained GitHub token for this repository only (Contents: read and write), pasted at review-page sign-in. It stays in that browser tab; without it, decisions stay in that browser. Every shared decision is a commit to `main`, so pull before pushing other work.
 
 **Known friction points.**
 
@@ -324,7 +338,7 @@ python3 query.py --sql "SELECT * FROM market_daily WHERE series_id='SOFR' ORDER 
 |---|---|---|
 | 1 | **Connect DTCC internal vulnerability data** (margin coverage, liquidity resources, operational KPIs) behind the existing V interface, replacing public proxies and enabling true point-in-time backtests. | High — data access and governance |
 | 2 | **Extend scoring to the remaining business lines**: score DAS from its completed chains, then build chains and cards for RDS, WIS, ITP, Asset Services, DDA, Data Services and Consulting using the mapped data requirements. | Medium |
-| 3 | **Move the review workflow server-side**: real sign-in (SSO), shared decision storage, and automatic promotion of approved items to the event register with an audit trail. | Medium |
+| 3 | **Move the review workflow server-side**: real sign-in (SSO) instead of the demo gate and per-reviewer tokens, instant updates on every device, and automatic import of card and news decisions into the event register and scoring files with an audit trail. | Medium |
 
 Further options: add social-media sentiment (X/Reddit) as an extra news-enhancement signal alongside Kalshi, once it can be validated; keep collecting weekly runs to build an out-of-sample record for the classifier and chains; recalibrate thresholds annually; add a scheduled weekly job once the cost-reconciliation step is automated.
 
@@ -332,6 +346,6 @@ Further options: add social-media sentiment (X/Reddit) as an extra news-enhancem
 
 - Scores are **screening indicators**, not probabilities of loss, causal findings or statements about any DTCC member.
 - Public proxies do not establish DTCC exposure; associations in the research folders are exploratory and labelled as such.
-- The admin sign-in on `docs/review.html` is a **client-side demonstration gate** (demo account `admin` / `admin`); it provides no real security and must not protect sensitive data. Review decisions stay in the reviewer's browser.
+- The admin sign-in on `docs/review.html` is a **client-side demonstration gate** (demo account `admin` / `admin`); it provides no real security and must not protect sensitive data. Shared review decisions are written to a public file in this repository; analyst-adjusted scores on the board are previews, not published scores.
 - News items and publisher names are reproduced as metadata (titles, links, dates); full articles are not redistributed.
 - This repository is public. Do not commit credentials, internal DTCC information or private team documents.

@@ -1,6 +1,6 @@
 /* Risk Horizon · live review sync (shared by index.html and review.html).
 
-   Review decisions (approve / deny) and cards pulled off the board are shared through one file in the repo,
+   Review decisions (news approve / deny, card reviews) and cards pulled off the board are shared through one file in the repo,
    docs/data/live_decisions.json:
      1. A click is applied at once in this browser: every open tab of the board and review page updates immediately.
      2. The change is queued (localStorage "rh-live-outbox") and committed to the repo in the background through the
@@ -20,7 +20,7 @@
   const K={remote:"rh-live-remote",outbox:"rh-live-outbox",lock:"rh-live-lock",mirror:"rh-review-v1",token:"rh-gh-token"};
   const ENABLED=!P.get("data")&&P.get("live")!=="off";
   if(!ENABLED){K.remote+=":off"; K.outbox+=":off";}            /* test data never shares a queue with the real board */
-  const EMPTY=()=>({schema:"risk-horizon-live-decisions/1",updated_at:null,decisions:{},pulled:{}});
+  const EMPTY=()=>({schema:"risk-horizon-live-decisions/1",updated_at:null,decisions:{},pulled:{},cards:{}});
   const rj=(s,k,d)=>{try{const v=s.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
   const wj=(s,k,v)=>{try{s.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
   const b64e=s=>{const b=new TextEncoder().encode(s);let x="";b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
@@ -32,7 +32,7 @@
   const outbox=()=>rj(localStorage,K.outbox,[]);
   /* shared state = last file read from the repo + this browser's changes not committed yet */
   function state(){
-    const s=JSON.parse(JSON.stringify(remote())); s.decisions=s.decisions||{}; s.pulled=s.pulled||{};
+    const s=JSON.parse(JSON.stringify(remote())); s.decisions=s.decisions||{}; s.pulled=s.pulled||{}; s.cards=s.cards||{};
     outbox().forEach(o=>{const m=s[o.kind]; if(!m) return; if(o.value==null) delete m[o.key]; else m[o.key]=o.value;});
     return s;
   }
@@ -40,9 +40,10 @@
   function emit(){listeners.forEach(f=>{try{f()}catch(e){console.error(e)}});}
   function setStatus(s,err){status=s; lastError=err||""; emit();}
 
-  /* one change: "decisions" (queue item id → decision or null) or "pulled" ("<Monday>|<card_id>" → entry or null) */
+  /* one change: "decisions" (news queue item id → decision or null), "pulled" ("<Monday>|<card_id>" → entry or null)
+     or "cards" ("<Monday>|<card_id>" → card review: approved / edited (analyst S, V, family, text) / denied, or null) */
   function set(kind,key,value){
-    if(kind!=="decisions"&&kind!=="pulled") throw new Error("unknown kind "+kind);
+    if(!["decisions","pulled","cards"].includes(kind)) throw new Error("unknown kind "+kind);
     const ob=outbox(); ob.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),kind,key,value:value??null,at:new Date().toISOString()});
     const ok=wj(localStorage,K.outbox,ob); mirror(); emit(); flushSoon(200); return ok;
   }
@@ -74,7 +75,7 @@
         let sha=null, data=EMPTY();
         if(g.ok){const j=await g.json(); sha=j.sha; data=JSON.parse(b64d(j.content));}
         else if(g.status!==404) throw new Error(g.status===401||g.status===403?"GitHub rejected the token ("+g.status+")":"GitHub "+g.status);
-        data.decisions=data.decisions||{}; data.pulled=data.pulled||{};
+        data.decisions=data.decisions||{}; data.pulled=data.pulled||{}; data.cards=data.cards||{};
         ob.forEach(o=>{if(o.value==null) delete data[o.kind][o.key]; else data[o.kind][o.key]=o.value;});
         data.schema="risk-horizon-live-decisions/1"; data.updated_at=new Date().toISOString();
         const who=[...new Set(ob.map(o=>o.value&&o.value.by).filter(Boolean))].join(", ");
@@ -99,6 +100,7 @@
   }
   function describe(o){
     const v=o.value||{}, t=String(v.title||o.key).slice(0,60);
+    if(o.kind==="cards") return o.value?`card ${o.value.decision} "${t}"`:`card ${o.key} back to pending`;
     if(o.kind==="pulled") return o.value?`moved "${t}" to review`:`restored ${o.key} to the board`;
     return o.value?`${v.decision} "${t}"`:`undid ${o.key}`;
   }
