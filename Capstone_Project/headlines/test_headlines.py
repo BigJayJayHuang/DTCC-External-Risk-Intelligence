@@ -173,6 +173,32 @@ class Clustering(unittest.TestCase):
         self.assertIsNone(r("Microsoft Azure outage disrupts banks", "Reuters"))
 
 
+JSC = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc")
+
+
+@unittest.skipUnless(JSC.exists(), "JavaScriptCore (macOS) not available")
+class TileDates(unittest.TestCase):
+    """docs/index.html hlDate (tiles and pop-up): one date, same-month range, compact cross-month / cross-year range."""
+
+    def test_date_labels(self):
+        import subprocess
+        page = (C.PROJECT.parent / "docs" / "index.html").read_text(encoding="utf-8")
+        lines = page.splitlines()
+        start = next(i for i, l in enumerate(lines) if l.startswith("function hlDate("))
+        end = next(i for i in range(start, len(lines)) if lines[i].rstrip().endswith("}") and "return" in lines[i])
+        src = "\n".join([next(l for l in lines if l.startswith("const toDate=")), next(l for l in lines if l.startswith("const shortDay=")),
+                         *lines[start:end + 1]])
+        cases = {("2026-11-19", "2026-11-19"): "Nov 19", ("2026-11-16", "2026-11-23"): "Nov 16–23",
+                 ("2026-10-30", "2026-11-04"): "Oct 30–Nov 4", ("2026-12-28", "2027-01-03"): "Dec 28–Jan 3",
+                 ("2025-11-30", "2026-11-04"): "Nov 30–Nov 4"}
+        script = src + "\n" + "\n".join(f'print(hlDate({{date_from:"{a}",date_to:"{b}"}}));' for a, b in cases)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "t.js"; f.write_text(script, encoding="utf-8")
+            out = subprocess.run([str(JSC), str(f)], capture_output=True, text=True, timeout=30).stdout.splitlines()
+        self.assertEqual(out, list(cases.values()))
+        self.assertNotIn(" – ", "".join(out))                                             # no spaced dash anywhere
+
+
 class ManualMerges(unittest.TestCase):
     def test_merge_rules(self):
         groups, ids = [[0, 1], [2], [3, 4]], ["HL20261116-aaaaaa", "HL20261116-bbbbbb", "HL20261116-cccccc"]

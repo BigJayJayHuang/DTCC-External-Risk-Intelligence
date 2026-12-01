@@ -549,7 +549,8 @@ function hlTiles(){const e=asArr(DATA&&DATA.headline_strip).find(x=>x&&x.snapsho
   return e?asArr(e.tiles).filter(t=>t&&t.title):[];}
 const shortDay=d=>d?d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
 function hlDate(t){const a=toDate(t.date_from), b=toDate(t.date_to); if(!a) return ""; if(!b||t.date_from===t.date_to) return shortDay(a);
-  return a.getUTCMonth()===b.getUTCMonth()?`${shortDay(a)}–${b.getUTCDate()}`:`${shortDay(a)} – ${shortDay(b)}`;}
+  /* same month "Nov 16–23"; across months "Oct 30–Nov 4" (en dash, no spaces) so tile footers stay on one row */
+  return a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear()?`${shortDay(a)}–${b.getUTCDate()}`:`${shortDay(a)}–${shortDay(b)}`;}
 const hlN=t=>Math.max(isNum(t.outlets)?t.outlets:0,isNum(t.gdelt_outlets)?t.gdelt_outlets:0);
 function headlineStrip(){
   const tiles=hlTiles(); if(!tiles.length) return "";
