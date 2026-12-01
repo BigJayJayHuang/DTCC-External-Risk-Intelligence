@@ -42,6 +42,12 @@ a{color:var(--brand-2)}
 .brand span{color:var(--muted);font-size:14.5px}
 .snap{margin-left:auto;justify-content:flex-end;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
 .snap select{max-width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+/* Live view: "Move to review" on each card for a signed-in analyst (live_sync.js shares it with every board) */
+.pullwrap{position:relative}
+.pullwrap>.card{padding-right:132px}
+.pullbtn{position:absolute;top:12px;right:12px;z-index:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pullbtn:hover{border-color:var(--high);color:var(--ink)}
+@media (max-width:640px){.pullwrap>.card{padding-right:14px;padding-top:44px}}
 .adminbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--brand);color:var(--brand);background:var(--bg);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .adminbtn:hover{background:var(--brand);color:var(--on-brand)}
 .livenote{background:var(--brand-soft);border:1px solid var(--brand-2);color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;margin:0 0 14px}
@@ -342,6 +348,7 @@ dialog.hldlg::backdrop{background:rgba(30,43,40,.45)}
 <body>
 <div class="wrap" id="app"><p style="color:var(--muted)">Loading…</p></div>
 
+<script src="live_sync.js"></script>
 <script>
 /* =====================================================================
    Risk Horizon — display layer only.
@@ -744,7 +751,7 @@ function listHtml(shown){
   const expand=state.sev==="NoNews"||state.sev==="Unscanned";
   const full=expand?shown:shown.filter(i=>!COLLAPSED[i.status]);
   const folded=expand?[]:shown.filter(i=>COLLAPSED[i.status]);
-  return full.map(cardHtml).join("")+(folded.length?othersHtml(folded):"");
+  return full.map(i=>pullWrap(i,cardHtml(i))).join("")+(folded.length?othersHtml(folded):"");
 }
 function othersHtml(folded){
   const nr=folded.filter(i=>i.status==="no_relevant_news").length, ns=folded.length-nr, wk=state.range==="week";
@@ -914,7 +921,7 @@ function header(){
   <div class="snap">${badge}${SNAPS.length?`<label for="snap">Snapshot</label>
   <select id="snap">${SNAPS.map((s,n)=>`<option value="${esc(s.id)}" ${s.id===state.snap?"selected":""}>${esc(s.label)}${n===0?" (latest)":""}</option>`).join("")}</select>`:""}
   <a class="adminbtn" href="review.html${PARAMS.get("data")?"?data="+encodeURIComponent(DATA_URL):""}">${ADMIN?"Review queue ›":"Admin login"}</a></div>
-</header>${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (saved in this browser only). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
+</header>${LIVE.p&&!LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p} card${LIVE.p===1?"":"s"} moved off the board for analyst review. <a href="review.html">Review queue ›</a></div>`:""}${LIVE.n?`<div class="livenote" role="note"><b>Live view:</b> ${LIVE.p?`${LIVE.p} card${LIVE.p===1?"":"s"} moved to analyst review · `:""}${LIVE.n} analyst-approved article${LIVE.n===1?"":"s"} from the review queue ${LIVE.n===1?"is":"are"} on the board (${window.RHLive&&RHLive.enabled?"shared with everyone viewing the board":"saved in this browser only"}). Scores labelled “${PREVIEW}” are the review queue's would-be values. <a href="review.html">Review queue ›</a></div>`:""}`}
 function footer(){
   const gen=DATA&&toDate(DATA.generated_at);
   return `<footer class="method">
@@ -922,6 +929,7 @@ function footer(){
   <span>Prototype for the DTCC × Duke capstone. Public data only.${DATA&&DATA.sample?" Everything on this page is sample data for layout testing.":""}${gen?" Model output generated "+esc(fmtStamp(gen))+".":""}${DATA&&DATA.model_version?" Model "+esc(DATA.model_version)+".":""}</span>
 </footer>`}
 function bindCommon(){
+  bindPulls();                                             /* Live view: "Move to review" buttons (signed-in analysts only) */
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>setHash("item/"+encodeURIComponent(b.dataset.open)+"/"+encodeURIComponent(b.dataset.snap)));
   document.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>openHeadline(hlTiles()[Number(b.dataset.hl)],b));
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setHash(b.dataset.view==="dtcc"?DTCC_HASH:lineHash(state.line)));
@@ -1132,7 +1140,9 @@ async function load(){
     planned:asArr(f.planned_chains).filter(c=>c&&c.label).map(c=>({label:String(c.label),name:String(c.name||c.label)})),
     subs:asArr(f.subfamilies).filter(s=>s&&s.name).map(s=>({name:String(s.name),planned:s.planned===true}))}))
     .sort((a,b)=>a.order-b.order);
-  applyApprovals();                                    /* review page "Live view" (this browser only; preview scores) */
+  BOARD_RAW=JSON.stringify(asArr(DATA.items));        /* untouched copy, so shared decisions can be re-applied */
+  applyApprovals();                                    /* review page "Live view" (preview scores) */
+  applyPulls();
   SNAPS=asArr(DATA.snapshots).map(s=>({id:String(s.id),date:toDate(s.date||s.id),label:s.label||("Week of "+fmtDay(toDate(s.date||s.id)))}))
     .filter(s=>s.date).sort((a,b)=>b.date-a.date);
   /* snapshots referenced by items but not listed are added automatically */
@@ -1145,6 +1155,33 @@ async function load(){
   FRONT_START=fr.length?fr.reduce((a,b)=>a.date<b.date?a:b).date:null;
   window.addEventListener("hashchange",route);
   route();
+  if(window.RHLive) RHLive.onChange(refreshLive);
+}
+
+/* ---------- live view: cards an analyst moved off the board ("Move to review"), shared by live_sync.js ---------- */
+let BOARD_RAW=null; LIVE.p=0;
+const pulledMap=()=>window.RHLive?(RHLive.state().pulled||{}):{};
+function applyPulls(){
+  const p=pulledMap(); LIVE.p=new Set(asArr(DATA.items).filter(i=>p[i.snapshot+"|"+i.card_id]).map(i=>i.snapshot+"|"+i.card_id)).size;
+  if(LIVE.p) DATA.items=asArr(DATA.items).filter(i=>!p[i.snapshot+"|"+i.card_id]);
+}
+function pullWrap(i,html){
+  if(!ADMIN||!window.RHLive||i.illustrative) return html;
+  const cid=i.cardId||(i.raw&&i.raw.card_id); if(!cid) return html;
+  return `<div class="pullwrap">${html}<button class="pullbtn" type="button" data-pull="${esc(i.snapshot+"|"+cid)}" data-pt="${esc(frontTitle(i))}" title="Take this card off the board and send it to the analyst review queue">Move to review</button></div>`;
+}
+function bindPulls(){
+  document.querySelectorAll("[data-pull]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+    const key=b.dataset.pull, [week,card_id]=key.split("|"); let me={}; try{me=JSON.parse(sessionStorage.getItem("rh-admin")||"{}")}catch(x){}
+    const lines=[...new Set(JSON.parse(BOARD_RAW||"[]").filter(i=>i.snapshot===week&&i.card_id===card_id).map(i=>i.business_line).filter(Boolean))];
+    RHLive.set("pulled",key,{week,card_id,title:b.dataset.pt,lines,by:me.name||me.username||"an analyst",at:new Date().toISOString()});});
+}
+/* re-apply shared approvals and pulled cards to the untouched data, then redraw the current view */
+function refreshLive(){
+  if(BOARD_RAW==null) return;
+  const before=JSON.stringify([pulledMap(),(()=>{try{return localStorage.getItem("rh-review-v1")}catch(e){return ""}})()]);
+  if(refreshLive.last===before) return; refreshLive.last=before;
+  DATA.items=JSON.parse(BOARD_RAW); LIVE.n=0; applyApprovals(); applyPulls(); route();
 }
 load();
 </script>

@@ -116,6 +116,17 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 .hpe{color:var(--muted);text-align:center;margin:10px 0}
 .hpfoot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 .btn.sm{padding:4px 10px;font-size:12.5px}
+/* live sync badge and cards pulled from the board */
+.sync{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;background:var(--bg);color:var(--muted);cursor:pointer;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pend);flex:none}
+.sync.saved::before{background:var(--brand-2)}.sync.saving::before{background:var(--med)}.sync.error::before,.sync.local::before{background:var(--high)}
+.sync.error,.sync.local{color:var(--high-ink);border-color:var(--high)}
+.pulled{border:1px solid var(--med);background:var(--note);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.pulled h3{margin:0 0 8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--note-line)}
+.pr:first-of-type{border-top:0}
+.pr b{display:block;font-size:14.5px;line-height:1.3}.pr span{font-size:12.5px;color:var(--muted)}
+.hpi .dot.pul{background:var(--med)}
 @media (max-width:640px){.hwrap{position:static}.hpop{position:fixed;top:auto;left:16px;right:16px;bottom:16px;width:auto;max-width:none}}
 @media (max-width:820px){
   .wrap{padding-inline:16px}
@@ -127,18 +138,22 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 <body>
 <div class="wrap" id="app"><p class="empty">Loading…</p></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="live_sync.js"></script>
 <script>
 /* Admin review page (demo). Sign-in is checked in the browser against salted PBKDF2 hashes in
    data/admin_users.local.json when that git-ignored file exists (a local review account), else data/admin_users.json:
    fine for a demo, not real security (GitHub Pages has no server). The queue is one week's review sheet,
    data/review_queue_<Monday>.json (git-ignored; docs/data/export_review_queue.py), chosen with the week selector.
-   Decisions are kept in this browser (localStorage "rh-review-v1"); approved news shows on the board in this browser
-   via "Live view" (scores labelled "Preview — not the published score"), and "Export decisions" downloads
-   review_decisions_<Monday>.json for Capstone_Project/validation/apply_review_decisions.py. */
+   Decisions and cards pulled off the board are shared through live_sync.js: applied at once in this browser, then saved
+   to docs/data/live_decisions.json in the repo with the reviewer's GitHub token, so every board shows them
+   (scores labelled "Preview — not the published score"). Without a token they stay in this browser.
+   "Export decisions" downloads review_decisions_<Monday>.json for Capstone_Project/validation/apply_review_decisions.py.
+   When the git-ignored queue files are not there (e.g. on GitHub Pages), the published demo week in data/demo/ is used. */
 const PARAMS=new URLSearchParams(location.search);
 const DATA_URL=PARAMS.get("data")||"data/risk_output.json";
 const INDEX_URL="data/review_queue_index.json", USERS_URL="data/admin_users.json", LOCAL_USERS_URL="data/admin_users.local.json";
-const queueUrl=w=>`data/review_queue_${w}.json`;
+let QBASE="data/";                                    /* data/demo/ when only the published demo queue exists */
+const queueUrl=w=>`${QBASE}review_queue_${w}.json`;
 /* queue keys: "<Monday>" (main sheet) or "<Monday>_part<N>" (supplementary sheet of a week completed in parts) */
 let LABELS={};
 const qMonday=k=>(/^\d{4}-\d{2}-\d{2}/.exec(String(k||""))||[String(k||"")])[0];
@@ -161,13 +176,15 @@ function linesOf(q){const out=new Set();
     if(!hit.length){const p=c.split("-")[0]; if(LINE_KEYS.includes(p)) out.add(p);}});
   return out;}
 let HOPEN=false; const H={kind:"all"};
-const HN=()=>Object.keys(decisions()).length;
+const HN=()=>Object.keys(decisions()).length+Object.keys(pulledAll()).length;
 
 function readJSON(store,k,d){try{const v=store.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function writeJSON(store,k,v){try{store.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 const decisions=()=>readJSON(localStorage,KEY,{decisions:{}}).decisions||{};
-function saveDecision(id,d){const all=readJSON(localStorage,KEY,{decisions:{}});all.decisions=all.decisions||{};
-  if(d) all.decisions[id]=d; else delete all.decisions[id]; return writeJSON(localStorage,KEY,all);}
+function saveDecision(id,d){return RHLive.set("decisions",id,d||null);}     /* live_sync.js keeps "rh-review-v1" in step */
+const pulledAll=()=>RHLive.state().pulled||{};
+function restorePulled(key){const p=pulledAll()[key]; RHLive.set("pulled",key,null);
+  toast(`Restored: ${esc(p&&p.title||key)} is back on the board. <a href="index.html">Open Live view ›</a>`); route();}
 const hex2buf=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const buf2hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 async function pbkdf2(pw,salt,iter){
@@ -177,7 +194,7 @@ async function getJSON(u){const r=await fetch(u,{cache:"no-store"}); if(!r.ok) t
 
 function header(){
   return `<header class="top"><div class="brand"><h1>Risk Horizon</h1><span>Analyst review${ME?` · signed in as ${esc(ME.name||ME.username)}${LOCAL_ACCOUNTS?" (local review account)":""}`:""}</span></div>
-  <div class="acts">${ME?`<span class="hwrap"><button class="btn${HOPEN?" on":""}" id="hist" type="button" aria-haspopup="dialog" aria-expanded="${HOPEN}" aria-controls="hpop">History${HN()?` <span class="hct">${HN()}</span>`:""}</button>${HOPEN?historyPop():""}</span>
+  <div class="acts">${ME?`<button class="sync ${esc(RHLive.status())}" id="sync" type="button" title="${esc(RHLive.statusText())}">${esc(RHLive.statusText())}</button><span class="hwrap"><button class="btn${HOPEN?" on":""}" id="hist" type="button" aria-haspopup="dialog" aria-expanded="${HOPEN}" aria-controls="hpop">History${HN()?` <span class="hct">${HN()}</span>`:""}</button>${HOPEN?historyPop():""}</span>
     <a class="btn pri" href="index.html${DATA_URL!=="data/risk_output.json"?"?data="+encodeURIComponent(DATA_URL):""}">Live view ›</a>
     <button class="btn" id="exp" type="button">Export decisions</button><button class="btn" id="out" type="button">Sign out</button>`
     :`<a class="btn" href="index.html">‹ Back to the board</a>`}</div></header>`;}
@@ -188,21 +205,25 @@ function loginView(msg){
     <p>Sign in with the account the team created for you to review news before it goes on the board.</p>
     <label class="fld" for="u">Username<input id="u" name="username" autocomplete="username" required></label>
     <label class="fld" for="p">Password<input id="p" name="password" type="password" autocomplete="current-password" required></label>
+    ${RHLive.enabled?`<label class="fld" for="tk">GitHub token <span class="small" style="font-weight:400">(optional: shares your decisions with everyone's board)</span><input id="tk" name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>`:""}
     ${LOCAL_ACCOUNTS?`<p class="local" role="note"><b>Local review account</b> · accounts from data/admin_users.local.json on this computer (never published)</p>`:""}
     <p class="err" id="e" role="alert">${esc(msg||"")}</p>
     <button class="btn pri" type="submit" style="width:100%;justify-content:center">Sign in</button>
-    <p class="small" style="margin-top:14px">Demo sign-in: accounts are created by the team with docs/data/create_admin_user.py. Decisions are saved in this browser.</p></form>`;
+    <p class="small" style="margin-top:14px">Demo sign-in: accounts are created by the team with docs/data/create_admin_user.py. With a fine-grained token (this repo only, Contents: read and write) decisions are committed to ${esc(RHLive.path)} and show on every board; the token stays in this tab. Without one, decisions are saved in this browser.</p></form>`;
   document.getElementById("u").focus();
   document.getElementById("lf").onsubmit=async ev=>{
     ev.preventDefault();
     const u=document.getElementById("u").value.trim().toLowerCase(), p=document.getElementById("p").value, e=document.getElementById("e");
+    const tkv=(document.getElementById("tk")||{value:""}).value.trim();
     e.textContent="Checking…";
     const user=USERS.find(x=>x.username===u);
     let ok=false;
     try{ ok=!!user&&(await pbkdf2(p,user.salt,user.iterations||150000))===user.hash; }catch(x){ e.textContent="This browser can't check the password here (open the page over https or localhost)."; return; }
     if(!ok){ e.textContent="Wrong username or password."; return; }
     ME={username:user.username,name:user.name,role:user.role,at:new Date().toISOString()};
-    writeJSON(sessionStorage,SKEY,ME); route();
+    writeJSON(sessionStorage,SKEY,ME);
+    if(tkv) RHLive.setToken(tkv);
+    route();
   };
 }
 
@@ -218,13 +239,13 @@ function chipFor(s){return s==="approved"?`<span class="chip app">Approved</span
 
 function queueView(){
   const weeks=WEEKS.length?WEEKS:[...new Set(QUEUE.map(qKey))].sort().reverse();
-  if(!weeks.length){ app.innerHTML=header()+`<div class="banner">No review queue yet. Build one from a week's review sheet: <code>python3 docs/data/export_review_queue.py --week &lt;Monday&gt;</code>, then reload.</div>`; bindHeader(); return; }
+  if(!weeks.length){ app.innerHTML=header()+pulledPanel()+`<div class="banner">No review queue yet. Build one from a week's review sheet: <code>python3 docs/data/export_review_queue.py --week &lt;Monday&gt;</code>, then reload.</div>`; bindHeader(); return; }
   const items=visible(), wk=QUEUE.filter(q=>!F.week||qKey(q)===F.week), all=wk.filter(q=>F.line==="All"||linesOf(q).has(F.line));
   const pend=l=>wk.filter(q=>statusOf(q)==="pending"&&(l==="All"||linesOf(q).has(l))).length;
   const n=s=>all.filter(q=>statusOf(q)===s).length;
   if(SEL&&!items.some(q=>q.id===SEL)) SEL=null;
   if(!SEL&&items.length) SEL=items[0].id;
-  app.innerHTML=header()+`<div class="tabs" role="tablist" aria-label="Business line">${["All",...LINE_KEYS].map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===F.line}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${pend(k)} pending">${pend(k)}</span></button>`).join("")}</div>
+  app.innerHTML=header()+`<div class="tabs" role="tablist" aria-label="Business line">${["All",...LINE_KEYS].map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===F.line}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${pend(k)} pending">${pend(k)}</span></button>`).join("")}</div>${pulledPanel()}
   <div class="banner">${F.line==="All"?"":`${esc(F.line)} · `}Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
   <div class="grid"><div>
     <div class="filters" role="group" aria-label="Filters">
@@ -239,6 +260,16 @@ function queueView(){
       :`<p class="empty">Nothing here. Try another status or week.</p>`}</div>
   </div><div id="detail">${detailView()}</div></div>`;
   bindQueue();
+}
+
+/* cards an analyst moved off the board from Live view ("Move to review"); Restore puts them back */
+function pulledPanel(){
+  const rows=Object.entries(pulledAll()).map(([key,p])=>({key,...p})).filter(p=>F.line==="All"||!p.lines||!p.lines.length||p.lines.includes(F.line))
+    .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  if(!rows.length) return "";
+  return `<section class="pulled" aria-label="Pulled from the board"><h3 class="lab">Pulled from the board (${rows.length})</h3>
+    ${rows.map(p=>`<div class="pr"><div><b>${esc(p.title||p.card_id)}</b><span>${esc(p.card_id)} · week of ${esc(p.week)} · moved by ${esc(p.by||"an analyst")} ${esc(fmtAgo(p.at))}. Off the board until restored.</span></div>
+      <button class="btn sm" type="button" data-restore="${esc(p.key)}">Restore to board</button></div>`).join("")}</section>`;
 }
 
 function detailView(){
@@ -279,7 +310,7 @@ function decide(kind){
   const ok=saveDecision(q.id,{decision:kind,cards,note:document.getElementById("note").value.trim(),by:ME.name||ME.username,needs_csv_edit:needsEdit,
     at:new Date().toISOString(),week:q.week,title:q.title,S:q.S,sev:q.severity,
     sources:q.sources.slice(0,5).map(s=>({headline:s.headline,outlet:s.outlet,url:s.url}))});
-  toast(ok?(kind==="approved"?`Approved: on ${cards.join(", ")} now. <a href="index.html">Open Live view ›</a>`:"Denied: kept off the board."):"This browser blocked saving (private mode?).");
+  toast(ok?(kind==="approved"?`Approved: on ${cards.join(", ")} now${RHLive.hasToken()?", saving to GitHub for everyone":""}. <a href="index.html">Open Live view ›</a>`:"Denied: kept off the board."):"This browser blocked saving (private mode?).");
   const items=visible(), idx=items.findIndex(x=>x.id===q.id);
   SEL=null; queueView(); const next=visible()[Math.min(idx,visible().length-1)]; if(next){SEL=next.id; queueView();}
 }
@@ -289,8 +320,9 @@ function exportDecisions(){
   const d=decisions(), rows=QUEUE.filter(q=>d[q.id]).map(q=>({proposed_event_id:q.id,week:q.week,title:q.title,
     decision:d[q.id].decision==="approved"?"approve":"reject",corrected_card_ids:(d[q.id].cards||[]).join("|"),
     reviewer:d[q.id].by,reviewer_notes:d[q.id].note,needs_certainty_reach_edit:!!d[q.id].needs_csv_edit,decided_at:d[q.id].at}));
-  if(!rows.length){ toast("No decisions to export yet."); return; }
-  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),exported_by:ME.username,week:qMonday(F.week),queue:F.week,sheet:SHEET,decisions:rows},null,2)],{type:"application/json"});
+  const pulled=Object.entries(pulledAll()).map(([key,p])=>({key,card_id:p.card_id,week:p.week,title:p.title,moved_by:p.by,moved_at:p.at}));
+  if(!rows.length&&!pulled.length){ toast("No decisions to export yet."); return; }
+  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),exported_by:ME.username,week:qMonday(F.week),queue:F.week,sheet:SHEET,decisions:rows,pulled_from_board:pulled},null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`review_decisions_${F.week||"all"}.json`; document.body.appendChild(a); a.click(); a.remove();
 }
 
@@ -299,6 +331,11 @@ function bindHeader(){
   if(ex) ex.onclick=exportDecisions;
   if(so) so.onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){} ME=null; HOPEN=false; route();};
   const hb=document.getElementById("hist"); if(hb) hb.onclick=e=>{e.stopPropagation(); HOPEN=!HOPEN; route();};
+  const sy=document.getElementById("sync"); if(sy) sy.onclick=()=>{
+    if(!RHLive.enabled){ toast("Sharing is off for test data (?data=…): decisions stay in this browser."); return; }
+    const cur=RHLive.hasToken(), v=window.prompt(cur?"GitHub token for saving decisions (leave empty to stop sharing from this tab):":"Paste a fine-grained GitHub token (this repo only, Contents: read and write) to share decisions with every board:","");
+    if(v===null) return; RHLive.setToken(v.trim()); route();};
+  document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=e=>{e.stopPropagation(); restorePulled(b.dataset.restore);});
   bindHistory();
 }
 function bindQueue(){
@@ -331,28 +368,32 @@ function route(){ ME=readJSON(sessionStorage,SKEY,null); if(!ME){HOPEN=false; re
 const fmtAgo=iso=>{const d=new Date(iso), m=Math.round((Date.now()-d)/60000); if(isNaN(d)) return "";
   return m<1?"just now":m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:d.toLocaleDateString("en-US",{month:"short",day:"numeric"});};
 function historyPop(){
-  const all=Object.entries(decisions()).map(([id,d])=>({id,...d})).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const all=[...Object.entries(decisions()).map(([id,d])=>({id,...d})),
+    ...Object.entries(pulledAll()).map(([key,p])=>({id:"pull:"+key,pullKey:key,decision:"pulled",title:p.title||p.card_id,by:p.by,at:p.at,note:p.note,cards:[p.card_id]}))]
+    .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const rows=all.filter(r=>H.kind==="all"||r.decision===H.kind);
-  const nA=all.filter(r=>r.decision==="approved").length;
+  const nA=all.filter(r=>r.decision==="approved").length, nP=all.filter(r=>r.decision==="pulled").length;
   return `<div class="hpop" id="hpop" role="dialog" aria-label="Decision history">
-    <div class="hptop"><b>History</b><span class="hpsub">${nA} approved · ${all.length-nA} denied</span>
+    <div class="hptop"><b>History</b><span class="hpsub">${nA} approved · ${all.length-nA-nP} denied${nP?` · ${nP} pulled`:""}</span>
       <button class="hpx" id="hclose" type="button" aria-label="Close history">×</button></div>
-    <div class="seg" role="group" aria-label="Show">${[["all","All"],["approved","Approved"],["denied","Denied"]].map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${H.kind===k}">${l}</button>`).join("")}</div>
-    <div class="hplist">${rows.length?rows.map(r=>{const app=r.decision==="approved"; return `<div class="hpi">
-      <span class="dot ${app?"app":"den"}" title="${app?"Approved":"Denied"}"></span>
+    <div class="seg" role="group" aria-label="Show">${[["all","All"],["approved","Approved"],["denied","Denied"],["pulled","Pulled"]].map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${H.kind===k}">${l}</button>`).join("")}</div>
+    <div class="hplist">${rows.length?rows.map(r=>{const app=r.decision==="approved", pul=r.decision==="pulled", word=pul?"Moved to review":app?"Approved":"Denied"; return `<div class="hpi">
+      <span class="dot ${pul?"pul":app?"app":"den"}" title="${word}"></span>
       <div class="hpb"><span class="hpt" title="${esc(r.title||r.id)}">${esc(r.title||r.id)}</span>
-        <span class="hpm">${app?"Approved":"Denied"} by ${esc(r.by||"unknown")} · ${esc(fmtAgo(r.at))}${app&&r.cards&&r.cards.length?` · ${esc(r.cards.join(", "))}`:""}</span>
+        <span class="hpm">${word} by ${esc(r.by||"unknown")} · ${esc(fmtAgo(r.at))}${(app||pul)&&r.cards&&r.cards.length?` · ${esc(r.cards.join(", "))}`:""}</span>
         ${r.note?`<span class="hpn" title="${esc(r.note)}">“${esc(r.note)}”</span>`:""}</div>
       <button class="btn sm" type="button" data-undo="${esc(r.id)}" aria-label="Undo decision on ${esc(r.title||r.id)}">Undo</button></div>`;}).join("")
       :`<p class="hpe">${all.length?"Nothing in this filter.":"No decisions yet."}</p>`}</div>
-    <div class="hpfoot">Undo puts the item back in the queue and off the board. Kept in this browser.</div></div>`;
+    <div class="hpfoot">Undo puts a decision back in the queue and off the board; on a pulled card it restores the card. ${RHLive.hasToken()?"Shared through GitHub.":"Kept in this browser until a GitHub token is added."}</div></div>`;
 }
 let LAST_UNDO=null;
 function bindHistory(){
   const close=document.getElementById("hclose"); if(!close) return;
   close.onclick=()=>{HOPEN=false; route(); const h=document.getElementById("hist"); if(h) h.focus();};
   document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=e=>{e.stopPropagation(); H.kind=b.dataset.kind; route();});
-  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=e=>{e.stopPropagation(); const id=b.dataset.undo, prev=decisions()[id];
+  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=e=>{e.stopPropagation(); const id=b.dataset.undo;
+    if(id.startsWith("pull:")){ restorePulled(id.slice(5)); return; }
+    const prev=decisions()[id];
     saveDecision(id,null); LAST_UNDO={id,prev}; route();
     toast(`Undone: “${esc((prev&&prev.title||id).slice(0,60))}” is pending again. <a href="#" id="redo">Redo</a>`);
     const rd=document.getElementById("redo"); if(rd) rd.onclick=ev=>{ev.preventDefault(); if(LAST_UNDO){saveDecision(LAST_UNDO.id,LAST_UNDO.prev); LAST_UNDO=null; document.getElementById("toast").hidden=true; route();}};});
@@ -363,13 +404,18 @@ document.addEventListener("keydown",e=>{ if(HOPEN&&e.key==="Escape"){HOPEN=false
   try{
     let u=null;
     try{ u=await getJSON(LOCAL_USERS_URL); LOCAL_ACCOUNTS=true; }catch(e){ u=await getJSON(USERS_URL); }
-    const [ix,d]=await Promise.all([getJSON(INDEX_URL).catch(()=>({weeks:[]})),getJSON(DATA_URL).catch(()=>({items:[]}))]);
+    const demoIx=()=>getJSON("data/demo/review_queue_index.json").then(x=>{QBASE="data/demo/"; return x;}).catch(()=>({weeks:[]}));
+    const [ix,d]=await Promise.all([getJSON(INDEX_URL).catch(demoIx),getJSON(DATA_URL).catch(()=>({items:[]}))]);
     USERS=u.users||[]; WEEKS=(ix.weeks||[]).slice().sort().reverse(); LABELS=ix.labels&&typeof ix.labels==="object"?ix.labels:{};
     if(WEEKS.length) await loadWeek(PARAMS.get("week")&&WEEKS.includes(PARAMS.get("week"))?PARAMS.get("week"):WEEKS[0]);
     (d.items||[]).forEach(i=>{const k=i.snapshot+"|"+i.card_id, c=CARDS[k]||(CARDS[k]={card_id:i.card_id,snapshot:i.snapshot,title:i.front_headline||i.title||i.card_id,lines:new Set()});
       if(i.business_line) c.lines.add(i.business_line);});
   }catch(e){ app.innerHTML=header()+`<div class="banner">Could not load the review data (${esc(e.message)}). Run docs/data/export_review_queue.py --week &lt;Monday&gt; and open the page through a web server.</div>`; return; }
   route();
+  /* another tab or another reviewer changed something: redraw, unless someone is typing a note */
+  RHLive.onChange(()=>{ if(!ME) return; const a=document.activeElement;
+    if(a&&/input|textarea|select/i.test(a.tagName)){ const s=document.getElementById("sync"); if(s){s.className="sync "+RHLive.status(); s.textContent=s.title=RHLive.statusText();} return; }
+    route(); });
 })();
 </script>
 </body>
