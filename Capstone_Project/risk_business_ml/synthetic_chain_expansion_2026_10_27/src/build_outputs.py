@@ -65,34 +65,34 @@ def build_coverage(maps,receipt):
     catalog=json.loads((ROOT/'inputs/chain_registry_v3.json').read_text())
     v1=pd.read_csv(ROOT/'inputs/v1_chain_simulation_status.csv').set_index('chain_id')
     prior=pd.read_csv(ROOT/'inputs/original_new_chain_status_EN.csv').set_index('chain_id')
-    prior_cn=pd.read_csv(ROOT/'inputs/original_new_chain_status_CN.csv',encoding='utf-8-sig').set_index('chain_id')
+    prior_cn=pd.read_csv(ROOT/'inputs/original_new_chain_status_EN.csv',encoding='utf-8-sig').set_index('chain_id')
     output=[]
     for chain in catalog['chains']:
         cid=chain['chain_id'];new=[r for r in maps if r['chain_id']==cid]
         if new:
-            stage='conditional_mechanism_simulated_v2';cn='本轮：部分机制情景已模拟';en='New: conditional mechanism simulated'
-            scopes_cn='；'.join(r['scope_cn'] for r in new);scopes_en='; '.join(r['scope_en'] for r in new)
-            omissions_cn='；'.join(r['not_modeled_cn'] for r in new);omissions_en='; '.join(r['not_modeled_en'] for r in new)
+            stage='conditional_mechanism_simulated_v2';cn='This round: partial mechanism scenarios simulated';en='New: conditional mechanism simulated'
+            scopes_cn=';'.join(r['scope_cn'] for r in new);scopes_en='; '.join(r['scope_en'] for r in new)
+            omissions_cn=';'.join(r['not_modeled_cn'] for r in new);omissions_en='; '.join(r['not_modeled_en'] for r in new)
             batch=receipt['simulation_id'];model='; '.join(sorted({r['model_id'] for r in new}))
         elif cid in v1.index:
             generic=v1.loc[cid,'simulation_status']=='generic_outage_scenario_only'
             stage='generic_context_only_v1' if generic else 'conditional_mechanism_simulated_v1'
-            cn='前轮：仅通用故障背景' if generic else '前轮：部分机制情景已模拟'
+            cn='Previous round: generic outage background only' if generic else 'Previous round: partial mechanism scenarios simulated'
             en='Earlier: generic outage context only' if generic else 'Earlier: conditional mechanism simulated'
-            scopes_cn='通用通知处理及交割队列' if cid!='FICC-MBSD-06' and cid!='ECS-DTC-06' else '头寸滚动守恒' if cid=='FICC-MBSD-06' else '额度、抵押品准入及资金队列'
+            scopes_cn='generic notice processing and delivery queue' if cid!='FICC-MBSD-06' and cid!='ECS-DTC-06' else 'position rollover conservation' if cid=='FICC-MBSD-06' else 'limits, collateral eligibility and funding queue'
             scopes_en='Generic notification/delivery queue' if cid not in ['FICC-MBSD-06','ECS-DTC-06'] else 'Stock-flow conservation' if cid=='FICC-MBSD-06' else 'Debit/collateral admission and funding queue'
-            omissions_cn='仍缺真实会员、事故、时点及业务结果；不代表完整链或真实攻击得到验证。'
+            omissions_cn='Real members, incidents, timing and business outcomes are still missing; this does not validate the full chain or real attacks.'
             omissions_en='Actual members, incidents, timing and service outcomes remain missing; not a complete chain or identified cyberattack.'
             batch=v1.loc[cid,'simulation_id'];model=v1.loc[cid,'model_id']
         else:
-            stage='not_simulated';cn='尚未建立专属模拟';en='No dedicated simulation yet'
-            scopes_cn='无';scopes_en='None';batch='';model=''
-            omissions_cn='本轮未定义该链的专属状态、决策及业务结果模型；通用队列或随机标签不能代替。'
+            stage='not_simulated';cn='No dedicated simulation yet';en='No dedicated simulation yet'
+            scopes_cn='none';scopes_en='None';batch='';model=''
+            omissions_cn='This round did not define a dedicated state, decision and business outcome model for this chain; a generic queue or random labels cannot substitute.'
             omissions_en='No chain-specific state/decision/outcome model in this batch; a generic queue or random labels are not a substitute.'
         missing=str(prior.loc[cid,'missing_data']) if cid in prior.index else 'See original business workstream; not reclassified or inherited in this batch.'
         original=str(prior.loc[cid,'work_status']) if cid in prior.index else 'Outside the31-added-chain empirical table; unchanged'
-        missing_cn=str(prior_cn.loc[cid,'missing_data']) if cid in prior_cn.index else '参见原业务检验材料；本轮未重分类或继承其他目录的结果。'
-        original_cn=str(prior_cn.loc[cid,'work_status']) if cid in prior_cn.index else '不属于31条新增链的实证表；原状态未改变。'
+        missing_cn=str(prior_cn.loc[cid,'missing_data']) if cid in prior_cn.index else 'See the original business test material; this round did not reclassify or inherit results from other catalogs.'
+        original_cn=str(prior_cn.loc[cid,'work_status']) if cid in prior_cn.index else 'Not part of the empirical table of the 31 new chains; original status unchanged.'
         output.append({'catalog_version':'expanded_v3','chain_id':cid,'status_code':stage,'status_cn':cn,'status_en':en,
                        'event_cn':chain['world_event']['CN'],'event_en':chain['world_event']['EN'],
                        'mechanism_cn':chain['mechanism']['CN'],'mechanism_en':chain['mechanism']['EN'],
@@ -108,9 +108,9 @@ def build_coverage(maps,receipt):
         missing_col='real_data_still_needed_cn' if language=='CN' else 'real_data_still_needed'
         columns=['catalog_version','chain_id','status_'+lang,'process_'+lang,'model_id','simulation_id','modeled_scope_'+lang,'not_modeled_'+lang,original_col,missing_col,'full_chain_validated','real_world_probability_calibrated']
         frame[columns].to_csv(ROOT/'results'/f'chain_coverage_{language}.csv',index=False)
-        headers=['链编号','模拟状态','业务流程','模型','尚未包含'] if language=='CN' else ['Chain ID','Simulation status','Business process','Model','Not modeled']
+        headers=['Chain ID','Simulation status','Business process','Model','Not yet included'] if language=='CN' else ['Chain ID','Simulation status','Business process','Model','Not modeled']
         body=[[r['chain_id'],r['status_'+lang],r['process_'+lang],r['model_id'],r['not_modeled_'+lang]] for r in output]
-        prefix='# 56条链的情景模拟覆盖清单\n\n情景覆盖不是实证验证。原始实证状态未改；本表不继承其他目录中复用编号的结果。\n\n' if language=='CN' else '# Scenario coverage across56 catalog chains\n\nScenario coverage is not empirical validation. Original empirical statuses remain unchanged; reused IDs in other catalogs do not inherit results.\n\n'
+        prefix='# Scenario coverage across56 catalog chains\n\nScenario coverage is not empirical validation. Original empirical statuses remain unchanged; reused IDs in other catalogs do not inherit results.\n\n' if language=='CN' else '# Scenario coverage across56 catalog chains\n\nScenario coverage is not empirical validation. Original empirical statuses remain unchanged; reused IDs in other catalogs do not inherit results.\n\n'
         (ROOT/f'CHAIN_COVERAGE_{language}.md').write_text(prefix+table(headers,body)+'\n')
     return frame
 
@@ -178,59 +178,59 @@ def write_notes(receipt,summary,comparisons,coverage,maps):
     pd.DataFrame(chain_comparisons).to_csv(ROOT/'results/chain_outcome_comparisons.csv',index=False,float_format='%.17g')
     ml=read('ml_runs');sld=comparisons[comparisons.model_id.eq('ml_sld')].iloc[0]
     sld_rows=[]
-    for field,cn_label,en_label in [('sld_called_usd_million','要求的SLD','SLD called'),('sld_collected_usd_million','实际收取的模拟SLD','SLD collected in the model'),('remaining_liquidity_gap_usd_million','模型中剩余流动性缺口','Remaining modeled liquidity gap')]:
+    for field,cn_label,en_label in [('sld_called_usd_million','required SLD','SLD called'),('sld_collected_usd_million','actually collected simulated SLD','SLD collected in the model'),('remaining_liquidity_gap_usd_million','remaining liquidity shortfall in the model','Remaining modeled liquidity gap')]:
         vals=[float(ml.loc[ml.scenario_id.eq(sld[k+'_scenario']),field].mean()) for k in ['baseline','stress','mitigation']]
         sld_rows.append((cn_label,en_label,vals))
-    sld_cn=table(['SLD指标，百万美元','基准','压力','增加会员现金后'],[[cn,*[f'{v:.2f}' for v in vals]] for cn,en,vals in sld_rows])
+    sld_cn=table(['SLD indicator, USD millions','Baseline','Stress','after adding member cash'],[[cn,*[f'{v:.2f}' for v in vals]] for cn,en,vals in sld_rows])
     sld_en=table(['SLD measure, USD million','Baseline','Stress','More member cash'],[[en,*[f'{v:.2f}' for v in vals]] for cn,en,vals in sld_rows])
-    header_cn=['链编号','本轮模拟的机制','基准均值','压力均值','缓解均值','单位']
+    header_cn=['Chain ID','Mechanism simulated this round','Baseline mean','Stress mean','Mitigation mean','Unit']
     header_en=['Chain IDs','Mechanism simulated','Baseline mean','Stress mean','Mitigation mean','Units']
-    cn=f'''# 扩展传导链情景模拟：中文结果
+    cn=f'''# Expanded transmission chain scenario simulations: results
 
-**这是合成数据的机制实验，不是实际事故检验、官方风险模型或机器学习验证。** 本轮新增 **{receipt['model_count']}个机制原型、{new}条目录链的部分机制覆盖、{receipt['scenario_count']}种预设情景**，每种100次配对运行，共{receipt['scenario_count']*100:,}组运行、{count:,}条模拟记录。随机种子{receipt['seed']}；批次`{receipt['simulation_id']}`。
+**This is a mechanism experiment on synthetic data, not a test of actual incidents, an official risk model or machine-learning validation.** This round added **{receipt['model_count']}mechanism prototypes,{new}catalog chains with partial mechanism coverage,{receipt['scenario_count']}preset scenarios**, each with 100 paired runs, for a total of{receipt['scenario_count']*100:,}run groups and{count:,}simulated records. Random seed{receipt['seed']}; batch`{receipt['simulation_id']}`.
 
-加上[前轮DTC/EPN/TBA原型](../synthetic_chain_simulations_2026_10_27/README.md)，共 **{all_models}个机制原型、{len(summary)+len(old_summary)}种情景**。56条v3目录链中，**{new+old_direct}条有部分机制模拟，另{generic}条只有通用故障背景，{unrun}条尚未建立专属模拟**。链的覆盖数量不能当作完整验证数量；本分支没有任何链被标记为完整验证。
+plus the [earlier DTC/EPN/TBA prototypes](../synthetic_chain_simulations_2026_10_27/README.md), for a total of **{all_models}mechanism prototypes,{len(summary)+len(old_summary)}scenarios**. Of the 56 v3 catalog chains,**{new+old_direct}have partial mechanism simulation, another{generic}have only generic outage background, and{unrun}have no dedicated simulation yet**. Chain coverage counts cannot be treated as complete validation counts; no chain on this branch is marked fully validated.
 
-## 新增了什么
+## What was added
 
-- 保证金与流动性：GSD、MBSD、NSCC分别建模；区分VM现金流、保证金存量、集中度附加要求和SLD；交叉保证金只展示抵销风险的假设机制。
-- 违约与资金：分别展示GSD自有资源和假设剩余损失分配、NSCC多空平仓、GCF双重到期门槛、拍卖发行日资金集中、DTC与NSCC各自的结算银行门槛。
-- 服务操作：MMI资金确认、ACATS转户量、Fund/SERV总申赎处理量、登记确认、特定证券chill/lock、DTC加拿大链路和NSCC国际链路分别建模。
+- Margin and liquidity: GSD, MBSD and NSCC modelled separately; VM cash flows, margin stock, concentration add-ons and SLD distinguished; cross-margining only shows a hypothetical mechanism for offsetting risk.
+- Default and funding: separate views of GSD own resources and hypothetical residual loss allocation, NSCC long/short close-out, the GCF dual maturity gate, auction issue-date funding concentration, and the separate DTC and NSCC settlement bank gates.
+- Service operations: MMI funding acknowledgement, ACATS transfer volume, Fund/SERV gross subscription/redemption processing volume, registration confirmation, security-specific chill/lock, the DTC Canadian link and the NSCC international link are modelled separately.
 
-## 给定假设下的结果
+## Results under the given assumptions
 
-以下每行使用自身的业务指标和参数，不能按数值大小横向比较业务风险。缓解情景可能投入额外现金、资源、处理能力或改变组合；不是无成本收益。
+Each row below uses its own business indicators and parameters, so business risk cannot be compared across rows by magnitude. Mitigation scenarios may add cash, resources or processing capacity or change the portfolio; they are not cost-free benefits.
 
 {table(header_cn,rows_cn)}
 
-金额单位`USD million`为百万美元。比例以百分比展示；假设路径中发生的比例不是实际失败概率。所有均值来自预设模拟分布；均值区间可查[逐情景结果](results/scenario_summary.csv)。图中线段是路径的5%—95%分位范围，不是现实参数的置信区间。
+Amount unit`USD million`is USD millions. Ratios are shown as percentages; the share occurring along hypothetical paths is not an actual failure probability. All means come from preset simulation distributions; mean intervals are in the [per-scenario results](results/scenario_summary.csv). Line segments in the charts are the 5%–95% range of paths, not confidence intervals for real parameters.
 
-图表：[保证金与流动性](figures/margin_liquidity.png) · [违约与资金](figures/default_funding.png) · [服务操作](figures/service_operations.png)。各面板单位／刻度独立，不用于业务风险排名。
+Charts: [Margin and liquidity](figures/margin_liquidity.png) · [Default and funding](figures/default_funding.png) · [Service operations](figures/service_operations.png). Each panel has its own unit/scale and is not used to rank business risk.
 
-SLD尤其要分开看：增加会员可缴现金改善收取情况和剩余缺口，不改变原先所需金额。
+SLD Read these separately in particular: adding member payable cash improves collection and the remaining shortfall but does not change the amount originally required.
 
 {sld_cn}
 
-NSCC的VM和TEAM-ECS-01保证金追缴在上表分行展示。交叉保证金的“缓解”列只是把假设相关性恢复的替代情景，相关性并非业务可直接控制的行动。许多缓解情景为0，反映所选资源和阈值足够，不是实际系统不会失败的保证。
+NSCC VM and the TEAM-ECS-01 margin call are shown on separate rows above. For cross-margining, the“mitigation”column is only an alternative scenario restoring the hypothetical correlation; correlation is not an action the business can control directly. Many mitigation scenarios are 0, reflecting that the chosen resources and thresholds are sufficient, not a guarantee that the real system will not fail.
 
-## 怎样读这些链
+## How to read these chains
 
-流程是：**按目录选择相关事件与业务 → 生成虚拟头寸、订单或资金安排 → 施加预设冲击 → 通过明确的现金／资源／时间／授权约束 → 记录结果 → 和相同基础输入的基准、缓解及无关事件对照比较**。这里没有额外的E乘数；相关性是情景路由条件，不能由随机数据证明。
+The flow is: **choose related events and business lines by catalog → generate virtual positions, orders or funding arrangements → apply a preset shock → pass explicit cash/resource/time/authorization constraints → record outcomes → compare with baseline, mitigation and unrelated-event controls built from the same base inputs**. There is no extra E multiplier; relevance is a scenario routing condition and cannot be proven with random data.
 
-两个结果尤其需要区分：VM是盯市现金流，保证金是资源要求存量，SLD是单独的流动性支付要求；迟到但完成与观察期末仍未完成也分开记录。资金确认或授权通过，只代表通过本模型的一道门槛，不保证真实完整结算成功。GSD剩余损失按虚拟容量分摊的做法不是官方损失瀑布；不把NSCC多空都向不利方向移动的情景称为一条共同市场价格路径。
+Two outcomes especially need separating: VM is mark-to-market cash flow, margin is a stock of resource requirements, and SLD is a separate liquidity payment requirement; late-but-completed and still-incomplete-at-period-end are also recorded separately. Passing a funding acknowledgement or authorization only means passing one gate of this model, not a guarantee of real complete settlement. Allocating GSD residual losses by virtual capacity is not the official loss waterfall; a scenario moving both NSCC longs and shorts adversely is not called a single common market price path.
 
-## 仍然没有验证什么
+## What is still not validated
 
-- 实际事件是否影响具体会员／服务、实际故障概率、真实参数和官方模型公式。
-- 真实外部冲击与上一期PQD内部脆弱度的因果关系、完整`冲击×脆弱度`评分效果和预测模型表现。本轮没有用合成结果拟合或重新训练模型。
-- [完整56条覆盖清单](CHAIN_COVERAGE_CN.md)列出未模拟部分；[逐链CSV](results/chain_coverage_CN.csv)保留原始数据缺口。会员名单、实际人工风控决策、法律触发与同意、业务版本和真实结果不能靠随机生成补成证据。
-- 原始真实数据库、原31条链检验结果和队友周度评分保持不变。模拟数据只进入独立SQLite库，逐行标记`source_type=synthetic`与`empirical_validation=False`。
+- Whether actual events affect specific members/services, actual failure probabilities, real parameters and official model formulas.
+- The causal relationship between real external shocks and prior-period PQD internal vulnerability, the full`shock × vulnerability`scoring effectiveness and forecasting model performance. This round did not fit or retrain any model with synthetic results.
+- [Full 56-chain coverage list](CHAIN_COVERAGE_EN.md) lists the parts not simulated; the [per-chain CSV](results/chain_coverage_EN.csv) keeps the original data gaps. Member lists, actual manual risk-control decisions, legal triggers and consents, business versions and real outcomes cannot be made into evidence by random generation.
+- The original real database, the original 31-chain test results and the team weekly scoring are unchanged. Simulated data only goes into a separate SQLite database, with each row labelled`source_type=synthetic`and`empirical_validation=False`.
 
-## 可复现入口
+## Reproducible entry points
 
-[README](README.md) · [冻结方案](config/resolved_plan.json) · [全部模型假设](results/model_assumptions.json) · [数值检查](results/verification.json) · [来源与用途](inputs/source_register.json)。配对对照与敏感性设计参考Quant-tech的基准／敏感性指导，不能由此推断真实泛化表现。
+[README](README.md) · [Frozen plan](config/resolved_plan.json) · [All model assumptions](results/model_assumptions.json) · [Numerical checks](results/verification.json) · [Sources and uses](inputs/source_register.json). The paired-control and sensitivity design follows the Quant-tech baseline/sensitivity guidance; real generalization performance cannot be inferred from it.
 
-公开资料只支持定性机制：[MMI资金确认](https://dtcclearning.com/products-and-services/settlement/mmi.html)、[ACATS服务范围](https://dtcclearning.com/products-and-services/equities-clearing/acats.html)、[Fund/SERV处理与结算](https://dtcclearning.com/products-and-services/mutual-fund-services/fund-serv.html)、[交叉保证金](https://dtcclearning.com/products-and-services/fixed-income-clearing/cross-margining.html)。模拟数字均为假设，不是这些网页提供的参数；规则证据是之前已保存的版本。
+Public material only supports qualitative mechanisms: [MMI funding acknowledgement](https://dtcclearning.com/products-and-services/settlement/mmi.html), [ACATS service scope](https://dtcclearning.com/products-and-services/equities-clearing/acats.html), [Fund/SERV processing and settlement](https://dtcclearning.com/products-and-services/mutual-fund-services/fund-serv.html), [cross-margining](https://dtcclearning.com/products-and-services/fixed-income-clearing/cross-margining.html). The simulated numbers are all hypothetical, not parameters from these pages; rule evidence is the previously saved version.
 '''
     en=f'''# Expanded transmission-chain scenario simulations
 
@@ -279,7 +279,7 @@ VM is a marked-to-market cash flow, margin is a resource requirement stock, and 
 
 Qualitative references: [MMI acknowledgement](https://dtcclearning.com/products-and-services/settlement/mmi.html), [ACATS](https://dtcclearning.com/products-and-services/equities-clearing/acats.html), [Fund/SERV](https://dtcclearning.com/products-and-services/mutual-fund-services/fund-serv.html), [cross-margining](https://dtcclearning.com/products-and-services/fixed-income-clearing/cross-margining.html). None supplies the hypothetical numeric parameters used here. Saved rule evidence retains its original version.
 '''
-    (ROOT/'RESULTS_CN.md').write_text(cn);(ROOT/'RESULTS_EN.md').write_text(en)
+    (ROOT/'RESULTS_EN.md').write_text(en)
     dump(ROOT/'results/coverage_counts.json',{'new_mechanism_models':receipt['model_count'],'all_mechanism_models':int(all_models),'new_scenarios':len(summary),'all_scenarios':len(summary)+len(old_summary),'new_chain_ids':int(new),'all_partial_mechanism_chain_ids':int(new+old_direct),'generic_context_only_chain_ids':int(generic),'not_simulated_chain_ids':int(unrun),'catalog_chain_ids':len(coverage),'full_chain_validated_in_simulation_branch':0})
 
 if __name__=='__main__':main()

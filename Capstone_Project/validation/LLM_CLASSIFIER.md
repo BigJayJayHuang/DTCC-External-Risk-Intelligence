@@ -209,7 +209,7 @@ The bar for re-running the 83-item window (≥ 5/6 and ≤ 1 false positive) was
 **Review sheet** (`python -m validation.review_sheet`) groups relevant candidates into proposed events:
 - **Grouping:** candidates join one event when their card_ids overlap, their announced dates are at most 2 days apart, and their title+summary word Jaccard is ≥ 0.25 (connected components).
 - **Certainty:** `event_scoring.validate()` runs on the combined sources, so independent outlets can lift the single-source certainty cap.
-- **Scores and tier:** would-be S (rubric v1.2) and severity (S × final16 V for the week) set `review_tier` (`required` if S ≥ 4 or severity ≥ 6).
+- **Scores and tier:** would-be S (rubric v1.2) and severity (S × final 16 V for the week) set `review_tier` (`required` if S ≥ 4 or severity ≥ 6).
 - **Output:** `data/events/review/review_2026-11-02.csv` with 17 proposed events (13 required, 4 auto).
 
 **Promotion** (`python -m validation.promote_reviewed --sheet …`; written and tested, not run on real data):

@@ -27,7 +27,7 @@ def main():
     files.sort();inventory=[{'file':name,'bytes':p.stat().st_size,'sha256':sha(p)} for name,p in files]
     top='Synthetic_Chain_Models_2026-10-27'
     output=ROOT.parent/(top+'.zip')
-    readme='# Synthetic Chain Models / 传导链模拟合集\n\nSIMULATED ONLY / 全部为假设模拟。No empirical validation or calibrated real-world probabilities.\n\n- [Latest expansion / 本轮扩展]('+ROOT.name+'/README.md)\n- [Original DTC/EPN/TBA / 前轮原型]('+OLD.name+'/README.md)\n\nRead results and limitations before using generated data. Compressed synthetic databases can be restored through each folder src/query_store.py. The real public-data database and original empirical statuses are not included or changed.\n'
+    readme='# Synthetic Chain Models / Transmission chain simulation collection\n\nSIMULATED ONLY / All hypothetical simulations.No empirical validation or calibrated real-world probabilities.\n\n- [Latest expansion / This round expansion]('+ROOT.name+'/README.md)\n- [Original DTC/EPN/TBA / Earlier prototypes]('+OLD.name+'/README.md)\n\nRead results and limitations before using generated data. Compressed synthetic databases can be restored through each folder src/query_store.py. The real public-data database and original empirical statuses are not included or changed.\n'
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for name,path in files:z.write(path,top+'/'+name)
         z.writestr(top+'/README.md',readme)

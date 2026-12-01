@@ -32,9 +32,9 @@ RISK_LABELS = {
     "fed_monetary_announcements": "Fed monetary communication",
 }
 CHINESE_RISK_LABELS = {
-    "vix_change_pct": "市场波动变化", "rate_change_pp": "利率重新定价",
-    "credit_change_index": "信用条件变化", "funding_basis_max_bps": "资金市场压力代理",
-    "fed_regulatory_announcements": "美联储监管公告数量", "fed_monetary_announcements": "美联储货币政策公告数量",
+    "vix_change_pct": "Market volatility change", "rate_change_pp": "Rate repricing",
+    "credit_change_index": "Credit conditions change", "funding_basis_max_bps": "Funding market stress proxy",
+    "fed_regulatory_announcements": "Number of Federal Reserve regulatory announcements", "fed_monetary_announcements": "Number of Federal Reserve monetary policy announcements",
 }
 TARGET_LABELS = {
     "revenue_growth_pct": "Revenue QoQ growth (%)",

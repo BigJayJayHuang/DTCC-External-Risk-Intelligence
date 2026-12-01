@@ -9,7 +9,7 @@ from docx import Document
 from docx.text.paragraph import Paragraph
 from docx.oxml.ns import qn
 from build_documents import ROOT, OUT, REFERENCE, digest, dump, run_style, table, xml_signature
-from reference_additions_cn import TRANSLATIONS
+from reference_additions import TRANSLATIONS
 
 QA = ROOT/'.qa/v3'
 GROUPS = [('FICC','FICC'), ('ECS','ECS'), ('Asset Services','AssetSvc'), ('WIS','WIS')]
@@ -52,12 +52,12 @@ def create_doc(lang, v2, additions):
     section = deepcopy(doc.sections[0]._sectPr)
     old_tables = [xml_signature(t._tbl) for t in doc.tables[:2]]
     template = deepcopy(doc.tables[0]._tbl)
-    title = '项目传导链完整目录' if lang == 'CN' else 'Capstone Transmission Chain Catalog'
+    title = 'Capstone Transmission Chain Catalog' if lang == 'CN' else 'Capstone Transmission Chain Catalog'
     put_paragraph(doc.paragraphs[0], title)
-    put_paragraph(doc.paragraphs[1], '2026 年 10 月 21 日  版本 v3' if lang == 'CN' else 'October 21, 2026  Version v3')
+    put_paragraph(doc.paragraphs[1], 'October 21, 2026  Version v3' if lang == 'CN' else 'October 21, 2026  Version v3')
     opening_cn = [
-        '本版覆盖 DTCC 提供文件中的全部 45 条示例链，并保留团队原有的 11 条独立扩展。原 v2 的 25 条不删减，补入此前未覆盖的 31 条；所有链继续采用外部事件、机制和具体流程的三步格式。',
-        '完整目录共 56 条：FICC 23 条、ECS 26 条、资产服务 4 条、WIS 3 条。资产服务和 WIS 按参考文件的业务归属列示，不因为底层机构是 DTC 或 NSCC 就归入 ECS。原有 22 条假设的编号映射继续保留。',
+        'This version covers all 45 example chains in the DTCC-provided file and keeps the 11 independent team extensions. None of the 25 v2 chains are removed and the 31 previously uncovered chains are added; all chains keep the three-step format of external event, mechanism and specific process.',
+        'The complete catalog has 56 chains: FICC 23, ECS 26, Asset Services 4, WIS 3. Asset Services and WIS follow the business assignment in the reference file and are not placed under ECS just because the underlying entity is DTC or NSCC. The ID mapping of the original 22 hypotheses is kept.',
     ]
     opening_en = [
         'This catalog covers all 45 examples in the supplied DTCC document and retains the 11 independent team extensions. All 25 v2 routes are preserved, with 31 previously uncovered reference chains added. Every chain retains the world-event, mechanism, and specific-process format.',
@@ -66,33 +66,33 @@ def create_doc(lang, v2, additions):
     for p, text in zip(doc.paragraphs[2:4], opening_cn if lang=='CN' else opening_en):
         put_paragraph(p, text)
     # The original 25 rows and original validation prose remain untouched.
-    heading = '旧链到新链的完整对照' if lang=='CN' else 'Complete Legacy Mapping'
+    heading = 'Complete Legacy Mapping' if lang=='CN' else 'Complete Legacy Mapping'
     anchor = next(p for p in doc.paragraphs if p.text == heading)
-    before(anchor, '新增 DTCC 示例链' if lang=='CN' else 'Additional DTCC Reference Chains', 'Heading 1')
+    before(anchor, 'Additional DTCC Reference Chains' if lang=='CN' else 'Additional DTCC Reference Chains', 'Heading 1')
     before(anchor,
-        '以下 31 条均为本轮新增，尚未按本链完成数据准备核对或检验。指标建议来自参考文件，不代表已经取得数据。相似事件、宏观信号或其他业务的既有检验，不自动转成这些链的通过结果。'
+        'All 31 entries below are newly added and have not undergone chain-specific data-readiness review or testing. Reference monitoring suggestions do not establish data availability. Similar events, macro signals, and tests of other businesses do not provide an inherited pass label.'
         if lang=='CN' else
         'All 31 entries below are newly added and have not undergone chain-specific data-readiness review or testing. Reference monitoring suggestions do not establish data availability. Similar events, macro signals, and tests of other businesses do not provide an inherited pass label.')
     for group,prefix in GROUPS:
         chains = [c for c in additions if c['chain_id'].startswith(prefix+'-')]
-        label_cn = '资产服务' if prefix=='AssetSvc' else group
-        before(anchor, f'{label_cn} 新增 {len(chains)} 条' if lang=='CN' else f'{group} Additions', 'Heading 2')
+        label_cn = 'Asset services' if prefix=='AssetSvc' else group
+        before(anchor, f'{label_cn} New {len(chains)} chains' if lang=='CN' else f'{group} Additions', 'Heading 2')
         rows = [[c['chain_id'],c['world_event'][lang],c['mechanism'][lang],c['dtcc_process'][lang]] for c in chains]
-        headers=['编号','外部事件','机制','具体 DTCC 流程'] if lang=='CN' else ['ID','World event','Mechanism','DTCC process touched']
+        headers=['ID','External event','Mechanism','Specific DTCC process'] if lang=='CN' else ['ID','World event','Mechanism','DTCC process touched']
         new_table=table(doc,template,headers,rows,[1.625]*4)
         anchor._p.addprevious(new_table._tbl)
     # Only version references outside the two retained chain tables are updated.
     for p in doc.paragraphs:
-        if lang=='CN' and p.text=='旧编号仅指 2026 年 10 月 16 日结果所用的 v1 编号。新编号对应本版，不可混用。':
-            put_paragraph(p,'旧编号仅指 2026 年 10 月 16 日结果所用的 v1 编号。v2 的新编号在 v3 中继续适用；本轮新增链没有旧检验映射，不得按相同编号继承历史结果。')
+        if lang=='CN' and p.text=='Old IDs refer only to the v1 IDs used in the October 16, 2026 results. New IDs refer to this version; do not mix them.':
+            put_paragraph(p,'Old IDs refer only to the v1 IDs used in the October 16, 2026 results. The new v2 IDs remain valid in v3; chains added in this round have no old test mapping and must not inherit historical results by matching ID.')
         elif lang=='EN' and p.text.startswith('Legacy IDs refer only to the v1 definitions used in the October 16 results.'):
             put_paragraph(p,'Legacy IDs refer to the v1 definitions used in the October 16 results. Revised v2 IDs continue in v3. Newly added chains have no legacy-test mapping and must not inherit historical results through an ID match.')
-        elif '配套 chain_registry_v2.json 保留' in p.text:
-            put_paragraph(p,'配套 chain_registry_v3.json 保留完整目录与历史证据。新增链清单列出 31 条未检验链及参考监测建议。')
+        elif 'The accompanying chain_registry_v2.json keeps' in p.text:
+            put_paragraph(p,'The accompanying chain_registry_v3.json keeps the complete catalog and historical evidence. The new-chain list shows the 31 untested chains and the reference monitoring suggestions.')
         elif p.text.startswith('The companion chain_registry_v2.json preserves'):
             put_paragraph(p,'chain_registry_v3.json contains the complete catalog and legacy evidence. The additions guides list all 31 untested chains and monitoring suggestions.')
     mapping_table=doc.tables[-1]
-    put_paragraph(mapping_table.rows[0].cells[1].paragraphs[0], 'v3 编号' if lang=='CN' else 'Revised v3 ID')
+    put_paragraph(mapping_table.rows[0].cells[1].paragraphs[0], 'Revised v3 ID' if lang=='CN' else 'Revised v3 ID')
     mapping_table.rows[0].cells[1].paragraphs[0].runs[0].bold=True
     assert [xml_signature(t._tbl) for t in doc.tables[:2]]==old_tables
     assert xml_signature(doc.sections[0]._sectPr)==xml_signature(section)
@@ -115,26 +115,26 @@ def create_doc(lang, v2, additions):
 
 def write_guides(additions):
     for lang in ['CN','EN']:
-        title='新增链与监测指标' if lang=='CN' else 'New Reference Chains and Monitoring Indicators'
+        title='New Reference Chains and Monitoring Indicators' if lang=='CN' else 'New Reference Chains and Monitoring Indicators'
         lines=[f'# {title}', '',
-            '2026-10-21 v3：新增 31 条，均未检验；监测建议不代表数据已取得。' if lang=='CN' else
+            'October 21, 2026 v3: 31 additions, all untested; monitoring suggestions do not establish data availability.' if lang=='CN' else
             'October 21, 2026 v3: 31 additions, all untested; monitoring suggestions do not establish data availability.', '']
         for group,prefix in GROUPS:
-            lines.extend(['## '+('资产服务' if lang=='CN' and prefix=='AssetSvc' else group),''])
+            lines.extend(['## '+('Asset services' if lang=='CN' and prefix=='AssetSvc' else group),''])
             for c in additions:
                 if not c['chain_id'].startswith(prefix+'-'): continue
-                indicator=c['indicator_to_watch'][lang] or ('参考文件未列出。' if lang=='CN' else 'Not specified in the reference.')
+                indicator=c['indicator_to_watch'][lang] or ('Not specified in the reference.' if lang=='CN' else 'Not specified in the reference.')
                 lines.extend([f"### {c['chain_id']}",'',
                     c['world_event'][lang]+' '+c['mechanism'][lang], '',
-                    ('流程：' if lang=='CN' else 'Process: ')+c['dtcc_process'][lang], '',
-                    ('可选监测：' if lang=='CN' else 'Optional monitoring: ')+indicator, ''])
+                    ('Process: ' if lang=='CN' else 'Process: ')+c['dtcc_process'][lang], '',
+                    ('Optional monitoring: ' if lang=='CN' else 'Optional monitoring: ')+indicator, ''])
         (OUT/f'New_Reference_Chains_v3_{lang}.md').write_text('\n'.join(lines),encoding='utf-8')
 
 def main():
     QA.mkdir(parents=True,exist_ok=True)
     v2_path=OUT/'chain_registry_v2.json'
     v2=json.loads(v2_path.read_text())
-    protected=[v2_path,OUT/'Transmission_Chains_v2_CN.docx',OUT/'Transmission_Chains_v2_EN.docx',REFERENCE]
+    protected=[v2_path,OUT/'Transmission_Chains_v2_EN.docx',OUT/'Transmission_Chains_v2_EN.docx',REFERENCE]
     old_checks=json.loads((ROOT/'.qa/delivery_checks.json').read_text())
     assert digest(protected[1])==old_checks['CN_output_sha256']
     assert digest(protected[2])==old_checks['EN_output_sha256']

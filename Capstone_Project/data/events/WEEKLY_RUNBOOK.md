@@ -61,7 +61,7 @@ Use this when part of a week must be reviewed before the week is over (for examp
    - `classifier_input.csv`, the kept rows;
    - the dropped rows;
    - a copy of `official_context_routed.csv` cut the same way (`--from-inputs` reads it from the same folder);
-   - `cutoff_manifest.json`: the source file and its sha256, the rule, and the counts kept and dropped.
+   - `cutoff_manifest.json`: the source file and its sha 256, the rule, and the counts kept and dropped.
 
    Items with `published_at_utc` are converted to ET. Federal Register rows have only `publication_date`, and are cut on that date.
 3. Run `--dry-run` with `--from-inputs` on the cut file, check the estimate against the cap, then classify with the same flags plus `--no-market-box`. This writes the main sheet `review_<Monday>.csv`.
@@ -168,7 +168,7 @@ python -m validation.card_front playbook --cap 0.30 --dry-run
 python -m validation.card_front playbook --cap 0.30
 ```
 
-- It writes `data/narratives/card_playbook.csv`, one row per final16 card: `chain_short_1/2/3` (at most 6 words each; shown in the detail view) and 2–3 suggested actions (`<card_id>.a1`…, at most 15 words, starting with a verb: communicate, prepare, verify, escalate or monitor). An existing file is never overwritten.
+- It writes `data/narratives/card_playbook.csv`, one row per final 16 card: `chain_short_1/2/3` (at most 6 words each; shown in the detail view) and 2–3 suggested actions (`<card_id>.a1`…, at most 15 words, starting with a verb: communicate, prepare, verify, escalate or monitor). An existing file is never overwritten.
 - `check_flags` lists the rule failures: labels over 6 words, an action that does not start with a verb, a risk-parameter or policy decision (changing margin, haircuts, limits or rules), a legal or regulatory decision, a possible firm name, or a number.
 - Review each row: `decision` (`approve`, `edit` or `reject`) and `reviewer`; for `edit`, fill the `corrected_*` columns (`corrected_action_k_kind` changes only an action's category). Only reviewed rows that pass the checks reach the dashboard.
 

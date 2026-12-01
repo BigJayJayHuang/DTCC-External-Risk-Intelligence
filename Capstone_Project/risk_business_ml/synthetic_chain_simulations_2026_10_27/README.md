@@ -1,25 +1,23 @@
-> **范围已更正（2026-10-27）：** 本文件是此前的广泛假设实验，不再作为“仅补缺失数据”的当前结果。已有真实数据的环节不使用生成值替代。请以[真实数据优先修正版](../synthetic_data_scope_revision_2026_10_27/README.md)及56条逐环节清单为准；原数值留作历史程序实验。
+> **Scope corrected (2026-10-27):** This is an earlier, broad hypothetical batch, not the current missing-data-only study. Observed fields must never be replaced by generated values. Use the [real-data-first revision](../synthetic_data_scope_revision_2026_10_27/README.md) and its 56-chain step-level ledger instead; the original numbers are kept only as historical implementation experiments.
 
-> **Scope corrected (2026-10-27):** This is the earlier broad hypothetical batch, not the current missing-data-only study. Observed fields must not be replaced. Use the [real-data-first revision](../synthetic_data_scope_revision_2026_10_27/README.md) and its56-chain step-level ledger. Original numbers remain historical implementation experiments.
+# Synthetic chain simulations
 
-# Synthetic Chain Simulations / 传导链情景模拟
+**SIMULATED ONLY.** Configuration, data, programs, results and checks for the 3 models are in this folder. Nothing was written to the real business database, original validation statuses were not changed, and nothing was pushed to GitHub automatically.
 
-**SIMULATED ONLY / 全部为假设模拟**。3个模型的配置、数据、程序、结果和检查集中在本文件夹；没有写入真实业务数据库，没有改变原验证状态，也没有自动推送到GitHub。
+Start with **[Results](RESULTS_EN.md)**.
 
-Start with **[中文结果](RESULTS_CN.md)** or **[English results](RESULTS_EN.md)**.
-
-| Folder / 目录 | Content / 内容 |
+| Folder | Contents |
 |---|---|
-| `src/` | Three engines, runner, output builder, independent audits and SQL queries. 三个引擎、运行与独立核查程序。 |
-| `config/` | Plan, defaults, seeds and engine hashes frozen before calculations. 计算前冻结的设置。 |
-| `inputs/` | Public reference/evidence and original-artifact protection hashes. 公开参照与真实文件保护校验值。 |
-| `data/` | Tagged synthetic CSVs and separate `synthetic_scenarios.sqlite3`. 标注为模拟的CSV与独立数据库。 |
-| `results/` | Scenario summary, controls, assumptions, audits and simulation-only status. 汇总、假设与检查。 |
-| `figures/` | Exportable static scenario figures, all labelled SIMULATED. 所有图均标明模拟。 |
+| `src/` | Three engines, runner, output builder, independent audits and SQL queries. |
+| `config/` | Plan, defaults, seeds and engine hashes frozen before calculation. |
+| `inputs/` | Public reference evidence and original-artifact protection hashes. |
+| `data/` | Tagged synthetic CSVs and a separate `synthetic_scenarios.sqlite3`. |
+| `results/` | Scenario summary, controls, assumptions, audits and simulation-only status. |
+| `figures/` | Static scenario figures, all labelled SIMULATED. |
 
-## Run / 运行
+## Run
 
-Python3.12+ with `requirements.txt` (execution used Python3.13; versions in the receipt).
+Python 3.12+ with `requirements.txt` (execution used Python 3.13; versions in the receipt).
 From this folder:
 
 ```bash

@@ -1,15 +1,15 @@
-# 样例验证记录
+# Sample validation record
 
-验证日期：2026-09-25。实际采集在本地执行，未部署到 DevX。
+Validation date: 2026-09-25. Collection ran locally and was not deployed to DevX.
 
-- 第一次真实抓取：5 个来源成功，新增 75 条文档。
-- 第二次真实抓取：5 个来源成功，新增 0 条、更新 0 条、未变化 75 条。
-- SQLite 累计：75 条唯一文档、75 个初始内容版本。
-- 9 项离线合成测试通过，包含时区、缺失时间、错误页面、危险链接、关键词边界、重复运行、版本历史和部分失败。
-- 已逐条核对原始响应文件存在且与 SHA-256 一致；事件时间、严重程度和业务影响分析保持空值。
-- 浏览器已打开结果预览并检查首屏显示。
+- First real fetch: 5 sources succeeded, 75 new documents.
+- Second real fetch: 5 sources succeeded, 0 new, 0 updated, 75 unchanged.
+- SQLite Cumulative: 75 unique documents and 75 initial content versions.
+- 9 offline synthetic tests passed, covering time zones, missing times, error pages, unsafe links, keyword boundaries, repeated runs, version history and partial failure.
+- Every raw response file was checked to exist and match its SHA-256; event time, severity and business impact fields remain empty.
+- The results preview was opened in a browser and the first screen was checked.
 
-## 本次来源计数
+## Source counts for this run
 
 - fed_press: 20
 - sec_press: 20
@@ -17,10 +17,10 @@
 - ecb_press: 15
 - bis_press: 10
 
-## 数据质量提示
+## Data quality hints
 
 - feed_summary_may_be_truncated: 19
 - feed_summary_repeats_title: 20
 - missing_feed_summary: 25
 
-这些提示说明订阅内容不完整，不能把采集成功等同于已获得全文或完成风险分析。
+These hints show that feed content is incomplete; a successful collection is not the same as having full text or a completed risk analysis.

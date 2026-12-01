@@ -19,7 +19,7 @@
               "new_information": null,
               "same_as_event_id": null,
               "title": "Non-US market to shorten stock settlement to T+1 in 2028",
-              "summary": "A non-US market (source outlet is Korean: 아시아경제) is reported to be shortening its stock settlement cycle to T+1 in 2028, with sellers to receive proceeds the next day. No link to US markets, DTCC, NSCC or DTC is stated in the article.",
+              "summary": "A non-US market (source outlet is Korean: Asia Economy) is reported to be shortening its stock settlement cycle to T+1 in 2028, with sellers to receive proceeds the next day. No link to US markets, DTCC, NSCC or DTC is stated in the article.",
               "card_ids": [
                 "ECS-SET-01"
               ],
@@ -31,13 +31,13 @@
               "effect_date": "2028-01-01",
               "stage": null,
               "source_tier": "other",
-              "outlet": "아시아경제",
+              "outlet": "Asia Economy",
               "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tMXJMMHdSUTVyc3BzcDRfUEU2Z0dWV0Z5V2k0d0NNUG1IMHNQQnpkZUYyczdzTTZrc1BIRFl1ZFE3aGdMWVo2Q1JJU1lwekh3QlE2OGE3YU11N0hXYnVXdmFnajM?oc=5",
               "evidence_quotes": [
                 "Stock Settlement Cycle to Be Shortened to 'T+1' in 2028... Sellers to Receive Proceeds the Next Day"
               ],
               "confidence": 0.35,
-              "notes": "headline_only. Outlet is Korean (아시아경제), suggesting this refers to the South Korean market, not US markets. No link to US markets, DTCC, NSCC or DTC is stated. Geography set to non_us. ECS-SET-01 is technically a match for settlement cycle changes but the card scope note specifies US cash equities settling at NSCC/DTC; relevance is marginal. Reach set to 0 (single non-US market). Effect date of 2028-01-01 is approximate as no specific date is given in the headline."
+              "notes": "headline_only. Outlet is Korean (Asia Economy), suggesting this refers to the South Korean market, not US markets. No link to US markets, DTCC, NSCC or DTC is stated. Geography set to non_us. ECS-SET-01 is technically a match for settlement cycle changes but the card scope note specifies US cash equities settling at NSCC/DTC; relevance is marginal. Reach set to 0 (single non-US market). Effect date of 2028-01-01 is approximate as no specific date is given in the headline."
             },
             "type": "tool_use"
           }

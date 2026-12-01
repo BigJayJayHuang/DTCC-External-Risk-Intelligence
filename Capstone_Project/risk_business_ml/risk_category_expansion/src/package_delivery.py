@@ -19,7 +19,7 @@ def package():
     with zipfile.ZipFile(ARCHIVE) as archive:
         assert archive.testzip() is None
         names=archive.namelist()
-        required=['十二类风险关联分析_中文说明.md','Twelve_Risk_Families_FICC_ECS.ipynb',
+        required=['Twelve_Risk_Families_Association_Analysis.md','Twelve_Risk_Families_FICC_ECS.ipynb',
                   'source_manifest.json','reused_input_manifest.json','README.md','requirements.txt',
                   'results/expanded_risk_business_associations.csv','results/validation_checks.json',
                   'data/expanded_risk_observations.csv','results/figures/twelve_family_revenue_heatmap.png']

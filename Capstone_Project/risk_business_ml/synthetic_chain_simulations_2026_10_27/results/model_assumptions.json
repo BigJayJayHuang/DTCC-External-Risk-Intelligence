@@ -144,7 +144,7 @@
       {
         "scenario_id": "tba_baseline",
         "scenario_label_en": "Baseline, no deferral",
-        "scenario_label_cn": "基准：无延期",
+        "scenario_label_cn": "Baseline, no deferral",
         "shock_level": 0.0,
         "start": 20,
         "end": 19,
@@ -153,7 +153,7 @@
       {
         "scenario_id": "tba_transient_delay",
         "scenario_label_en": "Transient settlement deferral",
-        "scenario_label_cn": "短期交收延期",
+        "scenario_label_cn": "Transient settlement deferral",
         "shock_level": 0.4,
         "start": 20,
         "end": 29,
@@ -162,7 +162,7 @@
       {
         "scenario_id": "tba_prolonged_delay",
         "scenario_label_en": "Prolonged settlement deferral",
-        "scenario_label_cn": "持续交收延期",
+        "scenario_label_cn": "Prolonged settlement deferral",
         "shock_level": 0.8,
         "start": 15,
         "end": 44,
@@ -171,7 +171,7 @@
       {
         "scenario_id": "tba_earlier_recovery",
         "scenario_label_en": "Same initial shock, earlier recovery",
-        "scenario_label_cn": "相同初始冲击、提前恢复",
+        "scenario_label_cn": "Same initial shock, earlier recovery",
         "shock_level": 0.8,
         "start": 15,
         "end": 29,
@@ -180,7 +180,7 @@
       {
         "scenario_id": "tba_unrelated_event",
         "scenario_label_en": "Unrelated event, no exposure",
-        "scenario_label_cn": "无关事件、没有暴露",
+        "scenario_label_cn": "Unrelated event, no exposure",
         "shock_level": 0.0,
         "start": 20,
         "end": 19,
@@ -189,7 +189,7 @@
       {
         "scenario_id": "tba_severity_20",
         "scenario_label_en": "Assumed deferral fraction 20%",
-        "scenario_label_cn": "假设延期比例20%",
+        "scenario_label_cn": "Assumed deferral fraction 20%",
         "shock_level": 0.2,
         "start": 20,
         "end": 34,
@@ -198,7 +198,7 @@
       {
         "scenario_id": "tba_severity_40",
         "scenario_label_en": "Assumed deferral fraction 40%",
-        "scenario_label_cn": "假设延期比例40%",
+        "scenario_label_cn": "Assumed deferral fraction 40%",
         "shock_level": 0.4,
         "start": 20,
         "end": 34,
@@ -207,7 +207,7 @@
       {
         "scenario_id": "tba_severity_60",
         "scenario_label_en": "Assumed deferral fraction 60%",
-        "scenario_label_cn": "假设延期比例60%",
+        "scenario_label_cn": "Assumed deferral fraction 60%",
         "shock_level": 0.6,
         "start": 20,
         "end": 34,
@@ -216,7 +216,7 @@
       {
         "scenario_id": "tba_severity_80",
         "scenario_label_en": "Assumed deferral fraction 80%",
-        "scenario_label_cn": "假设延期比例80%",
+        "scenario_label_cn": "Assumed deferral fraction 80%",
         "shock_level": 0.8,
         "start": 20,
         "end": 34,
@@ -225,7 +225,7 @@
       {
         "scenario_id": "tba_share_25_baseline",
         "scenario_label_en": "Assumed TBA share 25%, baseline",
-        "scenario_label_cn": "假设TBA份额25%、基准",
+        "scenario_label_cn": "Assumed TBA share 25%, baseline",
         "shock_level": 0.0,
         "start": 20,
         "end": 19,
@@ -234,7 +234,7 @@
       {
         "scenario_id": "tba_share_25_delay",
         "scenario_label_en": "Assumed TBA share 25%, prolonged deferral",
-        "scenario_label_cn": "假设TBA份额25%、持续延期",
+        "scenario_label_cn": "Assumed TBA share 25%, prolonged deferral",
         "shock_level": 0.8,
         "start": 15,
         "end": 44,
@@ -243,7 +243,7 @@
       {
         "scenario_id": "tba_share_75_baseline",
         "scenario_label_en": "Assumed TBA share 75%, baseline",
-        "scenario_label_cn": "假设TBA份额75%、基准",
+        "scenario_label_cn": "Assumed TBA share 75%, baseline",
         "shock_level": 0.0,
         "start": 20,
         "end": 19,
@@ -252,7 +252,7 @@
       {
         "scenario_id": "tba_share_75_delay",
         "scenario_label_en": "Assumed TBA share 75%, prolonged deferral",
-        "scenario_label_cn": "假设TBA份额75%、持续延期",
+        "scenario_label_cn": "Assumed TBA share 75%, prolonged deferral",
         "shock_level": 0.8,
         "start": 15,
         "end": 44,

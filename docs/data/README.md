@@ -112,7 +112,7 @@ Each item belongs to one snapshot. To show week-over-week change, write the same
 | `needs_human_signoff` | no | bool | `true` shows a "Pending review" badge |
 | `analysis_status` | no | string | `pending_llm`: no narrative step for the week. `pending_review`: an AI draft exists but is not approved, so the text is null and the page shows "Analysis pending review". `template`: fixed non-AI text for cards without a scored shock. `ai_reviewed`: AI-drafted text approved or edited by an analyst |
 | `shared_signal` | no | string[] | card_ids of other cards whose S comes from the same signal field (e.g. `sofr_effr_adjusted`); shows "Signal shared with …" |
-| `card_id` | no | string | final16 card id; the validator checks each card/business-line pair against `card_lines.csv` |
+| `card_id` | no | string | final 16 card id; the validator checks each card/business-line pair against `card_lines.csv` |
 | `risk_family` | yes | string | One of DTCC's 12 risk families (exact names): Business Continuity, Cybersecurity and Information Protection, Information Technology, Data Management, Processing and Operations, Clearing and Settlement Financial Risks, Corporate Financial, Model, Legal and Regulatory Compliance, Third Party Risk, Human Capital and People, Strategic. From `card_lines.csv`; display only |
 | `risk_subfamily` | no | string or `null` | Clearing and Settlement Financial Risks: Credit, Liquidity or Margin and Collateral; Strategic: AI adoption. The card tag reads "<short label> · <sub-family>" |
 | `risk_category_legacy` | no | string | The earlier label (Market, Liquidity, Credit, Regulatory, Operational, Cyber), kept for reference |

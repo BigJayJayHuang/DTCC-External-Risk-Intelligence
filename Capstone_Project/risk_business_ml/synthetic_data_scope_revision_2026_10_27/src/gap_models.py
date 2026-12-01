@@ -147,14 +147,14 @@ def normalized_addon(shares,normalized_total=100.0,threshold_units=10.0,rate=0.2
 
 def _scenario_definitions():
     labels={
-        'auction_missing_cash':('真实发行日供给→缺失现金约束','Observed issue-date supply → missing cash constraint'),
-        'tba_missing_ladder':('真实MBSD总存量→缺失TBA期限分解','Observed broad MBSD stock → missing TBA maturity decomposition'),
-        'concentration_missing_members':('真实前五会员平均份额→缺失组内配置','Observed top-five average share → missing within-group composition')}
-    roles=[('baseline','基准假设','Baseline assumptions'),('stress','缺失环节压力假设','Missing-link stress assumptions'),
-           ('mitigation','缺失环节缓解假设','Missing-link mitigation assumptions'),('unrelated','无关事件对照','Unrelated-event control'),
-           ('sensitivity','缺失参数敏感性','Missing-parameter sensitivity')]
+        'auction_missing_cash':('real issue-date supply → missing cash constraint','Observed issue-date supply → missing cash constraint'),
+        'tba_missing_ladder':('real MBSD total stock → missing TBA maturity breakdown','Observed broad MBSD stock → missing TBA maturity decomposition'),
+        'concentration_missing_members':('real top-five member average share → missing within-group allocation','Observed top-five average share → missing within-group composition')}
+    roles=[('baseline','baseline assumption','Baseline assumptions'),('stress','missing-step stress assumption','Missing-link stress assumptions'),
+           ('mitigation','missing-step mitigation assumption','Missing-link mitigation assumptions'),('unrelated','Unrelated-event control','Unrelated-event control'),
+           ('sensitivity','missing parameter sensitivity','Missing-parameter sensitivity')]
     return [{'scenario_id':'gap_'+model+'_'+role,'model_id':model,'role':role,
-             'label_cn':cn+'：'+rcn,'label_en':en+': '+ren} for model,(cn,en) in labels.items() for role,rcn,ren in roles]
+             'label_cn':cn+':'+rcn,'label_en':en+': '+ren} for model,(cn,en) in labels.items() for role,rcn,ren in roles]
 
 def run_experiment(seed:int,replications:int,source_root=None):
     if int(replications)!=replications or replications<1:raise ValueError('Positive integer replications required')

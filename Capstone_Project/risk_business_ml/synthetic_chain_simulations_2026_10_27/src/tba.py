@@ -115,17 +115,17 @@ def simulate_ladder(
 def scenario_definitions(base_share: float = 0.5) -> list[dict]:
     """Declare cases before computation, including unexposed and severity cases."""
     cases = [
-        dict(scenario_id='tba_baseline', scenario_label_en='Baseline, no deferral', scenario_label_cn='基准：无延期', shock_level=0.0, start=20, end=19, share=base_share),
-        dict(scenario_id='tba_transient_delay', scenario_label_en='Transient settlement deferral', scenario_label_cn='短期交收延期', shock_level=0.4, start=20, end=29, share=base_share),
-        dict(scenario_id='tba_prolonged_delay', scenario_label_en='Prolonged settlement deferral', scenario_label_cn='持续交收延期', shock_level=0.8, start=15, end=44, share=base_share),
-        dict(scenario_id='tba_earlier_recovery', scenario_label_en='Same initial shock, earlier recovery', scenario_label_cn='相同初始冲击、提前恢复', shock_level=0.8, start=15, end=29, share=base_share),
-        dict(scenario_id='tba_unrelated_event', scenario_label_en='Unrelated event, no exposure', scenario_label_cn='无关事件、没有暴露', shock_level=0.0, start=20, end=19, share=base_share),
+        dict(scenario_id='tba_baseline', scenario_label_en='Baseline, no deferral', scenario_label_cn='baseline: no extension', shock_level=0.0, start=20, end=19, share=base_share),
+        dict(scenario_id='tba_transient_delay', scenario_label_en='Transient settlement deferral', scenario_label_cn='short settlement extension', shock_level=0.4, start=20, end=29, share=base_share),
+        dict(scenario_id='tba_prolonged_delay', scenario_label_en='Prolonged settlement deferral', scenario_label_cn='persistent settlement extension', shock_level=0.8, start=15, end=44, share=base_share),
+        dict(scenario_id='tba_earlier_recovery', scenario_label_en='Same initial shock, earlier recovery', scenario_label_cn='same initial shock, early recovery', shock_level=0.8, start=15, end=29, share=base_share),
+        dict(scenario_id='tba_unrelated_event', scenario_label_en='Unrelated event, no exposure', scenario_label_cn='unrelated event, no exposure', shock_level=0.0, start=20, end=19, share=base_share),
     ]
     for severity in [0.2, 0.4, 0.6, 0.8]:
-        cases.append(dict(scenario_id=f'tba_severity_{int(100*severity):02}', scenario_label_en=f'Assumed deferral fraction {severity:.0%}', scenario_label_cn=f'假设延期比例{severity:.0%}', shock_level=severity, start=20, end=34, share=base_share))
+        cases.append(dict(scenario_id=f'tba_severity_{int(100*severity):02}', scenario_label_en=f'Assumed deferral fraction {severity:.0%}', scenario_label_cn=f'hypothetical extension share{severity:.0%}', shock_level=severity, start=20, end=34, share=base_share))
     for share in [0.25, 0.75]:
-        cases.append(dict(scenario_id=f'tba_share_{int(100*share):02}_baseline', scenario_label_en=f'Assumed TBA share {share:.0%}, baseline', scenario_label_cn=f'假设TBA份额{share:.0%}、基准', shock_level=0.0, start=20, end=19, share=share))
-        cases.append(dict(scenario_id=f'tba_share_{int(100*share):02}_delay', scenario_label_en=f'Assumed TBA share {share:.0%}, prolonged deferral', scenario_label_cn=f'假设TBA份额{share:.0%}、持续延期', shock_level=0.8, start=15, end=44, share=share))
+        cases.append(dict(scenario_id=f'tba_share_{int(100*share):02}_baseline', scenario_label_en=f'Assumed TBA share {share:.0%}, baseline', scenario_label_cn=f'hypothetical TBA share{share:.0%}, baseline', shock_level=0.0, start=20, end=19, share=share))
+        cases.append(dict(scenario_id=f'tba_share_{int(100*share):02}_delay', scenario_label_en=f'Assumed TBA share {share:.0%}, prolonged deferral', scenario_label_cn=f'hypothetical TBA share{share:.0%}, persistent extension', shock_level=0.8, start=15, end=44, share=share))
     return cases
 
 

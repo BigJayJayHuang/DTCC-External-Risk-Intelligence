@@ -105,21 +105,21 @@ def build(lang):
     p=doc.add_paragraph(style='Title');font(p.add_run(copy['title']),23,True)
     p.paragraph_format.space_after=Pt(10)
     para(doc,copy['subtitle'],size=11)
-    para(doc,'2026年10月6日   数据观察截至2026Q2' if cn else 'October 6, 2026   Observations through 2026Q2',size=9.5)
-    para(doc,'事后扩展的探索性研究' if cn else 'Post-result exploratory extension',size=9.5)
+    para(doc,'2026 October 6, 2026   data observed through 2026Q2' if cn else 'October 6, 2026   Observations through 2026Q2',size=9.5)
+    para(doc,'Post-hoc exploratory study' if cn else 'Post-result exploratory extension',size=9.5)
     for si,section in enumerate(copy['sections']):
         if si in [1,2,3,4]:doc.add_page_break()
         heading(doc,section['heading'])
         for text in section['paragraphs']:para(doc,text)
         if si==2:
-            headers=['指标','公式','窗口及单位','解释限制'] if cn else ['Measure','Formula','Window and unit','Interpretation limit']
+            headers=['indicator','Formula','Window and unit','Interpretation limits'] if cn else ['Measure','Formula','Window and unit','Interpretation limit']
             rows=[[C['outcome_labels'][f[0]][idx],f[1],f[2 if cn else 3],f[4 if cn else 5]] for f in C['fields']]
             table(doc,headers,rows,[1.45,1.6,1.2,2.42])
         if si==3:
             picture(doc,'period_and_lag_comparison.png',
-                '图1 不同时期与滞后下的相关性  后续期只有六对观察' if cn else 'Figure 1 Associations by period and lag  The later sample has only six pairs',
+                'Figure 1 Correlations across periods and lags  the later period has only six pairs' if cn else 'Figure 1 Associations by period and lag  The later sample has only six pairs',
                 'Earlier and later Spearman correlations for GSD and MBSD Treasury changes versus peak VM, and NSCC VIX versus peak VM.')
-            case_heading=heading(doc,'展示案例的完整统计' if cn else 'Complete statistics for displayed cases',level=2)
+            case_heading=heading(doc,'Full statistics for the display cases' if cn else 'Complete statistics for displayed cases',level=2)
             case_heading.paragraph_format.page_break_before=True
             case_keys=[]
             for ci,r in enumerate(C['cases'][::2]):
@@ -127,22 +127,22 @@ def build(lang):
                 desc=f"{key}  {r['entity']}  {C['indicator_labels'][r['indicator']][idx]} → {C['outcome_labels'][r['outcome']][idx]}"
                 case_keys.append(desc)
             para(doc,'\n'.join(case_keys),size=9.5)
-            headers=['案例','滞后','n','rho','BH q','95%区间','较早rho','后续rho'] if cn else ['Case','Lag','n','rho','BH q','95% interval','Earlier rho','Later rho']
+            headers=['Case','Lag','n','rho','BH q','95% Interval','Earlier rho','Later rho'] if cn else ['Case','Lag','n','rho','BH q','95% interval','Earlier rho','Later rho']
             rows=[]
             for ci,r in enumerate(C['cases']):
                 rows.append([chr(65+ci//2),r['lag'],r['n'],f"{r['rho']:.3f}",f"{r['q']:.3f}",f"{r['ci95_low']:.3f} to {r['ci95_high']:.3f}",f"{r['rho_earlier']:.3f}",f"{r['rho_later']:.3f}"])
             table(doc,headers,rows,[.48,.48,.35,.62,.62,1.58,1.06,1.08],numeric=[1,2,3,4,6,7])
-            para(doc,'滞后0为同季度，1为下一季度。区间来自全样本四季度移动区块bootstrap。较早结果季度截至2024Q4，后续为2025Q1至2026Q2。q在全样本294项比较中校正。' if cn else 'Lag 0 is same-quarter; lag 1 is next-quarter. Intervals use the full-sample four-quarter moving-block bootstrap. Earlier target quarters end in 2024Q4; later targets are 2025Q1–2026Q2. q-values adjust the full family of 294 comparisons.',size=9)
+            para(doc,'Lag 0 is same quarter and 1 is next quarter. Intervals come from a full-sample four-quarter moving block bootstrap. Earlier outcome quarters run through 2024Q4, later ones 2025Q1 to 2026Q2. q is corrected across the 294 full-sample comparisons.' if cn else 'Lag 0 is same-quarter; lag 1 is next-quarter. Intervals use the full-sample four-quarter moving-block bootstrap. Earlier target quarters end in 2024Q4; later targets are 2025Q1–2026Q2. q-values adjust the full family of 294 comparisons.',size=9)
         if si==4:
             picture(doc,'same_quarter_cases.png',
-                '图2 全样本同季度相关性与95%区间  虚线为原研究的0.3方向门槛  不代表因果或验证通过' if cn else 'Figure 2 Full-sample same-quarter associations and 95% intervals  The dashed line marks the original 0.3 directional threshold  It does not establish causality or validation',
+                'Figure 2 Full-sample same-quarter correlations with 95% intervals  the dashed line is the original 0.3 direction threshold  not causation or a validation pass' if cn else 'Figure 2 Full-sample same-quarter associations and 95% intervals  The dashed line marks the original 0.3 directional threshold  It does not establish causality or validation',
                 'Six predefined same-quarter correlations with four-quarter block-bootstrap confidence intervals; wide intervals and mixed signs show uncertainty.')
         if si==6:
             for source in C['sources']:
                 p=doc.add_paragraph();p.paragraph_format.space_after=Pt(5)
                 hyperlink(p,source['label'],source['url'])
-            heading(doc,'可复现文件' if cn else 'Reproducible files',level=2)
-            para(doc,'分析程序 src/analyze_responses.py\n原始字段 data/response_cell_evidence.csv\n全部结果 results/response_correlations.csv\n来源记录 source_manifest.json' if cn else 'Analysis script src/analyze_responses.py\nRaw field evidence data/response_cell_evidence.csv\nComplete results results/response_correlations.csv\nSource manifest source_manifest.json',size=9)
+            heading(doc,'Reproducible files' if cn else 'Reproducible files',level=2)
+            para(doc,'Analysis program src/analyze_responses.py\n Original fields data/response_cell_evidence.csv\n All results results/response_correlations.csv\n Source records source_manifest.json' if cn else 'Analysis script src/analyze_responses.py\nRaw field evidence data/response_cell_evidence.csv\nComplete results results/response_correlations.csv\nSource manifest source_manifest.json',size=9)
     f=sec.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
     font(f.add_run('Capstone  |  '),8)
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');f._p.append(field)

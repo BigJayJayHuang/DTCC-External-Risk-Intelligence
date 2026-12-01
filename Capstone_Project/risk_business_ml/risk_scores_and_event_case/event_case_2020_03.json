@@ -1,10 +1,10 @@
 {
   "event_id": "covid-market-stress-2020-03",
-  "event_name_zh": "2020年3月疫情引发的市场流动性与波动冲击",
+  "event_name_zh": "2020 March 2020 market liquidity and volatility shock triggered by the pandemic",
   "event_start": "2020-03-01",
   "event_end": "2020-03-31",
   "scoring_quarter": "2020Q1",
-  "event_window_note": "月份表示案例观察范围，不是单一新闻的精确发生日；季度指数包含2020年1至3月。",
+  "event_window_note": "The month shows the case observation range, not the exact date of a single news item; the quarterly index covers January to March 2020.",
   "scoring_is_retrospective": true,
   "not_a_2020_point_in_time_prediction": true,
   "financial_monitoring_indices": {
@@ -44,24 +44,24 @@
   ],
   "transmission_chains": {
     "FICC_GSD": [
-      "疫情与现金需求上升",
-      "国债卖出、重新定价及流动性压力",
-      "现金国债与回购清算活动、头寸风险进入GSD",
-      "清算量与担保义务带来容量、保证金与流动性管理压力",
-      "实际维持有序清算结算；不能推断已发生损失"
+      "Pandemic and rising cash demand",
+      "Treasury selling, repricing and liquidity stress",
+      "Cash Treasury and repo clearing activity and position risk enter GSD",
+      "Clearing volume and guarantee obligations create capacity, margin and liquidity management pressure",
+      "Orderly clearing and settlement actually maintained; losses cannot be inferred"
     ],
     "FICC_MBSD": [
-      "疫情与现金需求上升",
-      "机构MBS价差与波动压力",
-      "会员MBS头寸及保证金管理压力可能进入MBSD",
-      "具体保证金增幅及损失没有本案可核实的月度量化证据"
+      "Pandemic and rising cash demand",
+      "Agency MBS spread and volatility stress",
+      "Member MBS positions and margin management pressure may enter MBSD",
+      "No verifiable monthly quantitative evidence of specific margin increases or losses in this case"
     ],
     "ECS_NSCC_DTC": [
-      "市场波动及交易变化",
-      "券商未结算股票与ETF头寸变化",
-      "NSCC担保敞口与风险保证金管理",
-      "会员现金及证券交付需求影响DTC结算环节",
-      "延迟或违约属于条件性风险；本案没有DTC损失或失败率的直接证据"
+      "Market volatility and trading changes",
+      "Changes in broker unsettled equity and ETF positions",
+      "NSCC Guaranteed exposure and risk margin management",
+      "Member cash and securities delivery needs affect the DTC settlement step",
+      "Delays or defaults are conditional risks; this case has no direct evidence of DTC losses or fail rates"
     ]
   },
   "sources": {

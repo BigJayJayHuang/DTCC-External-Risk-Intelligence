@@ -1,6 +1,6 @@
 # Twelve risk families: FICC / ECS associations
 
-Start with 十二类风险关联分析_中文说明.md or the executed notebook.
+Start with Twelve_Risk_Families_Association_Analysis.md or the executed notebook.
 
 The package contains 20 distinct risk indicators across 12 taxonomy families, 26 scoped series, 572 quarterly observations, and 482 same/next-quarter comparisons against 13 business series. ECS is represented separately by NSCC and DTC. These are exploratory associations, not causal effects or calibrated loss scores. All 482 comparisons fail exploratory BH FDR 5%.
 

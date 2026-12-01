@@ -42,12 +42,12 @@ DEFAULT_CONFIG = {
 }
 
 MODELS = {
-    'gsd_default': ('FICC-GSD-06', '违约资源与假设剩余损失分配', 'Default resources and hypothetical residual allocation'),
-    'cns_closeout': ('ECS-NSCC-06', 'CNS多空头寸平仓', 'CNS long/short close-out'),
-    'gcf_deadline': ('FICC-GSD-05', 'GCF抵押品及现金到期门槛', 'GCF collateral/cash deadline gates'),
-    'auction_funding': ('FICC-GSD-10', '拍卖发行日资金集中', 'Auction issue-date funding concentration'),
-    'dtc_bank': ('ECS-DTC-02', 'DTC结算银行汇总净额门槛', 'DTC settling-bank aggregate gate'),
-    'nscc_bank': ('ECS-NSCC-07', 'NSCC结算银行汇总净额门槛', 'NSCC settling-bank aggregate gate'),
+    'gsd_default': ('FICC-GSD-06', 'Default resources and hypothetical residual loss allocation', 'Default resources and hypothetical residual allocation'),
+    'cns_closeout': ('ECS-NSCC-06', 'CNS Long/short position close-out', 'CNS long/short close-out'),
+    'gcf_deadline': ('FICC-GSD-05', 'GCF Collateral and cash maturity gate', 'GCF collateral/cash deadline gates'),
+    'auction_funding': ('FICC-GSD-10', 'Auction issue-date funding concentration', 'Auction issue-date funding concentration'),
+    'dtc_bank': ('ECS-DTC-02', 'DTC Settlement bank aggregate net gate', 'DTC settling-bank aggregate gate'),
+    'nscc_bank': ('ECS-NSCC-07', 'NSCC Settlement bank aggregate net gate', 'NSCC settling-bank aggregate gate'),
 }
 
 
@@ -230,12 +230,12 @@ def settling_bank_gate(participants, *, service, bank_acceptance_min, deadline_m
 
 def _scenario_specs():
     specs=[]
-    role_names=[('baseline','基准','Baseline'),('shock','冲击','Shock'),('mitigation','同一冲击与缓解','Same shock with mitigation'),
-                ('unrelated','无关事件对照','Unrelated-event control'),('sensitivity_low','较低冲击假设','Lower stress assumption'),
-                ('sensitivity_high','较高冲击假设','Higher stress assumption')]
+    role_names=[('baseline','Baseline','Baseline'),('shock','Shock','Shock'),('mitigation','Same shock with mitigation','Same shock with mitigation'),
+                ('unrelated','Unrelated-event control','Unrelated-event control'),('sensitivity_low','Lower shock assumption','Lower stress assumption'),
+                ('sensitivity_high','Higher shock assumption','Higher stress assumption')]
     for model,(_,cn,en) in MODELS.items():
         for role,rcn,ren in role_names:
-            specs.append({'scenario_id':'df_'+model+'_'+role,'model_id':model,'label_cn':cn+'：'+rcn,
+            specs.append({'scenario_id':'df_'+model+'_'+role,'model_id':model,'label_cn':cn+':'+rcn,
                           'label_en':en+': '+ren,'role':role})
     return specs
 
@@ -352,12 +352,12 @@ def run_experiment(seed:int, replications:int, config:dict|None=None):
     check('gcf_censoring_partition',all(int(r['late_completed'])+int(r['unfinished_at_horizon'])<=1 for r in g.to_dict('records')),'Late completed and unfinished are distinct states')
     check('seed_text',all(isinstance(s,str) for s in inputframe.scenario_seed),'Unsigned seeds retain exact text')
     scopes={
-        'gsd_default':('违约后自有资源与剩余损失的假设分配','Conditional own-resource use and toy residual allocation after activated default','未复制官方损失瀑布、评估周期、法定分摊上限或违约发生率','Does not reproduce official waterfall, assessment periods, legal caps or default incidence'),
-        'cns_closeout':('假设多空头寸在延迟平仓中的不利价格变化','Adverse repricing of hypothetical long/short positions during delayed close-out','未建模实际CNS头寸、买入成交深度、真实市场路径或违约发生率','No actual CNS positions, buy-in depth, historical paths or default incidence'),
-        'gcf_deadline':('虚拟分配单位的现金与抵押品共同到期门槛','Joint cash/collateral deadlines on hypothetical allocation units','未计算官方费用；未复制GCF净头寸方向与实际日内优化','No official fees; no production GCF position-side netting or intraday optimization'),
-        'auction_funding':('已假设净额后的发行日现金义务集中','Concentration of assumed netted issue-date cash obligations','未估计拍卖尾差因果作用、实际获配、证券交付或净额率','No auction-tail causal estimate, actual awards, security-delivery leg or netting ratio'),
-        'dtc_bank':('DTC专属虚拟银行映射与日终确认门槛','DTC-only hypothetical bank mapping and end-day acknowledgement gate','未复制Fedwire交易、真实结算银行应急安排或银行违约概率','No actual Fedwire transfers, bank contingency arrangements or default probability'),
-        'nscc_bank':('NSCC专属虚拟银行映射与日终确认门槛','NSCC-only hypothetical bank mapping and end-day acknowledgement gate','未复制Fedwire交易；未将DTC结果直接用于NSCC','No actual Fedwire transfers; DTC outcomes are not transferred to NSCC'),
+        'gsd_default':('Hypothetical allocation of own resources and residual losses after default','Conditional own-resource use and toy residual allocation after activated default','Official loss waterfall, assessment cycle, statutory allocation caps or default rates not replicated','Does not reproduce official waterfall, assessment periods, legal caps or default incidence'),
+        'cns_closeout':('Hypothetical adverse price change for long/short positions during delayed close-out','Adverse repricing of hypothetical long/short positions during delayed close-out','Actual CNS positions, buy-in execution depth, real market paths or default rates not modelled','No actual CNS positions, buy-in depth, historical paths or default incidence'),
+        'gcf_deadline':('Joint cash and collateral maturity gate for virtual allocation units','Joint cash/collateral deadlines on hypothetical allocation units','Official fees not computed; GCF net position direction and actual intraday optimization not replicated','No official fees; no production GCF position-side netting or intraday optimization'),
+        'auction_funding':('Concentration of issue-date cash obligations after assumed netting','Concentration of assumed netted issue-date cash obligations','Causal effect of auction tails, actual allotments, securities delivery or netting rate not estimated','No auction-tail causal estimate, actual awards, security-delivery leg or netting ratio'),
+        'dtc_bank':('DTC Dedicated virtual bank mapping and end-of-day confirmation gate','DTC-only hypothetical bank mapping and end-day acknowledgement gate','Fedwire transactions, real settlement bank contingency arrangements or bank default probability not replicated','No actual Fedwire transfers, bank contingency arrangements or default probability'),
+        'nscc_bank':('NSCC Dedicated virtual bank mapping and end-of-day confirmation gate','NSCC-only hypothetical bank mapping and end-day acknowledgement gate','Fedwire transactions not replicated; DTC results not applied directly to NSCC','No actual Fedwire transfers; DTC outcomes are not transferred to NSCC'),
     }
     chain_map=[]
     for model,(chain,_,_) in MODELS.items():

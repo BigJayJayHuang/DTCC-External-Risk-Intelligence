@@ -14,8 +14,8 @@ v1.3 scores the 16 PROPOSED final cards (`risk_business_ml/final16_quarterly_vul
 |---|---|---|
 | Cards | 9 legacy cards | 16 final cards; legacy ids are mapped (§5) |
 | Market S | §3A, §11.1 and §11.2 | **Unchanged.** Same functions, imported from `validation/scoring.py` |
-| Event S | rubric v1.2 (§12.3), S = max(market, event) (§12.4) | **Unchanged** rule; register card ids mapped to final16 ids (D4) |
-| V | PQD only, from chain_confidence fields (§11.4, §12.1, §12.2) | final16 V via `final16_vulnerability.get_v`: PQD or public proxy, as-of (D5) |
+| Event S | rubric v1.2 (§12.3), S = max(market, event) (§12.4) | **Unchanged** rule; register card ids mapped to final 16 ids (D4) |
+| V | PQD only, from chain_confidence fields (§11.4, §12.1, §12.2) | final 16 V via `final16_vulnerability.get_v`: PQD or public proxy, as-of (D5) |
 | Card with no market signal and no active event | S = 1 ("no active event") | **S = null, status `news_not_scanned`** (D1) |
 | Incomplete data week | not checked | **status `data_incomplete`, S = null**, or scored from an active register event (D1, §4) |
 | Human check | S ≥ 4 on an event (rubric) | **any** card-week with S ≥ 4 (D4) |
@@ -125,7 +125,7 @@ The other 10 cards have no market signal.
 
 ## 8. Protected files and approval gate
 
-These must not change in v1.3. `results/scoring/v1.3_indicator/protected_files.json` holds their sha256 at `b34bc3e`, and `validation/test_scoring_v1_3.py` checks them:
+These must not change in v1.3. `results/scoring/v1.3_indicator/protected_files.json` holds their sha 256 at `b34bc3e`, and `validation/test_scoring_v1_3.py` checks them:
 - `validation/scoring.py`
 - `results/scoring/SCORING_SPEC.md`
 - all v1.0–v1.2 `results/scoring/**/weekly_scores*` files
@@ -142,7 +142,7 @@ v1.3 outputs go only under `results/scoring/v1.3_indicator/`.
 | Field | Type | Notes |
 |---|---|---|
 | `record_id` | string | lowercase card id, plus `-<id_suffix>` for multi-line cards |
-| `card_id`, `legacy_v12_cards` | string, string[] | final16 id; mapped v1.2 cards |
+| `card_id`, `legacy_v12_cards` | string, string[] | final 16 id; mapped v1.2 cards |
 | `week`, `week_end` | date | Monday; Friday |
 | `spec_version`, `official` | string, bool | `v1.3-indicator`; false until approved |
 | `title`, `card_status` | string | registry `name_en`; `PROPOSED` |
@@ -168,7 +168,7 @@ Dashboard-only text (transmission steps, sources, display labels) belongs to the
 From `Capstone_Project/`:
 
 - `python -m validation.scoring_v1_3 coverage --week <Monday> [...]` — D1 guard per series; no scores.
-- `python -m validation.scoring_v1_3 register --week <Monday> [...]` — register rows with their final16 ids and active flags; no scores.
+- `python -m validation.scoring_v1_3 register --week <Monday> [...]` — register rows with their final 16 ids and active flags; no scores.
 - `python -m validation.scoring_v1_3 score --week <Monday> [...]` — refused while DRAFT. Once approved it writes `results/scoring/v1.3_indicator/weekly_scores_v1.3_<week>.json`: header (spec status, versions, week, run time) plus `records`, with `official = true`.
 - `python -m pytest -v validation/test_scoring_v1_3.py` — fixture tests, no live data.
 

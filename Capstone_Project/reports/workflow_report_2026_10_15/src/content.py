@@ -1,162 +1,162 @@
 """Parallel Chinese/English workflow explanation; shared facts are frozen separately."""
 
 CN = [
-{'title':'项目目标与交付边界', 'paras':[
-'我们要建立的是一套能够解释外部事件如何影响 DTCC 不同业务的风险情报流程。输入包括公开新闻、市场时间序列和业务披露；输出应是一张张有证据支持的“事件 × 业务线”影响卡片，说明影响可能经哪条路径发生、需要监测什么，以及哪些关键事实仍然未知。',
-'同一条新闻不应直接转成所有业务共同的风险分数。我们先确认事件，再核实它与具体业务、资产、会员或服务提供商的联系，然后区分外部冲击、业务暴露、内部脆弱度和实际业务反应。已有模型与统计检验用于约束这些判断，不能替代业务机制和事件证据。',
-'本报告整理日期为 2026 年 10 月 15 日。模型及 PQD 检验仍使用截至 2026Q2 的冻结数据；公开采集与共享数据库在 10 月 14 日已更新并完成云端运行验证。报告日期不代表所有数据都观察到 10 月 15 日，也不代表今天重新训练了模型。'],
-'table':(['环节','目前完成的工作','仍需补齐的部分'],[
-['公开数据','采集原型、共享数据库、来源记录、十业务线来源映射与每日 GitHub 工作流','动态披露目录和部分网页仍需人工复核'],
-['业务逻辑','FICC 九条传导链及十业务线数据需求和范围','事件级真实暴露、处理量与服务质量证据'],
-['训练与检验','Ridge 对照模型、风险类别扩展、事件检验、PQD 关联和补充检验','新时期数据上的稳定表现与因果识别'],
-['影响评估','可解释的监测框架与候选指标','可靠的跨业务统一评分及自动化事件归因']]),
-'note':'阅读顺序：先看总流程，再看数据和模型如何支持判断，最后看跨业务比较与事件示例。'},
+{'title':'Project goal and delivery boundary', 'paras':[
+'We are building a risk intelligence process that explains how external events affect different DTCC business lines. Inputs include public news, market time series and business disclosures; the output should be a set of evidence-backed“event × business line”impact cards that explain which path an impact might take, what to monitor and which key facts are still unknown.',
+'A single news item should not become one shared risk score for every business line. We first confirm the event, then verify its link to specific business lines, assets, members or service providers, and then separate the external shock, business exposure, internal vulnerability and actual business response. Existing models and statistical tests constrain these judgments; they cannot replace business mechanisms and event evidence.',
+'This report was prepared on October 15, 2026. The models and PQD tests still use frozen data through 2026Q2; public collection and the shared database were updated on October 14 and their cloud run was verified. The report date does not mean all data is observed through October 15, nor that the models were retrained today.'],
+'table':(['Step','Work completed so far','Still to be completed'],[
+['Public data','Collection prototype, shared database, source records, ten-business-line source mapping and daily GitHub workflow','Dynamic disclosure catalogs and some web pages still need manual review'],
+['Business logic','FICC Nine transmission chains and the data needs and scope for the ten business lines','Event-level real exposure, processing volume and service quality evidence'],
+['Training and testing','Ridge baseline models, risk category expansion, event tests, PQD associations and supplemental tests','Stable performance and causal identification on data from new periods'],
+['Impact assessment','Explainable monitoring framework and candidate indicators','Reliable unified cross-business scoring and automated event attribution']]),
+'note':'Reading order: the overall process first, then how data and models support judgments, and finally cross-business comparison and the event example.'},
 
-{'title':'端到端流程图','figure':True,'note':'蓝色表示已有的数据或研究环节；灰色虚线表示仍需整合或验证的业务评估模块。历史检验已经执行，不等于指标、传导路径或风险分数已经验证通过。'},
+{'title':'End-to-end workflow diagram','figure':True,'note':'Blue marks existing data or research steps; grey dashed lines mark business assessment modules still to be integrated or validated. Historical tests have been run, which does not mean the indicators, transmission paths or risk scores are validated.'},
 
-{'title':'从什么数据开始以及如何处理','paras':[
-'我们将信息分成四类，并保留各自的观察频率。新闻说明发生了什么；市场数据说明外部环境如何变化；业务数据说明业务如何反应；风险缓冲数据描述业务在冲击来临前的承受能力。四类数据不能互相替代。[P1–P4]'],
-'table':(['数据层','已使用或收集的输入','处理后的用途'],[
-['公开信息','美联储、SEC、CFTC、ECB、BIS；DTCC 通知；ESMA、FCA、Federal Register 等','保留标题、摘要、来源和时间；形成待复核事件与候选业务标签'],
-['外部市场','FRED 的 SOFR、EFFR、国债收益率、VIX、信用利差等；另有行业与公开技术事件资料','按经济含义构造资金、利率、信用、股市等通道特征'],
-['业务反应','PQD、财务披露、FICC 日度/月度活动、ECS/ITP 月度快照、承销和 RDS 报告','按法律实体、服务、期间和单位建立结果序列'],
-['内部状态','已公开且当时可用的保证金、支付义务、流动性资源和会员集中度','构建业务专属的脆弱度候选；未公开项目保留缺失']]),
+{'title':'What data we start from and how it is processed','paras':[
+'We split information into four types and keep each observation frequency. News says what happened; market data says how the external environment changed; business data says how the business responded; risk-buffer data describes how much the business could absorb before the shock. The four types cannot substitute for each other.[P1–P4]'],
+'table':(['Data layer','Inputs used or collected','Use after processing'],[
+['Public information','Federal Reserve, SEC, CFTC, ECB, BIS; DTCC notices; ESMA, FCA, Federal Register and others','Keep title, summary, source and time; form events for review and candidate business labels'],
+['External markets','FRED SOFR, EFFR, Treasury yields, VIX, credit spreads and more; plus industry and public technology incident material','Build funding, rate, credit, equity and other channel features by economic meaning'],
+['Business response','PQD, financial disclosures, FICC daily/monthly activity, ECS/ITP monthly snapshots, underwriting and RDS reports','Build outcome series by legal entity, service, period and unit'],
+['Internal state','Margin, payment obligations, liquid resources and member concentration that were disclosed and available at the time','Build business-specific vulnerability candidates; undisclosed items stay missing']]),
 'subsections':[
-('清洗与存储规则',[
-'同一公开来源采集一次，通过关联表服务多个业务。文章去重与事件合并分开：相同网址一般对应同一文档；不同报道只有在实体、时间和事件事实一致时，才合并到同一事件 ID，不能只凭关键词自动合并。',
-'分别保存发布时间、事件时间、生效时间、观察期间、首次采集和后续版本。只有日期时不制造 UTC 时点。缺失不填零，季度值不前向填充成日度业务标签。',
-'统一金额单位，区分单季与累计财务值；计算环比前补齐日历季度索引。保留原值、字段定义、单元格或页码、下载链接和哈希。历史修订形成新版本，不覆盖证据。']),
-('时间可用性',[
-'日度特征只能使用当天之前已经公开的信息。季度结果可用于事后研究，但整个季度的最大冲击只有季度结束后才能确定，不能放进季度中某一天的实时预测。'])]},
+('Cleaning and storage rules',[
+'Each public source is collected once and serves several business lines through a link table. Article deduplication and event merging are separate: the same URL usually means the same document; different reports are merged into one event ID only when entity, time and event facts agree, never automatically on keywords alone.',
+'Publication time, event time, effective time, observation period, first collection and later versions are stored separately. A UTC timestamp is not invented when only a date is known. Missing values are not filled with zero, and quarterly values are not carried forward into daily business labels.',
+'Monetary units are standardized and single-quarter and cumulative financial values are distinguished; the calendar-quarter index is completed before computing quarter-on-quarter changes. Raw values, field definitions, cells or page numbers, download links and hashes are kept. Historical revisions create new versions and never overwrite evidence.']),
+('Time availability',[
+'Daily features can only use information published before that day. Quarterly results can be used for after-the-fact research, but the largest shock in a quarter is only known after the quarter ends and cannot enter a real-time forecast for a day within the quarter.'])]},
 
-{'title':'逻辑链与传导路径如何落地','paras':[
-'逻辑链回答“为什么可能有关”；传导路径回答“冲击经过哪些具体对象和业务步骤，最终改变什么结果”。完整链条应写成：事件 → 风险通道 → 受影响的会员或资产 → 具体服务流程 → 可观察结果，并在每一个箭头旁标注支持证据与缺口。逻辑先于变量选择与训练，不能在看到相关性后再补一个因果故事。',
-'例如：回购资金压力 → 相关会员筹资更困难 → 支付保证金或结算款的压力上升 → 若出现支付延误或违约，GSD 可能需要更多应急流动性。市场利差只能支持第一步；会员关系、付款能力和实际应急需求仍要分别核实。[S1, P1]'],
-'table':(['FICC 原有九条链','业务与中间传导环节','应核实的业务结果'],[
-['1 国债市场波动','GSD：价格重估 → 头寸与违约平仓风险 → 保证金调整','保证金要求、追缴、压力暴露；不能直接称为亏损'],
-['2 回购资金压力','GSD：会员融资 → 保证金与结算支付','支付义务、资金来源及覆盖情况'],
-['3 机构财务恶化','GSD/MBSD：先核实会员或清算关系 → 履约能力','真实敞口、付款失败和违约处理证据'],
-['4 机构 MBS 变化','MBSD：价格、久期、凸性和提前还款 → MBS 暴露','MBS 专属价格信号与保证金反应'],
-['5 监管规则变化','GSD 等：适用范围和生效日 → 清算接入与流程调整','业务量、实施负担与合规准备'],
-['6 业务及会员增长','GSD/MBSD：清算规模和集中度 → 资源与容量需求','量、集中度、处理质量与资源变化'],
-['7 关键服务中断','GSD/MBSD：核实依赖 → 交易处理或结算受阻','可用性、延迟、积压和恢复时间'],
-['8 MBS 数据或通知问题','MBSD：数据/贷款池通知 → 匹配与交割步骤','更正、未匹配、通知时效和结算失败'],
-['9 清算服务竞争','GSD：客户采用和替代选择 → 份额、价格和规模','实际客户迁移、份额和收入证据']]),
-'note':'九条链是机制清单，不是九个已训练成功的模型。业务增长、规则变化或竞争新闻也不天然意味着损失。'},
+{'title':'How transmission chains and paths are put into practice','paras':[
+'A transmission chain answers“why it might be related”; a transmission path answers“which specific entities and business steps the shock passes through and which outcome it finally changes”. A complete chain is written as: event → risk channel → affected member or asset → specific service process → observable outcome, with supporting evidence and gaps noted next to each arrow. Logic comes before variable selection and training; a causal story must not be added after seeing a correlation.',
+'Example: repo funding stress → relevant members find funding harder → pressure to pay margin or settlement amounts rises → if payment delays or defaults occur, GSD may need more contingency liquidity. Market spreads can only support the first step; member relationships, payment capacity and actual contingency needs must each be verified.[S1, P1]'],
+'table':(['FICC Original nine chains','Business line and intermediate transmission steps','Business outcome to verify'],[
+['1 Treasury market volatility','GSD: revaluation → position and default close-out risk → margin adjustment','Margin requirements, calls and stress exposure; not to be called losses directly'],
+['2 Repo funding stress','GSD: member funding → margin and settlement payments','Payment obligations, funding sources and coverage'],
+['3 Institutional financial deterioration','GSD/MBSD: first verify the member or clearing relationship → ability to perform','Real exposure, payment failures and default-management evidence'],
+['4 Agency MBS changes','MBSD: price, duration, convexity and prepayment → MBS exposure','MBS Dedicated price signal and margin response'],
+['5 Regulatory rule changes','GSD and others: scope and effective date → clearing access and process adjustment','Volume, implementation burden and compliance readiness'],
+['6 Business and membership growth','GSD/MBSD: clearing scale and concentration → resource and capacity needs','volume, concentration, processing quality and resource changes'],
+['7 Critical service outages','GSD/MBSD: verify dependencies → trade processing or settlement blocked','Availability, latency, backlog and recovery time'],
+['8 MBS Data or notification problems','MBSD: data/pool notification → matching and delivery steps','Corrections, unmatched items, notification timeliness and settlement fails'],
+['9 Clearing service competition','GSD: client adoption and alternatives → share, price and scale','Actual client migration, share and revenue evidence']]),
+'note':'The nine chains are a list of mechanisms, not nine successfully trained models. Business growth, rule changes or competition news do not inherently mean losses.'},
 
-{'title':'历史模型是怎样训练的','paras':[
-'第一阶段训练的是业务指标的关联模型，而不是新闻文本分类器。我们按实体和目标分别训练 Ridge 回归，即带收缩约束的线性回归，以减少小样本和相关特征造成的不稳定。它能比较加入风险代理后误差是否改善，但不能证明某一新闻造成了业务损失。[P2, S3]',
-'基准模型使用上一季度的业务指标变化和季度季节项；增强模型在同一基础上加入六个风险代理：波动变化、利率重定价、信用环境变化、资金利差、监管公告活动和货币政策公告活动。公告计数只衡量信息活动，不等于风险严重度。',
-'共设置 13 个实体—目标序列：FICC、NSCC、DTC 的收入增长及利润率变化，以及 GSD、MBSD 的清算交易边和名义金额增长。NSCC 与 DTC 是法律实体口径，不能把它们合并成一个虚构的 ECS 分部收入。'],
-'table':(['训练步骤','实际做法','目的'],[
-['确定标签','真实业务指标的环比增长或百分点变化；不补造缺失目标','让模型回答明确且可观测的问题'],
-['按时间划分','训练截至 2025Q2；2025Q3–2026Q2 为原模型保留期','避免随机打散时间序列'],
-['选择参数','训练期内四个顺序验证窗口；alpha 候选为 1、10、100','调参不查看最终保留期误差'],
-['训练预处理','标准化和必要的滞后控制值填补只在各训练折拟合','防止未来信息泄漏'],
-['同样本比较','增强模型与相同目标、相同期间的基准模型比较 MAE','判断新增风险特征是否提供增量信息']]),
+{'title':'How the historical models were trained','paras':[
+'The first stage trained association models for business indicators, not a news text classifier. We trained Ridge regressions (linear regression with a shrinkage penalty) separately by entity and target to reduce instability from small samples and correlated features. They show whether error improves after adding risk proxies, but cannot prove that a news item caused a business loss.[P2, S3]',
+'The baseline model uses the prior-quarter change in the business indicator and quarterly seasonal terms; the enhanced model adds six risk proxies on the same base: volatility change, rate repricing, credit-conditions change, funding spread, regulatory announcement activity and monetary-policy announcement activity. Announcement counts only measure information activity, not risk severity.',
+'There are 13 entity-target series: revenue growth and margin change for FICC, NSCC and DTC, and cleared trade sides and notional growth for GSD and MBSD. NSCC and DTC are legal-entity figures and cannot be combined into a fictional ECS segment revenue.'],
+'table':(['Training step','What was done','Purpose'],[
+['Define labels','Quarter-on-quarter growth or percentage-point change of real business indicators; missing targets are not fabricated','Make the model answer a clear, observable question'],
+['Split by time','Training through 2025Q2; 2025Q3–2026Q2 held out for the original model','Avoid randomly shuffling a time series'],
+['Choose parameters','Four sequential validation windows within the training period; alpha candidates 1, 10,100','Tuning never looks at the final hold-out error'],
+['Training preprocessing','Standardization and necessary imputation of lagged controls are fitted only within each training fold','Prevent leakage of future information'],
+['Same-sample comparison','The enhanced model is compared with the baseline on the same target and period MAE','Judge whether the added risk features provide incremental information']]),
 'paras_after':[
-'13 个目标中有 5 个在原保留期内降低了平均绝对误差（MAE），但每个目标只有 2–4 个可用测试季度。该实验使用当前下载的历史版本和同季度风险特征，因此属于事后条件关联实验，不能称为严格的实时预测回测。相关的后续资料已被查看，也不能再把它当作新的盲测集。',
-'下一阶段若训练事件级影响模型，需要人工复核的事件—业务标签、当时可用的暴露与脆弱度、明确的结果窗口和更多高频业务结果。现阶段尚未训练并验证覆盖十条业务线的新闻影响分类器或损失预测模型。']},
+'13 of the targets, 5 reduced mean absolute error (MAE) in the original hold-out period, but each target has only 2–4 usable test quarters. The experiment uses the currently downloaded historical vintage and same-quarter risk features, so it is an after-the-fact conditional association experiment and cannot be called a strict real-time forecasting backtest. Later material has already been viewed, so it can no longer serve as a new blind test set.',
+'Training an event-level impact model in the next stage needs human-reviewed event-to-business labels, exposure and vulnerability as available at the time, clear outcome windows and more high-frequency business outcomes. A news impact classifier or loss forecasting model covering the ten business lines has not yet been trained and validated.']},
 
-{'title':'指标验证做到了哪一步','paras':[
-'我们使用两类检验：事件检验看候选指标能否识别已知压力窗口；业务关联检验看指标是否与相应业务结果共同变化。二者回答不同问题，不能用“市场指标亮了”代替“业务确实受损”。[P3–P5]'],
-'table':(['研究阶段','已核对的结果','应如何解读'],[
-['12 类风险扩展','20 个风险特征、482 个同季或滞后关联；0 项通过探索性 FDR 5%','数据覆盖扩大；仍未建立稳定统计关系'],
-['日度事件检验','7 个候选中 4 个通过原事件初筛','候选对指定窗口有反应，不等于业务影响验证'],
-['原下一季 PQD 检验','GSD、MBSD 无候选通过双门槛；NSCC 两项资金候选仅过初筛','NSCC 区间跨零，BH 校正不通过，不能确认传导'],
-['补充业务反应检验','共 882 条记录；全样本 48 项通过普通 BH 5%，较早样本为 0','事后扩展且时期不稳定；普通 p 值未充分处理序列依赖'],
-['冲击与脆弱度乘积','NSCC 校正资金例：筛选期 rho 0.430，后续为 -0.143','乘积尚未证明优于单独压力或脆弱度']]),
+{'title':'How far indicator validation has gone','paras':[
+'We use two kinds of tests: event tests check whether candidate indicators flag known stress windows; business association tests check whether indicators move together with the relevant business outcomes. They answer different questions, and“a market indicator lighting up”cannot stand in for“the business actually being hurt”.[P3–P5]'],
+'table':(['Research stage','Results checked','How to interpret'],[
+['12 risk category expansion','20 risk features, 482 same-quarter or lagged associations; 0 passed exploratory FDR 5%','Broader data coverage; no stable statistical relationship established yet'],
+['Daily event tests','7 candidates, 4 passed the original event screen','The candidate reacts to the specified window; this is not validation of business impact'],
+['Original next-quarter PQD tests','GSD, MBSD: no candidate passed both thresholds; two NSCC funding candidates passed only the first screen','NSCC Intervals cross zero and the BH correction fails; transmission cannot be confirmed'],
+['Supplemental business-response tests','882 records in total; 48 passed plain BH 5% in the full sample, and in the earlier sample 0','Post-hoc extension, unstable across periods; plain p-values do not fully handle serial dependence'],
+['Shock × vulnerability product','NSCC Adjusted funding example: screening-period rho 0.430, later -0.143','The product has not yet been shown to beat stress or vulnerability alone']]),
 'subsections':[
-('怎样减少误判',[
-'原事件报警使用此前 252 个有效观察的 90% 分位数，至少 126 个历史值，阈值排除当天；季度压力取预先定义指标的最大值，至少 45 个有效日。非指定事件期间的报警比例只是误报代理，因为没有覆盖所有真实压力事件。',
-'同季度和下一季度分别分析：前者更接近业务反应的同期诊断，后者检查持续性或领先关系。Spearman 秩相关、BH 多重检验、四季度区块 bootstrap 和差分/分期检查用于评估稳定性；它们本身不识别因果。',
-'原门槛与事件窗口在本轮分析前固定，但历史事件早已公开，不是当年预注册。补充检验又是在看过原结果后设计的；不能因为新增结果更好，就把它包装成一次独立验证。'])]},
+('How false conclusions are reduced',[
+'Original event alerts use the 90th percentile of the previous 252 valid observations, with at least 126 historical values, and the threshold excludes the current day; quarterly stress takes the maximum of a predefined indicator over at least 45 valid days. The alert share outside designated event periods is only a false-alarm proxy, because not all real stress events are covered.',
+'Same-quarter and next-quarter are analyzed separately: the former is closer to a concurrent diagnosis of business response, the latter checks persistence or lead relationships. Spearman rank correlation, BH multiple-testing correction, four-quarter block bootstrap and differencing/sub-period checks assess stability; none of them identify causation.',
+'The original thresholds and event windows were fixed before this analysis, but the historical events were long public, so this is not a contemporaneous pre-registration. The supplemental tests were designed after seeing the original results; a better new result cannot be presented as an independent validation.'])]},
 
-{'title':'业务反应和内部脆弱度必须分开','paras':[
-'业务反应是冲击后需求、负担或服务表现的变化；内部脆弱度是冲击发生前的缓冲与承受能力。保证金增加可能意味着风险管理在响应，也可能反映规模或模型变化。它既不自动证明业务变差，也不自动证明风控成功。[P3, P5]'],
-'table':(['指标或字段','主要用途','不能直接推导的结论'],[
-['6.1.1 季末初始保证金要求及环比','业务规模与保证金需求反应','不是事件日损失；增长也可能来自业务量或规则变化'],
-['6.6.1 日均 VM 与 6.7.1 最大单日 VM','季度支付流与峰值负担；可同时看峰值/日均','不是 DTCC 收入、亏损或服务失败'],
-['6.8.1 最大单日 IM 追缴','相对已存抵押品的最大汇总缺口及实际追缴，含日内','不是保证金要求总量的最大增幅'],
-['4.4.3 / 6.1.1','超过初始保证金的压力损失相对季末保证金的脆弱度候选','分子不是总压力损失；常有 T12m 与季末时点错配'],
-['压力支付义务 / 已量化资源','流动性脆弱度候选，另列现金及承诺资源子集','资源不是全为现金；跨时点比值大于 1 不证明真实缺口'],
-['18.2.2 前五会员持仓份额','会员集中度候选，反映潜在集中暴露','不是市场份额，也不是已发生的会员违约']]),
+{'title':'Business response and internal vulnerability must be kept separate','paras':[
+'Business response is the change in demand, burden or service performance after a shock; internal vulnerability is the buffer and capacity to absorb before the shock. Higher margin may mean risk management is responding, or may reflect scale or model changes. It neither automatically proves the business got worse nor that risk control succeeded.[P3, P5]'],
+'table':(['Indicator or field','Main use','Conclusions that cannot be drawn directly'],[
+['6.1.1 Quarter-end initial margin requirement and quarter-on-quarter change','Business scale and margin-demand response','Not an event-day loss; growth may also come from volume or rule changes'],
+['6.6.1 Average daily VM and 6.7.1 maximum single day VM','Quarterly payment flow and peak burden; peak/average can be read together','Not DTCC revenue, loss or service failure'],
+['6.8.1 Maximum single-day IM call','Largest aggregate shortfall relative to collateral on deposit and actual calls, including intraday','Not the largest increase in total margin requirement'],
+['4.4.3 / 6.1.1','Vulnerability candidate: stress loss in excess of initial margin relative to quarter-end margin','The numerator is not total stress loss; often mismatched between T12m and the quarter-end date'],
+['Stress payment obligations / quantified resources','Liquidity vulnerability candidate, with the cash and committed-resource subset listed separately','Resources are not all cash; a cross-date ratio above 1 does not prove a real shortfall'],
+['18.2.2 Top-five member position share','Member concentration candidate reflecting potential concentrated exposure','Not market share and not a member default that has occurred']]),
 'paras_after':[
-'选择脆弱度必须按“当时已公开”而不是机械取 t−1 季度。例如 2026Q1 PQD 的目录列示日期为 2026 年 5 月 28 日，在 Q2 开始时尚不能据此声称该报告已可用。目录日期仍只是首次公开时间的代理，历史原始版本尚未完整核实。',
-'对 ITP、RDS、Asset Services、DAS、DDA、Data Services 和 Consulting，应优先考虑延迟、失败率、数据质量、系统容量、供应商依赖或客户集中度，不能借用清算业务的保证金比率来填补其脆弱度。']},
+'Vulnerability must be selected by“what was public at the time”rather than mechanically taking the t−1 quarter. For example, the 2026Q1 PQD catalog date is May 28, 2026, so at the start of Q2 the report cannot be claimed to be available. The catalog date is still only a proxy for first publication; historical original versions have not been fully verified.',
+'For ITP, RDS, Asset Services, DAS, DDA, Data Services and Consulting, latency, failure rates, data quality, system capacity, vendor dependence or client concentration should come first; the margin ratios of clearing businesses must not be borrowed to fill their vulnerability.']},
 
-{'title':'同一事件如何形成不同业务的评估','paras':[
-'同一事件先形成多个通道的冲击向量 S，而不是一个“万能严重度”。例如银行事件可能同时影响利率、信用和资金，但各通道必须分别有市场或事实证据。业务暴露 E 决定通道是否接得到该业务；脆弱度 V 决定在给定暴露下业务是否更难承受。',
-'在输入具备共同尺度、适用范围和足够证据时，可研究通道层面的优先级 P(e,b,c)=100×S(e,c)×E(e,b,c)×V(b,c; a)。e 是事件，b 是业务，c 是通道，a 是截至评估时已公开的最近状态。这个式子是待验证的监测框架，不是已拟合的概率模型。S×E 可合称业务特定的外部冲击，从而保留“外部冲击×内部脆弱度”的原框架；若冲击中已含暴露，不应再乘一次 E。'],
-'table':(['评估项','具体问题','当前处理规则'],[
-['相关性与暴露门槛','事件是否涉及该业务资产、会员、地区、客户、系统或供应商？','区分已核实、逻辑相关待核实、证据不足、不适用；未知不当作零'],
-['外部冲击 S','对应通道相对自身历史有多异常，方向和持续时间如何？','采用预先定义的指标与仅用过去数据的尺度；新闻条数不能代替冲击'],
-['内部脆弱度 V','冲击发生前有哪些已知缓冲不足或操作弱点？','只使用当时可用的业务专属字段；缺失则不生成该路径分数'],
-['业务后果向量','可能影响财务、保证金/流动性、处理质量还是战略机会？','不同维度分开报方向、幅度、时间窗与单位，不随意相加'],
-['证据质量','每个箭头是否有事实、暴露和实际结果支持？','单独报告证据等级、数据覆盖及区间，不与压力混成一个分数']]),
+{'title':'How one event leads to different assessments by business line','paras':[
+'One event first forms a shock vector S across several channels, not a single“universal severity”. For example, a bank event may affect rates, credit and funding at once, but each channel needs its own market or factual evidence. Business exposure E decides whether a channel reaches that business; vulnerability V decides whether the business is less able to absorb it given that exposure.',
+'When inputs share a common scale and scope and have enough evidence, channel-level priority can be studied as P(e,b,c)=100×S(e,c)×E(e,b,c)×V(b,c; a). e is the event, b the business line, c the channel and a the most recent state public at assessment time. This formula is a monitoring framework to be validated, not a fitted probability model. S×E together can be called the business-specific external shock, keeping the original“external shock × internal vulnerability”framework; if the shock already includes exposure, E should not be multiplied again.'],
+'table':(['Assessment item','Specific question','Current handling rule'],[
+['Relevance and exposure gate','Does the event involve this business line assets, members, regions, clients, systems or vendors?','Distinguish verified, logically related but unverified, insufficient evidence and not applicable; unknown is not treated as zero'],
+['External shock S','How unusual is the channel relative to its own history, and what are its direction and duration?','Use predefined indicators and scales built only from past data; news counts cannot replace a shock'],
+['Internal vulnerability V','What known buffer shortfalls or operational weaknesses existed before the shock?','Use only business-specific fields available at the time; if missing, no path score is produced'],
+['Business consequence vector','Could it affect financials, margin/liquidity, processing quality or strategic opportunity?','Report direction, magnitude, time window and unit separately for each dimension; do not add them arbitrarily'],
+['Evidence quality','Is each arrow supported by facts, exposure and actual outcomes?','Report evidence level, data coverage and intervals separately; do not blend them with stress into one score']]),
 'paras_after':[
-'即使各业务都算出 0–100 分，也不天然可比较。用每条业务自己的历史百分位，比较的是各自异常程度，不能说 80 分对应相同经济损失。只有暴露定义、脆弱度尺度与结果标尺经过跨业务校准后，才研究统一排序。当前更稳妥的输出是按业务展示原指标、方向与证据，不给十条业务硬排风险名次。',
-'同一事件经多条路径或多篇报道进入系统时，应先合并事件，再检查通道重叠。通道权重不能直接设为相关系数，尤其不能按全样本最高相关反复挑选。']},
+'Even if each business line gets a 0–100 score, the scores are not inherently comparable. Using each line own historical percentile compares how unusual each is, but 80 points does not correspond to the same economic loss. Only after exposure definitions, vulnerability scales and outcome scales are calibrated across business lines can a unified ranking be studied. The safer output today shows the original indicators, direction and evidence per business line, without forcing a risk ranking of the ten lines.',
+'When the same event enters the system through several paths or reports, the event should be merged first and channel overlap checked. Channel weights cannot simply be set to correlation coefficients, and above all cannot be picked repeatedly from the highest full-sample correlations.']},
 
-{'title':'十条业务线需要不同的结果标尺 一','paras':['下表是业务路径与数据需求的比较，不是本项目已确认的事件影响。公开业务范围支持机制解释；事件的适用性和实际后果仍须另证。[P1, P4, S1, S4, S5]'],
-'table':(['业务线与范围','典型传导路径','结果与脆弱度应看什么'],[
-['FICC 固定收益清算\nGSD 与 MBSD 分开','国债/回购或机构 MBS 冲击 → 会员头寸、融资和支付 → 清算资源需求','结果：保证金、追缴、支付负担、失败与处理量。脆弱度：可用资源、集中度；MBSD 还需 MBS 专属暴露。'],
-['ECS 股票清算结算\nNSCC 与 DTC 分开','股票/ETF 活动、波动或结算规则变化 → 清算支付与证券交收','结果：NSCC 保证金与量；DTC 交收失败/延迟。脆弱度按清算与交收分别定义；实体财务并非纯 ECS 分部。'],
-['RDS 报告与衍生品服务','规则/字段变化或交易活动 → 交易报告、校验与生命周期处理','结果：报告拒绝、更正、及时性和服务可用性。脆弱度：数据质量、客户/地区/系统集中度；公开仓储总量只是活动代理。'],
-['WIS 财富与投资服务','基金流量、保险或私募市场变化 → 申购赎回与结算处理','结果：处理量、拒绝、现金/指令积压、产品收入。脆弱度：渠道和客户集中度、操作容量；行业基金资产不是 WIS 业务量。'],
-['ITP 机构交易处理','T+1、交易激增或 SSI 问题 → 分配、匹配、确认和截止时间','结果：匹配/确认率、例外率、延迟与积压。脆弱度：手工处理、SSI 质量及连接依赖；不适用 CCP 保证金。']]),
-'note':'收入或处理量上升可能是商业机会，同时也可能增加操作负担。两种方向应分开记录，不能把量增长统一归为“风险更高”或“表现更好”。'},
+{'title':'The ten business lines need different outcome scales (1)','paras':['The table below compares business paths and data needs; these are not event impacts confirmed by this project. Public business scope supports the mechanism explanation; applicability and actual consequences of an event still need separate evidence.[P1, P4, S1, S4, S5]'],
+'table':(['Business line and scope','Typical transmission path','What to look at for outcome and vulnerability'],[
+['FICC Fixed income clearing\nGSD separate from MBSD','Treasury/repo or agency MBS shock → member positions, funding and payments → clearing resource needs','Outcome: margin, calls, payment burden, fails and volume. Vulnerability: available resources, concentration; MBSD also needs MBS-specific exposure.'],
+['ECS Equity clearing and settlement\nNSCC separate from DTC','Equity/ETF activity, volatility or settlement rule changes → clearing payments and securities delivery','Outcome: NSCC margin and volume; DTC settlement fails/delays. Vulnerability is defined separately for clearing and settlement; entity financials are not ECS-only.'],
+['RDS Reporting and derivatives services','Rule/field changes or trading activity → trade reporting, validation and lifecycle processing','Outcome: report rejections, corrections, timeliness and service availability. Vulnerability: data quality, client/region/system concentration; public repository totals are only an activity proxy.'],
+['WIS Wealth and investment solutions','Fund flows, insurance or private-market changes → subscription/redemption and settlement processing','Outcome: volume, rejections, cash/instruction backlogs, product revenue. Vulnerability: channel and client concentration, operational capacity; industry fund assets are not WIS volume.'],
+['ITP Institutional trade processing','T+1, trade surges or SSI problems → allocation, matching, affirmation and cut-offs','Outcome: matching/affirmation rates, exception rate, latency and backlog. Vulnerability: manual processing, SSI quality and connectivity dependence; CCP margin does not apply.']]),
+'note':'Higher revenue or volume may be a business opportunity and may also add operational burden. The two directions should be recorded separately; volume growth must not be classified uniformly as“higher risk”or“better performance”.'},
 
-{'title':'十条业务线需要不同的结果标尺 二','table':(['业务线与范围','典型传导路径','结果与脆弱度应看什么'],[
-['Asset Services 资产服务','发行、公司行动、税务或托管变化 → 资格、保管记录、支付与通知','结果：发行处理、截止时间履约、支付/税务差错和对账。脆弱度：代理/发行人集中度、处理积压；承销金额不是收入。'],
-['DAS DTC 数字资产服务','证券代币化规则或网络变化 → 传统与链上资产转换和交收衔接','结果：代币化证券量、转换/赎回失败、对账及可用性。脆弱度：链、托管和接口依赖；BTC/ETH 价格不能替代其证券暴露。'],
-['DDA 数字资产技术平台','平台漏洞、互操作或供应商问题 → 平台/API 与智能合约工作流','结果：错误、延迟、中断及客户留存。脆弱度：组件、链与供应商集中度；公开漏洞不证明平台实际受影响。'],
-['Data Services 数据服务','上游来源或数据规则变化 → 产品加工、接口与交付','结果：完整性、错误/修订、发布延迟、可用性及订阅留存。脆弱度：上游依赖和校验能力；底层市场量不是数据销售额。'],
-['Consulting 咨询服务','监管生效、T+1 或数字资产采用 → 客户准备与咨询需求','结果：项目订单、积压、交付周期、利用率和利润。脆弱度：客户集中度和人员容量；监管新闻可能带来机会，不等于风险损失。']]),
+{'title':'The ten business lines need different outcome scales (2)','table':(['Business line and scope','Typical transmission path','What to look at for outcome and vulnerability'],[
+['Asset Services Asset services','Issuance, corporate action, tax or custody changes → eligibility, safekeeping records, payments and notices','Outcome: issuance processing, cut-off performance, payment/tax errors and reconciliation. Vulnerability: agent/issuer concentration, processing backlog; underwriting amounts are not revenue.'],
+['DAS DTC Digital asset solutions','Securities tokenization rules or network changes → conversion and settlement links between traditional and on-chain assets','Outcome: tokenized securities volume, conversion/redemption failures, reconciliation and availability. Vulnerability: chain, custody and interface dependencies; BTC/ETH prices cannot replace its securities exposure.'],
+['DDA Digital asset technology platform','Platform vulnerabilities, interoperability or vendor problems → platform/API and smart-contract workflows','Outcome: errors, latency, outages and client retention. Vulnerability: component, chain and vendor concentration; a public vulnerability does not prove the platform is actually affected.'],
+['Data Services Data services','Upstream source or data rule changes → product processing, interfaces and delivery','Outcome: completeness, errors/revisions, publication latency, availability and subscription retention. Vulnerability: upstream dependence and validation capacity; underlying market volume is not data sales.'],
+['Consulting Consulting services','Regulatory effective dates, T+1 or digital-asset adoption → client readiness and consulting demand','Outcome: project orders, backlog, delivery cycle, utilization and profit. Vulnerability: client concentration and staff capacity; regulatory news may bring opportunity and is not a risk loss.']]),
 'paras_after':[
-'目前公开资料不足以为十条业务全部建立同质量的监督学习标签。我们有 FICC、NSCC、DTC 的历史财务与部分运营数据，但多数非清算业务缺少独立收入、错误率、容量、服务依赖及客户暴露的连续数据。这里列的是后续需要补齐的字段，不是已经拿到的内部数据。',
-'扩展工作应按业务结果决定数据优先级：先取得经批准的汇总业务指标与暴露，再检查能否与事件时间对齐。没有真实结果标签的业务，先保留机制分析与证据卡片，不能用其他实体的指标代填。']},
+'Public material is currently not enough to build supervised-learning labels of the same quality for all ten business lines. We have historical financial and some operating data for FICC, NSCC and DTC, but most non-clearing lines lack continuous data on standalone revenue, error rates, capacity, service dependencies and client exposure. Listed here are fields still to be obtained, not internal data already in hand.',
+'Expansion should set data priorities by business outcome: first obtain approved aggregate business indicators and exposures, then check whether they align with event timing. For lines with no real outcome labels, keep mechanism analysis and evidence cards first; indicators from other entities must not be used to fill in.']},
 
-{'title':'用同一个历史事件演示分业务判断','paras':[
-'以 2023 年 3 月银行压力中的 SVB 事件为例。我们的固定研究窗口是 3 月 8 日至 17 日，并非对该事件唯一有效的窗口。以下是冻结市场数据的实测窗口摘要，不是 DTCC 业务损失。[P3]'],
-'table':(['通道候选','窗口内实测峰值','相对原历史阈值'],[
-['10 年国债收益率日变动绝对值','23 bp','报警；8 个有效日中 50% 的日报警'],
-['Baa 利差 20 日扩大幅度','41 bp','报警；8 个有效日中 50% 的日报警'],
-['SOFR−EFFR 原始利差','0 bp','相对自身负的历史基线仍可报警；不等于严重回购融资短缺'],
-['VIX','26.52','此窗口未越过原先的滚动 90% 阈值，不代表股市没有风险']]),
-'paras_after':['这些结果说明，一个事件可以在利率和信用变动上明显，在原始资金利差或所用 VIX 阈值上却不呈同等强度。不能从“银行出事”直接推出“所有业务发生同样资金危机”。'],
-'table2':(['业务','应追踪的路径','当前能给出的判断'],[
-['GSD','国债重估 → 保证金与会员支付；另查资金证据','通道有关；实际头寸与事件日追缴仍缺，不能归因具体损失'],
-['MBSD','利率变化 → MBS 久期/凸性与价格 → 保证金','机制相关；缺 MBS 专属信号和暴露，不给与 GSD 相同权重'],
-['ECS','股票活动与会员支付 → NSCC 清算/DTC 交收','另查股票及业务结果；不能借用国债指标证明 ECS 受损'],
-['ITP 与 RDS','波动与交易调整 → 确认、匹配或报告负担','需要例外、积压或报告质量数据；量增长本身不证明失败'],
-['其余六条业务','按各自资产、流程、客户或平台依赖逐项核实','无相关事件级结果时保留待核实，而非统一给零分或高分']]),
-'note':'PQD 的季度峰值和 T12m 指标无法单独定位到 SVB 事件日。即便同季业务指标变化，也仍可能包含其他事件、规模和模型调整。'},
+{'title':'Using one historical event to show business-by-business judgment','paras':[
+'Take the SVB event during the March 2023 banking stress. Our fixed research window is March 8–17, which is not the only valid window for this event. Below is a summary of measured windows from frozen market data, not DTCC business losses.[P3]'],
+'table':(['Channel candidate','Measured peak in the window','Relative to the original historical threshold'],[
+['10 -year Treasury yield absolute daily change','23 bp','alert; alerts on 50% of 8 valid days'],
+['Baa spread 20-day widening','41 bp','alert; alerts on 50% of 8 valid days'],
+['SOFR−EFFR raw spread','0 bp','can still alert relative to its own negative historical baseline; this does not mean a severe repo funding shortage'],
+['VIX','26.52','did not cross the original rolling 90% threshold in this window, which does not mean equity markets carried no risk']]),
+'paras_after':['These results show that an event can be pronounced in rate and credit moves yet not show equal strength in the raw funding spread or the VIX threshold used. One cannot go from“a bank in trouble”directly to“every business line facing the same funding crisis”.'],
+'table2':(['Business line','Path to track','Judgment possible today'],[
+['GSD','Treasury revaluation → margin and member payments; check funding evidence separately','Channel related; actual positions and event-day calls still missing, so no specific loss can be attributed'],
+['MBSD','Rate change → MBS duration/convexity and price → margin','Mechanism related; MBS-specific signal and exposure missing, so it does not get the same weight as GSD'],
+['ECS','Equity activity and member payments → NSCC clearing/DTC settlement','Check equity and business outcomes separately; Treasury indicators cannot be borrowed to prove ECS was hurt'],
+['ITP and RDS','Volatility and trade adjustments → affirmation, matching or reporting burden','Needs exception, backlog or reporting-quality data; volume growth alone does not prove failure'],
+['The other six business lines','Verify one by one against each line own assets, processes, clients or platform dependencies','Without event-level outcomes, keep as to be verified rather than assigning a uniform zero or high score']]),
+'note':'PQD quarterly peaks and T12m indicators cannot by themselves pinpoint the SVB event day. Even if same-quarter business indicators changed, they may include other events, scale and model adjustments.'},
 
-{'title':'如何呈现可比较的影响与证据','paras':[
-'每条事件—业务记录至少保存：事件 ID、业务及法律实体、通道、链条各步的证据、实际暴露、评估时可用的脆弱度、结果维度、方向、单位、观察窗口、参考基线、数据版本和待核实项。证据状态用“已知事实／机制推断／模型估计／尚未观测”区分，不给未经校准的置信概率。',
-'衡量业务变化时，先报告本业务相对基线的变化，例如保证金环比、失败率增加的百分点、平均延迟或峰值追缴占已知规模的比例。若有可靠的历史模型，可再报告实际变化减去条件基准估计；这一残差仍不是事件的因果效应。不同单位的量不可直接相加。'],
-'subsections':[('仅用于解释算术的教学示例',[
-'假设同一利率通道的冲击 S=0.80，且暂时拥有按共同规则定义的 E 与 V。以下输入完全是假设，既不是实际 DTCC 数据，也不是本项目训练出的参数；只演示为什么同一事件可能出现不同优先级。'])],
-'table':(['假设业务','S','E','V','示例优先级 100×S×E×V'],[
+{'title':'How comparable impacts and evidence are presented','paras':[
+'Each event-business record stores at least: event ID, business line and legal entity, channel, evidence for each step of the chain, actual exposure, vulnerability available at assessment time, outcome dimension, direction, unit, observation window, reference baseline, data version and items to verify. Evidence status uses“known fact / mechanism inference / model estimate / not yet observed”to distinguish, without uncalibrated confidence probabilities.',
+'When measuring business change, first report the change relative to that business own baseline, for example quarter-on-quarter margin change, percentage-point increase in fail rate, average latency or peak call as a share of known scale. If a reliable historical model exists, the actual change minus the conditional baseline estimate can also be reported; this residual is still not the causal effect of the event. Quantities in different units cannot be added directly.'],
+'subsections':[('Teaching example to explain the arithmetic only',[
+'Assume a shock S=0.80 on the same rate channel, and that E and V defined under a common rule are temporarily available. The inputs below are entirely hypothetical, neither actual DTCC data nor parameters trained by this project; they only show why the same event can lead to different priorities.'])],
+'table':(['Hypothetical business line','S','E','V','Example priority 100×S×E×V'],[
 ['GSD','0.80','0.90','0.60','43.2'],['MBSD','0.80','0.70','0.80','44.8'],['ECS NSCC','0.80','0.40','0.50','16.0']]),
 'paras_after':[
-'在这组假设中，MBSD 暴露较低，但脆弱度较高，因此乘积略高。这只是一道框架算术题，不能据此断言 MBSD 的实际风险高于 GSD，也不能将 44.8 解读成 44.8% 的损失概率。真实 E 或 V 缺失时，真实系统应显示“暂不评分”。',
-'实际交付卡片应同时展示方向与证据：例如“保证金需求可能上升，事件日业务证据不足，待核实会员暴露”，而不是只给一个总分。财务负担、操作压力、服务质量和商业机会分栏呈现，避免把有利收入与不利运行压力互相抵消。']},
+'In this hypothetical, MBSD has lower exposure but higher vulnerability, so its product is slightly higher. This is only framework arithmetic; it does not show that MBSD actual risk is higher than GSD, and 44.8 must not be read as a 44.8% loss probability. When real E or V is missing, a real system should show“not scored yet”.',
+'Delivered cards should show both direction and evidence, for example“margin needs may rise; event-day business evidence insufficient; member exposure to be verified”, rather than a single total score. Financial burden, operational stress, service quality and business opportunity are shown in separate columns, so favorable revenue and adverse operating stress do not offset each other.']},
 
-{'title':'落地顺序与证据索引','subsections':[
-('下一阶段实施顺序',[
-'第一步，维护现有共享数据库与每日采集，补齐事件 ID 和人工业务相关性复核。第二步，按十条业务清单索要经批准的汇总暴露、服务质量和业务结果，并保留当时可用的历史版本。',
-'第三步，冻结结果变量、窗口和门槛，在新增未见数据上做时间顺序验证，分别比较基准、仅外部、仅脆弱度、相加与交互项。先检验是否有稳定增量价值，再讨论权重和跨业务尺度。第四步，只有达标的路径进入量化监测，其他路径继续保留定性证据和缺口。',
-'日常更新与研究训练是两个作业。GitHub 每天更新数据并重发完整项目包；它不会自动重训练历史模型，也不会把新新闻自动变成已确认的业务影响。']),
-('本地证据文件',[
-'[P1] reports/FICC_九条逻辑链_中英对照.docx；data_refresh_2026_10_14/business_requirements.json。',
-'[P2] risk_business_ml/models/model_manifest.json；results/model_comparison.csv；Analysis_Results_and_Usage_Guide_EN.md。',
-'[P3] risk_business_ml/event_vulnerability_tests_2026_10_06/analysis_plan.json；results/event_detail.csv、event_screen.csv、pqd_lagged_spearman.csv 与 interaction_vs_persistence_baseline.csv。',
-'[P4] risk_business_ml/risk_category_expansion/results/expanded_analysis_summary.json；data/risk_taxonomy.csv。',
-'[P5] risk_business_ml/feedback_revision_report_2026_10_06/results/analysis_summary.json；report_content.json；data/response_cell_evidence.csv。',
-'[P6] capstone_database/schema.sql、update.py、sources.json；仓库 .github/workflows/daily-data.yml。以上相对路径以 Capstone_Project 为根目录。'])],
-'sources':True,'note':'本报告的数字来自上述既有文件的复核，没有因撰写报告而重新训练模型或重新选择结果。'}
+{'title':'Implementation order and evidence index','subsections':[
+('Next-stage implementation order',[
+'Step one: maintain the existing shared database and daily collection, and add event IDs and human review of business relevance. Step two: request approved aggregate exposure, service quality and business outcomes using the ten-line list, keeping the historical versions available at the time.',
+'Step three: freeze outcome variables, windows and thresholds, run time-ordered validation on new unseen data, and compare baseline, external-only, vulnerability-only, additive and interaction terms. Test for stable incremental value before discussing weights and cross-business scales. Step four: only paths that meet the bar enter quantitative monitoring; other paths keep qualitative evidence and gaps.',
+'Daily updates and research training are two separate jobs. GitHub updates the data daily and republishes the full project package; it does not retrain historical models automatically, nor turn new news into confirmed business impact automatically.']),
+('Local evidence files',[
+'[P1] reports/FICC_FICC_Nine_Transmission_Chains.docx; data_refresh_2026_10_14/business_requirements.json.',
+'[P2] risk_business_ml/models/model_manifest.json; results/model_comparison.csv; Analysis_Results_and_Usage_Guide_EN.md.',
+'[P3] risk_business_ml/event_vulnerability_tests_2026_10_06/analysis_plan.json; results/event_detail.csv, event_screen.csv, pqd_lagged_spearman.csv and interaction_vs_persistence_baseline.csv.',
+'[P4] risk_business_ml/risk_category_expansion/results/expanded_analysis_summary.json; data/risk_taxonomy.csv.',
+'[P5] risk_business_ml/feedback_revision_report_2026_10_06/results/analysis_summary.json; report_content.json; data/response_cell_evidence.csv.',
+'[P6] capstone_database/schema.sql, update.py, sources.json; repository .github/workflows/daily-data.yml. The relative paths above use Capstone_Project as the root.'])],
+'sources':True,'note':'The numbers in this report come from reviewing the existing files above; no models were retrained or results reselected to write the report.'}
 ]
 
 EN = [
@@ -309,7 +309,7 @@ EN = [
 'Then freeze outcomes, windows and gates. Use genuinely new periods for chronological comparisons of baseline, external-only, vulnerability-only, additive and interaction models. Establish stable incremental value before choosing weights or a common cross-business scale. Quantify only supported pathways; retain qualitative evidence and gaps for the rest.',
 'Daily refresh and research training are different jobs. GitHub updates the data and republishes the complete package; it does not automatically retrain models or turn new headlines into confirmed impacts.']),
 ('Local evidence files',[
-'[P1] reports/FICC_九条逻辑链_中英对照.docx; data_refresh_2026_10_14/business_requirements.json.',
+'[P1] reports/FICC_Nine_Transmission_Chains.docx; data_refresh_2026_10_14/business_requirements.json.',
 '[P2] risk_business_ml/models/model_manifest.json; results/model_comparison.csv; Analysis_Results_and_Usage_Guide_EN.md.',
 '[P3] risk_business_ml/event_vulnerability_tests_2026_10_06/analysis_plan.json; results/event_detail.csv, event_screen.csv, pqd_lagged_spearman.csv and interaction_vs_persistence_baseline.csv.',
 '[P4] risk_business_ml/risk_category_expansion/results/expanded_analysis_summary.json; data/risk_taxonomy.csv.',
@@ -328,30 +328,30 @@ SOURCES=[
 ]
 
 GLOSSARY=[
-['DTCC','Depository Trust and Clearing Corporation','存托与清算机构集团'],
-['FICC','Fixed Income Clearing Corporation','固定收益清算公司'],
-['GSD','Government Securities Division','政府证券清算部门'],
-['MBSD','Mortgage Backed Securities Division','抵押贷款支持证券清算部门'],
-['ECS','Equity Clearing and Settlement','股票清算与结算业务口径'],
-['NSCC','National Securities Clearing Corporation','全国证券清算公司'],
-['DTC','Depository Trust Company','存托信托公司'],
-['RDS','Repository and Derivatives Services','交易报告与衍生品服务'],
-['WIS','Wealth and Investment Solutions','财富与投资服务'],
-['ITP','Institutional Trade Processing','机构交易处理'],
-['DAS','DTC Digital Asset Solutions','DTC 数字资产服务'],
-['DDA','DTCC Digital Assets','数字资产技术平台业务'],
-['FRED','Federal Reserve Economic Data','美联储经济数据平台'],
-['PQD','Public Quantitative Disclosures','公开量化披露'],
-['CCP','Central Counterparty','中央对手方'],
-['IM / VM','Initial Margin / Variation Margin','初始保证金与变动保证金'],
-['SOFR','Secured Overnight Financing Rate','有担保隔夜融资利率'],
-['EFFR','Effective Federal Funds Rate','有效联邦基金利率'],
-['VIX','Cboe Volatility Index','股票期权隐含波动率指数'],
-['MBS / SSI','Mortgage Backed Securities / Standing Settlement Instructions','抵押贷款支持证券与常设结算指令'],
-['MAE / BH','Mean Absolute Error / Benjamini Hochberg','平均绝对误差与多重检验校正方法'],
+['DTCC','Depository Trust and Clearing Corporation','Depository and clearing group'],
+['FICC','Fixed Income Clearing Corporation','Fixed Income Clearing Corporation'],
+['GSD','Government Securities Division','Government Securities Division'],
+['MBSD','Mortgage Backed Securities Division','Mortgage-Backed Securities Division'],
+['ECS','Equity Clearing and Settlement','Equity clearing and settlement business scope'],
+['NSCC','National Securities Clearing Corporation','National Securities Clearing Corporation'],
+['DTC','Depository Trust Company','Depository Trust Company'],
+['RDS','Repository and Derivatives Services','Repository and derivatives services'],
+['WIS','Wealth and Investment Solutions','Wealth and investment solutions'],
+['ITP','Institutional Trade Processing','Institutional trade processing'],
+['DAS','DTC Digital Asset Solutions','DTC Digital asset solutions'],
+['DDA','DTCC Digital Assets','Digital asset technology platform business'],
+['FRED','Federal Reserve Economic Data','Federal Reserve economic data platform'],
+['PQD','Public Quantitative Disclosures','Public quantitative disclosures'],
+['CCP','Central Counterparty','Central counterparty'],
+['IM / VM','Initial Margin / Variation Margin','Initial margin and variation margin'],
+['SOFR','Secured Overnight Financing Rate','Secured overnight financing rate'],
+['EFFR','Effective Federal Funds Rate','Effective federal funds rate'],
+['VIX','Cboe Volatility Index','Equity option implied volatility index'],
+['MBS / SSI','Mortgage Backed Securities / Standing Settlement Instructions','Mortgage-backed securities and standing settlement instructions'],
+['MAE / BH','Mean Absolute Error / Benjamini Hochberg','Mean absolute error and multiple-testing correction method'],
 ]
-CN.append({'title':'缩写与术语','table':(['缩写','英文全称','本报告中的含义'],GLOSSARY),
-           'note':'十条业务线、十二类风险候选、九条 FICC 逻辑链和七个市场指标是不同层级的分类，不能混为一个数量。'})
+CN.append({'title':'Abbreviations and terms','table':(['Abbreviation','Full name','Meaning in this report'],GLOSSARY),
+           'note':'The ten business lines, twelve candidate risk families, nine FICC transmission chains and seven market indicators are classifications at different levels and must not be combined into one count.'})
 EN.append({'title':'Abbreviations and terminology','table':(['Term','Full name','Meaning in this report'],[
  [r[0],r[1],{'DTCC':'Group','FICC':'Fixed-income CCP','GSD':'Government securities clearing','MBSD':'Agency MBS clearing','ECS':'Business-line scope','NSCC':'Equity clearing entity','DTC':'Settlement/custody entity','RDS':'Repository/derivatives business','WIS':'Wealth/fund services','ITP':'Trade-processing business','DAS':'DTC digital-securities service','DDA':'Digital-asset technology business','FRED':'Market data platform','PQD':'Quantitative disclosure','CCP':'Central counterparty','IM / VM':'Margin/payment measures','SOFR':'Secured overnight benchmark','EFFR':'Federal funds benchmark','VIX':'Equity implied volatility','MBS / SSI':'Asset / settlement instructions','MAE / BH':'Prediction error / test adjustment'}[r[0]]] for r in GLOSSARY]),
            'note':'Ten businesses, twelve risk families, nine FICC logic chains and seven market indicators describe different classification levels.'})

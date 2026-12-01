@@ -24,7 +24,7 @@ def organize(source):
             dest=PROJECT/relative;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,dest)
             h=digest(path);assert h==digest(dest)
             copied.append({'source_relative_path':str(relative),'bundle_relative_path':str(relative),'bytes':path.stat().st_size,'sha256':h})
-    artifacts=[source/'FICC_九条逻辑链_中英对照.docx']
+    artifacts=[source/'FICC_Nine_Transmission_Chains.docx']
     artifacts+=list((source/'outputs').rglob('*.xlsx'))
     artifacts+=list((source/'midpoint_presentation/output').glob('*.md'))
     artifacts+=list((source/'midpoint_presentation/output').glob('*.txt'))

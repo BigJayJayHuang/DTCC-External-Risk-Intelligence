@@ -15,7 +15,7 @@ def main():
       PROJECT/'data_refresh_2026_10_14/data/ficc_gsd_mbsd_monthly_volumes.csv':'ficc_monthly.csv',
       OLD/'analysis_plan.json':'legacy_analysis_plan.json',
       OLD/'results/chain_status_EN.csv':'legacy_status_EN.csv',
-      OLD/'results/chain_status_CN.csv':'legacy_status_CN.csv',
+      OLD/'results/chain_status_EN.csv':'legacy_status_EN.csv',
     }
     sources.update({p:'pqd/'+p.name for p in (OLD/'inputs/pqd').glob('*') if p.suffix in ['.xlsx','.pdf']})
     hashes=[]

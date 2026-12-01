@@ -19,7 +19,7 @@
         }
       ],
       "source": {
-        "label": "Original event and PQD tests 原事件与PQD检验",
+        "label": "Original event and PQD tests Original event and PQD tests",
         "files": [
           {
             "label": "results/event_screen.csv"
@@ -19772,72 +19772,72 @@
       "rows": [
         {
           "key": "im_qoq",
-          "metricCn": "保证金环比变化",
+          "metricCn": "Quarter-on-quarter margin change",
           "metricEn": "IM quarter-on-quarter growth",
           "formula": "6.1.1(t) / 6.1.1(t−1) − 1",
-          "windowCn": "季度存量变化",
+          "windowCn": "Change in quarterly stock",
           "windowEn": "Quarter-end stock change",
-          "limitCn": "业务增长、模型与结构变化",
+          "limitCn": "business growth, model and structural change",
           "limitEn": "Business growth, model and composition changes"
         },
         {
           "key": "im_call_usd",
-          "metricCn": "最大单日IM追缴金额",
+          "metricCn": "Maximum single-day IM call amount",
           "metricEn": "Peak daily IM call",
           "formula": "6.8.1",
-          "windowCn": "季度内峰值 USD",
+          "windowCn": "Peak within the quarter USD",
           "windowEn": "Quarterly peak USD",
-          "limitCn": "净于已存抵押品，含日内追缴",
+          "limitCn": "net of collateral on deposit, including intraday calls",
           "limitEn": "Net of deposited collateral; includes intraday calls"
         },
         {
           "key": "im_call_to_im",
-          "metricCn": "IM追缴除以季末IM",
+          "metricCn": "IM Call divided by quarter-end IM",
           "metricEn": "IM call / quarter-end IM",
           "formula": "6.8.1(t) / 6.1.1(t)",
-          "windowCn": "比例",
+          "windowCn": "ratio",
           "windowEn": "Fraction",
-          "limitCn": "季度峰值与季末存量不同日",
+          "limitCn": "quarterly peak and quarter-end stock are on different days",
           "limitEn": "Quarter peak and quarter-end stock differ in timing"
         },
         {
           "key": "im_call_to_prior_im",
-          "metricCn": "IM追缴除以上季IM",
+          "metricCn": "IM Call divided by prior-quarter IM",
           "metricEn": "IM call / prior-quarter IM",
           "formula": "6.8.1(t) / 6.1.1(t−1)",
-          "windowCn": "比例 敏感性",
+          "windowCn": "ratio sensitivity",
           "windowEn": "Fraction sensitivity",
-          "limitCn": "上一季规模与当季暴露可能不同",
+          "limitCn": "prior-quarter scale may differ from current-quarter exposure",
           "limitEn": "Prior scale may differ from current exposure"
         },
         {
           "key": "vm_avg_usd",
-          "metricCn": "日均VM支付",
+          "metricCn": "Average daily VM payment",
           "metricEn": "Average daily VM",
           "formula": "6.6.1",
-          "windowCn": "季度内日均 USD",
+          "windowCn": "daily average within the quarter USD",
           "windowEn": "Quarterly daily mean USD",
-          "limitCn": "三业务支付机制不同",
+          "limitCn": "the three businesses have different payment mechanisms",
           "limitEn": "Payment mechanics differ across services"
         },
         {
           "key": "vm_peak_usd",
-          "metricCn": "最大单日VM支付",
+          "metricCn": "Maximum single-day VM payment",
           "metricEn": "Peak daily VM",
           "formula": "6.7.1",
-          "windowCn": "季度内峰值 USD",
+          "windowCn": "Peak within the quarter USD",
           "windowEn": "Quarterly peak USD",
-          "limitCn": "受头寸规模和交易环境影响",
+          "limitCn": "affected by position size and trading environment",
           "limitEn": "Affected by positions and market conditions"
         },
         {
           "key": "vm_peak_to_avg",
-          "metricCn": "VM峰值除以日均",
+          "metricCn": "VM Peak divided by daily average",
           "metricEn": "Peak / average VM",
           "formula": "6.7.1 / 6.6.1",
-          "windowCn": "倍数",
+          "windowCn": "multiple",
           "windowEn": "Multiple",
-          "limitCn": "持续压力也可能提高分母",
+          "limitCn": "sustained stress can also raise the denominator",
           "limitEn": "Sustained stress can also raise the denominator"
         }
       ],

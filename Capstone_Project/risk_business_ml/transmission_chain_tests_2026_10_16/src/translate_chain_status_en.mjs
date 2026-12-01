@@ -16,36 +16,36 @@ const original = sheet.getRange('A1:J23').values;
 
 // Translations follow the original row and column order. Numerical results are not recalculated.
 const scopes = {
-  '两项统计已跑': 'Both statistical tests executed',
-  '事件与描述核对': 'Event and descriptive review',
-  '信号与历史案例核对': 'Signal screening and historical case review',
-  '事件核对完成 结果待补': 'Event confirmed; outcome evidence missing',
-  '案例与PQD字段部分完成': 'Partial case review and PQD extraction',
-  '来源核对 结果未跑': 'Source checks completed; outcome test not run',
-  '检验一已跑 检验二未跑': 'Test 1 executed; Test 2 not run',
-  '事件及即时证据核对': 'Event and immediate-outcome evidence reviewed',
-  '数据补齐 检验未跑': 'Data obtained; tests not run',
-  '数据与案例核对 未完整跑': 'Data and case checks; testing incomplete',
-  '输入核对 检验未跑': 'Inputs reviewed; tests not run',
-  '检验一已跑 案例待补': 'Test 1 executed; case evidence missing',
+  'both statistical tests run': 'Both statistical tests executed',
+  'event and description checks': 'Event and descriptive review',
+  'signal and historical case checks': 'Signal screening and historical case review',
+  'event check done, results pending': 'Event confirmed; outcome evidence missing',
+  'case and PQD fields partly done': 'Partial case review and PQD extraction',
+  'source check done, results not run': 'Source checks completed; outcome test not run',
+  'test one run, test two not run': 'Test 1 executed; Test 2 not run',
+  'event and immediate evidence checks': 'Event and immediate-outcome evidence reviewed',
+  'data completed, tests not run': 'Data obtained; tests not run',
+  'data and case checks, not fully run': 'Data and case checks; testing incomplete',
+  'inputs checked, tests not run': 'Inputs reviewed; tests not run',
+  'test one run, case pending': 'Test 1 executed; case evidence missing',
 };
 const confidence = {
-  '证据不足': 'Insufficient evidence',
-  'Medium 机制及描述': 'Medium: mechanism and descriptive evidence',
-  'Medium 案例': 'Medium: case evidence',
+  'insufficient evidence': 'Insufficient evidence',
+  'Medium mechanism and description': 'Medium: mechanism and descriptive evidence',
+  'Medium Case': 'Medium: case evidence',
   'Low': 'Low',
-  'Low 直接证据不足': 'Low: insufficient direct evidence',
-  'High 按卡片门槛': 'High: card thresholds met',
-  'Medium 仅信号': 'Medium: signal only',
-  'Low 至 Medium': 'Low to Medium',
-  '待定': 'Pending',
-  '修改候选': 'Candidate for revision',
+  'Low insufficient direct evidence': 'Low: insufficient direct evidence',
+  'High by card thresholds': 'High: card thresholds met',
+  'Medium signal only': 'Medium: signal only',
+  'Low to Medium': 'Low to Medium',
+  'to be determined': 'Pending',
+  'candidate to revise': 'Candidate for revision',
 };
 const roles = {
-  '': '', 'R1主链': 'R1 primary chain', 'R1次链': 'R1 secondary chain',
-  'R2主链': 'R2 primary chain', 'R2次链': 'R2 secondary chain',
-  'R3信用通道': 'R3 credit channel', 'R3流动性通道': 'R3 liquidity channel',
-  'R6主链': 'R6 primary chain', 'R6次链': 'R6 secondary chain',
+  '': '', 'R1 main chain': 'R1 primary chain', 'R1 secondary chain': 'R1 secondary chain',
+  'R2 main chain': 'R2 primary chain', 'R2 secondary chain': 'R2 secondary chain',
+  'R3 credit channel': 'R3 credit channel', 'R3 liquidity channel': 'R3 liquidity channel',
+  'R6 main chain': 'R6 primary chain', 'R6 secondary chain': 'R6 secondary chain',
 };
 // Each entry contains: name, Test 1, Test 2, notes, remaining requirements.
 const translations = {
@@ -216,7 +216,7 @@ for (const row of original.slice(1)) {
   assert(Object.hasOwn(confidence, conf), `Unknown confidence ${conf}`);
   assert(Object.hasOwn(roles, role), `Unknown role ${role}`);
   const [name, test1, test2, notes, requirements] = translations[id];
-  assert.equal(version, 'v1执行版2026-10-16');
+  assert.equal(version, 'v1 executed version 2026-10-16');
   output.push([id, name, scopes[scope], test1, test2, confidence[conf],
     'v1 execution 2026-10-16', notes, requirements, roles[role]]);
 }

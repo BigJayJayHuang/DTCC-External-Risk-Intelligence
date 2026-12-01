@@ -10,7 +10,7 @@ from pypdf import PdfReader
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FEATURES = ['vix_change_pct', 'rate_change_pp', 'credit_change_index', 'funding_basis_max_bps']
-LABELS = dict(zip(FEATURES, ['市场波动上升', '利率重新定价', '信用条件收紧', '资金市场利差压力']))
+LABELS = dict(zip(FEATURES, ['Rising market volatility', 'Rate repricing', 'Tightening credit conditions', 'Funding market spread stress']))
 METRICS = ['revenue_growth_pct', 'operating_margin_change_pp', 'net_margin_change_pp']
 ENTITIES = ['FICC', 'NSCC', 'DTC']
 LATEST, CASE = '2026Q2', '2020Q1'
@@ -70,18 +70,18 @@ totals['equal_weight_index'] = percentile.mean(axis=1)
 totals.to_csv(HERE / 'financial_monitoring_indices_history.csv', index_label='quarter')
 
 families = [
-    ('Business Continuity', '业务连续性', 'N/A', '缺少停机、灾备切换、人员可用性等数据'),
-    ('Cybersecurity and Information Protection', '网络安全与信息保护', 'N/A', '缺少已核实攻击事件、漏洞暴露和影响标签'),
-    ('Information Technology', '信息技术', 'N/A', '缺少系统故障、容量、时延等数据'),
-    ('Data Management', '数据管理', 'N/A', '缺少业务数据差错、完整性与时效性指标'),
-    ('Processing and Operations', '处理与运营', 'N/A', '缺少可比的差错率、结算失败率和运营事件标签'),
-    ('Clearing and Settlement Financial Risks', '清算与结算金融风险', '部分覆盖', '四项外部代理组成金融压力监测指数；无法评分真实敞口或损失'),
-    ('Corporate Financial', '公司财务', 'N/A', '财务表现是被解释的业务指标，不能直接当作公司财务风险标签'),
-    ('Model', '模型', 'N/A', '模型有效性检查不等于业务模型风险的量化标签'),
-    ('Legal and Regulatory Compliance', '法律与监管合规', '仅有活动代理', '监管公告篇数没有相关性、严重度、实施期限或成本标签'),
-    ('Third Party Risk', '第三方', 'N/A', '缺少供应商事件及业务依赖数据'),
-    ('Human Capital and People', '人员与人力资本', 'N/A', '缺少人员流失、关键岗位与操作失误数据'),
-    ('Strategic', '战略', '仅有活动代理', '货币政策公告篇数没有政策方向或业务影响标签'),
+    ('Business Continuity', 'Business continuity', 'N/A', 'missing outage, disaster-recovery failover and staff availability data'),
+    ('Cybersecurity and Information Protection', 'Cybersecurity and information protection', 'N/A', 'missing verified attack events, vulnerability exposure and impact labels'),
+    ('Information Technology', 'Information technology', 'N/A', 'missing system outage, capacity and latency data'),
+    ('Data Management', 'Data management', 'N/A', 'missing business data error, completeness and timeliness indicators'),
+    ('Processing and Operations', 'Processing and operations', 'N/A', 'missing comparable error rates, settlement fail rates and operational event labels'),
+    ('Clearing and Settlement Financial Risks', 'Clearing and settlement financial risk', 'partial coverage', 'four external proxies form the financial stress monitoring index; real exposure or losses cannot be scored'),
+    ('Corporate Financial', 'Corporate finance', 'N/A', 'financial performance is the business indicator being explained and cannot be used directly as a corporate finance risk label'),
+    ('Model', 'Model', 'N/A', 'model validity checks are not a quantified label of business model risk'),
+    ('Legal and Regulatory Compliance', 'Legal and regulatory compliance', 'activity proxy only', 'regulatory announcement counts carry no relevance, severity, implementation deadline or cost labels'),
+    ('Third Party Risk', 'Third party', 'N/A', 'missing vendor incident and business dependency data'),
+    ('Human Capital and People', 'People and human capital', 'N/A', 'missing staff turnover, key role and operational error data'),
+    ('Strategic', 'Strategy', 'activity proxy only', 'monetary policy announcement counts carry no policy direction or business impact labels'),
 ]
 pd.DataFrame(families, columns=['taxonomy_family', 'label_zh', 'coverage', 'reason']).to_csv(HERE / 'taxonomy_score_coverage.csv', index=False)
 policy = []
@@ -98,9 +98,9 @@ urls = {
     'nscc_annual': 'https://www.dtcc.com/-/media/Files/Downloads/legal/financials/2020/NSCC-Annual-Financial-Statements-2020-and-2019.pdf',
 }
 event = {
-    'event_id': 'covid-market-stress-2020-03', 'event_name_zh': '2020年3月疫情引发的市场流动性与波动冲击',
+    'event_id': 'covid-market-stress-2020-03', 'event_name_zh': '2020 March 2020 market liquidity and volatility shock triggered by the pandemic',
     'event_start': '2020-03-01', 'event_end': '2020-03-31', 'scoring_quarter': CASE,
-    'event_window_note': '月份表示案例观察范围，不是单一新闻的精确发生日；季度指数包含2020年1至3月。',
+    'event_window_note': 'The month shows the case observation range, not the exact date of a single news item; the quarterly index covers January to March 2020.',
     'scoring_is_retrospective': True, 'not_a_2020_point_in_time_prediction': True,
     'financial_monitoring_indices': totals.loc[CASE].to_dict(),
     'trigger_evidence': {'vix_mean_change_pct': float(risk.loc[CASE, 'vix_change_pct']),
@@ -117,9 +117,9 @@ event = {
          'finding': 'No participant defaults to those guaranteed obligations. This is not a statement that all trades settled without delay.', 'source': urls['nscc_annual'], 'pdf_page': 24},
     ],
     'transmission_chains': {
-        'FICC_GSD': ['疫情与现金需求上升', '国债卖出、重新定价及流动性压力', '现金国债与回购清算活动、头寸风险进入GSD', '清算量与担保义务带来容量、保证金与流动性管理压力', '实际维持有序清算结算；不能推断已发生损失'],
-        'FICC_MBSD': ['疫情与现金需求上升', '机构MBS价差与波动压力', '会员MBS头寸及保证金管理压力可能进入MBSD', '具体保证金增幅及损失没有本案可核实的月度量化证据'],
-        'ECS_NSCC_DTC': ['市场波动及交易变化', '券商未结算股票与ETF头寸变化', 'NSCC担保敞口与风险保证金管理', '会员现金及证券交付需求影响DTC结算环节', '延迟或违约属于条件性风险；本案没有DTC损失或失败率的直接证据'],
+        'FICC_GSD': ['Pandemic and rising cash demand', 'Treasury selling, repricing and liquidity stress', 'Cash Treasury and repo clearing activity and position risk enter GSD', 'Clearing volume and guarantee obligations create capacity, margin and liquidity management pressure', 'Orderly clearing and settlement actually maintained; losses cannot be inferred'],
+        'FICC_MBSD': ['Pandemic and rising cash demand', 'Agency MBS spread and volatility stress', 'Member MBS positions and margin management pressure may enter MBSD', 'No verifiable monthly quantitative evidence of specific margin increases or losses in this case'],
+        'ECS_NSCC_DTC': ['Market volatility and trading changes', 'Changes in broker unsettled equity and ETF positions', 'NSCC Guaranteed exposure and risk margin management', 'Member cash and securities delivery needs affect the DTC settlement step', 'Delays or defaults are conditional risks; this case has no direct evidence of DTC losses or fail rates'],
     },
     'sources': urls,
 }

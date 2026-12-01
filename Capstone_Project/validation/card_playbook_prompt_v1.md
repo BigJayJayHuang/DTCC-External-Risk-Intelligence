@@ -1,6 +1,6 @@
 # Card playbook prompt v1 (one-time card config: chain_short and suggested actions)
 
-Drafts one row of data/narratives/card_playbook.csv per final16 card. An analyst reviews every row; only reviewed rows reach the dashboard. Static per card: no numbers, dates or this week's data. Sections, separated by `---` lines: (1) this header; (2) the system text, identical for every card and cached; (3) the user message, with `{RECORD}` replaced by one card's input JSON.
+Drafts one row of data/narratives/card_playbook.csv per final 16 card. An analyst reviews every row; only reviewed rows reach the dashboard. Static per card: no numbers, dates or this week's data. Sections, separated by `---` lines: (1) this header; (2) the system text, identical for every card and cached; (3) the user message, with `{RECORD}` replaced by one card's input JSON.
 
 ---
 

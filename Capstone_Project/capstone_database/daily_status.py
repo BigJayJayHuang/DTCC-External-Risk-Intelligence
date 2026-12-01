@@ -24,17 +24,17 @@ def build(collection,market=None,*,published=False):
                                 if incomplete else 'No source failures recorded in this collection; scoring still requires its own coverage and review checks.'))
 
 def markdown(report):
-    lines=['# Public-data pipeline status / 公开数据任务状态','',
-           '- Snapshot / 快照：'+report['snapshot_publication'],
-           '- Collection / 采集：'+report['collection_status'],
-           '- Successful sources / 成功来源：'+str(len(report['successful_sources'])),
-           '- Sources with partial new data / 部分取得新数据：'+str(len(report['partially_successful_sources'])),
-           '- Sources with failed requests / 有请求失败的来源：'+str(len(report['failed_sources'])),
-           '- Scoring input failures / 评分输入更新失败：'+str(len(report['scoring_input_failures'])),'',
-           'Partial sources also appear in failed requests; do not add these counts. 部分成功的来源也会列入失败请求，两个数量不能相加。',
+    lines=['# Public-data pipeline status / Public data job status','',
+           '- Snapshot / Snapshot:'+report['snapshot_publication'],
+           '- Collection / Collected:'+report['collection_status'],
+           '- Successful sources / Successful sources:'+str(len(report['successful_sources'])),
+           '- Sources with partial new data / Sources with partial new data:'+str(len(report['partially_successful_sources'])),
+           '- Sources with failed requests / Sources with failed requests:'+str(len(report['failed_sources'])),
+           '- Scoring input failures / Scoring-input update failed:'+str(len(report['scoring_input_failures'])),'',
+           'Partial sources also appear in failed requests; do not add these counts. Partially successful sources are also counted under failed requests, so the two counts cannot be added.',
            '',report['interpretation'],'']
     if report['failed_sources'] or report['scoring_input_failures']:
-        lines+=['| Source / 来源 | HTTP | Detail / 详情 |','|---|---|---|']
+        lines+=['| Source / Source | HTTP | Detail |','|---|---|---|']
         for error in report['failed_sources']+report['scoring_input_failures']:
             if not isinstance(error,dict):error={'source_id':str(error)}
             clean=lambda x:str(x or '').replace('|','/').replace('\n',' ')[:500]

@@ -45,13 +45,13 @@ DEFAULT_CONFIG = {
 }
 
 MODEL_LABELS = {
-    'mmi_ack': ('MMI融资确认门控', 'MMI funding-acknowledgement gate'),
-    'acats_wave': ('ACATS账户转移集中到达', 'ACATS transfer-arrival wave'),
-    'fundserv_gross': ('Fund/SERV总订单与赎回资金', 'Fund/SERV gross orders and redemption funding'),
-    'registration': ('证券存入登记确认', 'Deposit registration-confirmation gate'),
-    'security_restriction': ('证券级存入冻结与全面锁定', 'Security-specific deposit chill / global lock'),
-    'dtc_canadian_link': ('DTC加拿大链接依赖', 'DTC Canadian-Link dependency'),
-    'nscc_international_link': ('NSCC国际链接依赖', 'NSCC International-Link dependency'),
+    'mmi_ack': ('MMI funding acknowledgement gate', 'MMI funding-acknowledgement gate'),
+    'acats_wave': ('ACATS concentrated arrival of account transfers', 'ACATS transfer-arrival wave'),
+    'fundserv_gross': ('Fund/SERV gross orders and redemption funding', 'Fund/SERV gross orders and redemption funding'),
+    'registration': ('securities deposit registration confirmation', 'Deposit registration-confirmation gate'),
+    'security_restriction': ('security-level deposit chill and global lock', 'Security-specific deposit chill / global lock'),
+    'dtc_canadian_link': ('DTC Canadian link dependency', 'DTC Canadian-Link dependency'),
+    'nscc_international_link': ('NSCC international link dependency', 'NSCC International-Link dependency'),
 }
 
 
@@ -182,27 +182,27 @@ def simulate_orders(orders: list[dict[str, Any]], *, capacity_per_min: float,
 
 def _chain_map() -> list[dict[str, str]]:
     entries = [
-        ('ECS-DTC-01', 'mmi_ack', '假设IPA对发行人简称的融资确认门控，区分到期与发行指令。',
+        ('ECS-DTC-01', 'mmi_ack', 'Hypothetical IPA funding acknowledgement gate per issuer acronym, separating maturity and issuance instructions.',
          'Hypothetical IPA funding acknowledgement by acronym, with separate maturity and issuance instructions.',
-         '未复制MMI优化、PIF、真实IPA融资确认或付款失败频率；融资确认不是实际结算成功的充分条件。', 'No MMI optimization, PIF, real IPA acknowledgements or calibrated failure frequency; acknowledgement is not sufficient for actual settlement success.'),
-        ('ECS-NSCC-08', 'acats_wave', '券商退出引起的假设账户转移集中到达与处理队列。',
+         'MMI optimization, PIF, real IPA funding acknowledgement or payment failure frequency not replicated; a funding acknowledgement is not sufficient for actual settlement success.', 'No MMI optimization, PIF, real IPA acknowledgements or calibrated failure frequency; acknowledgement is not sufficient for actual settlement success.'),
+        ('ECS-NSCC-08', 'acats_wave', 'Hypothetical concentrated arrival of account transfers and processing queue caused by a broker exit.',
          'Hypothetical broker-exit transfer arrivals and processing queue.',
-         '未复制ACATS真实时限、全部状态、参与者违约后的撤销、账户资产可转移性及券商映射。', 'No actual ACATS deadlines, full state machine, participant-default reversals, asset transferability or broker mapping.'),
-        ('WIS-NSCC-02', 'fundserv_gross', '分别生成申购赎回总订单，模拟处理能力与独立赎回预付资金约束。',
+         'Real ACATS deadlines, all statuses, cancellations after participant default, account asset transferability and broker mapping not replicated.', 'No actual ACATS deadlines, full state machine, participant-default reversals, asset transferability or broker mapping.'),
+        ('WIS-NSCC-02', 'fundserv_gross', 'Gross subscription and redemption orders are generated separately, simulating processing capacity and a separate redemption prefunding constraint.',
          'Separate purchase/redemption gross orders, processing capacity and independently prefunded redemption cash.',
-         '未复制真实基金净值、净额结算、订单规则及基金或分销商映射。', 'No actual NAVs, payment netting, order rules or fund/distributor mappings.'),
-        ('AssetSvc-DTC-02', 'registration', '证券存入必须通过假设的登记确认门控。',
+         'Real fund NAVs, net settlement, order rules and fund or distributor mapping not replicated.', 'No actual NAVs, payment netting, order rules or fund/distributor mappings.'),
+        ('AssetSvc-DTC-02', 'registration', 'Securities deposits must pass a hypothetical registration confirmation gate.',
          'Deposit instructions require an explicit hypothetical registration confirmation.',
-         '未建模真实发行人、过户代理及证券权属裁定。', 'No real issuer, transfer agent or ownership determination.'),
-        ('AssetSvc-DTC-01', 'security_restriction', '显式证券级存入冻结仅阻止存入，全面锁定阻止所模拟的存入与划转。',
+         'Real issuers, transfer agents and determination of securities ownership not modelled.', 'No real issuer, transfer agent or ownership determination.'),
+        ('AssetSvc-DTC-01', 'security_restriction', 'An explicit security-level deposit chill blocks only deposits; a global lock blocks the simulated deposits and transfers.',
          'Explicit security-level deposit chill gates deposits; global lock gates modeled deposits and transfers.',
-         '不从停牌自动推断DTC锁定，未识别真实锁定决定或原因。', 'No automatic lock inference from a trading halt; no actual restriction decision or reason identified.'),
-        ('ECS-DTC-04', 'dtc_canadian_link', '单独生成DTC加拿大链接依赖及跨境指令中断。',
+         'A DTC lock is not inferred automatically from a trading halt; real lock decisions or reasons not identified.', 'No automatic lock inference from a trading halt; no actual restriction decision or reason identified.'),
+        ('ECS-DTC-04', 'dtc_canadian_link', 'Generates the DTC Canadian link dependency and cross-border instruction disruption separately.',
          'Independently generated DTC Canadian-Link dependencies and interrupted cross-border instructions.',
-         '未建模真实CDS接口、资金外汇腿或NSCC结果；不会继承NSCC路径。', 'No actual CDS interface, cash/FX legs or inherited NSCC outcomes.'),
-        ('ECS-NSCC-12', 'nscc_international_link', '另行生成境外机构链接依赖及NSCC跨境指令中断。',
+         'Real CDS interface, funding FX leg or NSCC results not modelled; does not inherit the NSCC path.', 'No actual CDS interface, cash/FX legs or inherited NSCC outcomes.'),
+        ('ECS-NSCC-12', 'nscc_international_link', 'Generates the foreign institution link dependency and NSCC cross-border instruction disruption separately.',
          'Separately generated foreign-institution link dependencies and interrupted NSCC cross-border instructions.',
-         '未复制真实国际链接协议或用DTC结果替代NSCC结果。', 'No actual international-link agreement or substitution of DTC outcomes for NSCC outcomes.'),
+         'Real international link agreements not replicated and DTC results not substituted for NSCC results.', 'No actual international-link agreement or substitution of DTC outcomes for NSCC outcomes.'),
     ]
     return [dict(zip(('chain_id','model_id','scope_cn','scope_en','not_modeled_cn','not_modeled_en'), row)) for row in entries]
 
@@ -210,16 +210,16 @@ def _chain_map() -> list[dict[str, str]]:
 def _scenarios() -> list[dict[str, Any]]:
     output = []
     roles = [
-        ('baseline','基准','Baseline'),
-        ('stress','相关冲击','Relevant stress'),
-        ('mitigation','修复或额外资源','Repair or additional resources'),
-        ('unrelated','不满足传导条件的事件','Event without modeled transmission conditions'),
-        ('sensitivity','更强冲击／更广限制','More severe shock / wider restriction'),
+        ('baseline','Baseline','Baseline'),
+        ('stress','related shock','Relevant stress'),
+        ('mitigation','repair or extra resources','Repair or additional resources'),
+        ('unrelated','event not meeting the transmission condition','Event without modeled transmission conditions'),
+        ('sensitivity','stronger shock / broader restriction','More severe shock / wider restriction'),
     ]
     for model, (cn,en) in MODEL_LABELS.items():
         for role,cnrole,enrole in roles:
             output.append({'scenario_id':f'ops_{model}_{role}', 'model_id':model,
-                           'label_cn':f'{cn}：{cnrole}', 'label_en':f'{en}: {enrole}', 'role':role})
+                           'label_cn':f'{cn}:{cnrole}', 'label_en':f'{en}: {enrole}', 'role':role})
     return output
 
 

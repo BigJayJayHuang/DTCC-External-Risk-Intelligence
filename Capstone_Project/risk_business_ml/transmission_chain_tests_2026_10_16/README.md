@@ -2,16 +2,16 @@
 
 2026-10-16 · 22 candidate chains · Framework S × V with an applicability gate
 
-先看 **[精简检验汇总_CN.md](精简检验汇总_CN.md)**。它逐条区分已经完成的统计检验、案例或描述核对、以及尚未完成的检验。
+Start with **[Concise_Test_Summary_EN.md](Concise_Test_Summary_EN.md)**. It separates, chain by chain, the statistical tests completed, the case or descriptive checks, and the tests not yet done.
 
-- [22条链完整状态表](results/chain_status_CN.csv)
-- [FICC最后汇总表对应内容](results/FICC_检验结果汇总.csv)
-- [ECS汇总表对应内容](results/ECS_检验结果汇总.csv)
-- [已执行的复跑Notebook](Transmission_Chain_Validation.ipynb)
-- [案例证据](results/case_evidence.json)
-- [尚缺数据和定义](data/remaining_data_gaps.csv)
+- [22-chain full status table](results/chain_status_EN.csv)
+- [FICC Content for the final summary table](results/FICC_Test_Results_Summary.csv)
+- [ECS summary table content](results/ECS_Test_Results_Summary.csv)
+- [Reruns executed Notebook](Transmission_Chain_Validation.ipynb)
+- [Case evidence](results/case_evidence.json)
+- [Data and definitions still missing](data/remaining_data_gaps.csv)
 
-8条链完成两项统计检验；NSCC-02A和NSCC-03B按卡片门槛达标。门槛达标不是因果证据、可靠风险评分或损失概率。原始候选文件未修改；副本在inputs。源文件里的矛盾定义、变体和未取得的数据均保留记录。
+8 chains completed both statistical tests; NSCC-02A and NSCC-03B met the card thresholds. Meeting a threshold is not causal evidence, a reliable risk score or a loss probability. The original candidate files were not modified; copies are in inputs. Contradictory definitions, variants and data not obtained in the source files are all recorded.
 
 ## Files
 
@@ -22,13 +22,13 @@
 - figures: the inspected quarterly confidence-interval figure embedded in the notebook.
 - src: collection, extraction, computation, summary and notebook scripts.
 
-The existing daily market snapshot retains its individual source cutoffs (generally Oct9 or Oct13). New-source cutoffs differ; see run_manifest.json and fetch manifests. PQD outcomes end in2026Q2. No historical model retraining or final risk-score calibration was performed.
+The existing daily market snapshot retains its individual source cutoffs (generally Oct 9 or Oct 13). New-source cutoffs differ; see run_manifest.json and fetch manifests. PQD outcomes end in2026Q2. No historical model retraining or final risk-score calibration was performed.
 
-新增来源目前保存在本测试包；接入共享数据库和每日更新作业仍待实施。No GitHub publication was performed for this run.
+New sources are currently stored in this test package; connecting them to the shared database and daily update job is still to be done.No GitHub publication was performed for this run.
 
 ## Reproduce offline
 
-Use Python3.12 and the packages in requirements.txt. Exact versions used are recorded in environment_versions.json.
+Use Python 3.12 and the packages in requirements.txt. Exact versions used are recorded in environment_versions.json.
 
 ```bash
 python -m venv .venv

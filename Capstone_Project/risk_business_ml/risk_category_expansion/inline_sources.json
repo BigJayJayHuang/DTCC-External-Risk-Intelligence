@@ -3,12 +3,12 @@
   "items": [
     {
       "id": "risk-coverage",
-      "title": "新增风险数据覆盖全部十二类",
+      "title": "New risk data covers all twelve families",
       "queries": [
         {
           "id": "coverage",
           "source": {
-            "label": "公开风险数据与 DTCC 季度指标",
+            "label": "Public risk data and DTCC quarterly indicators",
             "files": [
               {
                 "label": "expanded_risk_dictionary.csv"
@@ -28,125 +28,125 @@
             ],
             "links": [
               {
-                "label": "CISA 已利用漏洞目录",
+                "label": "CISA Known Exploited Vulnerabilities catalog",
                 "href": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
               },
               {
-                "label": "OpenFEMA 灾害宣告",
+                "label": "OpenFEMA disaster declarations",
                 "href": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries"
               },
               {
-                "label": "Cloud SQL 官方事件历史",
+                "label": "Cloud SQL official incident history",
                 "href": "https://status.cloud.google.com/products/hV87iK5DcEXKgWU2kDri/history"
               },
               {
-                "label": "BLS 金融保险业主动离职率 via FRED",
+                "label": "BLS finance and insurance quits rate via FRED",
                 "href": "https://fred.stlouisfed.org/series/JTU5200QUR"
               },
               {
-                "label": "Federal Register 官方接口",
+                "label": "Federal Register official API",
                 "href": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api"
               }
             ],
             "metricDefinitions": [
               {
-                "label": "风险指标",
-                "definition": "风险指标是公开风险信号或代理变量，并非真实 DTCC 损失、违约或事故标签。"
+                "label": "risk indicators",
+                "definition": "Risk indicators are public risk signals or proxy variables, not real DTCC loss, default or incident labels."
               },
               {
-                "label": "类别覆盖",
-                "definition": "类别覆盖表示该类别至少有一种可量化、可追溯的历史公开指标。"
+                "label": "family coverage",
+                "definition": "Family coverage means the family has at least one quantifiable, traceable historical public indicator."
               }
             ],
             "filters": [
-              "风险分析截止：2026Q2",
-              "按来源有效覆盖期保留季度观测"
+              "Risk analysis through:2026Q2",
+              "quarterly observations kept within each source valid coverage period"
             ],
             "caveats": [
-              "12 类覆盖不代表全部 DTCC 真实风险暴露已取得。",
-              "尚未验证 DTCC 使用选定的云及办公服务提供商。",
-              "服务事件公告可包含中断、性能下降等，数量不区分严重程度，公告政策也可能变化。"
+              "12 family coverage does not mean all real DTCC risk exposure has been obtained.",
+              "DTCC use of the selected cloud and office service providers is not yet verified.",
+              "Service incident notices can include outages and degraded performance; counts do not distinguish severity, and notice policies may change."
             ]
           },
-          "reportingPeriod": "各来源有效风险季度从 2019Q1 / 2020Q1 / 2020Q4 / 2021Q3 / 2022Q1 起，均分析至 2026Q2 内。",
+          "reportingPeriod": "Valid risk quarters start from 2019Q1 / 2020Q1 / 2020Q4 / 2021Q3 / 2022Q1 depending on the source, all analyzed through 2026Q2.",
           "columns": [
-            "风险类别",
-            "主指标",
-            "来源",
-            "有效风险季度"
+            "Risk family",
+            "Primary indicator",
+            "Source",
+            "Valid risk quarters"
           ],
           "rows": [
             {
-              "风险类别": "业务连续性",
-              "主指标": "美国重大灾害宣告数量",
-              "来源": "OpenFEMA DisasterDeclarationsSummaries v2",
-              "有效风险季度": "2019Q1—2026Q2；30期"
+              "Risk family": "Business continuity",
+              "Primary indicator": "Number of US major disaster declarations",
+              "Source": "OpenFEMA DisasterDeclarationsSummaries v2",
+              "Valid risk quarters": "2019Q1—2026Q2; 30 periods"
             },
             {
-              "风险类别": "网络安全与信息保护",
-              "主指标": "CISA已利用漏洞目录新增数量",
-              "来源": "CISA Known Exploited Vulnerabilities catalog",
-              "有效风险季度": "2022Q1—2026Q2；18期"
+              "Risk family": "Cybersecurity and information protection",
+              "Primary indicator": "CISA Known Exploited Vulnerabilities catalog additions",
+              "Source": "CISA Known Exploited Vulnerabilities catalog",
+              "Valid risk quarters": "2022Q1—2026Q2; 18 periods"
             },
             {
-              "风险类别": "信息技术",
-              "主指标": "外部云计算与网络服务事件公告",
-              "来源": "Google official product incident histories",
-              "有效风险季度": "2022Q1—2026Q2；18期"
+              "Risk family": "Information technology",
+              "Primary indicator": "External cloud compute and network service incident notices",
+              "Source": "Google official product incident histories",
+              "Valid risk quarters": "2022Q1—2026Q2; 18 periods"
             },
             {
-              "风险类别": "数据管理",
-              "主指标": "外部云数据服务事件公告",
-              "来源": "Google official product incident histories",
-              "有效风险季度": "2022Q1—2026Q2；18期"
+              "Risk family": "Data management",
+              "Primary indicator": "External cloud data service incident notices",
+              "Source": "Google official product incident histories",
+              "Valid risk quarters": "2022Q1—2026Q2; 18 periods"
             },
             {
-              "风险类别": "处理与运营",
-              "主指标": "清算核心系统过去12个月故障数",
-              "来源": "DTCC PQD 17.3.1",
-              "有效风险季度": "2021Q3—2025Q4；17期"
+              "Risk family": "Processing and operations",
+              "Primary indicator": "Clearing core system outages in the past 12 months",
+              "Source": "DTCC PQD 17.3.1",
+              "Valid risk quarters": "2021Q3—2025Q4; 17 periods"
             },
             {
-              "风险类别": "清算与结算金融风险",
-              "主指标": "SOFR−EFFR季度最大利差",
-              "来源": "FRED SOFR/EFFR",
-              "有效风险季度": "2020Q1—2026Q2；26期"
+              "Risk family": "Clearing and settlement financial risk",
+              "Primary indicator": "SOFR−EFFR quarterly maximum spread",
+              "Source": "FRED SOFR/EFFR",
+              "Valid risk quarters": "2020Q1—2026Q2; 26 periods"
             },
             {
-              "风险类别": "公司财务",
-              "主指标": "三个月国债收益率波动",
-              "来源": "FRED DGS3MO",
-              "有效风险季度": "2019Q1—2026Q2；30期"
+              "Risk family": "Corporate finance",
+              "Primary indicator": "Three-month Treasury yield volatility",
+              "Source": "FRED DGS3MO",
+              "Valid risk quarters": "2019Q1—2026Q2; 30 periods"
             },
             {
-              "风险类别": "模型风险",
-              "主指标": "保证金模型回测未覆盖比例",
-              "来源": "DTCC PQD 6.5.3",
-              "有效风险季度": "2020Q4—2026Q2；22期"
+              "Risk family": "Model risk",
+              "Primary indicator": "Margin model backtesting exceedance share",
+              "Source": "DTCC PQD 6.5.3",
+              "Valid risk quarters": "2020Q4—2026Q2; 22 periods"
             },
             {
-              "风险类别": "法律与监管合规",
-              "主指标": "SEC/CFTC/美联储最终规则发布数量",
-              "来源": "Federal Register API: SEC/CFTC/Federal Reserve RULE publications",
-              "有效风险季度": "2019Q1—2026Q2；30期"
+              "Risk family": "Legal and regulatory compliance",
+              "Primary indicator": "SEC/CFTC/Number of Federal Reserve final rules published",
+              "Source": "Federal Register API: SEC/CFTC/Federal Reserve RULE publications",
+              "Valid risk quarters": "2019Q1—2026Q2; 30 periods"
             },
             {
-              "风险类别": "第三方风险",
-              "主指标": "外部办公服务提供商事件公告",
-              "来源": "Google official product incident histories",
-              "有效风险季度": "2022Q1—2026Q2；18期"
+              "Risk family": "Third-party risk",
+              "Primary indicator": "External office service provider incident notices",
+              "Source": "Google official product incident histories",
+              "Valid risk quarters": "2022Q1—2026Q2; 18 periods"
             },
             {
-              "风险类别": "人员与人力资本",
-              "主指标": "金融保险行业主动离职率",
-              "来源": "FRED JTU5200QUR",
-              "有效风险季度": "2019Q1—2026Q2；30期"
+              "Risk family": "People and human capital",
+              "Primary indicator": "Finance and insurance industry quits rate",
+              "Source": "FRED JTU5200QUR",
+              "Valid risk quarters": "2019Q1—2026Q2; 30 periods"
             },
             {
-              "风险类别": "战略风险",
-              "主指标": "美国经济政策不确定性",
-              "来源": "FRED USEPUINDXM",
-              "有效风险季度": "2019Q1—2026Q2；30期"
+              "Risk family": "Strategic risk",
+              "Primary indicator": "US economic policy uncertainty",
+              "Source": "FRED USEPUINDXM",
+              "Valid risk quarters": "2019Q1—2026Q2; 30 periods"
             }
           ]
         }
@@ -154,12 +154,12 @@
     },
     {
       "id": "revenue-associations",
-      "title": "十二类主指标与业务收入增幅的同期关联",
+      "title": "Same-quarter association of the twelve primary indicators with business revenue growth",
       "queries": [
         {
           "id": "primary-revenue-matrix",
           "source": {
-            "label": "风险与业务季度配对结果",
+            "label": "Risk-business quarterly pairing results",
             "files": [
               {
                 "label": "twelve_family_revenue_association_matrix.csv"
@@ -176,45 +176,45 @@
             ],
             "metricDefinitions": [
               {
-                "label": "收入增幅",
-                "definition": "收入增幅为本季度收入相对于上一完整日历季度收入的百分比变化。"
+                "label": "revenue growth",
+                "definition": "Revenue growth is the percentage change in this quarter revenue relative to the previous full calendar quarter."
               },
               {
                 "label": "Spearman ρ",
-                "definition": "Spearman ρ 是配对季度内风险指标与收入增幅排名的相关系数。"
+                "definition": "Spearman ρ is the correlation between the rankings of the risk indicator and revenue growth within the paired quarters."
               },
               {
                 "label": "n",
-                "definition": "n 是双方指标都有值的实际季度数。"
+                "definition": "n is the actual number of quarters where both indicators have values."
               },
               {
-                "label": "ECS 代理",
-                "definition": "NSCC 与 DTC 分别作为 ECS 的清算端和结算端法人代理，保持独立。"
+                "label": "ECS proxy",
+                "definition": "NSCC and DTC serve separately as the legal-entity proxies for the ECS clearing and settlement sides and are kept independent."
               }
             ],
             "filters": [
-              "业务指标：收入环比增长率",
-              "风险与业务配对：同一日历季度",
-              "每类指标：分析前固定的主指标",
-              "缺失值：不填充"
+              "Business indicator: quarter-on-quarter revenue growth rate",
+              "Risk-business pairing: same calendar quarter",
+              "Indicator per family: primary indicator fixed before analysis",
+              "Missing values: not filled"
             ],
             "caveats": [
-              "不同风险类别有效时期不同，不能按系数绝对值排名业务风险。",
-              "DTC 的处理/运营与模型风险缺少适用主指标，N/A 不等于零。",
-              "全部 482 项扩展比较未通过探索性 BH 多重检验 5%，样本少且循环平移参考分辨率低。",
-              "相关性不是因果效应、损失概率或校准风险分数。"
+              "Valid periods differ by risk family, so business risk cannot be ranked by absolute coefficient.",
+              "DTC processing/operations and model risk lack applicable primary indicators; N/A is not zero.",
+              "All 482 extended comparisons fail exploratory BH multiple testing at 5%; samples are small and the circular-shift reference has low resolution.",
+              "Correlations are not causal effects, loss probabilities or calibrated risk scores."
             ],
             "evidenceFlow": [
               {
                 "kind": "calculation",
-                "title": "计算方法",
-                "detail": "按完整日历季度对齐，计算排名相关；同时保留滞后一季度、四季度分块重抽样、季节/趋势调整及共同季度复核。"
+                "title": "Calculation method",
+                "detail": "Aligned by complete calendar quarter and rank correlations computed; lag-one-quarter, four-quarter block resampling, seasonal/trend adjustment and common-quarter checks are also kept."
               }
             ]
           },
-          "reportingPeriod": "有效业务配对季度从 2020 年起，截止 2026Q2；n 因指标与业务覆盖而异。",
+          "reportingPeriod": "Valid business pairing quarters start in 2020 and end in 2026Q2; n varies with indicator and business coverage.",
           "columns": [
-            "风险类别",
+            "Risk family",
             "FICC ρ",
             "FICC n",
             "NSCC ρ",
@@ -224,7 +224,7 @@
           ],
           "rows": [
             {
-              "风险类别": "业务连续性",
+              "Risk family": "Business continuity",
               "FICC ρ": 0.264,
               "FICC n": 26,
               "NSCC ρ": -0.226,
@@ -233,7 +233,7 @@
               "DTC n": 23
             },
             {
-              "风险类别": "网络安全与信息保护",
+              "Risk family": "Cybersecurity and information protection",
               "FICC ρ": -0.249,
               "FICC n": 18,
               "NSCC ρ": 0.241,
@@ -242,7 +242,7 @@
               "DTC n": 16
             },
             {
-              "风险类别": "信息技术",
+              "Risk family": "Information technology",
               "FICC ρ": 0.214,
               "FICC n": 18,
               "NSCC ρ": -0.495,
@@ -251,7 +251,7 @@
               "DTC n": 16
             },
             {
-              "风险类别": "数据管理",
+              "Risk family": "Data management",
               "FICC ρ": 0.225,
               "FICC n": 18,
               "NSCC ρ": -0.432,
@@ -260,7 +260,7 @@
               "DTC n": 16
             },
             {
-              "风险类别": "处理与运营",
+              "Risk family": "Processing and operations",
               "FICC ρ": -0.046,
               "FICC n": 17,
               "NSCC ρ": -0.101,
@@ -269,7 +269,7 @@
               "DTC n": 0
             },
             {
-              "风险类别": "清算与结算金融风险",
+              "Risk family": "Clearing and settlement financial risk",
               "FICC ρ": 0.455,
               "FICC n": 26,
               "NSCC ρ": 0.38,
@@ -278,7 +278,7 @@
               "DTC n": 23
             },
             {
-              "风险类别": "公司财务",
+              "Risk family": "Corporate finance",
               "FICC ρ": 0.381,
               "FICC n": 26,
               "NSCC ρ": -0.059,
@@ -287,7 +287,7 @@
               "DTC n": 23
             },
             {
-              "风险类别": "模型风险",
+              "Risk family": "Model risk",
               "FICC ρ": 0.287,
               "FICC n": 22,
               "NSCC ρ": -0.235,
@@ -296,7 +296,7 @@
               "DTC n": 0
             },
             {
-              "风险类别": "法律与监管合规",
+              "Risk family": "Legal and regulatory compliance",
               "FICC ρ": 0.116,
               "FICC n": 26,
               "NSCC ρ": -0.017,
@@ -305,7 +305,7 @@
               "DTC n": 23
             },
             {
-              "风险类别": "第三方风险",
+              "Risk family": "Third-party risk",
               "FICC ρ": 0.177,
               "FICC n": 18,
               "NSCC ρ": -0.385,
@@ -314,7 +314,7 @@
               "DTC n": 16
             },
             {
-              "风险类别": "人员与人力资本",
+              "Risk family": "People and human capital",
               "FICC ρ": -0.046,
               "FICC n": 26,
               "NSCC ρ": -0.248,
@@ -323,7 +323,7 @@
               "DTC n": 23
             },
             {
-              "风险类别": "战略风险",
+              "Risk family": "Strategic risk",
               "FICC ρ": -0.156,
               "FICC n": 26,
               "NSCC ρ": 0.003,

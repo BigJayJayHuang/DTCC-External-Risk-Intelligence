@@ -11,9 +11,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 METRICS={
- 'dtc':('DTC_CONTROL','eod_pending_amount_usd_million','USD million','End-horizon pending transactions','期末仍待处理交易金额'),
- 'epn':('EPN_POOL','overdue_order_fraction','fraction of orders','Orders overdue at the assumed deadline','超过假设交割时限的订单占比'),
- 'tba':('TBA_PIPELINE','peak_overdue_to_initial','fraction of initial assumed stock','Peak overdue notional / initial assumed stock','到期未交收头寸峰值／假设初始头寸'),
+ 'dtc':('DTC_CONTROL','eod_pending_amount_usd_million','USD million','End-horizon pending transactions','value of trades still pending at period end'),
+ 'epn':('EPN_POOL','overdue_order_fraction','fraction of orders','Orders overdue at the assumed deadline','share of orders past the hypothetical delivery deadline'),
+ 'tba':('TBA_PIPELINE','peak_overdue_to_initial','fraction of initial assumed stock','Peak overdue notional / initial assumed stock','peak matured-but-unsettled positions / hypothetical initial positions'),
 }
 def read(name):return pd.read_csv(ROOT/'data'/f'{name}.csv',dtype={'scenario_seed':'string'},float_precision='round_trip')
 
@@ -122,58 +122,58 @@ Start with [README](README.md). See [all scenario results](results/scenario_summ
 
 Mechanism context: [DTCC financial risk controls](https://www.dtcc.com/about/protecting-the-markets/managing-risk/financial-risk-management). Synthetic-data scope: [ONS policy](https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/syntheticdatapolicy). These sources do not supply our hypothetical numerical parameters. Quant-tech sensitivity/generalization guidance informed the control design.
 '''
-    cn=f'''# 三个传导链模拟原型：运行结果
+    cn=f'''# Three transmission chain simulation prototypes: run results
 
-**全部为情景模拟。** 本轮检验的是给定假设下的机制和程序，不是DTCC会员、事故或实际系统运行记录，也没有校准真实风险概率。
+**All scenario simulations.** This round tests mechanisms and programs under given assumptions, not DTCC members, incidents or actual system run records, and no real risk probabilities were calibrated.
 
-3个模型、29个预设情景，每个情景100次配对模拟，共 **{paths:,}组情景运行、{count:,}条生成的输入／轨迹／汇总记录**。基础随机种子20261027。版本标识：`{receipt['simulation_id']}`。29种情景不是29次真实历史事件。
+3 models, 29 preset scenarios, each with 100 paired simulations, for a total of **{paths:,}scenario runs and{count:,}generated input/trajectory/summary records**. Base random seed 20261027. Version identifier:`{receipt['simulation_id']}`. The 29 scenarios are not 29 real historical events.
 
-| 原型 | 在明确假设下得到的结果 |
+| Prototype | Result under explicit assumptions |
 |---|---|
-| DTC额度／抵押品约束队列 | 资金延迟、资金减少及抵押品折扣共同冲击下，480分钟期末平均仍待处理交易金额为 **{pending:.2f}百万美元**，基准为0。加大假设额度和抵押品缓冲可以放行交易，但仍有平均 **{debit:.2f}百万美元净借记未偿还**，不能称为现金义务已经付清。现金救助情景平均另注入 **{addedcash:.2f}百万美元**，并非无成本改善。仅提高额度在这些设定下无法解除抵押品约束。 |
-| EPN通知→资产池交割 | 假设相关中断持续160分钟，平均 **{overdue:.2f}%** 的订单超过假设交割时限，基准为0。提高**全天**处理能力后，本组配对路径中的超期订单为0。超过观察期的中断平均留下 **{unfin:.2f}笔未完成订单**；该情景“已完成但迟交”的数量为0，并不代表没有风险。 |
-| TBA头寸滚动 | 持续交收延期下，到期未交收头寸峰值平均为假设初始TBA头寸的 **{peak:.2f}%**；相同初始冲击下提前恢复，该指标为 **{earlier:.2f}%**。这是总名义头寸比例，不是损失、现金支付义务或真实失败概率。 |
+| DTC Limit/collateral-constrained queue | Under a joint shock of delayed funding, reduced funding and collateral haircuts, the average value of trades still pending at the end of 480 minutes is **{pending:.2f}USD million**, versus 0 at baseline. Larger hypothetical limits and collateral buffers let trades through, but an average of **{debit:.2f}USD million in net debit remains outstanding**, so cash obligations cannot be called paid. The cash rescue scenario injects an additional **{addedcash:.2f}USD million on average**, not a cost-free improvement. Raising limits alone cannot release the collateral constraint under these settings. |
+| EPN Notification → pool delivery | With a related outage assumed to last 160 minutes, on average **{overdue:.2f}%** of orders exceed the hypothetical delivery deadline, versus 0 at baseline. With higher **all-day** processing capacity, overdue orders in this set of paired paths are 0. An outage running past the observation period leaves on average **{unfin:.2f}incomplete orders**; that scenario count of“completed but late”is 0, which does not mean there is no risk. |
+| TBA Position rollover | Under persistent settlement extensions, peak matured-but-unsettled positions average **{peak:.2f}%**of the hypothetical initial TBA positions; with early recovery under the same initial shock, the indicator is **{earlier:.2f}%**. This is a share of total notional positions, not a loss, cash payment obligation or real failure probability. |
 
-## 检查了什么
+## What was checked
 
-包括手算样例、额度及抵押品准入、现金／交易守恒、头寸收支守恒、无关事件对照、截止时限、观察期截尾、共同随机输入和重复写库去重。运行控制见 `results/execution_receipt.json`，独立核查和单元测试记录见 `results/`。程序检查通过不等于真实传导链得到验证。
+Includes hand-computed examples, limit and collateral eligibility, cash/trade conservation, position inflow/outflow conservation, unrelated-event controls, deadlines, observation-period truncation, common random inputs and deduplication of repeated database writes. Run controls are in `results/execution_receipt.json`, and independent verification and unit test records in `results/`. Passing program checks does not mean the real transmission chain is validated.
 
-## 必须同时阅读的假设
+## Assumptions that must be read alongside
 
-- **DTC：** 单一虚拟参与者的简化FIFO队列，不复制DTC真实优化引擎。注资先偿还模拟净借记，剩余作为预付现金，不同时增加证券抵押品。收到证券不自动进入独立抵押品池。基准全天计划资金等于生成的总付款额，是人为设定。压力情景同时将计划金额改为50%、推迟180分钟并增加折扣；部分资金超过观察期，因此实际收到的资金并不简单等于基准的50%。
-- **EPN：** 通知截止240、交割截止300、观察期480全部是假设的相对分钟，不是SIFMA实际时点。生成的原始／修正有效通知都在截止前到达，中断影响的是后续处理与交割；另有手算测试验证“通知晚到不必然最终迟交”。提高处理能力情景覆盖全天，不只是恢复阶段。名义排队开始／服务前等待不包含处理中暂停。迟交完成与期末未完成分列。
-- **TBA：** 2026Q2公开的MBSD广义未交收保证事项名义金额5620亿美元只作规模参照，不是TBA专属头寸。50%份额及25%／75%敏感性份额均是假设。新交易、期限、撤单和延期均为生成。份额改变后归一化指标相同，是线性缩放的结果，不是实证发现。模型正常日可交收全部已到期头寸，未独立校准处理吞吐能力。
-- 百分位区间只反映假设路径之间的变化，不是真实业务的置信区间。本轮不使用合成相关性或p值宣布任何链通过。
+- **DTC:** a simplified FIFO queue for a single virtual participant, not a replica of the real DTC optimization engine. Injected funds first repay the simulated net debit, with the rest held as prefunded cash, and do not also add securities collateral. Received securities do not automatically enter a separate collateral pool. The baseline all-day planned funding equals the generated total payments, which is an artificial setting. The stress scenario simultaneously cuts the planned amount to 50%, delays it by 180 minutes and adds haircuts; some funding arrives after the observation period, so the funds actually received are not simply 50% of baseline.
+- **EPN:** the notification cut-off of 240, delivery cut-off of 300 and observation period of 480 are all hypothetical relative minutes, not actual SIFMA times. Generated original/corrected valid notifications all arrive before the cut-off; the outage affects subsequent processing and delivery, and a separate hand-computed test verifies that“a late notification does not necessarily mean a late final delivery”. The higher processing capacity scenario covers the whole day, not only the recovery phase. Nominal queue start/wait before service does not include pauses during processing. Late completions and incomplete-at-period-end are listed separately.
+- **TBA:** the 2026Q2 public MBSD broad unsettled guarantee notional of USD 562 billion is only a scale reference, not TBA-specific positions. The 50% share and the 25%/75% sensitivity shares are hypothetical. New trades, maturities, cancellations and extensions are all generated. Identical normalized indicators after changing the share are the result of linear scaling, not an empirical finding. The model can settle all matured positions on a normal day, with processing throughput not calibrated independently.
+- Percentile ranges only reflect variation across hypothetical paths, not confidence intervals for the real business. This round does not use synthetic correlations or p-values to declare any chain passed.
 
-## 模拟数据与真实数据分开
+## Simulated data kept separate from real data
 
-每条生成记录都带 `source_type=synthetic`、情景编号、配对编号、精确文本形式的随机种子、假设版本、目录版本和模拟批次编号。公开参照数据单独存表。专用数据库 `data/synthetic_scenarios.sqlite3` 与团队真实公开数据库物理分离。原31条链的数据缺口、实证验证状态和周度评分均保持不变；本轮没有用生成结果训练或重新训练预测模型。
+Every generated record carries `source_type=synthetic`, scenario ID, pair ID, the exact random seed as text, assumption version, catalog version and simulation batch ID. Public reference data is stored in a separate table. The dedicated database `data/synthetic_scenarios.sqlite3` is physically separate from the team real public database. The data gaps, empirical validation statuses and weekly scoring of the original 31 chains are unchanged; no forecasting model was trained or retrained with generated results in this round.
 
-`results/chain_simulation_status.csv` 只增加“情景已探索”标签，不替代原实证状态。MBSD05／09仅作为条件性的通用故障情景，不代表已发现真实网络攻击或识别出受影响会员。
+`results/chain_simulation_status.csv` only adds“scenario explored”labels and does not replace the original empirical status. MBSD05/09 are only conditional generic outage scenarios and do not mean a real cyberattack was found or affected members identified.
 
-## 入口与复现
+## Entry points and reproduction
 
-从 [README](README.md) 开始。查看 [全部情景结果](results/scenario_summary.csv)、[冻结方案](config/resolved_plan.json)、[假设说明](results/model_assumptions.json)、[来源记录](inputs/source_register.json) 和 [SQL示例](src/query_synthetic.sql)。计算设置可以复现，真实业务关系仍需要合适的数据检验。
+Start from the [README](README.md). See [all scenario results](results/scenario_summary.csv), [frozen plan](config/resolved_plan.json), [assumption notes](results/model_assumptions.json), [source records](inputs/source_register.json) and the [SQL example](src/query_synthetic.sql). The calculation settings are reproducible; real business relationships still need testing with suitable data.
 
-机制背景：[DTCC风险控制说明](https://www.dtcc.com/about/protecting-the-markets/managing-risk/financial-risk-management)。合成数据用途边界：[ONS政策](https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/syntheticdatapolicy)。这些来源没有提供本轮假设的数值参数；控制设计参考了Quant-tech有关敏感性和泛化的指导。
+Mechanism background: [DTCC risk control notes](https://www.dtcc.com/about/protecting-the-markets/managing-risk/financial-risk-management). Boundaries for synthetic data use: [ONS policy](https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/syntheticdatapolicy). These sources do not provide the numerical parameters assumed in this round; the control design follows Quant-tech guidance on sensitivity and generalization.
 '''
-    (ROOT/'RESULTS_EN.md').write_text(en);(ROOT/'RESULTS_CN.md').write_text(cn)
-    readme='''# Synthetic Chain Simulations / 传导链情景模拟
+    (ROOT/'RESULTS_EN.md').write_text(en)
+    readme='''# Synthetic Chain Simulations / Transmission chain scenario simulations
 
-**SIMULATED ONLY / 全部为假设模拟**。3个模型的配置、数据、程序、结果和检查集中在本文件夹；没有写入真实业务数据库，没有改变原验证状态，也没有自动推送到GitHub。
+**SIMULATED ONLY / All hypothetical simulations**. Configuration, data, programs, results and checks for the 3 models are in this folder; nothing was written to the real business database, original validation statuses were not changed, and nothing was pushed to GitHub automatically.
 
-Start with **[中文结果](RESULTS_CN.md)** or **[English results](RESULTS_EN.md)**.
+Start with **[Results](RESULTS_EN.md)**.
 
-| Folder / 目录 | Content / 内容 |
+| Folder / Folder | Content |
 |---|---|
-| `src/` | Three engines, runner, output builder, independent audits and SQL queries. 三个引擎、运行与独立核查程序。 |
-| `config/` | Plan, defaults, seeds and engine hashes frozen before calculations. 计算前冻结的设置。 |
-| `inputs/` | Public reference/evidence and original-artifact protection hashes. 公开参照与真实文件保护校验值。 |
-| `data/` | Tagged synthetic CSVs and separate `synthetic_scenarios.sqlite3`. 标注为模拟的CSV与独立数据库。 |
-| `results/` | Scenario summary, controls, assumptions, audits and simulation-only status. 汇总、假设与检查。 |
-| `figures/` | Exportable static scenario figures, all labelled SIMULATED. 所有图均标明模拟。 |
+| `src/` | Three engines, runner, output builder, independent audits and SQL queries. Three engines, run and independent verification programs. |
+| `config/` | Plan, defaults, seeds and engine hashes frozen before calculations. Settings frozen before computation. |
+| `inputs/` | Public reference/evidence and original-artifact protection hashes. Public references and protection checksums for real files. |
+| `data/` | Tagged synthetic CSVs and separate `synthetic_scenarios.sqlite3`. CSV labelled as simulated and a separate database. |
+| `results/` | Scenario summary, controls, assumptions, audits and simulation-only status. Summary, assumptions and checks. |
+| `figures/` | Exportable static scenario figures, all labelled SIMULATED. All charts are labelled as simulated. |
 
-## Run / 运行
+## Run / Run
 
 Python3.12+ with `requirements.txt` (execution used Python3.13; versions in the receipt).
 From this folder:

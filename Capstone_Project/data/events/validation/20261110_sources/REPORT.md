@@ -41,8 +41,8 @@ Cost USD 2.735 (USD 4.862 without caching); estimate USD 2.772; cap USD 4. No un
 | 1f565142 DTCC Treasury clearing | required, reject | duplicate (same_as EV0005) | yes |
 | c25bff32 French banking group | required, reject | filtered non-US | yes |
 | b970bc72 Thinkorswim | required, reject | required, date_unverified | no |
-| 59b09a07 Korea T+1 (아시아경제) | auto, reject | filtered non-US | yes |
-| 1609bdc0 Korea T+1 (뉴스웍스) | auto, reject | not in this week's Google results | yes |
+| 59b09a07 Korea T+1 (Asia Economy) | auto, reject | filtered non-US | yes |
+| 1609bdc0 Korea T+1 (Newsworks) | auto, reject | not in this week's Google results | yes |
 | c6d01837 BofA analyst downgrade | auto, reject | auto | no |
 | c771bfa5 French bank €100M | auto, reject | model: irrelevant | yes |
 | 5a1aeeb0 Arini | auto, keep (later rejected on 2026-11-09) | auto | yes vs the fixture; no vs the later reject |

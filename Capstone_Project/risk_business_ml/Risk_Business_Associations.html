@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">风险与业务指标关联分析<a class="anchor-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1><h1 id="Risk-types-and-business-metric-associations">Risk types and business metric associations<a class="anchor-link" href="#Risk-types-and-business-metric-associations">¶</a></h1><p>Public-source Capstone experiment. Collected <strong>2026-10-05</strong>. Business reports through <strong>2026Q2</strong>.</p>
+<h1 id="%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">Risk and business indicator association analysis<a class="anchor-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1><h1 id="Risk-types-and-business-metric-associations">Risk types and business metric associations<a class="anchor-link" href="#Risk-types-and-business-metric-associations">¶</a></h1><p>Public-source Capstone experiment. Collected <strong>2026-10-05</strong>. Business reports through <strong>2026Q2</strong>.</p>
 </div>
 </div>
 </div>
@@ -7813,13 +7813,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="tl;dr">tl;dr<a class="anchor-link" href="#tl;dr">¶</a></h2><p>完成 <strong>6 个风险代理 × 13 个业务指标序列 = 78 组关联</strong>和 <strong>13 组 Ridge 机器学习比较</strong>。</p>
+<h2 id="tl;dr">tl;dr<a class="anchor-link" href="#tl;dr">¶</a></h2><p>Completed <strong>6 risk proxies × 13 business indicator series = 78 associations</strong> and <strong>13 Ridge machine-learning comparisons</strong>.</p>
 <ul>
-<li>GSD 清算 sides 环比增长与市场波动变化：Spearman ρ = <strong>+0.551</strong>，n = <strong>22</strong>。</li>
-<li>FICC 收入环比增长与资金利差代理：Spearman ρ = <strong>+0.455</strong>，n = <strong>26</strong>。排除 2020 年后，Pearson r 从 <strong>0.500</strong> 降至 <strong>0.223</strong>。</li>
-<li><strong>0/78</strong> 通过探索性的 5% FDR 多重比较检验。测试期 2025Q3–2026Q2，仅 <strong>5/13</strong> 个模型加入风险后误差较小，尚无稳定有效性的证据。</li>
+<li>GSD Cleared sides quarter-on-quarter growth vs market volatility change:Spearman ρ = <strong>+0.551</strong>, n = <strong>22</strong>.</li>
+<li>FICC Revenue quarter-on-quarter growth vs funding spread proxy:Spearman ρ = <strong>+0.455</strong>, n = <strong>26</strong>. Excluding 2020, Pearson r falls from <strong>0.500</strong> to <strong>0.223</strong>.</li>
+<li><strong>0/78</strong> passed the exploratory 5% FDR multiple-comparison test. In the 2025Q3–2026Q2 test period, only <strong>5/13</strong> models had lower error after adding risk; there is no evidence of stable effectiveness yet.</li>
 </ul>
-<p>这些是待核实的关联线索。它们不代表风险概率、因果损失或清算安全评价。收入也受收费/返还/回扣影响，当前模型尚未单独控制这些业务因素。只覆盖 FICC 和与 ECS 有关的 NSCC/DTC 法律实体，无法替代全部十条业务线的分析。</p>
+<p>These are association leads to be verified. They do not represent risk probabilities, causal losses or clearing safety ratings. Revenue is also affected by fees, refunds and rebates, which the current model does not control for separately. Only FICC and the ECS-related NSCC/DTC legal entities are covered; this cannot replace analysis of all ten business lines.</p>
 </div>
 </div>
 </div>
@@ -7830,17 +7830,17 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Context-&amp;-Methods">Context &amp; Methods<a class="anchor-link" href="#Context-&amp;-Methods">¶</a></h2><p>用户目标：<strong>不同类型 risk 和业务指标的关联</strong>。
-金融风险条件使用 VIX、国债收益率、Chicago Fed 信用条件、SOFR/EFFR 资金利差；监管与货币政策使用美联储公告数量。</p>
+<h2 id="Context-&amp;-Methods">Context &amp; Methods<a class="anchor-link" href="#Context-&amp;-Methods">¶</a></h2><p>User goal: <strong>associations between different types of risk and business indicators</strong>.
+Financial risk conditions use VIX, Treasury yields, Chicago Fed credit conditions and the SOFR/EFFR funding spread; regulation and monetary policy use Federal Reserve announcement counts.</p>
 <h3 id="Key-Assumptions">Key Assumptions<a class="anchor-link" href="#Key-Assumptions">¶</a></h3><ol>
-<li>每个季度是一个时间观察，各实体单独分析。用环比变化缓解水平趋势伪相关，并保留季度/趋势调整的相关性作敏感性比较。</li>
-<li>财务源金额为美元千元，转成美元。Q4 必要时用全年减九个月累计；环比先对齐完整季度日历。</li>
-<li>公告计数是沟通活动，并非已确认的风险事件数、严重程度或政策收紧标签。</li>
-<li>当前版本历史数据可用于回溯关联，尚不是按当时已知信息的预测。未标注新闻不能用于训练真实风险严重度模型。</li>
-<li>基线 = 上一季业务变化 + 季节控制；增量模型再加入六个风险代理。Ridge 强度在训练期按日历验证，标准化和中位数填补均只拟合训练数据。业务收费、返还、回扣和结构变化尚未单独控制。</li>
-<li>只对缺失的上一季控制变量填补并加标记；缺失的业务目标或风险观察不补造。2022Q3 有疑问的 GSD/MBSD 清算金额被排除。</li>
+<li>Each quarter is one time observation, and each entity is analyzed separately. Quarter-on-quarter changes reduce spurious correlation from level trends, and quarter/trend-adjusted correlations are kept as a sensitivity comparison.</li>
+<li>Financial source amounts are in thousands of US dollars and converted to dollars. Q4 uses full year minus nine months when needed; quarter-on-quarter changes first align a complete quarterly calendar.</li>
+<li>Announcement counts are communication activity, not counts of confirmed risk events, severity or policy-tightening labels.</li>
+<li>The current-vintage historical data can be used for retrospective association, not yet for forecasting with information known at the time. Unlabelled news cannot be used to train a real risk-severity model.</li>
+<li>Baseline = prior-quarter business change + seasonal controls; the incremental model adds six risk proxies. Ridge strength is validated by calendar within the training period, and standardization and median imputation are fitted only on training data. Business fees, refunds, rebates and structural changes are not yet controlled separately.</li>
+<li>Only missing prior-quarter controls are imputed and flagged; missing business targets or risk observations are not fabricated. The questionable 2022Q3 GSD/MBSD cleared amounts are excluded.</li>
 </ol>
-<p>每项风险的定义与口径边界见下表。</p>
+<p>Definitions and scope limits for each risk are in the table below.</p>
 </div>
 </div>
 </div>
@@ -7851,7 +7851,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.-Setup-/-%E8%BD%BD%E5%85%A5%E5%88%86%E6%9E%90%E7%8E%AF%E5%A2%83">1. Setup / 载入分析环境<a class="anchor-link" href="#1.-Setup-/-%E8%BD%BD%E5%85%A5%E5%88%86%E6%9E%90%E7%8E%AF%E5%A2%83">¶</a></h3>
+<h3 id="1.-Setup-/-%E8%BD%BD%E5%85%A5%E5%88%86%E6%9E%90%E7%8E%AF%E5%A2%83">1. Setup / Load the analysis environment<a class="anchor-link" href="#1.-Setup-/-%E8%BD%BD%E5%85%A5%E5%88%86%E6%9E%90%E7%8E%AF%E5%A2%83">¶</a></h3>
 </div>
 </div>
 </div>
@@ -7953,7 +7953,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">risk_definitions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/risk_proxy_dictionary.csv'</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">risk_definitions</span><span class="p">[[</span><span class="s1">'feature'</span><span class="p">,</span> <span class="s1">'名称'</span><span class="p">,</span> <span class="s1">'definition'</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">]])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">risk_definitions</span><span class="p">[[</span><span class="s1">'feature'</span><span class="p">,</span> <span class="s1">'Name'</span><span class="p">,</span> <span class="s1">'definition'</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">]])</span>
 </pre></div>
 </div>
 </div>
@@ -7985,7 +7985,7 @@ a.anchor-link {
 <tr style="text-align: right;">
 <th></th>
 <th>feature</th>
-<th>名称</th>
+<th>Name</th>
 <th>definition</th>
 <th>units</th>
 </tr>
@@ -7994,43 +7994,43 @@ a.anchor-link {
 <tr>
 <th>0</th>
 <td>vix_change_pct</td>
-<td>市场波动变化</td>
-<td>100 × (本季度 VIX 平均 / 上季度平均 − 1)</td>
+<td>Market volatility change</td>
+<td>100 × (Average VIX this quarter / average last quarter − 1)</td>
 <td>%</td>
 </tr>
 <tr>
 <th>1</th>
 <td>rate_change_pp</td>
-<td>利率重新定价</td>
-<td>本季度末 10 年期美债收益率 − 上季度末收益率</td>
+<td>Rate repricing</td>
+<td>10-year Treasury yield at quarter end − yield at prior quarter end</td>
 <td>percentage points</td>
 </tr>
 <tr>
 <th>2</th>
 <td>credit_change_index</td>
-<td>信用条件变化</td>
-<td>本季度 NFCICREDIT 平均 − 上季度平均</td>
+<td>Credit conditions change</td>
+<td>Average NFCICREDIT this quarter − average last quarter</td>
 <td>index points</td>
 </tr>
 <tr>
 <th>3</th>
 <td>funding_basis_max_bps</td>
-<td>资金市场压力代理</td>
-<td>同一日期 SOFR − EFFR，以基点计算，取季度最大值</td>
+<td>Funding market stress proxy</td>
+<td>same date SOFR − EFFR, in basis points, quarterly maximum</td>
 <td>basis points</td>
 </tr>
 <tr>
 <th>4</th>
 <td>fed_regulatory_announcements</td>
-<td>监管公告活动</td>
-<td>官方档案中 bcreg + enforcement 公告篇数</td>
+<td>Regulatory announcement activity</td>
+<td>Number of bcreg + enforcement announcements in the official archive</td>
 <td>headlines per quarter</td>
 </tr>
 <tr>
 <th>5</th>
 <td>fed_monetary_announcements</td>
-<td>货币政策公告活动</td>
-<td>官方档案中 monetary 公告篇数</td>
+<td>Monetary policy announcement activity</td>
+<td>Number of monetary announcements in the official archive</td>
 <td>headlines per quarter</td>
 </tr>
 </tbody>
@@ -8047,9 +8047,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Data">Data<a class="anchor-link" href="#Data">¶</a></h2><p>使用 <strong>65</strong> 份财务报告、<strong>22</strong> 个 PQD XLSX 及用于核对单位/恢复缺失季度的 PDF；保留原始文件、来源链接、文件哈希及页码。
-风险数据为 <strong>6</strong> 组历史市场序列与 <strong>1,206</strong> 个美联储历史公告标题。原来的 <strong>75</strong> 条新闻仍为未审核证据，因历史覆盖有限，没有拼成假定完整的季度计数。</p>
-<h3 id="2.-Load-and-verify-prepared-inputs-/-%E6%95%B0%E6%8D%AE%E8%A6%86%E7%9B%96">2. Load and verify prepared inputs / 数据覆盖<a class="anchor-link" href="#2.-Load-and-verify-prepared-inputs-/-%E6%95%B0%E6%8D%AE%E8%A6%86%E7%9B%96">¶</a></h3>
+<h2 id="Data">Data<a class="anchor-link" href="#Data">¶</a></h2><p>Uses <strong>65</strong> financial reports, <strong>22</strong> PQD XLSX files and PDFs used to check units and recover missing quarters; original files, source links, file hashes and page numbers are kept.
+Risk data is <strong>6</strong> historical market series and <strong>1,206</strong> historical Federal Reserve announcement titles. The original <strong>75</strong> news items remain unreviewed evidence and, given limited historical coverage, were not assembled into supposedly complete quarterly counts.</p>
+<h3 id="2.-Load-and-verify-prepared-inputs-/-%E6%95%B0%E6%8D%AE%E8%A6%86%E7%9B%96">2. Load and verify prepared inputs / Data coverage<a class="anchor-link" href="#2.-Load-and-verify-prepared-inputs-/-%E6%95%B0%E6%8D%AE%E8%A6%86%E7%9B%96">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8306,7 +8306,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>NSCC 还有财富管理等活动，DTC 还有资产服务等活动，图中金额均为法律实体财务口径。缺失季度以断线表示；业务金额没有向前填充。</p>
+<p>NSCC also has wealth management and other activities, and DTC has asset services and other activities; all amounts in the chart are legal-entity financials. Missing quarters are shown as gaps; business amounts are not carried forward.</p>
 </div>
 </div>
 </div>
@@ -8317,7 +8317,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.-Inspect-source-issues-/-%E5%8D%95%E4%BD%8D%E6%A0%B8%E5%AF%B9%E5%92%8C%E7%BC%BA%E5%A4%B1%E5%A4%84%E7%90%86">3. Inspect source issues / 单位核对和缺失处理<a class="anchor-link" href="#3.-Inspect-source-issues-/-%E5%8D%95%E4%BD%8D%E6%A0%B8%E5%AF%B9%E5%92%8C%E7%BC%BA%E5%A4%B1%E5%A4%84%E7%90%86">¶</a></h3>
+<h3 id="3.-Inspect-source-issues-/-%E5%8D%95%E4%BD%8D%E6%A0%B8%E5%AF%B9%E5%92%8C%E7%BC%BA%E5%A4%B1%E5%A4%84%E7%90%86">3. Inspect source issues / Unit checks and missing-data handling<a class="anchor-link" href="#3.-Inspect-source-issues-/-%E5%8D%95%E4%BD%8D%E6%A0%B8%E5%AF%B9%E5%92%8C%E7%BC%BA%E5%A4%B1%E5%A4%84%E7%90%86">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8460,7 +8460,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>2021Q3 根据 PDF 的美元百万单位恢复 XLSX 金额；2022Q3 两个格式仍无法相互确认，金额被排除。2024Q4 用原始 PDF 取整金额补齐。PQD 的全年收入/利润、滚动 12 个月事故数没有当作季度目标。</p>
+<p>2021Q3 XLSX amounts were recovered using the US-dollar-million units in the PDF; the two 2022Q3 formats still cannot confirm each other, so those amounts are excluded. 2024Q4 is filled with the rounded amounts from the original PDF. PQD full-year revenue/profit and rolling 12-month incident counts are not used as quarterly targets.</p>
 </div>
 </div>
 </div>
@@ -8471,8 +8471,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h2><h3 id="4.-Recompute-associations-/-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%85%B3%E8%81%94">4. Recompute associations / 重新计算关联<a class="anchor-link" href="#4.-Recompute-associations-/-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%85%B3%E8%81%94">¶</a></h3><p>每个公司/指标分别比较同季度风险与业务变化。报告 Spearman 与 Pearson，95% 的四季度成块重采样区间（2,000 次），删除某一年后的敏感性，以及季度/趋势调整后的 Pearson。
-循环时间平移检验尽量保留风险序列的时间结构，但稳定性假设并不保证成立。p/q 值为探索性参考；没有通过检验也不等于证明不存在关联。</p>
+<h2 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h2><h3 id="4.-Recompute-associations-/-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%85%B3%E8%81%94">4. Recompute associations / Recompute associations<a class="anchor-link" href="#4.-Recompute-associations-/-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%85%B3%E8%81%94">¶</a></h3><p>For each company/indicator, same-quarter risk and business changes are compared. Reported: Spearman and Pearson, 95% four-quarter block-resampling intervals (2,000 draws), sensitivity after dropping a year, and quarter/trend-adjusted Pearson.
+The circular time-shift test tries to keep the time structure of the risk series, but its stability assumption is not guaranteed. p/q values are exploratory references; failing a test does not prove there is no association.</p>
 </div>
 </div>
 </div>
@@ -8638,7 +8638,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>这张图显示关联的方向和程度，不是损失热力图或风险评分。数量增长可能意味着更多清算活动，也可能增加运营负荷。所有 78 项比较均没有通过探索性 FDR 5%。</p>
+<p>This chart shows direction and strength of associations; it is not a loss heat map or risk score. Volume growth may mean more clearing activity or more operational load. None of the 78 comparisons passed exploratory FDR 5%.</p>
 </div>
 </div>
 </div>
@@ -8677,7 +8677,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>上图按 Spearman 的绝对值选出六项，仅作描述性展示。区间对应 Pearson，未对选取或多重比较作调整，不能将没有跨零的区间当成确定影响。</p>
+<p>The chart above picks six items by absolute Spearman for description only. Intervals are for Pearson and are not adjusted for selection or multiple comparisons; an interval not crossing zero must not be treated as a confirmed effect.</p>
 </div>
 </div>
 </div>
@@ -8716,7 +8716,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>每个点代表一个季度。资金利差与收入的相关性受 2020 年影响较大；资金利差本身也不能代替 FICC 的流动性缺口。NSCC 2021 年回扣为 7,500 万美元，FICC 披露 2019 年一次性回扣为 2,600 万美元（相应年报物理第 10 页），说明收入还受业务收费/返还政策影响。</p>
+<p>Each point is one quarter. The correlation between funding spread and revenue is heavily influenced by 2020; the funding spread itself also cannot replace FICC liquidity shortfall. The NSCC 2021 rebate was 7,500 thousand US dollars, and FICC disclosed a one-time 2019 rebate of 2,600 thousand US dollars (physical page 10 of the annual report), showing revenue is also affected by fee/refund policy.</p>
 </div>
 </div>
 </div>
@@ -8727,9 +8727,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.-Refit-ML-models-/-%E9%87%8D%E6%96%B0%E8%AE%AD%E7%BB%83%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B">5. Refit ML models / 重新训练机器学习模型<a class="anchor-link" href="#5.-Refit-ML-models-/-%E9%87%8D%E6%96%B0%E8%AE%AD%E7%BB%83%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B">¶</a></h3><p>训练截止 <strong>2025Q2</strong>；内部验证窗口为 2023Q3–Q4、2024Q1–Q2、2024Q3–Q4、2025Q1–Q2。每次验证都只用更早的季度训练。
-最终留出 <strong>2025Q3–2026Q2</strong>。NSCC 只有 <strong>2025Q3、2026Q2</strong> 两个季度可计算环比；未补造缺失收入。
-留出期没有参与超参数挑选。这里评估的是历史同季度映射；某季度的风险值输入同季度业务变化，不是下一季度预测。</p>
+<h3 id="5.-Refit-ML-models-/-%E9%87%8D%E6%96%B0%E8%AE%AD%E7%BB%83%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B">5. Refit ML models / Retrain the machine-learning models<a class="anchor-link" href="#5.-Refit-ML-models-/-%E9%87%8D%E6%96%B0%E8%AE%AD%E7%BB%83%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B">¶</a></h3><p>Training ends <strong>2025Q2</strong>; internal validation windows are 2023Q3–Q4, 2024Q1–Q2, 2024Q3–Q4 and 2025Q1–Q2. Each validation trains only on earlier quarters.
+Final hold-out <strong>2025Q3–2026Q2</strong>. NSCC has only <strong>2025Q3 and 2026Q2</strong> as quarters where quarter-on-quarter change can be computed; missing revenue was not fabricated.
+The hold-out period was not used for hyperparameter selection. What is evaluated is the historical same-quarter mapping; a quarter risk value feeds into the same-quarter business change, not a next-quarter forecast.</p>
 </div>
 </div>
 </div>
@@ -8979,7 +8979,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>正值表示加入风险后误差较小，负值表示误差增大。改善主要见于部分 FICC 清算活动序列，且测试季度很少；不能据此声称模型稳定优于基线。利润率和增长率目标单位不同，MAE 不应跨目标直接相加。</p>
+<p>Positive values mean lower error after adding risk; negative values mean higher error. Improvement is mainly in some FICC clearing activity series, and there are very few test quarters; the model cannot be claimed to beat the baseline consistently. Margin and growth targets have different units, so MAE should not be added across targets.</p>
 </div>
 </div>
 </div>
@@ -9019,7 +9019,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="6.-Inspect-conditional-coefficients-/-%E6%8E%A7%E5%88%B6%E5%85%B6%E4%BB%96%E5%8F%98%E9%87%8F%E5%90%8E%E7%9A%84%E7%B3%BB%E6%95%B0">6. Inspect conditional coefficients / 控制其他变量后的系数<a class="anchor-link" href="#6.-Inspect-conditional-coefficients-/-%E6%8E%A7%E5%88%B6%E5%85%B6%E4%BB%96%E5%8F%98%E9%87%8F%E5%90%8E%E7%9A%84%E7%B3%BB%E6%95%B0">¶</a></h3>
+<h3 id="6.-Inspect-conditional-coefficients-/-%E6%8E%A7%E5%88%B6%E5%85%B6%E4%BB%96%E5%8F%98%E9%87%8F%E5%90%8E%E7%9A%84%E7%B3%BB%E6%95%B0">6. Inspect conditional coefficients / Coefficients controlling for other variables<a class="anchor-link" href="#6.-Inspect-conditional-coefficients-/-%E6%8E%A7%E5%88%B6%E5%85%B6%E4%BB%96%E5%8F%98%E9%87%8F%E5%90%8E%E7%9A%84%E7%B3%BB%E6%95%B0">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9130,7 +9130,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>系数表示控制其他变量后，风险代理提高一个训练期标准差时，模型映射的业务变化增量。正则化会缩小系数。样本很少、变量彼此相关，系数不是因果影响，也不是风险概率。</p>
+<p>A coefficient is the incremental business change the model maps when a risk proxy rises by one training-period standard deviation, holding other variables constant. Regularization shrinks coefficients. With very few samples and correlated variables, coefficients are not causal effects or risk probabilities.</p>
 </div>
 </div>
 </div>
@@ -9142,12 +9142,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Takeaways">Takeaways<a class="anchor-link" href="#Takeaways">¶</a></h2><ol>
-<li>已建立可重跑的数据整理、关联分析和 Ridge 训练流程，原始公开证据和口径问题均保留。</li>
-<li>GSD 活动与波动变化、FICC 收入与融资条件可作为人工复核的线索。多数模型加入风险后没有改善，当前证据不足以输出可信的风险损失或评分。</li>
-<li>月度/周度机器学习需要同频业务指标；当前季度财务不能制造更多独立样本。网络安全、业务连续性、第三方、数据管理和运营事件需要真实事件审核与业务结果标签。</li>
-<li>其余八条业务线和 ECS 独立分部仍缺少目标数据。建议获取业务相关性、严重程度、生效日期及清算失败/保证金/流动性/中断等更直接的风险目标。</li>
+<li>A rerunnable pipeline for data preparation, association analysis and Ridge training has been built, and the original public evidence and definition issues are kept.</li>
+<li>GSD activity vs volatility change and FICC revenue vs funding conditions can serve as leads for human review. Most models did not improve after adding risk; current evidence is insufficient to output credible risk losses or scores.</li>
+<li>Monthly/weekly machine learning needs business indicators at the same frequency; current quarterly financials cannot create more independent samples. Cybersecurity, business continuity, third-party, data management and operational events need real event review and business outcome labels.</li>
+<li>The other eight business lines and a standalone ECS segment still lack target data. Recommended: obtain business relevance, severity, effective dates and more direct risk targets such as clearing fails, margin, liquidity and outages.</li>
 </ol>
-<p>完整字段与来源在 <code>data/</code>、<code>raw/</code> 和《分析结果与使用说明》中。此次所有采集和计算在本地完成。</p>
+<p>Full fields and sources are in <code>data/</code>, <code>raw/</code> and the Analysis Results and Usage Guide. All collection and computation for this run was done locally.</p>
 </div>
 </div>
 </div>

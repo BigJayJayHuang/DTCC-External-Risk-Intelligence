@@ -18,40 +18,40 @@ def main():
     def stress(model):return float(s[s.model_id.eq(model)&s.role.eq('stress')]['mean'].iloc[0])
     auction=stress('auction_missing_cash');tba=stress('tba_missing_ladder')*100;concentration=stress('concentration_missing_members')
     tests=receipt['unit_tests']['tests_run']
-    cn=f'''# 修正版：真实数据不生成，只模拟缺失环节
+    cn=f'''# Revision: real data is not generated; only missing steps are simulated
 
-**之前扩展得太宽，现已纠正。** 真实数据优先是选择数据的方法，不是最后给结果贴一个“模拟”标签。已有真实数据的环节仍使用原实证结果；只有尚未取得的变量／过程才进入条件模拟。统计不显著、检验失败或样本较短，不是“缺数据”。
+**The earlier expansion was too broad and has been corrected.** Real data first is a method for choosing data, not a label stuck on results at the end as“simulated”. Steps with real data still use the original empirical results; only variables/processes not yet obtained enter conditional simulation. Statistical insignificance, a failed test or a short sample is not“missing data”.
 
-## 56条链如何分流
+## 56 How the chains are routed
 
-- **9条沿用真实数据规格**：包括GSD国债波动→保证金、MBSD／NSCC市场波动→VM、NSCC保证金和回测等；个别还需补日历或设计，不能改用随机业务数据。
-- **22条部分有真实数据**：保留真实字段、日期、单位和结果，只对缺失环节设置假设。
-- **18条缺专属业务数据**：列为可做条件模拟的候选，不代表18条已全部完成新检验。
-- **7条先补事实／定义**：例如观察名单、法律应急决定、具体依赖或政策触发，不能随机生成“真的发生过”的证据。
+- **9 chains keep their real-data specifications**: including GSD Treasury volatility → margin, MBSD/NSCC market volatility → VM, NSCC margin and backtesting; some still need a calendar or design added and cannot switch to random business data.
+- **22 chains have partial real data**: real fields, dates, units and results are kept, with assumptions only for the missing steps.
+- **18 chains lack dedicated business data**: listed as candidates for conditional simulation, which does not mean all 18 have completed new tests.
+- **7 chains first need facts/definitions**: for example watch lists, legal contingency decisions, specific dependencies or policy triggers; evidence that something“really happened”cannot be generated randomly.
 
-[56条逐环节清单](SOURCE_PRIORITY_CN.md)明确列出已有真实部分、禁止生成的字段和允许的模拟范围；[CSV](results/source_priority_CN.csv)可直接筛选。
+[56-chain step-by-step list](SOURCE_PRIORITY_EN.md) states the existing real parts, the fields that must not be generated and the allowed simulation scope; the [CSV](results/source_priority_EN.csv) can be filtered directly.
 
-## 已按新规则运行的三个示范
+## Three demonstrations run under the new rules
 
-| 链与示范 | 固定使用的真实数据 | 仅模拟的缺失部分 | 本轮检查 |
+| Chain and demonstration | Real data held fixed | Missing parts simulated only | Checks in this round |
 |---|---|---|---|
-| GSD拍卖资金路径 | 2026年9月实际发行日期、37条记录、合计2.658万亿美元**发行供给金额** | 未知实际获配／清算参与／净额转换比例、可用资金和延迟 | 资金及未付款项守恒；原日期和供给金额不变 |
-| MBSD TBA期限路径 | 2026Q2广义未交收保证事项名义金额**5620亿美元** | 未披露的TBA份额、到期期限和延期 | 头寸守恒；不能把广义总额当成真实TBA专属金额 |
-| NSCC会员集中度路径 | 2026Q2前五会员持仓季度平均份额**36.49%**；峰值**40.25%**另列 | 与真实平均份额相容的虚拟会员分布及假设加收函数 | 前五总份额、排序和总量守恒；不虚构真实会员身份 |
+| GSD Auction funding path | Actual September 2026 issue dates, 37 records, total USD 2.658 trillion **offering amount** | Unknown actual allotment/clearing participation/netting conversion shares, available funds and delays | Funds and unpaid amounts conserved; original dates and offering amounts unchanged |
+| MBSD TBA Maturity path | 2026Q2 broad unsettled guarantee notional of **USD 562 billion** | Undisclosed TBA share, maturities and extensions | Positions conserved; the broad total cannot be treated as the real TBA-specific amount |
+| NSCC Member concentration path | 2026Q2 top-five member position quarterly average share **36.49%**; peak **40.25%** listed separately | Virtual member distribution consistent with the real average share and a hypothetical add-on function | Top-five total share, ranking and total conserved; no real member identities invented |
 
-共15种情景，每种100次配对运行，**1,500组运行、62,500条情景／轨迹记录**；{tests}项单元检查通过。程序会拒绝对已知真实字段提出生成请求，并核对冻结源文件没有被改动。
+15 scenarios in total, each with 100 paired runs,**1,500 run groups and 62,500 scenario/trajectory records**;{tests}unit checks passed. The program rejects generation requests for known real fields and checks that the frozen source files were not changed.
 
-在当前假设下，压力情景的平均输出分别为：拍卖路径峰值未付款项**{auction:,.2f}百万美元**；TBA路径峰值到期未交收／假设TBA初始存量**{tba:.2f}%**；集中度路径假设加收**{concentration:.4f}个归一化单位**（总敞口设为100，**不是美元**）。这些只表示缺失参数取当前假设时的模型结果，不是实际GSD缺口、真实TBA失败比例或真实NSCC加收金额。完整情景值见[结果表](results/scenario_summary.csv)。
+Under current assumptions, the average outputs of the stress scenarios are: auction path peak unpaid amount**{auction:,.2f}USD million**; TBA path peak matured-but-unsettled / hypothetical initial TBA stock**{tba:.2f}%**; concentration path hypothetical add-on**{concentration:.4f}normalized units** (total exposure set to 100, **not dollars**). These only show model results when missing parameters take the current assumptions; they are not an actual GSD shortfall, a real TBA failure share or a real NSCC add-on amount. Full scenario values are in the [results table](results/scenario_summary.csv).
 
-## 这种检验能回答什么
+## What this kind of test can answer
 
-流程是：**保留已有真实数据 → 只为缺失变量定义合理假设与范围 → 检查资金／头寸／排序等约束 → 比较基准、压力、缓解和无关事件对照 → 报告假设敏感性**。
+The flow is: **keep existing real data → define reasonable assumptions and ranges only for missing variables → check funding/position/ranking constraints → compare baseline, stress, mitigation and unrelated-event controls → report assumption sensitivity**.
 
-它能检查“如果缺失环节是这样的，后果会怎样”和程序是否自洽；不能证明真实历史中冲击已经传到该业务。模拟出来的会员分布并不是真实会员数据；NSCC季度平均份额不是某一天或季末头寸。拍卖供给金额也不是实际获配或GSD义务。原真实检验、真实数据库和队友评分均未被替代或修改。
+It can check“if the missing step looks like this, what would the consequences be”and whether the program is self-consistent; it cannot prove that a shock actually reached this business in real history. The simulated member distribution is not real member data; the NSCC quarterly average share is not a single-day or quarter-end position. The auction offering amount is also not actual allotment or GSD obligation. The original real tests, real database and team scoring were not replaced or modified.
 
-更严谨的区分是：有事实依据但缺内部过程时，可做条件模拟；连事实、业务依赖或法律触发都没有确认时，先标为未确认，不能用随机标签补成事件证据。已采集资料中缺失，也不等于已证明公开数据永远拿不到。
+The stricter distinction is: where there is a factual basis but the internal process is missing, conditional simulation is allowed; where even the fact, business dependency or legal trigger is unconfirmed, mark it unconfirmed first and never fill it with random labels as event evidence. Missing from the collected material also does not prove that public data can never be obtained.
 
-来源、字段及程序：[冻结真实输入](inputs/observed_source_manifest.json) · [字段级来源](results/field_provenance.json) · [具体假设](results/model_assumptions.json) · [运行凭证](results/execution_receipt.json)。此前131种广泛假设情景保留为历史程序实验，不再作为当前“补缺数据”的覆盖口径。
+Sources, fields and programs: [Frozen real inputs](inputs/observed_source_manifest.json) · [Field-level provenance](results/field_provenance.json) · [Specific assumptions](results/model_assumptions.json) · [Run receipt](results/execution_receipt.json). The earlier 131 broad hypothetical scenarios are kept as a historical program experiment and no longer define the current“gap-filling”coverage.
 '''
     en=f'''# Corrected scope: preserve real data; simulate missing steps only
 
@@ -91,7 +91,7 @@ Conditional simulation is appropriate when facts are supported but an internal p
     # Only fixed prose replacements; never modify identifiers or paths.
     for a,b in [('across56chains','across 56 chains'),('The[','The ['),('and[','and ['),('September2026issue','September 2026 issue'),('and37records','and 37 records'),('USD2.658trillion','USD 2.658 trillion'),('Actual2026Q2','Actual 2026Q2'),('USD562billion','USD 562 billion'),('are15scenarios','are 15 scenarios'),('with100paired','with 100 paired'),('1,500runs','1,500 runs'),('and62,500scenario','and 62,500 scenario'),('}unit','} unit'),('total100','total 100'),('See[','See ['),('Earlier131broad','Earlier 131 broad')]:en=en.replace(a,b)
     en=en.replace(f'{tests}unit',f'{tests} unit').replace(f'USD{auction:,.2f}million',f'USD {auction:,.2f} million').replace(f'{concentration:.4f}normalized',f'{concentration:.4f} normalized')
-    (ROOT/'RESULTS_CN.md').write_text(cn);(ROOT/'RESULTS_EN.md').write_text(en)
+    (ROOT/'RESULTS_EN.md').write_text(en)
     print('Built corrected bilingual results for3missing-link examples.')
 
 if __name__=='__main__':main()

@@ -16,7 +16,7 @@
               "is_relevant": true,
               "same_as_event_id": null,
               "title": "Non-US market pursues T+1 settlement transition in 2028",
-              "summary": "A non-US market (outlet is Korean-language news source 뉴스웍스) is reportedly pursuing a T+1 settlement cycle transition in 2028, described as the first change to the stock settlement cycle in 50 years. No link to US markets or DTCC participants is stated in the article.",
+              "summary": "A non-US market (outlet is Korean-language news source Newsworks) is reportedly pursuing a T+1 settlement cycle transition in 2028, described as the first change to the stock settlement cycle in 50 years. No link to US markets or DTCC participants is stated in the article.",
               "card_ids": [
                 "ECS-SET-01"
               ],
@@ -28,13 +28,13 @@
               "effect_date": "2028-01-01",
               "stage": null,
               "source_tier": "other",
-              "outlet": "뉴스웍스",
+              "outlet": "Newsworks",
               "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1fVzhWaTBRTTZaa3liaU9QSGsyV1RhWGZLOFhRamh0am9kaFc0aEI5RWREUGkyWHhsdkg1NEMzQkV1cnhnb0NEVEhXamZ3NzVXRjBSS28tbzhWV2NaVk1QYzBJUXFkQ2V1aWozVg?oc=5",
               "evidence_quotes": [
                 "Stock settlement cycle changes for the first time in 50 years...Pursuing a 'T +1' transition in 2028"
               ],
               "confidence": 0.3,
-              "notes": "headline_only. Outlet is a Korean-language news source (뉴스웍스), strongly suggesting this refers to the South Korean market, not US markets. No explicit link to US markets or DTCC participants is stated. Per rules, non-US market events with no stated link to US markets are not relevant; however, the headline does describe a concrete settlement-cycle change event matching ECS-SET-01's Step 1. Classified as relevant but with very low reach (0, single market) and certainty 0 (pursuing/planning stage). effect_date is estimated as 2028-01-01 since no specific date is given; noted in notes."
+              "notes": "headline_only. Outlet is a Korean-language news source (Newsworks), strongly suggesting this refers to the South Korean market, not US markets. No explicit link to US markets or DTCC participants is stated. Per rules, non-US market events with no stated link to US markets are not relevant; however, the headline does describe a concrete settlement-cycle change event matching ECS-SET-01's Step 1. Classified as relevant but with very low reach (0, single market) and certainty 0 (pursuing/planning stage). effect_date is estimated as 2028-01-01 since no specific date is given; noted in notes."
             },
             "type": "tool_use"
           }

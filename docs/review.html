@@ -38,6 +38,13 @@ a{color:var(--brand-2)}
 .btn.ok{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
 .btn.no{background:var(--bg);border-color:var(--high);color:var(--high-ink)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+/* business-line tabs (same look as the board) */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.tab .ct{font-size:12px;font-weight:700;border-radius:999px;padding:0 7px;background:var(--bg);color:var(--muted);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tab[aria-selected="true"] .ct{background:transparent;color:var(--on-brand);border-color:currentColor}
+.tab:hover:not([aria-selected="true"]){border-color:var(--brand-2);color:var(--ink)}
 .banner{background:var(--note);border:1px solid var(--note-line);color:var(--note-ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
 /* login */
 .login{max-width:400px;margin:40px auto;border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--surface)}
@@ -88,6 +95,28 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:14.5px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
 .toast a{color:var(--low);font-weight:700}
 .empty{color:var(--muted);padding:20px;text-align:center}
+/* history popover */
+.btn.on{border-color:var(--brand);color:var(--brand)}
+.hct{font-size:12px;border-radius:999px;padding:0 7px;background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-2)}
+.hwrap{position:relative;display:inline-flex}
+.hpop{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:380px;max-width:calc(100vw - 32px);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(30,43,40,.16);padding:12px;display:grid;gap:10px;text-align:left;color:var(--ink);font-size:14px}
+.hptop{display:flex;align-items:baseline;gap:8px}.hptop b{font-size:16px;color:var(--brand)}.hpsub{color:var(--muted);font-size:13px}
+.hpx{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:0 4px}.hpx:hover{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;justify-self:start}
+.seg button{border:0;background:var(--bg);padding:4px 12px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand)}
+.hplist{max-height:264px;overflow:auto;display:grid;gap:2px;margin:0 -4px;padding:0 4px}
+.hpi{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-radius:8px}
+.hpi:hover{background:var(--surface)}
+.hpi .dot{width:9px;height:9px;border-radius:50%}.hpi .dot.app{background:var(--brand-2)}.hpi .dot.den{background:var(--high)}
+.hpb{min-width:0;display:grid}
+.hpt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpm,.hpn{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hpm{color:var(--muted)}.hpn{font-style:italic}
+.hpe{color:var(--muted);text-align:center;margin:10px 0}
+.hpfoot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+@media (max-width:640px){.hwrap{position:static}.hpop{position:fixed;top:auto;left:16px;right:16px;bottom:16px;width:auto;max-width:none}}
 @media (max-width:820px){
   .wrap{padding-inline:16px}
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -122,7 +151,17 @@ const httpUrl=u=>/^https?:\/\//i.test(String(u||""));
 const app=document.getElementById("app");
 let USERS=[], QUEUE=[], CARDS={}, ME=null, SEL=null;
 async function loadWeek(w){const q=await getJSON(queueUrl(w)); QUEUE=q.items||[]; SHEET=q.sheet||""; F.week=w; SEL=null;}
-const F={week:"",status:"pending",tier:"all"};
+const F={week:"",status:"pending",tier:"all",line:"All"};
+const LINE_KEYS=["FICC","ECS","RDS","WIS","ITP","Asset Services","DAS","DDA","Data Services","Consulting"];
+try{const l=localStorage.getItem("rh-review-line"); if(l&&(l==="All"||LINE_KEYS.includes(l))) F.line=l;}catch(e){}
+/* a queue item belongs to every business line of its cards (cross-line XE cards count for each line they sit on) */
+function linesOf(q){const out=new Set();
+  (q.card_ids||[]).forEach(c=>{const hit=Object.values(CARDS).filter(x=>x.card_id===c&&x.lines);
+    hit.forEach(x=>x.lines.forEach(l=>out.add(l)));
+    if(!hit.length){const p=c.split("-")[0]; if(LINE_KEYS.includes(p)) out.add(p);}});
+  return out;}
+let HOPEN=false; const H={kind:"all"};
+const HN=()=>Object.keys(decisions()).length;
 
 function readJSON(store,k,d){try{const v=store.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function writeJSON(store,k,v){try{store.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -138,7 +177,8 @@ async function getJSON(u){const r=await fetch(u,{cache:"no-store"}); if(!r.ok) t
 
 function header(){
   return `<header class="top"><div class="brand"><h1>Risk Horizon</h1><span>Analyst review${ME?` · signed in as ${esc(ME.name||ME.username)}${LOCAL_ACCOUNTS?" (local review account)":""}`:""}</span></div>
-  <div class="acts">${ME?`<a class="btn pri" href="index.html${DATA_URL!=="data/risk_output.json"?"?data="+encodeURIComponent(DATA_URL):""}">Live view ›</a>
+  <div class="acts">${ME?`<span class="hwrap"><button class="btn${HOPEN?" on":""}" id="hist" type="button" aria-haspopup="dialog" aria-expanded="${HOPEN}" aria-controls="hpop">History${HN()?` <span class="hct">${HN()}</span>`:""}</button>${HOPEN?historyPop():""}</span>
+    <a class="btn pri" href="index.html${DATA_URL!=="data/risk_output.json"?"?data="+encodeURIComponent(DATA_URL):""}">Live view ›</a>
     <button class="btn" id="exp" type="button">Export decisions</button><button class="btn" id="out" type="button">Sign out</button>`
     :`<a class="btn" href="index.html">‹ Back to the board</a>`}</div></header>`;}
 
@@ -171,7 +211,7 @@ const lvl=n=>n==null?"":n>=15?"h":n>=8?"m":"l";
 function statusOf(q){const d=decisions()[q.id]; if(d) return d.decision; const s=(q.sheet_decision||"").toLowerCase();
   return /approve|accept|keep/.test(s)?"approved":/reject|deny|drop/.test(s)?"denied":"pending";}
 function topSev(q){const v=Object.values(q.severity||{}).map(x=>x&&x.severity).filter(x=>typeof x==="number"); return v.length?Math.max(...v):null;}
-function visible(){return QUEUE.filter(q=>(!F.week||qKey(q)===F.week)&&(F.status==="all"||statusOf(q)===F.status)&&(F.tier==="all"||q.tier===F.tier))
+function visible(){return QUEUE.filter(q=>(!F.week||qKey(q)===F.week)&&(F.line==="All"||linesOf(q).has(F.line))&&(F.status==="all"||statusOf(q)===F.status)&&(F.tier==="all"||q.tier===F.tier))
   .sort((a,b)=>(topSev(b)??-1)-(topSev(a)??-1));}
 const cardName=(id,week)=>{const c=CARDS[week+"|"+id]||Object.values(CARDS).find(x=>x.card_id===id); return c?c.title:"";};
 function chipFor(s){return s==="approved"?`<span class="chip app">Approved</span>`:s==="denied"?`<span class="chip den">Denied</span>`:`<span class="chip">Pending</span>`;}
@@ -179,11 +219,13 @@ function chipFor(s){return s==="approved"?`<span class="chip app">Approved</span
 function queueView(){
   const weeks=WEEKS.length?WEEKS:[...new Set(QUEUE.map(qKey))].sort().reverse();
   if(!weeks.length){ app.innerHTML=header()+`<div class="banner">No review queue yet. Build one from a week's review sheet: <code>python3 docs/data/export_review_queue.py --week &lt;Monday&gt;</code>, then reload.</div>`; bindHeader(); return; }
-  const items=visible(), all=QUEUE.filter(q=>!F.week||qKey(q)===F.week);
+  const items=visible(), wk=QUEUE.filter(q=>!F.week||qKey(q)===F.week), all=wk.filter(q=>F.line==="All"||linesOf(q).has(F.line));
+  const pend=l=>wk.filter(q=>statusOf(q)==="pending"&&(l==="All"||linesOf(q).has(l))).length;
   const n=s=>all.filter(q=>statusOf(q)===s).length;
   if(SEL&&!items.some(q=>q.id===SEL)) SEL=null;
   if(!SEL&&items.length) SEL=items[0].id;
-  app.innerHTML=header()+`<div class="banner">Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
+  app.innerHTML=header()+`<div class="tabs" role="tablist" aria-label="Business line">${["All",...LINE_KEYS].map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===F.line}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${pend(k)} pending">${pend(k)}</span></button>`).join("")}</div>
+  <div class="banner">${F.line==="All"?"":`${esc(F.line)} · `}Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
   <div class="grid"><div>
     <div class="filters" role="group" aria-label="Filters">
       <select id="fw" aria-label="Week">${weeks.map(w=>`<option value="${esc(w)}" ${w===F.week?"selected":""}>${esc(qLabel(w))}</option>`).join("")}</select>
@@ -255,11 +297,14 @@ function exportDecisions(){
 function bindHeader(){
   const ex=document.getElementById("exp"), so=document.getElementById("out");
   if(ex) ex.onclick=exportDecisions;
-  if(so) so.onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){} ME=null; route();};
+  if(so) so.onclick=()=>{try{sessionStorage.removeItem(SKEY)}catch(e){} ME=null; HOPEN=false; route();};
+  const hb=document.getElementById("hist"); if(hb) hb.onclick=e=>{e.stopPropagation(); HOPEN=!HOPEN; route();};
+  bindHistory();
 }
 function bindQueue(){
   const re=()=>{SEL=null;queueView();};
   document.getElementById("fw").onchange=async e=>{try{await loadWeek(e.target.value);}catch(x){toast(esc(x.message));} re();};
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{F.line=b.dataset.line;try{localStorage.setItem("rh-review-line",F.line)}catch(e){};re();});
   document.getElementById("fs").onchange=e=>{F.status=e.target.value;re();};
   document.getElementById("ft").onchange=e=>{F.tier=e.target.value;re();};
   document.querySelectorAll(".qi").forEach(b=>b.onclick=()=>{SEL=b.dataset.id;queueView();
@@ -273,14 +318,47 @@ function bindQueue(){
   bindHeader();
 }
 document.addEventListener("keydown",e=>{
-  if(!ME||/input|textarea|select/i.test(e.target.tagName)) return;
+  if(!ME||HOPEN||/input|textarea|select/i.test(e.target.tagName)) return;
   const k=e.key.toLowerCase(), items=visible(), i=items.findIndex(q=>q.id===SEL);
   if(k==="j"&&i<items.length-1){SEL=items[i+1].id;queueView();}
   else if(k==="k"&&i>0){SEL=items[i-1].id;queueView();}
   else if(k==="a") decide("approved"); else if(k==="d") decide("denied");
 });
 
-function route(){ ME=readJSON(sessionStorage,SKEY,null); ME?queueView():loginView(); }
+function route(){ ME=readJSON(sessionStorage,SKEY,null); if(!ME){HOPEN=false; return loginView();} queueView(); }
+
+/* ---------- history popover: decisions made in this browser, newest first, with undo ---------- */
+const fmtAgo=iso=>{const d=new Date(iso), m=Math.round((Date.now()-d)/60000); if(isNaN(d)) return "";
+  return m<1?"just now":m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:d.toLocaleDateString("en-US",{month:"short",day:"numeric"});};
+function historyPop(){
+  const all=Object.entries(decisions()).map(([id,d])=>({id,...d})).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const rows=all.filter(r=>H.kind==="all"||r.decision===H.kind);
+  const nA=all.filter(r=>r.decision==="approved").length;
+  return `<div class="hpop" id="hpop" role="dialog" aria-label="Decision history">
+    <div class="hptop"><b>History</b><span class="hpsub">${nA} approved · ${all.length-nA} denied</span>
+      <button class="hpx" id="hclose" type="button" aria-label="Close history">×</button></div>
+    <div class="seg" role="group" aria-label="Show">${[["all","All"],["approved","Approved"],["denied","Denied"]].map(([k,l])=>`<button type="button" data-kind="${k}" aria-pressed="${H.kind===k}">${l}</button>`).join("")}</div>
+    <div class="hplist">${rows.length?rows.map(r=>{const app=r.decision==="approved"; return `<div class="hpi">
+      <span class="dot ${app?"app":"den"}" title="${app?"Approved":"Denied"}"></span>
+      <div class="hpb"><span class="hpt" title="${esc(r.title||r.id)}">${esc(r.title||r.id)}</span>
+        <span class="hpm">${app?"Approved":"Denied"} by ${esc(r.by||"unknown")} · ${esc(fmtAgo(r.at))}${app&&r.cards&&r.cards.length?` · ${esc(r.cards.join(", "))}`:""}</span>
+        ${r.note?`<span class="hpn" title="${esc(r.note)}">“${esc(r.note)}”</span>`:""}</div>
+      <button class="btn sm" type="button" data-undo="${esc(r.id)}" aria-label="Undo decision on ${esc(r.title||r.id)}">Undo</button></div>`;}).join("")
+      :`<p class="hpe">${all.length?"Nothing in this filter.":"No decisions yet."}</p>`}</div>
+    <div class="hpfoot">Undo puts the item back in the queue and off the board. Kept in this browser.</div></div>`;
+}
+let LAST_UNDO=null;
+function bindHistory(){
+  const close=document.getElementById("hclose"); if(!close) return;
+  close.onclick=()=>{HOPEN=false; route(); const h=document.getElementById("hist"); if(h) h.focus();};
+  document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=e=>{e.stopPropagation(); H.kind=b.dataset.kind; route();});
+  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=e=>{e.stopPropagation(); const id=b.dataset.undo, prev=decisions()[id];
+    saveDecision(id,null); LAST_UNDO={id,prev}; route();
+    toast(`Undone: “${esc((prev&&prev.title||id).slice(0,60))}” is pending again. <a href="#" id="redo">Redo</a>`);
+    const rd=document.getElementById("redo"); if(rd) rd.onclick=ev=>{ev.preventDefault(); if(LAST_UNDO){saveDecision(LAST_UNDO.id,LAST_UNDO.prev); LAST_UNDO=null; document.getElementById("toast").hidden=true; route();}};});
+}
+document.addEventListener("click",e=>{ if(HOPEN&&!e.target.closest(".hwrap")&&!e.target.closest("#toast")){HOPEN=false; route();} });
+document.addEventListener("keydown",e=>{ if(HOPEN&&e.key==="Escape"){HOPEN=false; route(); const h=document.getElementById("hist"); if(h) h.focus();} });
 (async()=>{
   try{
     let u=null;
@@ -288,7 +366,8 @@ function route(){ ME=readJSON(sessionStorage,SKEY,null); ME?queueView():loginVie
     const [ix,d]=await Promise.all([getJSON(INDEX_URL).catch(()=>({weeks:[]})),getJSON(DATA_URL).catch(()=>({items:[]}))]);
     USERS=u.users||[]; WEEKS=(ix.weeks||[]).slice().sort().reverse(); LABELS=ix.labels&&typeof ix.labels==="object"?ix.labels:{};
     if(WEEKS.length) await loadWeek(PARAMS.get("week")&&WEEKS.includes(PARAMS.get("week"))?PARAMS.get("week"):WEEKS[0]);
-    (d.items||[]).forEach(i=>{CARDS[i.snapshot+"|"+i.card_id]={card_id:i.card_id,snapshot:i.snapshot,title:i.front_headline||i.title||i.card_id};});
+    (d.items||[]).forEach(i=>{const k=i.snapshot+"|"+i.card_id, c=CARDS[k]||(CARDS[k]={card_id:i.card_id,snapshot:i.snapshot,title:i.front_headline||i.title||i.card_id,lines:new Set()});
+      if(i.business_line) c.lines.add(i.business_line);});
   }catch(e){ app.innerHTML=header()+`<div class="banner">Could not load the review data (${esc(e.message)}). Run docs/data/export_review_queue.py --week &lt;Monday&gt; and open the page through a web server.</div>`; return; }
   route();
 })();

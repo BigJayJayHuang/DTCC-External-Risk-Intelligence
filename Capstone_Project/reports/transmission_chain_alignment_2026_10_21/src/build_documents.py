@@ -43,7 +43,7 @@ def prepare():
     assert digest(REFERENCE) == EXPECTED_REFERENCE_HASH
     sources = [REFERENCE, TESTS/'inputs/FICC_Transmission_Chain_Hypotheses_v1.docx',
         TESTS/'inputs/ECS Transmission Chain Hypotheses v1.docx',
-        TESTS/'results/chain_status_CN.csv', TESTS/'results/chain_status_EN.csv']
+        TESTS/'results/chain_status_EN.csv', TESTS/'results/chain_status_EN.csv']
     protected = sources + sorted((TESTS/'results').glob('*.csv')) + sorted((TESTS/'results').glob('*.json'))
     manifest = {str(p): digest(p) for p in set(protected)}
     dump(QA/'source_hashes_before.json', manifest)
@@ -195,47 +195,47 @@ def build(lang):
     for child in list(body):
         if child.tag != qn('w:sectPr'):
             body.remove(child)
-    title = 'FICC 与 ECS 传导链修订版' if lang == 'CN' else 'FICC and ECS Transmission Chains'
+    title = 'FICC and ECS Transmission Chains' if lang == 'CN' else 'FICC and ECS Transmission Chains'
     para(doc, title, 'Title')
-    para(doc, '2026 年 10 月 21 日  版本 v2' if lang == 'CN' else 'October 21, 2026  Version v2')
+    para(doc, 'October 21, 2026  Version v2' if lang == 'CN' else 'October 21, 2026  Version v2')
     for text in INTRO[lang]:
         para(doc, text)
-    para(doc, '修订规则' if lang == 'CN' else 'Revision Rules', 'Heading 2')
+    para(doc, 'Revision Rules' if lang == 'CN' else 'Revision Rules', 'Heading 2')
     for title2, text in GUIDANCE[lang]:
         p=doc.add_paragraph()
         run_style(p.add_run(title2+'  '), True)
         run_style(p.add_run(text))
     for group, prefix in [('FICC','FICC'), ('ECS','ECS')]:
-        para(doc, (group+' 修订链') if lang == 'CN' else (group+' Revised Chains'), 'Heading 1')
+        para(doc, (group+' Revised chain') if lang == 'CN' else (group+' Revised Chains'), 'Heading 1')
         chains = [c for c in CHAINS if c['chain_id'].startswith(prefix) or c['chain_id'].startswith('TEAM-'+prefix)]
         rows = [[c['chain_id'], c['world_event'][lang], c['mechanism'][lang], c['dtcc_process'][lang]] for c in chains]
-        headers = ['编号','外部事件','机制','具体 DTCC 流程'] if lang == 'CN' else ['ID','World event','Mechanism','DTCC process touched']
+        headers = ['ID','External event','Mechanism','Specific DTCC process'] if lang == 'CN' else ['ID','World event','Mechanism','DTCC process touched']
         table(doc, chain_template, headers, rows, [1.625]*4)
-    para(doc, '旧链到新链的完整对照' if lang == 'CN' else 'Complete Legacy Mapping', 'Heading 1')
-    para(doc, '旧编号仅指 2026 年 10 月 16 日结果所用的 v1 编号。新编号对应本版，不可混用。' if lang == 'CN' else
+    para(doc, 'Complete Legacy Mapping' if lang == 'CN' else 'Complete Legacy Mapping', 'Heading 1')
+    para(doc, 'Legacy IDs refer only to the v1 definitions used in the October 16 results. Revised IDs refer to this version; do not interchange them.' if lang == 'CN' else
          'Legacy IDs refer only to the v1 definitions used in the October 16 results. Revised IDs refer to this version; do not interchange them.')
     rows = [[m['legacy_id'], '\n'.join(m['revised_ids']), m['action'][lang]] for m in MAPPINGS]
-    headers = ['旧 v1 编号','v2 编号','处理及原因'] if lang == 'CN' else ['Legacy v1 ID','Revised v2 ID','Decision and reason']
+    headers = ['Old v1 ID','v2 ID','Action and reason'] if lang == 'CN' else ['Legacy v1 ID','Revised v2 ID','Decision and reason']
     table(doc, mapping_template, headers, rows, [1.25,1.6,3.65])
-    para(doc, '已有检验如何沿用' if lang == 'CN' else 'Use of Existing Validation', 'Heading 1')
+    para(doc, 'Use of Existing Validation' if lang == 'CN' else 'Use of Existing Validation', 'Heading 1')
     for title2, text in VALIDATION[lang]:
         para(doc, title2, 'Heading 2')
         para(doc, text)
-    para(doc, '监测指标与数据衔接' if lang == 'CN' else 'Monitoring and Data Linkage', 'Heading 1')
+    para(doc, 'Monitoring and Data Linkage' if lang == 'CN' else 'Monitoring and Data Linkage', 'Heading 1')
     for title2, text in DATA_GUIDANCE[lang]:
         para(doc, title2, 'Heading 2')
         para(doc, text)
-    para(doc, '依据与版本记录' if lang == 'CN' else 'Sources and Version Record', 'Heading 1')
+    para(doc, 'Sources and Version Record' if lang == 'CN' else 'Sources and Version Record', 'Heading 1')
     sources_cn = [
-        'DTCC 提供的 Transmission Chain Format and example：三步格式、现有十条及新增候选表。',
-        '团队 FICC Transmission Chain Hypotheses v1 与 ECS Transmission Chain Hypotheses v1：原 22 条假设及数据定义。',
-        'chain_status_CN.csv 与 chain_status_EN.csv：2026 年 10 月 16 日已执行检验和未完成项。',
-        '配套 chain_registry_v2.json 保留 25 条新链、22 条映射、每条可选监测指标、全部旧状态字段及参考目录。更改定义不改变历史结果；新规格的验证须另行冻结并执行。',
+        'DTCC Transmission Chain Format and example provided by DTCC: three-step format, the existing ten chains and the new candidate table.',
+        'Team FICC Transmission Chain Hypotheses v1 and ECS Transmission Chain Hypotheses v1: the original 22 hypotheses and data definitions.',
+        'chain_status_EN.csv and chain_status_EN.csv: tests executed and open items as of October 16, 2026.',
+        'The accompanying chain_registry_v2.json keeps the 25 new chains, 22 mappings, optional monitoring indicators per chain, all old status fields and the reference catalog. Changing a definition does not change historical results; validation of the new specification must be frozen and run separately.',
     ]
     sources_en = [
         'DTCC-supplied Transmission Chain Format and example: the three-step format, ten current examples, and additional candidate table.',
         'Team FICC Transmission Chain Hypotheses v1 and ECS Transmission Chain Hypotheses v1: the original 22 hypotheses and data definitions.',
-        'chain_status_CN.csv and chain_status_EN.csv: executed tests and incomplete items as of October 16, 2026.',
+        'chain_status_EN.csv and chain_status_EN.csv: executed tests and incomplete items as of October 16, 2026.',
         'The companion chain_registry_v2.json preserves 25 revised routes, 22 mappings, optional indicators, all legacy status fields, and the reference catalog. Definition changes do not change historical results; revised test specifications require a separate freeze and execution.',
     ]
     for text in sources_cn if lang == 'CN' else sources_en:
@@ -267,7 +267,7 @@ def main():
     refs = prepare()
     old_cn = source_records('CN')
     old_en = source_records('EN')
-    ids = {r['编号'] for r in old_cn}
+    ids = {r['ID'] for r in old_cn}
     assert len(CHAINS) == 25 and len(MAPPINGS) == 22 and len(ids) == 22
     assert len({c['chain_id'] for c in CHAINS}) == 25
     assert {m['legacy_id'] for m in MAPPINGS} == ids

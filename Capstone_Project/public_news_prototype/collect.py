@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""公开 RSS 采集演示：只使用 Python 标准库，不需要账号或 API key。
+"""Public RSS collection demo: uses only the Python standard library and needs no account or API key.
 
-流程：下载 feed → 保存原始响应 → 解析清洗 → 候选标签 → 去重/版本 → 导出。
-摘要来自 feed 本身。没有抓取文章全文，也没有生成 AI 风险结论。
+Flow: download feed → save raw response → parse and clean → candidate labels → deduplicate/version → export.
+Summaries come from the feed itself. No full articles are fetched and no AI risk conclusions are generated.
 """
 import argparse
 from datetime import datetime, timezone
@@ -24,8 +24,8 @@ BASE = Path(__file__).resolve().parent
 RULE_VERSION = "candidate-keywords-v2"
 MAX_BYTES = 5_000_000
 
-# 仅为演示用候选路由规则，不是项目方认可的风险分类标准或影响判断。
-# 同一条规则可以关联多个业务，DAS 和 DDA 保留独立标签。
+# Candidate routing rules for the demo only; not a sponsor-approved risk taxonomy or impact assessment.
+# One rule can link to several business lines; DAS and DDA keep separate labels.
 RULES = [
     ("treasury_repo", ["treasury", "treasuries", "repo", "repurchase agreement", "FICC", "mortgage-backed"], ["FICC"], ["market_liquidity"]),
     ("monetary_policy", ["FOMC", "monetary policy", "federal funds", "interest rates"], ["FICC"], ["macro_market"]),
@@ -91,7 +91,7 @@ def normalize_url(value, base):
     p = urlsplit(urljoin(base, value.strip()))
     if p.scheme not in {"https", "http"} or not p.hostname or p.username or p.password:
         raise ValueError("Missing or unsafe article URL")
-    # 只删除已知跟踪参数。不能删掉可能决定文章身份的查询参数。
+    # Only known tracking parameters are removed. Query parameters that may identify the article must not be removed.
     query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
              if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid"}]
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path or "/", urlencode(query), ""))
@@ -190,7 +190,7 @@ def parse_feed(payload, source, collected_at, raw_file):
             "severity": None, "impact_analysis": None, "quality_flags": flags,
             "collected_at_utc": collected_at, "raw_file": raw_file,
         }
-        # 仅源内容变化产生修订；重新抓取时间、原始文件路径、规则版本不影响版本。
+        # Only changes in the source content create a revision; re-fetch time, raw file path and rule version do not affect the version.
         fact_keys = ["title", "url", "source_item_id", "published_at_raw",
                      "source_updated_at_raw", "source_summary"]
         document["content_hash"] = digest(json.dumps({k: document[k] for k in fact_keys}, sort_keys=True))
@@ -259,19 +259,19 @@ def render_preview(path, records, report):
         terms = "; ".join(", ".join(t["matched_terms"]) for t in r["tag_evidence"])
         cards.append(f'''<article><p class="meta">{e(r['source_name'])} · {e(r['published_at_utc'] or r['published_at_raw'])}</p>
         <h2><a href="{e(r['url'])}" target="_blank" rel="noopener noreferrer">{e(r['title'])}</a></h2>
-        <p>{e(r['source_summary']) or '此订阅未提供摘要，请打开原文。'}</p>
-        <p class="meta">候选业务：{e(', '.join(r['business_lines_candidate'])) or '未匹配'}<br>
-        匹配依据：{e(terms) or '无关键词命中'}<br>
-        数据提示：{e(', '.join(r['quality_flags'])) or '无字段异常'} · 待人工核查</p></article>''')
+        <p>{e(r['source_summary']) or 'This feed provides no summary; please open the original article.'}</p>
+        <p class="meta">Candidate business lines:{e(', '.join(r['business_lines_candidate'])) or 'unmatched'}<br>
+        Matched on:{e(terms) or 'No keyword hits'}<br>
+        Data hints:{e(', '.join(r['quality_flags'])) or 'No field issues'} · Awaiting human review</p></article>''')
     path.write_text(f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"><title>公开信息采集样例</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>Public information collection sample</title>
     <style>body{{max-width:960px;margin:40px auto;padding:0 22px;font:17px/1.65 system-ui;color:#19323d;background:#fafbfc}}
     h1{{font-size:32px}}h2{{font-size:20px}}a{{color:#156588}}article{{padding:22px 0;border-top:1px solid #d8e0e4}}
     .meta{{font-size:14px;color:#526670}}table{{border-collapse:collapse;width:100%;margin:24px 0}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d8e0e4;overflow-wrap:anywhere}}p{{overflow-wrap:anywhere}}</style>
-    <h1>公开信息采集样例</h1><p>采集时间（UTC）：{e(report['started_at_utc'])} · 本次 {len(records)} 条文档</p>
-    <p>原型采集的是 RSS 标题、发布者提供的摘要和原文链接，未抓取全文。关键词标签仅供初筛，尚未确认业务影响。
-    一条文档不等于一个独立事件。此页面不代表完整的当前风险图景。</p>
-    <table><thead><tr><th>来源</th><th>本次状态</th><th>文档数</th><th>错误</th></tr></thead><tbody>{status_rows}</tbody></table>
+    <h1>Public information collection sample</h1><p>Collected at (UTC):{e(report['started_at_utc'])} · This run {len(records)} documents</p>
+    <p>The prototype collects RSS titles, publisher summaries and source links; full text is not fetched. Keyword labels are for first-pass screening only; business impact is not confirmed.
+    One document is not one independent event. This page does not represent the complete current risk picture.</p>
+    <table><thead><tr><th>Source</th><th>Status this run</th><th>Documents</th><th>Error</th></tr></thead><tbody>{status_rows}</tbody></table>
     {''.join(cards)}</html>''', encoding="utf-8")
 
 

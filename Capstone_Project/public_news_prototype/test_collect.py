@@ -1,4 +1,4 @@
-"""离线合成用例，验证数据正确性；不会访问互联网。"""
+"""Offline synthetic cases that check data correctness; no internet access."""
 import contextlib
 import io
 import json

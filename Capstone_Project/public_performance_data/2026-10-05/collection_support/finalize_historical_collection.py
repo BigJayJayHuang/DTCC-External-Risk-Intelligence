@@ -118,87 +118,87 @@ for listing in queue:
 gap_lines=[]
 for x in failures:
     title=x['listing_records'][0]['title']
-    gap_lines.append(f"- **{title}**：官网当前下载链接返回 HTTP 403（访问拒绝），尚未取得该原文件。")
+    gap_lines.append(f"- **{title}**: the current download link on the website returns HTTP 403 (access denied); the original file has not been obtained.")
 counts=summary['document_counts_by_entity']
-readme=f'''# DTCC 历史公开业绩资料
+readme=f'''# DTCC Historical public performance materials
 
-采集日期：**2026 年 10 月 5 日**（美国东部时间）。原文件按内容整理，未修改其 PDF 或 Excel 数据。
+Collection date: **October 5, 2026** (US Eastern). Original files are organized by content; their PDF or Excel data was not modified.
 
-## 已下载什么
+## What was downloaded
 
-已成功取得 **111 个来源链接对应的文件**；按文件内容校验值去重后，为 **110 个独立原文件**。
+Files for **111 source links** were obtained; after deduplicating by content checksum there are **110 distinct original files**.
 
-| 资料 | 文件数量 | 内容覆盖 |
+| Material | Files | Coverage |
 |---|---:|---|
-| FICC 财务报告 | {counts['FICC']} | 2020—2025 年报及官网列出的历史季度报告，最新 2026 Q2；最早年报含 2019 年对比数据 |
-| NSCC 财务报告 | {counts['NSCC']} | 2020—2024 年报及可下载的历史季度报告，最新 2026 Q2；最早年报含 2019 年对比数据 |
-| DTC 财务报告 | {counts['DTC']} | 可下载的历史年报与季度报告，最新 2026 Q2；最早已下载年报为 2021 年报，含 2020 年对比数据 |
-| FICC / NSCC 季度定量披露 | {counts['FICC and NSCC']} | 2020 Q4—2026 Q2，共 23 个季度；22 份 PDF、22 份 Excel |
-| 官网标错标题的 DTCC 集团报告 | {counts['DTCC']} | 实际为 DTCC 2023 Q2，单独保存，不计入 FICC 或 ECS 业务数据 |
+| FICC financial reports | {counts['FICC']} | 2020—2025 annual reports and historical quarterly reports listed on the website, latest 2026 Q2; the earliest annual report includes 2019 comparatives |
+| NSCC financial reports | {counts['NSCC']} | 2020—2024 annual reports and downloadable historical quarterly reports, latest 2026 Q2; the earliest annual report includes 2019 comparatives |
+| DTC financial reports | {counts['DTC']} | downloadable historical annual and quarterly reports, latest 2026 Q2; the earliest downloaded annual report is 2021, including 2020 comparatives |
+| FICC / NSCC quarterly quantitative disclosures | {counts['FICC and NSCC']} | 2020 Q4—2026 Q2, 23 quarters in total; 22 PDFs, 22 Excel |
+| DTCC group report with a mislabelled title on the website | {counts['DTCC']} | actually DTCC 2023 Q2; stored separately and not counted as FICC or ECS business data |
 
-全部共 **88 份 PDF、22 份 Excel**。其中 109 份适用于本次业务资料范围，另 1 份为误标链接带来的集团报告。
+In total **88 PDFs and 22 Excel files**. 109 are in scope for this business material, and 1 is a group report reached through a mislabelled link.
 
-## 在哪里找文件
+## Where to find the files
 
-- `financial_statements/`：FICC、NSCC、DTC 的历史财务 PDF，文件名标明机构与报告期。
-- `quantitative_disclosures/`：23 个季度的原始定量披露 PDF / Excel。
-- `flagged_source_records/`：实际为集团报告的误标文件。
-- [全部文件与来源目录](下载目录.md)：每份原文件的本地入口和官方来源。
-- `source_manifest.json`：文件来源、官网日期、实际报告期、采集时间、校验值、机构与格式核对结果。
-- `collection_summary.json`：下载数量与覆盖范围。
-- `unavailable_and_metadata_issues.json`：失效链接、错误标注和较早报告的下载检查记录。
-- `historical_download_inventory.json`：采集时两个官网目录的完整 189 条记录。
-- `historical_download_queue.json`：118 条相关目录记录的最终下载状态，包括重复和误标条目。
+- `financial_statements/`: historical financial PDFs for FICC, NSCC and DTC; file names show the entity and reporting period.
+- `quantitative_disclosures/`: original quantitative disclosure PDF/Excel files for 23 quarters.
+- `flagged_source_records/`: mislabelled file that is actually a group report.
+- [All files and source catalog](Download_Index.md): local entry and official source for each original file.
+- `source_manifest.json`: file source, website date, actual reporting period, collection time, checksum, and entity and format checks.
+- `collection_summary.json`: download counts and coverage.
+- `unavailable_and_metadata_issues.json`: download-check records for broken links, wrong labels and earlier reports.
+- `historical_download_inventory.json`: all 189 records from the two website catalogs at collection time.
+- `historical_download_queue.json`: final download status of the 118 relevant catalog records, including duplicate and mislabelled entries.
 
-## 能从这些数据中提取什么
+## What can be extracted from this data
 
-财务报告提供法人机构的收入、费用、利润、资产负债、股东权益和现金流等数据。定量披露提供清算业务规模、保证金、信用风险、流动性风险、保证金回测、业务风险和运营等相关指标，具体字段随披露模板变化。这一阶段保存原始证据与元数据；尚未生成统一的指标时间序列或机器学习训练数据。
+Financial reports provide legal-entity revenue, expenses, profit, balance sheet, equity and cash flow. Quantitative disclosures provide clearing business scale, margin, credit risk, liquidity risk, margin back-testing, business risk and operations metrics; the exact fields vary with the disclosure template. This stage stores original evidence and metadata; no unified indicator time series or machine-learning training data has been produced yet.
 
-## 下载缺口
+## Download gaps
 
-官网列出的 117 个不同相关下载链接均已尝试，其中 111 个成功、6 个返回访问拒绝：
+All 117 distinct relevant download links listed on the website were attempted: 111 succeeded and 6 returned access denied:
 
 {chr(10).join(gap_lines)}
 
-此外，当前目录未列出 NSCC 的 2025/2024 年报；搜索结果中的旧官方地址返回 404。2024 Q4 定量披露只有 PDF、未列出 Excel；2020 Q4 只有 Excel、未列出 PDF。23 个季度均至少取得一种格式。
+In addition, the current catalog does not list the NSCC 2025/2024 annual reports; the old official address found by search returns 404. The 2024 Q4 quantitative disclosure has only a PDF and no Excel; 2020 Q4 has only Excel and no PDF. At least one format was obtained for each of the 23 quarters.
 
-搜索到的更早 DTC 2019/2018 年报、2019 Q4 定量披露及 DTCC 2019 年报的旧官方地址亦返回 404。因此这里描述的是本次实际可取得的范围，不表示更早报告从未存在。
+Old official addresses found by search for the earlier DTC 2019/2018 annual reports, the 2019 Q4 quantitative disclosure and the DTCC 2019 annual report also return 404. This describes what could actually be obtained in this run; it does not mean the earlier reports never existed.
 
-## 已纠正的官网标注问题
+## Website labelling issues corrected
 
-1. 一条“NSCC 2025 Q2”链接实际是 **DTCC 集团 2023 Q2**。文件保留在单独目录，不纳入 NSCC 的 2025 年数据；正确的 NSCC 2025 Q2 文件也已下载。
-2. 一条标为“2025 Q2 Excel”的链接实际是 **2024 Q2 PDF**，同时也在正确的 2024 Q2 目录条目下出现。按实际内容保存，保留两条来源记录；正确的 2025 Q2 Excel 也已下载。
-3. 2026 Q1 Excel 的两条不同链接返回相同内容，已合并为一份原文件，并保留两个来源地址。
+1. One“NSCC 2025 Q2”link is actually the **DTCC group 2023 Q2** report. The file is kept in a separate folder and not included in NSCC 2025 data; the correct NSCC 2025 Q2 file was also downloaded.
+2. One link labelled“2025 Q2 Excel”is actually the **2024 Q2 PDF**, which also appears under the correct 2024 Q2 catalog entry. It is stored according to its actual content with both source records kept; the correct 2025 Q2 Excel was also downloaded.
+3. 2026 Q1 Excel two different links returned identical content; they were merged into one original file, keeping both source addresses.
 
-## 使用时的口径
+## Definitions to keep in mind
 
-- FICC 是项目业务线；ECS 涉及 NSCC 清算和 DTC 结算。NSCC / DTC 法人财务报告涵盖的服务并不完全等于 ECS，不应直接相加后称为 ECS 专属收入或利润。
-- 定量披露保留 NSCC、FICC GSD / MBSD 的原始口径；这套文件不是 DTC 定量披露。
-- 数据观察期、官网显示日期、实际采集时间分别记录。年报内的上一年对比值不是上一年的独立发布文件。
-- 定量披露中的年度指标、季度末值、季度平均值和过去 12 个月指标要分别处理，不能一律视为当季数据。
-- 季度或年度数据不能当作实际观测的每周、每月业务业绩。
+- FICC is a project business line; ECS covers NSCC clearing and DTC settlement. The services covered by the NSCC/DTC legal-entity financial reports are not exactly ECS, so they must not be added together and called ECS-specific revenue or profit.
+- Quantitative disclosures keep the original NSCC and FICC GSD/MBSD definitions; this set of files is not a DTC quantitative disclosure.
+- The data observation period, the date shown on the website and the actual collection time are recorded separately. Prior-year comparatives in an annual report are not a separate prior-year publication.
+- Annual metrics, quarter-end values, quarterly averages and trailing-12-month metrics in quantitative disclosures must be handled separately and not all treated as current-quarter data.
+- Quarterly or annual data must not be treated as observed weekly or monthly business performance.
 
-## 官方下载入口
+## Official download pages
 
-- [Financial Statements：财务报告](https://www.dtcc.com/legal/financial-statements)
-- [Policy & Compliance：季度定量披露](https://www.dtcc.com/legal/policy-and-compliance)
+- [Financial Statements: financial reports](https://www.dtcc.com/legal/financial-statements)
+- [Policy & Compliance: quarterly quantitative disclosures](https://www.dtcc.com/legal/policy-and-compliance)
 
-原文件与最终清单已打包为 `DTCC_Historical_Public_Data_2026-10-05.zip`。先前的 `DTCC_Public_Data_Progress_2026-10-05.zip` 保留为第一批 15 份文件的进度快照。
+Original files and the final catalog are packaged as `DTCC_Historical_Public_Data_2026-10-05.zip`. The earlier `DTCC_Public_Data_Progress_2026-10-05.zip` is kept as a progress snapshot of the first 15 files.
 '''
-(ROOT/'历史资料说明.md').write_text(readme)
-(ROOT/'已保存进度与继续下载说明.md').write_text('# 进度已更新\n\n历史下载与文件整理已完成。请查看 [历史资料说明](历史资料说明.md) 和 [下载目录](下载目录.md)。\n\n原始报告已去重为 110 份，6 个官网链接返回访问拒绝，具体缺口见最新说明与清单。\n')
+(ROOT/'Historical_Materials_Guide.md').write_text(readme)
+(ROOT/'Saved_Progress_and_Resume_Download_Guide.md').write_text('# Progress updated\n\n Historical downloads and file organization are complete. See [Historical materials guide](Historical_Materials_Guide.md) and [Download index](Download_Index.md).\n\n Original reports were deduplicated to 110 files; 6 website links returned access denied. The specific gaps are in the latest guide and catalog.\n')
 
-index=['# 原始文件下载目录','','采集日期：2026-10-05。全部文件保持原始字节；原始官网标题可能与实际文件不同，详见说明。','']
-for heading,entity,kind in [('FICC 财务报告','FICC','financial_statements'),('NSCC 财务报告','NSCC','financial_statements'),('DTC 财务报告','DTC','financial_statements'),('季度定量披露（FICC / NSCC）','FICC and NSCC','public_quantitative_disclosure'),('误标链接文件','DTCC','financial_statements')]:
-    index+=['## '+heading,'','| 实际报告期 | 格式 | 本地原文件 | 官方下载来源 |','|---|---|---|---|']
+index=['# Original file download index','','Collection date: 2026-10-05. All files keep their original bytes; the original website titles may differ from the actual files, see the guide.','']
+for heading,entity,kind in [('FICC financial reports','FICC','financial_statements'),('NSCC financial reports','NSCC','financial_statements'),('DTC financial reports','DTC','financial_statements'),('Quarterly quantitative disclosures (FICC / NSCC)','FICC and NSCC','public_quantitative_disclosure'),('Mislabelled-link files','DTCC','financial_statements')]:
+    index+=['## '+heading,'','| Actual reporting period | Format | Local original file | Official download source |','|---|---|---|---|']
     for d in documents:
         if d['actual_entity']==entity and d['document_kind']==kind:
             name=Path(d['file']).name
-            links='；'.join(f'[来源 {i+1}]({u})' for i,u in enumerate(d['source_urls']))
+            links=';'.join(f'[Source {i+1}]({u})' for i,u in enumerate(d['source_urls']))
             index.append(f"| {d['reporting_period']} | {d['actual_format'].upper()} | [{name}]({d['file']}) | {links} |")
     index.append('')
-index+=['## 未取得的官网文件','',*gap_lines,'','机构、日期、格式误标详情见 `unavailable_and_metadata_issues.json`。']
-(ROOT/'下载目录.md').write_text('\n'.join(index)+'\n')
+index+=['## Website files not obtained','',*gap_lines,'','Details of entity, date and format mislabelling are in `unavailable_and_metadata_issues.json`.']
+(ROOT/'Download_Index.md').write_text('\n'.join(index)+'\n')
 checkpoint=json.loads((ROOT/'collection_checkpoint.json').read_text())
 checkpoint.update(saved_at_utc=datetime.now(timezone.utc).isoformat(),status='all_identified_links_attempted_available_files_collected',
     downloaded_and_verified_files=110,downloaded_source_urls=111,failed_source_urls=6,pending_listing_records=0,
@@ -210,7 +210,7 @@ checkpoint.update(saved_at_utc=datetime.now(timezone.utc).isoformat(),status='al
 
 archive=ROOT.parent/'DTCC_Historical_Public_Data_2026-10-05.zip'
 include=[ROOT/d['file'] for d in documents]
-include += [ROOT/name for name in ('历史资料说明.md','下载目录.md','source_manifest.json','collection_summary.json','unavailable_and_metadata_issues.json','historical_download_inventory.json','historical_download_queue.json','collection_checkpoint.json')]
+include += [ROOT/name for name in ('Historical_Materials_Guide.md','Download_Index.md','source_manifest.json','collection_summary.json','unavailable_and_metadata_issues.json','historical_download_inventory.json','historical_download_queue.json','collection_checkpoint.json')]
 with ZipFile(archive,'w',compression=ZIP_DEFLATED) as z:
     for path in include:z.write(path,Path(ROOT.name)/path.relative_to(ROOT))
 with ZipFile(archive) as z:

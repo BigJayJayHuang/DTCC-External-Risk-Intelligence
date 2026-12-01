@@ -7802,9 +7802,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E-FICC-/-ECS-%E7%9A%84%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">十二类风险与 FICC / ECS 的公开数据关联分析<a class="anchor-link" href="#%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E-FICC-/-ECS-%E7%9A%84%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1><p>已收集 12 类风险信号或公开代理，20 种指标。ECS 用 NSCC 清算端、DTC 结算端分别观察。</p>
-<p>本 notebook 重新计算所有关联并显示来源覆盖与稳健性检查。分析截止 2026Q2；这不是因果分析、损失预测或校准风险评分。各类别覆盖期不同，未取得完整的 DTCC 供应商、人员、事故或损失标签。</p>
-<p>原始来源下载时间（含时区）见 <code>source_manifest.json</code>。这次的美国东部采集日期为 2026-10-05，UTC 为 2026-10-06。</p>
+<h1 id="%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E-FICC-/-ECS-%E7%9A%84%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">Twelve risk families and public-data associations with FICC / ECS<a class="anchor-link" href="#%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E-FICC-/-ECS-%E7%9A%84%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90">¶</a></h1><p>Signals or public proxies for 12 risk families have been collected, 20 indicators in total. ECS is observed separately on the NSCC clearing side and the DTC settlement side.</p>
+<p>This notebook recomputes all associations and shows source coverage and robustness checks. Analysis through 2026Q2; this is not causal analysis, loss forecasting or a calibrated risk score. Coverage periods differ by family, and complete DTCC vendor, staff, incident or loss labels have not been obtained.</p>
+<p>Original source download times (with time zone) are in <code>source_manifest.json</code>. The US Eastern collection date for this run is 2026-10-05, UTC 2026-10-06.</p>
 </div>
 </div>
 </div>
@@ -7825,7 +7825,7 @@ a.anchor-link {
 <span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/expanded_risk_observations.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
     <span class="n">ROOT</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'risk_category_expansion'</span>
-<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/expanded_risk_observations.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'请在本文件夹运行 notebook'</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/expanded_risk_observations.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'Run in this folder notebook'</span>
 <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">))</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">analyze_expansion</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">presentation</span><span class="w"> </span><span class="kn">import</span> <span class="n">primary_heatmap</span><span class="p">,</span> <span class="n">lag_comparison</span><span class="p">,</span> <span class="n">risk_history</span>
@@ -7834,8 +7834,8 @@ a.anchor-link {
 <span class="n">definitions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/expanded_risk_dictionary.csv'</span><span class="p">)</span>
 <span class="n">coverage</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/collection_coverage.csv'</span><span class="p">)</span>
 <span class="n">observations</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/expanded_risk_observations.csv'</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'项目'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'风险类别'</span><span class="p">,</span> <span class="s1">'不同指标'</span><span class="p">,</span> <span class="s1">'含适用范围序列'</span><span class="p">,</span> <span class="s1">'季度风险观测'</span><span class="p">],</span>
-                      <span class="s1">'数量'</span><span class="p">:</span> <span class="p">[</span><span class="n">definitions</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="n">definitions</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">definitions</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">)]}))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Item'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Risk family'</span><span class="p">,</span> <span class="s1">'distinct indicators'</span><span class="p">,</span> <span class="s1">'series including applicable scope'</span><span class="p">,</span> <span class="s1">'quarterly risk observations'</span><span class="p">],</span>
+                      <span class="s1">'Count'</span><span class="p">:</span> <span class="p">[</span><span class="n">definitions</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="n">definitions</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">definitions</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">)]}))</span>
 </pre></div>
 </div>
 </div>
@@ -7866,29 +7866,29 @@ a.anchor-link {
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>项目</th>
-<th>数量</th>
+<th>Item</th>
+<th>Count</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>风险类别</td>
+<td>Risk family</td>
 <td>12</td>
 </tr>
 <tr>
 <th>1</th>
-<td>不同指标</td>
+<td>distinct indicators</td>
 <td>20</td>
 </tr>
 <tr>
 <th>2</th>
-<td>含适用范围序列</td>
+<td>series including applicable scope</td>
 <td>26</td>
 </tr>
 <tr>
 <th>3</th>
-<td>季度风险观测</td>
+<td>quarterly risk observations</td>
 <td>572</td>
 </tr>
 </tbody>
@@ -7905,7 +7905,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-%E8%A6%86%E7%9B%96%E6%83%85%E5%86%B5%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E8%AE%A8%E8%AE%BA%E4%B8%9A%E5%8A%A1">1. 覆盖情况：先确认数据，再讨论业务<a class="anchor-link" href="#1.-%E8%A6%86%E7%9B%96%E6%83%85%E5%86%B5%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E8%AE%A8%E8%AE%BA%E4%B8%9A%E5%8A%A1">¶</a></h2><p>下表包括所有主指标和补充指标。外部公告、行业数据与 DTCC 自身披露区别写在定义表中；同一指标可能有多个适用实体。CISA 的 dateAdded 是目录新增日期，云产品公告不是 DTCC 事故记录。缺失季度不会被填成“没有风险”。</p>
+<h2 id="1.-%E8%A6%86%E7%9B%96%E6%83%85%E5%86%B5%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E8%AE%A8%E8%AE%BA%E4%B8%9A%E5%8A%A1">1. Coverage: confirm the data first, then discuss the business<a class="anchor-link" href="#1.-%E8%A6%86%E7%9B%96%E6%83%85%E5%86%B5%EF%BC%9A%E5%85%88%E7%A1%AE%E8%AE%A4%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E8%AE%A8%E8%AE%BA%E4%B8%9A%E5%8A%A1">¶</a></h2><p>The table below includes all primary and supplemental indicators. External announcements, industry data and DTCC own disclosures are distinguished in the definitions table; one indicator may apply to several entities. CISA dateAdded is the catalog addition date, and cloud product notices are not DTCC incident records. Missing quarters are never filled as“no risk”.</p>
 </div>
 </div>
 </div>
@@ -7918,7 +7918,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">coverage</span><span class="p">[[</span><span class="s1">'family'</span><span class="p">,</span> <span class="s1">'label_zh'</span><span class="p">,</span> <span class="s1">'entity_scope'</span><span class="p">,</span> <span class="s1">'first_quarter'</span><span class="p">,</span> <span class="s1">'last_quarter'</span><span class="p">,</span> <span class="s1">'quarters'</span><span class="p">,</span> <span class="s1">'unique_values'</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s1">'family'</span><span class="p">:</span><span class="s1">'风险类别编码'</span><span class="p">,</span><span class="s1">'label_zh'</span><span class="p">:</span><span class="s1">'指标'</span><span class="p">,</span><span class="s1">'entity_scope'</span><span class="p">:</span><span class="s1">'适用范围'</span><span class="p">,</span><span class="s1">'first_quarter'</span><span class="p">:</span><span class="s1">'首季度'</span><span class="p">,</span><span class="s1">'last_quarter'</span><span class="p">:</span><span class="s1">'末季度'</span><span class="p">,</span><span class="s1">'quarters'</span><span class="p">:</span><span class="s1">'观测季度数'</span><span class="p">,</span><span class="s1">'unique_values'</span><span class="p">:</span><span class="s1">'不同值数量'</span><span class="p">}))</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s1">'family'</span><span class="p">:</span><span class="s1">'Risk family code'</span><span class="p">,</span><span class="s1">'label_zh'</span><span class="p">:</span><span class="s1">'indicator'</span><span class="p">,</span><span class="s1">'entity_scope'</span><span class="p">:</span><span class="s1">'Applicable scope'</span><span class="p">,</span><span class="s1">'first_quarter'</span><span class="p">:</span><span class="s1">'First quarter'</span><span class="p">,</span><span class="s1">'last_quarter'</span><span class="p">:</span><span class="s1">'Last quarter'</span><span class="p">,</span><span class="s1">'quarters'</span><span class="p">:</span><span class="s1">'Observed quarters'</span><span class="p">,</span><span class="s1">'unique_values'</span><span class="p">:</span><span class="s1">'Distinct values'</span><span class="p">}))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">definitions</span><span class="p">[[</span><span class="s1">'label_zh'</span><span class="p">,</span><span class="s1">'source'</span><span class="p">,</span><span class="s1">'units'</span><span class="p">,</span><span class="s1">'entity_scope'</span><span class="p">,</span><span class="s1">'measurement_window'</span><span class="p">,</span><span class="s1">'interpretation_limit'</span><span class="p">]])</span>
 </pre></div>
 </div>
@@ -7950,20 +7950,20 @@ a.anchor-link {
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>风险类别编码</th>
-<th>指标</th>
-<th>适用范围</th>
-<th>首季度</th>
-<th>末季度</th>
-<th>观测季度数</th>
-<th>不同值数量</th>
+<th>Risk family code</th>
+<th>indicator</th>
+<th>Applicable scope</th>
+<th>First quarter</th>
+<th>Last quarter</th>
+<th>Observed quarters</th>
+<th>Distinct values</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
 <td>processing_operations</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>CLEARING</td>
 <td>2021Q3</td>
 <td>2025Q4</td>
@@ -7973,7 +7973,7 @@ a.anchor-link {
 <tr>
 <th>1</th>
 <td>data_management</td>
-<td>外部云数据服务事件公告</td>
+<td>External cloud data service incident notices</td>
 <td>ALL</td>
 <td>2022Q1</td>
 <td>2026Q2</td>
@@ -7983,7 +7983,7 @@ a.anchor-link {
 <tr>
 <th>2</th>
 <td>information_technology</td>
-<td>外部云计算与网络服务事件公告</td>
+<td>External cloud compute and network service incident notices</td>
 <td>ALL</td>
 <td>2022Q1</td>
 <td>2026Q2</td>
@@ -7993,7 +7993,7 @@ a.anchor-link {
 <tr>
 <th>3</th>
 <td>processing_operations</td>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>FICC/GSD</td>
 <td>2023Q2</td>
 <td>2026Q2</td>
@@ -8003,7 +8003,7 @@ a.anchor-link {
 <tr>
 <th>4</th>
 <td>processing_operations</td>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>FICC/MBSD</td>
 <td>2023Q2</td>
 <td>2026Q2</td>
@@ -8013,7 +8013,7 @@ a.anchor-link {
 <tr>
 <th>5</th>
 <td>processing_operations</td>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>NSCC</td>
 <td>2023Q2</td>
 <td>2026Q2</td>
@@ -8023,7 +8023,7 @@ a.anchor-link {
 <tr>
 <th>6</th>
 <td>clearing_financial</td>
-<td>信用条件季度变化</td>
+<td>Quarterly change in credit conditions</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8033,7 +8033,7 @@ a.anchor-link {
 <tr>
 <th>7</th>
 <td>strategic</td>
-<td>美国经济政策不确定性</td>
+<td>US economic policy uncertainty</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8043,7 +8043,7 @@ a.anchor-link {
 <tr>
 <th>8</th>
 <td>strategic</td>
-<td>美联储货币政策公告数量</td>
+<td>Number of Federal Reserve monetary policy announcements</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8053,7 +8053,7 @@ a.anchor-link {
 <tr>
 <th>9</th>
 <td>legal_regulatory</td>
-<td>美联储监管公告数量</td>
+<td>Number of Federal Reserve regulatory announcements</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8063,7 +8063,7 @@ a.anchor-link {
 <tr>
 <th>10</th>
 <td>business_continuity</td>
-<td>美国重大灾害宣告数量</td>
+<td>Number of US major disaster declarations</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8073,7 +8073,7 @@ a.anchor-link {
 <tr>
 <th>11</th>
 <td>business_continuity</td>
-<td>排除生物类的重大灾害宣告</td>
+<td>Major disaster declarations excluding biological</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8083,7 +8083,7 @@ a.anchor-link {
 <tr>
 <th>12</th>
 <td>human_capital</td>
-<td>金融保险行业主动离职率</td>
+<td>Finance and insurance industry quits rate</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8093,7 +8093,7 @@ a.anchor-link {
 <tr>
 <th>13</th>
 <td>legal_regulatory</td>
-<td>SEC/CFTC/美联储最终规则发布数量</td>
+<td>SEC/CFTC/Number of Federal Reserve final rules published</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8103,7 +8103,7 @@ a.anchor-link {
 <tr>
 <th>14</th>
 <td>clearing_financial</td>
-<td>SOFR−EFFR季度最大利差</td>
+<td>SOFR−EFFR quarterly maximum spread</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8113,7 +8113,7 @@ a.anchor-link {
 <tr>
 <th>15</th>
 <td>cybersecurity</td>
-<td>CISA已利用漏洞目录新增数量</td>
+<td>CISA Known Exploited Vulnerabilities catalog additions</td>
 <td>ALL</td>
 <td>2022Q1</td>
 <td>2026Q2</td>
@@ -8123,7 +8123,7 @@ a.anchor-link {
 <tr>
 <th>16</th>
 <td>model_risk</td>
-<td>保证金模型回测未覆盖比例：FICC汇总</td>
+<td>Margin model backtesting exceedance share: FICC aggregate</td>
 <td>FICC</td>
 <td>2020Q4</td>
 <td>2026Q2</td>
@@ -8133,7 +8133,7 @@ a.anchor-link {
 <tr>
 <th>17</th>
 <td>model_risk</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>FICC/GSD</td>
 <td>2020Q4</td>
 <td>2026Q2</td>
@@ -8143,7 +8143,7 @@ a.anchor-link {
 <tr>
 <th>18</th>
 <td>model_risk</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>FICC/MBSD</td>
 <td>2020Q4</td>
 <td>2026Q2</td>
@@ -8153,7 +8153,7 @@ a.anchor-link {
 <tr>
 <th>19</th>
 <td>model_risk</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>NSCC</td>
 <td>2020Q4</td>
 <td>2026Q2</td>
@@ -8163,7 +8163,7 @@ a.anchor-link {
 <tr>
 <th>20</th>
 <td>corporate_financial</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>FICC</td>
 <td>2023Q1</td>
 <td>2026Q2</td>
@@ -8173,7 +8173,7 @@ a.anchor-link {
 <tr>
 <th>21</th>
 <td>corporate_financial</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>NSCC</td>
 <td>2023Q1</td>
 <td>2026Q2</td>
@@ -8183,7 +8183,7 @@ a.anchor-link {
 <tr>
 <th>22</th>
 <td>clearing_financial</td>
-<td>十年期国债收益率季度末变化</td>
+<td>Quarter-end change in the 10-year Treasury yield</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8193,7 +8193,7 @@ a.anchor-link {
 <tr>
 <th>23</th>
 <td>corporate_financial</td>
-<td>三个月国债收益率波动</td>
+<td>Three-month Treasury yield volatility</td>
 <td>ALL</td>
 <td>2019Q1</td>
 <td>2026Q2</td>
@@ -8203,7 +8203,7 @@ a.anchor-link {
 <tr>
 <th>24</th>
 <td>clearing_financial</td>
-<td>VIX季度均值增幅</td>
+<td>VIX quarterly mean increase</td>
 <td>ALL</td>
 <td>2020Q1</td>
 <td>2026Q2</td>
@@ -8213,7 +8213,7 @@ a.anchor-link {
 <tr>
 <th>25</th>
 <td>third_party</td>
-<td>外部办公服务提供商事件公告</td>
+<td>External office service provider incident notices</td>
 <td>ALL</td>
 <td>2022Q1</td>
 <td>2026Q2</td>
@@ -8257,237 +8257,237 @@ a.anchor-link {
 <tbody>
 <tr>
 <th>0</th>
-<td>VIX季度均值增幅</td>
+<td>VIX quarterly mean increase</td>
 <td>FRED VIXCLS</td>
 <td>percent</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>外部市场代理，不是会员违约、保证金不足或自身流动性缺口。</td>
+<td>External market proxy; not member default, margin shortfall or own liquidity gap.</td>
 </tr>
 <tr>
 <th>1</th>
-<td>十年期国债收益率季度末变化</td>
+<td>Quarter-end change in the 10-year Treasury yield</td>
 <td>FRED DGS10</td>
 <td>percentage points</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>外部市场代理，不是会员违约、保证金不足或自身流动性缺口。</td>
+<td>External market proxy; not member default, margin shortfall or own liquidity gap.</td>
 </tr>
 <tr>
 <th>2</th>
-<td>信用条件季度变化</td>
+<td>Quarterly change in credit conditions</td>
 <td>FRED NFCICREDIT</td>
 <td>index points</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>外部市场代理，不是会员违约、保证金不足或自身流动性缺口。</td>
+<td>External market proxy; not member default, margin shortfall or own liquidity gap.</td>
 </tr>
 <tr>
 <th>3</th>
-<td>SOFR−EFFR季度最大利差</td>
+<td>SOFR−EFFR quarterly maximum spread</td>
 <td>FRED SOFR/EFFR</td>
 <td>basis points</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>外部市场代理，不是会员违约、保证金不足或自身流动性缺口。</td>
+<td>External market proxy; not member default, margin shortfall or own liquidity gap.</td>
 </tr>
 <tr>
 <th>4</th>
-<td>美联储监管公告数量</td>
+<td>Number of Federal Reserve regulatory announcements</td>
 <td>Federal Reserve official press archives</td>
 <td>count</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>公告数量不是风险严重度；并非所有公告与DTCC有关。</td>
+<td>Announcement count is not risk severity; not all announcements relate to DTCC.</td>
 </tr>
 <tr>
 <th>5</th>
-<td>美联储货币政策公告数量</td>
+<td>Number of Federal Reserve monetary policy announcements</td>
 <td>Federal Reserve official press archives</td>
 <td>count</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>公告数量不是风险严重度；并非所有公告与DTCC有关。</td>
+<td>Announcement count is not risk severity; not all announcements relate to DTCC.</td>
 </tr>
 <tr>
 <th>6</th>
-<td>美国重大灾害宣告数量</td>
+<td>Number of US major disaster declarations</td>
 <td>OpenFEMA DisasterDeclarationsSummaries v2</td>
 <td>declarations</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>按宣告日期计数；全国外部中断触发代理，不证明DTCC服务中断。</td>
+<td>Counted by declaration date; a national external disruption trigger proxy that does not prove a DTCC service outage.</td>
 </tr>
 <tr>
 <th>7</th>
-<td>排除生物类的重大灾害宣告</td>
+<td>Major disaster declarations excluding biological</td>
 <td>OpenFEMA DisasterDeclarationsSummaries v2</td>
 <td>declarations</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>用于检验疫情宣告是否主导结果，不衡量受灾损失。</td>
+<td>Used to test whether pandemic declarations dominate the results; does not measure disaster losses.</td>
 </tr>
 <tr>
 <th>8</th>
-<td>CISA已利用漏洞目录新增数量</td>
+<td>CISA Known Exploited Vulnerabilities catalog additions</td>
 <td>CISA Known Exploited Vulnerabilities catalog</td>
 <td>CVE entries</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>按dateAdded计数；排除2021Q4目录启动批量载入。没有DTCC软件清单，不能证明漏洞暴露或攻击。</td>
+<td>Counted by dateAdded; excludes the bulk load when the catalog launched in 2021Q4. Without a DTCC software inventory, it cannot prove vulnerability exposure or attacks.</td>
 </tr>
 <tr>
 <th>9</th>
-<td>外部云计算与网络服务事件公告</td>
+<td>External cloud compute and network service incident notices</td>
 <td>Google official product incident histories</td>
 <td>unique incidents</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>选定产品的公开服务事件，可含中断、性能下降等，数量不区分严重程度或影响范围；公告政策可能变化。未验证DTCC使用这些服务，不能当作DTCC事件。GCP技...</td>
+<td>Public service incidents for selected products, which can include outages and degraded performance; counts do not distinguish severity or scope, and notice policies may change. DTCC use of these services is unverified, so they cannot be treated as DTCC events. GCP tech...</td>
 </tr>
 <tr>
 <th>10</th>
-<td>外部云数据服务事件公告</td>
+<td>External cloud data service incident notices</td>
 <td>Google official product incident histories</td>
 <td>unique incidents</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>选定产品的公开服务事件，可含中断、性能下降等，数量不区分严重程度或影响范围；公告政策可能变化。未验证DTCC使用这些服务，不能当作DTCC事件。GCP技...</td>
+<td>Public service incidents for selected products, which can include outages and degraded performance; counts do not distinguish severity or scope, and notice policies may change. DTCC use of these services is unverified, so they cannot be treated as DTCC events. GCP tech...</td>
 </tr>
 <tr>
 <th>11</th>
-<td>外部办公服务提供商事件公告</td>
+<td>External office service provider incident notices</td>
 <td>Google official product incident histories</td>
 <td>unique incidents</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>选定产品的公开服务事件，可含中断、性能下降等，数量不区分严重程度或影响范围；公告政策可能变化。未验证DTCC使用这些服务，不能当作DTCC事件。GCP技...</td>
+<td>Public service incidents for selected products, which can include outages and degraded performance; counts do not distinguish severity or scope, and notice policies may change. DTCC use of these services is unverified, so they cannot be treated as DTCC events. GCP tech...</td>
 </tr>
 <tr>
 <th>12</th>
-<td>金融保险行业主动离职率</td>
+<td>Finance and insurance industry quits rate</td>
 <td>FRED JTU5200QUR</td>
 <td>percent</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>行业代理，非DTCC员工数据；未经季调，分析另控制季度季节性。</td>
+<td>Industry proxy, not DTCC staff data; not seasonally adjusted, so the analysis also controls for quarterly seasonality.</td>
 </tr>
 <tr>
 <th>13</th>
-<td>美国经济政策不确定性</td>
+<td>US economic policy uncertainty</td>
 <td>FRED USEPUINDXM</td>
 <td>index</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>外部战略环境代理，不证明战略项目失败或竞争地位下降。</td>
+<td>External strategic environment proxy; does not prove strategic project failure or weaker competitive position.</td>
 </tr>
 <tr>
 <th>14</th>
-<td>三个月国债收益率波动</td>
+<td>Three-month Treasury yield volatility</td>
 <td>FRED DGS3MO</td>
 <td>percentage points</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>公司现金再投资环境代理，不测量DTCC实际投资、资本或资金缺口。</td>
+<td>Corporate cash reinvestment environment proxy; does not measure DTCC actual investment, capital or funding gaps.</td>
 </tr>
 <tr>
 <th>15</th>
-<td>SEC/CFTC/美联储最终规则发布数量</td>
+<td>SEC/CFTC/Number of Federal Reserve final rules published</td>
 <td>Federal Register API: SEC/CFTC/Federal Reserve RULE publications</td>
 <td>documents</td>
 <td>ALL</td>
 <td>quarter</td>
-<td>包含行政与其他金融业务规则，数量只测量监管变化活动；不证明FICC/ECS合规失败。</td>
+<td>Includes administrative and other financial business rules; the count only measures regulatory change activity and does not prove FICC/ECS compliance failure.</td>
 </tr>
 <tr>
 <th>16</th>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>DTCC PQD 6.5.3</td>
 <td>percent</td>
 <td>FICC/GSD</td>
 <td>trailing 12 months</td>
-<td>过去12个月回测覆盖结果；与模型使用环境及市场波动有关，不等于设计或实现错误，也不是已实现损失。</td>
+<td>Backtesting coverage results over the past 12 months; related to the model operating environment and market volatility, not the same as design or implementation errors, and not realized losses.</td>
 </tr>
 <tr>
 <th>17</th>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>DTCC PQD 17.2.1</td>
 <td>percent</td>
 <td>FICC/GSD</td>
 <td>specified availability window / system aggregate</td>
-<td>系统聚合可用性口径，部分报告涉及共享系统；不能识别事故根因或直接归属每个业务。</td>
+<td>Aggregated system availability measure, some reports cover shared systems; cannot identify incident root causes or be attributed directly to each business line.</td>
 </tr>
 <tr>
 <th>18</th>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>DTCC PQD 6.5.3</td>
 <td>percent</td>
 <td>FICC/MBSD</td>
 <td>trailing 12 months</td>
-<td>过去12个月回测覆盖结果；与模型使用环境及市场波动有关，不等于设计或实现错误，也不是已实现损失。</td>
+<td>Backtesting coverage results over the past 12 months; related to the model operating environment and market volatility, not the same as design or implementation errors, and not realized losses.</td>
 </tr>
 <tr>
 <th>19</th>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>DTCC PQD 17.2.1</td>
 <td>percent</td>
 <td>FICC/MBSD</td>
 <td>specified availability window / system aggregate</td>
-<td>系统聚合可用性口径，部分报告涉及共享系统；不能识别事故根因或直接归属每个业务。</td>
+<td>Aggregated system availability measure, some reports cover shared systems; cannot identify incident root causes or be attributed directly to each business line.</td>
 </tr>
 <tr>
 <th>20</th>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>DTCC PQD 6.5.3</td>
 <td>percent</td>
 <td>NSCC</td>
 <td>trailing 12 months</td>
-<td>过去12个月回测覆盖结果；与模型使用环境及市场波动有关，不等于设计或实现错误，也不是已实现损失。</td>
+<td>Backtesting coverage results over the past 12 months; related to the model operating environment and market volatility, not the same as design or implementation errors, and not realized losses.</td>
 </tr>
 <tr>
 <th>21</th>
-<td>核心系统不可用比例</td>
+<td>Core system unavailability share</td>
 <td>DTCC PQD 17.2.1</td>
 <td>percent</td>
 <td>NSCC</td>
 <td>specified availability window / system aggregate</td>
-<td>系统聚合可用性口径，部分报告涉及共享系统；不能识别事故根因或直接归属每个业务。</td>
+<td>Aggregated system availability measure, some reports cover shared systems; cannot identify incident root causes or be attributed directly to each business line.</td>
 </tr>
 <tr>
 <th>22</th>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>DTCC PQD 15.1.1/15.1.2</td>
 <td>ratio</td>
 <td>FICC</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 <tr>
 <th>23</th>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>DTCC PQD 15.1.1/15.1.2</td>
 <td>ratio</td>
 <td>NSCC</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 <tr>
 <th>24</th>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>DTCC PQD 17.3.1</td>
 <td>failures</td>
 <td>CLEARING</td>
 <td>trailing 12 months</td>
-<td>GSD/MBSD/NSCC共享清算系统口径；不能当作单季新增事件，不能分配给DTC或某单一业务。</td>
+<td>GSD/MBSD/NSCC Shared clearing system measure; cannot be treated as new single-quarter events or allocated to DTC or any single business line.</td>
 </tr>
 <tr>
 <th>25</th>
-<td>保证金模型回测未覆盖比例：FICC汇总</td>
+<td>Margin model backtesting exceedance share: FICC aggregate</td>
 <td>DTCC PQD 6.5.3 with 6.5.2 observation weights</td>
 <td>percent</td>
 <td>FICC</td>
 <td>trailing 12 months</td>
-<td>按GSD与MBSD回测观察数加权的研究汇总，非DTCC发布的独立FICC风险评级；不是已实现损失。</td>
+<td>Research aggregate weighted by GSD and MBSD backtesting observations, not an independent FICC risk rating published by DTCC; not realized losses.</td>
 </tr>
 </tbody>
 </table>
@@ -8503,8 +8503,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%90%8C%E6%9C%9F%E5%92%8C%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E8%81%94">2. 重新计算同期和下一季度关联<a class="anchor-link" href="#2.-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%90%8C%E6%9C%9F%E5%92%8C%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E8%81%94">¶</a></h2><p>先建立完整日历季度，再移动一季度；风险与业务缺失都保留空值。至少 8 个配对季度且风险、业务各有 3 个不同值。使用 Spearman / Pearson、2,000 次四季度分块重抽样、季节和趋势调整、逐年剔除及变化敏感性检查。</p>
-<p>全部数据是本次采集版本，下一季度关联也只是回顾性分析，不代表当时可得的预测。循环平移及 BH 是小样本的探索性参考，多重检验结果不能用来证明风险不存在。</p>
+<h2 id="2.-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%90%8C%E6%9C%9F%E5%92%8C%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E8%81%94">2. Recompute same-quarter and next-quarter associations<a class="anchor-link" href="#2.-%E9%87%8D%E6%96%B0%E8%AE%A1%E7%AE%97%E5%90%8C%E6%9C%9F%E5%92%8C%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E8%81%94">¶</a></h2><p>A complete calendar quarter index is built first, then shifted by one quarter; missing risk and business values both stay empty. At least 8 paired quarters with at least 3 distinct values each for risk and business. Uses Spearman / Pearson,2,000 four-quarter block resampling draws, seasonal and trend adjustment, leave-one-year-out and change sensitivity checks.</p>
+<p>All data is the vintage collected in this run, and next-quarter associations are also retrospective analysis, not forecasts available at the time. Circular shifts and BH are exploratory references for small samples; multiple-testing results cannot be used to prove that a risk does not exist.</p>
 </div>
 </div>
 </div>
@@ -8518,8 +8518,8 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">redirect_stdout</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()):</span>
     <span class="n">associations</span><span class="p">,</span> <span class="n">matrix</span><span class="p">,</span> <span class="n">summary</span> <span class="o">=</span> <span class="n">run</span><span class="p">()</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'项目'</span><span class="p">:[</span><span class="s1">'业务指标序列'</span><span class="p">,</span><span class="s1">'估计的同期/滞后比较'</span><span class="p">,</span><span class="s1">'通过探索性FDR 5%的比较'</span><span class="p">,</span><span class="s1">'FICC覆盖类别'</span><span class="p">,</span><span class="s1">'NSCC覆盖类别'</span><span class="p">,</span><span class="s1">'DTC覆盖类别'</span><span class="p">],</span>
-    <span class="s1">'数量'</span><span class="p">:[</span><span class="n">summary</span><span class="p">[</span><span class="s1">'business_target_series'</span><span class="p">],</span><span class="nb">len</span><span class="p">(</span><span class="n">associations</span><span class="p">),</span><span class="n">summary</span><span class="p">[</span><span class="s1">'passing_exploratory_fdr_5pct'</span><span class="p">],</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Item'</span><span class="p">:[</span><span class="s1">'business indicator series'</span><span class="p">,</span><span class="s1">'same-quarter/lagged comparisons estimated'</span><span class="p">,</span><span class="s1">'comparisons passing exploratory FDR 5%'</span><span class="p">,</span><span class="s1">'FICC families covered'</span><span class="p">,</span><span class="s1">'NSCC families covered'</span><span class="p">,</span><span class="s1">'DTC families covered'</span><span class="p">],</span>
+    <span class="s1">'Count'</span><span class="p">:[</span><span class="n">summary</span><span class="p">[</span><span class="s1">'business_target_series'</span><span class="p">],</span><span class="nb">len</span><span class="p">(</span><span class="n">associations</span><span class="p">),</span><span class="n">summary</span><span class="p">[</span><span class="s1">'passing_exploratory_fdr_5pct'</span><span class="p">],</span>
             <span class="n">summary</span><span class="p">[</span><span class="s1">'FICC_families_with_primary_revenue_association'</span><span class="p">],</span><span class="n">summary</span><span class="p">[</span><span class="s1">'NSCC_families_with_primary_revenue_association'</span><span class="p">],</span><span class="n">summary</span><span class="p">[</span><span class="s1">'DTC_families_with_primary_revenue_association'</span><span class="p">]]}))</span>
 </pre></div>
 </div>
@@ -8551,39 +8551,39 @@ a.anchor-link {
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>项目</th>
-<th>数量</th>
+<th>Item</th>
+<th>Count</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>业务指标序列</td>
+<td>business indicator series</td>
 <td>13</td>
 </tr>
 <tr>
 <th>1</th>
-<td>估计的同期/滞后比较</td>
+<td>same-quarter/lagged comparisons estimated</td>
 <td>482</td>
 </tr>
 <tr>
 <th>2</th>
-<td>通过探索性FDR 5%的比较</td>
+<td>comparisons passing exploratory FDR 5%</td>
 <td>0</td>
 </tr>
 <tr>
 <th>3</th>
-<td>FICC覆盖类别</td>
+<td>FICC families covered</td>
 <td>12</td>
 </tr>
 <tr>
 <th>4</th>
-<td>NSCC覆盖类别</td>
+<td>NSCC families covered</td>
 <td>12</td>
 </tr>
 <tr>
 <th>5</th>
-<td>DTC覆盖类别</td>
+<td>DTC families covered</td>
 <td>10</td>
 </tr>
 </tbody>
@@ -8600,8 +8600,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%94%B6%E5%85%A5%E7%8E%AF%E6%AF%94%E5%A2%9E%E9%95%BF%E7%9A%84%E4%B8%BB%E8%A1%A8">3. 十二类风险与收入环比增长的主表<a class="anchor-link" href="#3.-%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%94%B6%E5%85%A5%E7%8E%AF%E6%AF%94%E5%A2%9E%E9%95%BF%E7%9A%84%E4%B8%BB%E8%A1%A8">¶</a></h2><p>每类主指标在分析脚本中预先指定，不按结果选择最大的系数。ρ &gt; 0 表示两者在季度排序上同向，ρ &lt; 0 表示反向；它不是风险分数。风险与收入同升，不能理解为“风险有利”或“业务更安全”。</p>
-<p>ECS 两端保持独立。DTC 的处理/运营、模型风险没有适用的清算主指标，N/A 不等于零。</p>
+<h2 id="3.-%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%94%B6%E5%85%A5%E7%8E%AF%E6%AF%94%E5%A2%9E%E9%95%BF%E7%9A%84%E4%B8%BB%E8%A1%A8">3. Main table: twelve risk families vs quarter-on-quarter revenue growth<a class="anchor-link" href="#3.-%E5%8D%81%E4%BA%8C%E7%B1%BB%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%94%B6%E5%85%A5%E7%8E%AF%E6%AF%94%E5%A2%9E%E9%95%BF%E7%9A%84%E4%B8%BB%E8%A1%A8">¶</a></h2><p>The primary indicator for each family is prespecified in the analysis script; the largest coefficient is not chosen by result.ρ &gt; 0 means the two move in the same direction in quarterly ranking,ρ &lt; 0 means opposite directions; it is not a risk score. Risk and revenue rising together cannot be read as“risk being favorable”or“the business being safer”.</p>
+<p>ECS The two sides stay independent. DTC has no applicable clearing primary indicator for processing/operations or model risk; N/A is not zero.</p>
 </div>
 </div>
 </div>
@@ -8613,9 +8613,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'风险类别'</span><span class="p">:</span><span class="n">matrix</span><span class="o">.</span><span class="n">family_zh</span><span class="p">})</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Risk family'</span><span class="p">:</span><span class="n">matrix</span><span class="o">.</span><span class="n">family_zh</span><span class="p">})</span>
 <span class="k">for</span> <span class="n">entity</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'FICC'</span><span class="p">,</span><span class="s1">'NSCC'</span><span class="p">,</span><span class="s1">'DTC'</span><span class="p">]:</span>
-    <span class="n">view</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">' 同期ρ'</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">'_same_quarter_rho'</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">view</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">' Same quarter ρ'</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">'_same_quarter_rho'</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
     <span class="n">view</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">' n'</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">entity</span><span class="o">+</span><span class="s1">'_same_quarter_n'</span><span class="p">]</span>
 <span class="n">display</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
 <span class="n">fig</span> <span class="o">=</span> <span class="n">primary_heatmap</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
@@ -8650,19 +8650,19 @@ a.anchor-link {
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>风险类别</th>
-<th>FICC 同期ρ</th>
+<th>Risk family</th>
+<th>FICC Same quarter ρ</th>
 <th>FICC n</th>
-<th>NSCC 同期ρ</th>
+<th>NSCC Same quarter ρ</th>
 <th>NSCC n</th>
-<th>DTC 同期ρ</th>
+<th>DTC Same quarter ρ</th>
 <th>DTC n</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>业务连续性</td>
+<td>Business continuity</td>
 <td>0.264</td>
 <td>26</td>
 <td>-0.226</td>
@@ -8672,7 +8672,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>1</th>
-<td>网络安全与信息保护</td>
+<td>Cybersecurity and information protection</td>
 <td>-0.249</td>
 <td>18</td>
 <td>0.241</td>
@@ -8682,7 +8682,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>2</th>
-<td>信息技术</td>
+<td>Information technology</td>
 <td>0.214</td>
 <td>18</td>
 <td>-0.495</td>
@@ -8692,7 +8692,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>3</th>
-<td>数据管理</td>
+<td>Data management</td>
 <td>0.225</td>
 <td>18</td>
 <td>-0.432</td>
@@ -8702,7 +8702,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>4</th>
-<td>处理与运营</td>
+<td>Processing and operations</td>
 <td>-0.046</td>
 <td>17</td>
 <td>-0.101</td>
@@ -8712,7 +8712,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>5</th>
-<td>清算与结算金融风险</td>
+<td>Clearing and settlement financial risk</td>
 <td>0.455</td>
 <td>26</td>
 <td>0.380</td>
@@ -8722,7 +8722,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>6</th>
-<td>公司财务</td>
+<td>Corporate finance</td>
 <td>0.381</td>
 <td>26</td>
 <td>-0.059</td>
@@ -8732,7 +8732,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>7</th>
-<td>模型风险</td>
+<td>Model risk</td>
 <td>0.287</td>
 <td>22</td>
 <td>-0.235</td>
@@ -8742,7 +8742,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>8</th>
-<td>法律与监管合规</td>
+<td>Legal and regulatory compliance</td>
 <td>0.116</td>
 <td>26</td>
 <td>-0.017</td>
@@ -8752,7 +8752,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>9</th>
-<td>第三方风险</td>
+<td>Third-party risk</td>
 <td>0.177</td>
 <td>18</td>
 <td>-0.385</td>
@@ -8762,7 +8762,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>10</th>
-<td>人员与人力资本</td>
+<td>People and human capital</td>
 <td>-0.046</td>
 <td>26</td>
 <td>-0.248</td>
@@ -8772,7 +8772,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>11</th>
-<td>战略风险</td>
+<td>Strategic risk</td>
 <td>-0.156</td>
 <td>26</td>
 <td>0.003</td>
@@ -8800,8 +8800,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E7%B3%BB%E4%B8%8E%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7">4. 下一季度关系与不确定性<a class="anchor-link" href="#4.-%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E7%B3%BB%E4%B8%8E%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7">¶</a></h2><p>服务事件包括中断、性能下降等，数量不能区分严重程度，公告政策也可能变化。NSCC 的技术、数据服务代理同期负相关约为 −0.495、−0.432，但区间跨零，季节/趋势调整后减弱。DTC 的办公服务事件代理同期 +0.597、下一季度 −0.391，方向不稳定。供应商关系尚未验证，不能据此构建具体业务损失链。</p>
-<p>下表显示 NSCC 的全部主指标及 95% 重抽样区间。季度数少于 12 时不计算包含五项控制项的季节/趋势调整。重抽样区间也不改变全部比较未通过多重检验的事实。</p>
+<h2 id="4.-%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E7%B3%BB%E4%B8%8E%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7">4. Next-quarter relationships and uncertainty<a class="anchor-link" href="#4.-%E4%B8%8B%E4%B8%80%E5%AD%A3%E5%BA%A6%E5%85%B3%E7%B3%BB%E4%B8%8E%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7">¶</a></h2><p>Service incidents include outages, degraded performance and more; counts cannot distinguish severity, and notice policies may also change. The same-quarter negative correlation for the NSCC technology and data service proxies is about −0.495,−0.432, but the interval crosses zero and it weakens after seasonal/trend adjustment. The DTC office service incident proxy is +0.597 same quarter and next quarter −0.391, an unstable direction. Vendor relationships are not yet verified, so no specific business loss chain can be built on this.</p>
+<p>The table below shows all NSCC primary indicators with 95% resampling intervals. With fewer than 12 quarters, the seasonal/trend adjustment with five controls is not computed. Resampling intervals do not change the fact that all comparisons fail multiple testing.</p>
 </div>
 </div>
 </div>
@@ -9145,7 +9145,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-%E4%BD%BF%E7%94%A8%E7%9B%B8%E5%90%8C%E7%9A%84-12-%E4%B8%AA%E5%AD%A3%E5%BA%A6%E5%A4%8D%E6%A0%B8">5. 使用相同的 12 个季度复核<a class="anchor-link" href="#5.-%E4%BD%BF%E7%94%A8%E7%9B%B8%E5%90%8C%E7%9A%84-12-%E4%B8%AA%E5%AD%A3%E5%BA%A6%E5%A4%8D%E6%A0%B8">¶</a></h2><p>这是所有适用主指标与三个收入序列共同有值的子样本，不是连续时间段。FICC 的技术与数据代理在共同季度内变成小负值，说明样本时期会影响方向。NSCC 的两项系数仍为负，但不能据此主张因果或稳定预测。</p>
+<h2 id="5.-%E4%BD%BF%E7%94%A8%E7%9B%B8%E5%90%8C%E7%9A%84-12-%E4%B8%AA%E5%AD%A3%E5%BA%A6%E5%A4%8D%E6%A0%B8">5. Re-checked on the same 12 quarters<a class="anchor-link" href="#5.-%E4%BD%BF%E7%94%A8%E7%9B%B8%E5%90%8C%E7%9A%84-12-%E4%B8%AA%E5%AD%A3%E5%BA%A6%E5%A4%8D%E6%A0%B8">¶</a></h2><p>This is the subsample where all applicable primary indicators and the three revenue series have values together; it is not a continuous period. The FICC technology and data proxies become small negatives within the common quarters, showing that the sample period affects direction. The two NSCC coefficients are still negative, but no causal or stable forecasting claim can be made.</p>
 </div>
 </div>
 </div>
@@ -9158,7 +9158,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">common</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'results/common_calendar_revenue_associations.csv'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'共同季度：'</span><span class="p">,</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s1">'common_calendar_quarters'</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Common quarters:'</span><span class="p">,</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s1">'common_calendar_quarters'</span><span class="p">]))</span>
 <span class="n">display</span><span class="p">(</span><span class="n">common</span><span class="p">[[</span><span class="s1">'family_zh'</span><span class="p">,</span><span class="s1">'FICC_rho'</span><span class="p">,</span><span class="s1">'FICC_n'</span><span class="p">,</span><span class="s1">'NSCC_rho'</span><span class="p">,</span><span class="s1">'NSCC_n'</span><span class="p">,</span><span class="s1">'DTC_rho'</span><span class="p">,</span><span class="s1">'DTC_n'</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9172,7 +9172,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>共同季度： 2022Q1, 2022Q2, 2022Q3, 2023Q2, 2023Q3, 2023Q4, 2024Q1, 2024Q2, 2024Q3, 2025Q1, 2025Q2, 2025Q3
+<pre>Common quarters: 2022Q1, 2022Q2, 2022Q3, 2023Q2, 2023Q3, 2023Q4, 2024Q1, 2024Q2, 2024Q3, 2025Q1, 2025Q2, 2025Q3
 </pre>
 </div>
 </div>
@@ -9209,7 +9209,7 @@ a.anchor-link {
 <tbody>
 <tr>
 <th>0</th>
-<td>业务连续性</td>
+<td>Business continuity</td>
 <td>0.365</td>
 <td>12</td>
 <td>-0.305</td>
@@ -9219,7 +9219,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>1</th>
-<td>网络安全与信息保护</td>
+<td>Cybersecurity and information protection</td>
 <td>-0.147</td>
 <td>12</td>
 <td>0.056</td>
@@ -9229,7 +9229,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>2</th>
-<td>信息技术</td>
+<td>Information technology</td>
 <td>-0.112</td>
 <td>12</td>
 <td>-0.415</td>
@@ -9239,7 +9239,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>3</th>
-<td>数据管理</td>
+<td>Data management</td>
 <td>-0.035</td>
 <td>12</td>
 <td>-0.404</td>
@@ -9249,7 +9249,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>4</th>
-<td>处理与运营</td>
+<td>Processing and operations</td>
 <td>-0.208</td>
 <td>12</td>
 <td>-0.079</td>
@@ -9259,7 +9259,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>5</th>
-<td>清算与结算金融风险</td>
+<td>Clearing and settlement financial risk</td>
 <td>0.501</td>
 <td>12</td>
 <td>0.357</td>
@@ -9269,7 +9269,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>6</th>
-<td>公司财务</td>
+<td>Corporate finance</td>
 <td>0.077</td>
 <td>12</td>
 <td>-0.497</td>
@@ -9279,7 +9279,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>7</th>
-<td>模型风险</td>
+<td>Model risk</td>
 <td>-0.084</td>
 <td>12</td>
 <td>-0.126</td>
@@ -9289,7 +9289,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>8</th>
-<td>法律与监管合规</td>
+<td>Legal and regulatory compliance</td>
 <td>-0.135</td>
 <td>12</td>
 <td>-0.244</td>
@@ -9299,7 +9299,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>9</th>
-<td>第三方风险</td>
+<td>Third-party risk</td>
 <td>0.231</td>
 <td>12</td>
 <td>-0.224</td>
@@ -9309,7 +9309,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>10</th>
-<td>人员与人力资本</td>
+<td>People and human capital</td>
 <td>-0.151</td>
 <td>12</td>
 <td>-0.235</td>
@@ -9319,7 +9319,7 @@ a.anchor-link {
 </tr>
 <tr>
 <th>11</th>
-<td>战略风险</td>
+<td>Strategic risk</td>
 <td>0.028</td>
 <td>12</td>
 <td>0.042</td>
@@ -9341,7 +9341,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-%E5%85%AC%E5%8F%B8%E8%87%AA%E8%BA%AB%E8%B4%A2%E5%8A%A1%E3%80%81%E6%A8%A1%E5%9E%8B%E5%92%8C%E7%B3%BB%E7%BB%9F%E6%8C%87%E6%A0%87">6. 公司自身财务、模型和系统指标<a class="anchor-link" href="#6.-%E5%85%AC%E5%8F%B8%E8%87%AA%E8%BA%AB%E8%B4%A2%E5%8A%A1%E3%80%81%E6%A8%A1%E5%9E%8B%E5%92%8C%E7%B3%BB%E7%BB%9F%E6%8C%87%E6%A0%87">¶</a></h2><p>PQD 提供比外部环境更直接的观察，但仍需限制解释：模型回测未覆盖比例是过去 12 个月指标；核心故障为共享清算系统滚动窗口；自有流动净资产与运营费用比值是内生状态。FICC 回测数值是按 GSD/MBSD 观察数加权的研究汇总，不是 DTCC 独立发布的评级。</p>
+<h2 id="6.-%E5%85%AC%E5%8F%B8%E8%87%AA%E8%BA%AB%E8%B4%A2%E5%8A%A1%E3%80%81%E6%A8%A1%E5%9E%8B%E5%92%8C%E7%B3%BB%E7%BB%9F%E6%8C%87%E6%A0%87">6. Company own financial, model and system indicators<a class="anchor-link" href="#6.-%E5%85%AC%E5%8F%B8%E8%87%AA%E8%BA%AB%E8%B4%A2%E5%8A%A1%E3%80%81%E6%A8%A1%E5%9E%8B%E5%92%8C%E7%B3%BB%E7%BB%9F%E6%8C%87%E6%A0%87">¶</a></h2><p>PQD provide a more direct view than the external environment, but interpretation still needs limits: the model backtesting exceedance share is a past-12-month indicator; core outages are a rolling window for shared clearing systems; the liquid net assets to operating expenses ratio is an endogenous state. The FICC backtesting value is a research aggregate weighted by GSD/MBSD observations, not a rating published independently by DTCC.</p>
 </div>
 </div>
 </div>
@@ -9358,7 +9358,7 @@ a.anchor-link {
     <span class="n">associations</span><span class="o">.</span><span class="n">entity</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'FICC'</span><span class="p">,</span><span class="s1">'NSCC'</span><span class="p">])]</span>
 <span class="n">display</span><span class="p">(</span><span class="n">own</span><span class="p">[[</span><span class="s1">'entity'</span><span class="p">,</span><span class="s1">'risk_label_zh'</span><span class="p">,</span><span class="s1">'lag_quarters'</span><span class="p">,</span><span class="s1">'n_quarters'</span><span class="p">,</span><span class="s1">'spearman_rho'</span><span class="p">,</span><span class="s1">'measurement_window'</span><span class="p">,</span><span class="s1">'interpretation_limit'</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="n">checks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/backtest_coverage_reconciliation.csv'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'回测报告覆盖率与次数推算最大差异（百分点）：'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">checks</span><span class="o">.</span><span class="n">difference_pp</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Maximum difference between reported backtesting coverage and the coverage implied by counts (percentage points):'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">checks</span><span class="o">.</span><span class="n">difference_pp</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span><span class="mi">6</span><span class="p">))</span>
 <span class="n">fig</span> <span class="o">=</span> <span class="n">risk_history</span><span class="p">()</span>
 <span class="n">display</span><span class="p">(</span><span class="n">fig</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </pre></div>
@@ -9404,122 +9404,122 @@ a.anchor-link {
 <tr>
 <th>172</th>
 <td>FICC</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>0</td>
 <td>17</td>
 <td>-0.046</td>
 <td>trailing 12 months</td>
-<td>GSD/MBSD/NSCC共享清算系统口径；不能当作单季新增事件，不能分配给DTC或某单一业务。</td>
+<td>GSD/MBSD/NSCC Shared clearing system measure; cannot be treated as new single-quarter events or allocated to DTC or any single business line.</td>
 </tr>
 <tr>
 <th>173</th>
 <td>FICC</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>1</td>
 <td>17</td>
 <td>0.006</td>
 <td>trailing 12 months</td>
-<td>GSD/MBSD/NSCC共享清算系统口径；不能当作单季新增事件，不能分配给DTC或某单一业务。</td>
+<td>GSD/MBSD/NSCC Shared clearing system measure; cannot be treated as new single-quarter events or allocated to DTC or any single business line.</td>
 </tr>
 <tr>
 <th>198</th>
 <td>FICC</td>
-<td>保证金模型回测未覆盖比例：FICC汇总</td>
+<td>Margin model backtesting exceedance share: FICC aggregate</td>
 <td>0</td>
 <td>22</td>
 <td>0.287</td>
 <td>trailing 12 months</td>
-<td>按GSD与MBSD回测观察数加权的研究汇总，非DTCC发布的独立FICC风险评级；不是已实现损失。</td>
+<td>Research aggregate weighted by GSD and MBSD backtesting observations, not an independent FICC risk rating published by DTCC; not realized losses.</td>
 </tr>
 <tr>
 <th>199</th>
 <td>FICC</td>
-<td>保证金模型回测未覆盖比例：FICC汇总</td>
+<td>Margin model backtesting exceedance share: FICC aggregate</td>
 <td>1</td>
 <td>21</td>
 <td>0.212</td>
 <td>trailing 12 months</td>
-<td>按GSD与MBSD回测观察数加权的研究汇总，非DTCC发布的独立FICC风险评级；不是已实现损失。</td>
+<td>Research aggregate weighted by GSD and MBSD backtesting observations, not an independent FICC risk rating published by DTCC; not realized losses.</td>
 </tr>
 <tr>
 <th>200</th>
 <td>FICC</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>0</td>
 <td>13</td>
 <td>0.341</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 <tr>
 <th>201</th>
 <td>FICC</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>1</td>
 <td>12</td>
 <td>0.524</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 <tr>
 <th>442</th>
 <td>NSCC</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>0</td>
 <td>16</td>
 <td>-0.101</td>
 <td>trailing 12 months</td>
-<td>GSD/MBSD/NSCC共享清算系统口径；不能当作单季新增事件，不能分配给DTC或某单一业务。</td>
+<td>GSD/MBSD/NSCC Shared clearing system measure; cannot be treated as new single-quarter events or allocated to DTC or any single business line.</td>
 </tr>
 <tr>
 <th>443</th>
 <td>NSCC</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>1</td>
 <td>15</td>
 <td>-0.323</td>
 <td>trailing 12 months</td>
-<td>GSD/MBSD/NSCC共享清算系统口径；不能当作单季新增事件，不能分配给DTC或某单一业务。</td>
+<td>GSD/MBSD/NSCC Shared clearing system measure; cannot be treated as new single-quarter events or allocated to DTC or any single business line.</td>
 </tr>
 <tr>
 <th>470</th>
 <td>NSCC</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>0</td>
 <td>18</td>
 <td>-0.235</td>
 <td>trailing 12 months</td>
-<td>过去12个月回测覆盖结果；与模型使用环境及市场波动有关，不等于设计或实现错误，也不是已实现损失。</td>
+<td>Backtesting coverage results over the past 12 months; related to the model operating environment and market volatility, not the same as design or implementation errors, and not realized losses.</td>
 </tr>
 <tr>
 <th>471</th>
 <td>NSCC</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>1</td>
 <td>18</td>
 <td>-0.238</td>
 <td>trailing 12 months</td>
-<td>过去12个月回测覆盖结果；与模型使用环境及市场波动有关，不等于设计或实现错误，也不是已实现损失。</td>
+<td>Backtesting coverage results over the past 12 months; related to the model operating environment and market volatility, not the same as design or implementation errors, and not realized losses.</td>
 </tr>
 <tr>
 <th>472</th>
 <td>NSCC</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>0</td>
 <td>11</td>
 <td>0.182</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 <tr>
 <th>473</th>
 <td>NSCC</td>
-<td>半年运营费用/自有流动净资产</td>
+<td>Semi-annual operating expenses / liquid net assets</td>
 <td>1</td>
 <td>10</td>
 <td>-0.261</td>
 <td>quarter end</td>
-<td>比值越高缓冲相对越小；费用与财务表现机械相关，属于内生状态指标；早期年度重复数据已排除。</td>
+<td>A higher ratio means a relatively smaller buffer; expenses are mechanically related to financial performance, so this is an endogenous state indicator; earlier duplicated annual data is excluded.</td>
 </tr>
 </tbody>
 </table>
@@ -9529,7 +9529,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>回测报告覆盖率与次数推算最大差异（百分点）： 0.048184
+<pre>Maximum difference between reported backtesting coverage and the coverage implied by counts (percentage points): 0.048184
 </pre>
 </div>
 </div>
@@ -9548,8 +9548,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.-%E5%85%A8%E9%83%A8%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E7%9A%84%E7%BB%93%E6%9E%9C%E5%9C%A8%E5%93%AA%E9%87%8C">7. 全部业务指标的结果在哪里<a class="anchor-link" href="#7.-%E5%85%A8%E9%83%A8%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E7%9A%84%E7%BB%93%E6%9E%9C%E5%9C%A8%E5%93%AA%E9%87%8C">¶</a></h2><p>共 13 条业务指标：三个法人的收入增长、运营利润率和净利润率变化，以及 GSD / MBSD 的日均交易名义额和交易笔数增幅。完整 482 行保存在 <code>results/expanded_risk_business_associations.csv</code>；下面是按业务和指标的比较数量，另给出 NSCC 运营利润率同期主指标结果。</p>
-<p>主表不是“所有风险只影响收入”的假设，收入只是便于一致展示的一个结果变量。</p>
+<h2 id="7.-%E5%85%A8%E9%83%A8%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E7%9A%84%E7%BB%93%E6%9E%9C%E5%9C%A8%E5%93%AA%E9%87%8C">7. Where results for all business indicators are<a class="anchor-link" href="#7.-%E5%85%A8%E9%83%A8%E4%B8%9A%E5%8A%A1%E6%8C%87%E6%A0%87%E7%9A%84%E7%BB%93%E6%9E%9C%E5%9C%A8%E5%93%AA%E9%87%8C">¶</a></h2><p>13 business indicators in total: revenue growth, operating margin and net margin change for the three legal entities, and growth in daily average traded notional and trade count for GSD / MBSD. The full 482 rows are saved in <code>results/expanded_risk_business_associations.csv</code>; below are comparison counts by business line and indicator, plus the NSCC operating margin same-quarter primary results.</p>
+<p>The main table is not based on the assumption that“all risks only affect revenue”; revenue is simply one outcome variable that is convenient to show consistently.</p>
 </div>
 </div>
 </div>
@@ -9561,7 +9561,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">associations</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'entity'</span><span class="p">,</span><span class="s1">'metric'</span><span class="p">,</span><span class="s1">'lag_quarters'</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">'比较数量'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">associations</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'entity'</span><span class="p">,</span><span class="s1">'metric'</span><span class="p">,</span><span class="s1">'lag_quarters'</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s1">'Number of comparisons'</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
 <span class="n">display</span><span class="p">(</span><span class="n">associations</span><span class="p">[(</span><span class="n">associations</span><span class="o">.</span><span class="n">entity</span><span class="o">==</span><span class="s1">'NSCC'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">associations</span><span class="o">.</span><span class="n">metric</span><span class="o">==</span><span class="s1">'operating_margin_change_pp'</span><span class="p">)</span> <span class="o">&amp;</span>
     <span class="p">(</span><span class="n">associations</span><span class="o">.</span><span class="n">lag_quarters</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">associations</span><span class="o">.</span><span class="n">risk_feature</span><span class="o">==</span><span class="n">associations</span><span class="o">.</span><span class="n">family</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">primary_map</span><span class="p">))]</span>
     <span class="p">[[</span><span class="s1">'family'</span><span class="p">,</span><span class="s1">'risk_label_zh'</span><span class="p">,</span><span class="s1">'n_quarters'</span><span class="p">,</span><span class="s1">'spearman_rho'</span><span class="p">,</span><span class="s1">'season_trend_adjusted_spearman'</span><span class="p">,</span><span class="s1">'fdr_q_exploratory'</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
@@ -9598,7 +9598,7 @@ a.anchor-link {
 <th>entity</th>
 <th>metric</th>
 <th>lag_quarters</th>
-<th>比较数量</th>
+<th>Number of comparisons</th>
 </tr>
 </thead>
 <tbody>
@@ -9822,7 +9822,7 @@ a.anchor-link {
 <tr>
 <th>402</th>
 <td>processing_operations</td>
-<td>清算核心系统过去12个月故障数</td>
+<td>Clearing core system outages in the past 12 months</td>
 <td>16</td>
 <td>-0.134</td>
 <td>-0.336</td>
@@ -9831,7 +9831,7 @@ a.anchor-link {
 <tr>
 <th>404</th>
 <td>data_management</td>
-<td>外部云数据服务事件公告</td>
+<td>External cloud data service incident notices</td>
 <td>16</td>
 <td>-0.345</td>
 <td>0.102</td>
@@ -9840,7 +9840,7 @@ a.anchor-link {
 <tr>
 <th>406</th>
 <td>information_technology</td>
-<td>外部云计算与网络服务事件公告</td>
+<td>External cloud compute and network service incident notices</td>
 <td>16</td>
 <td>-0.370</td>
 <td>0.068</td>
@@ -9849,7 +9849,7 @@ a.anchor-link {
 <tr>
 <th>412</th>
 <td>strategic</td>
-<td>美国经济政策不确定性</td>
+<td>US economic policy uncertainty</td>
 <td>20</td>
 <td>-0.044</td>
 <td>-0.031</td>
@@ -9858,7 +9858,7 @@ a.anchor-link {
 <tr>
 <th>418</th>
 <td>business_continuity</td>
-<td>美国重大灾害宣告数量</td>
+<td>Number of US major disaster declarations</td>
 <td>20</td>
 <td>-0.272</td>
 <td>0.063</td>
@@ -9867,7 +9867,7 @@ a.anchor-link {
 <tr>
 <th>422</th>
 <td>human_capital</td>
-<td>金融保险行业主动离职率</td>
+<td>Finance and insurance industry quits rate</td>
 <td>20</td>
 <td>-0.386</td>
 <td>0.202</td>
@@ -9876,7 +9876,7 @@ a.anchor-link {
 <tr>
 <th>424</th>
 <td>legal_regulatory</td>
-<td>SEC/CFTC/美联储最终规则发布数量</td>
+<td>SEC/CFTC/Number of Federal Reserve final rules published</td>
 <td>20</td>
 <td>0.094</td>
 <td>-0.423</td>
@@ -9885,7 +9885,7 @@ a.anchor-link {
 <tr>
 <th>426</th>
 <td>clearing_financial</td>
-<td>SOFR−EFFR季度最大利差</td>
+<td>SOFR−EFFR quarterly maximum spread</td>
 <td>20</td>
 <td>0.314</td>
 <td>0.036</td>
@@ -9894,7 +9894,7 @@ a.anchor-link {
 <tr>
 <th>428</th>
 <td>cybersecurity</td>
-<td>CISA已利用漏洞目录新增数量</td>
+<td>CISA Known Exploited Vulnerabilities catalog additions</td>
 <td>16</td>
 <td>0.232</td>
 <td>0.412</td>
@@ -9903,7 +9903,7 @@ a.anchor-link {
 <tr>
 <th>430</th>
 <td>model_risk</td>
-<td>保证金模型回测未覆盖比例</td>
+<td>Margin model backtesting exceedance share</td>
 <td>18</td>
 <td>-0.066</td>
 <td>0.306</td>
@@ -9912,7 +9912,7 @@ a.anchor-link {
 <tr>
 <th>436</th>
 <td>corporate_financial</td>
-<td>三个月国债收益率波动</td>
+<td>Three-month Treasury yield volatility</td>
 <td>20</td>
 <td>-0.209</td>
 <td>-0.257</td>
@@ -9921,7 +9921,7 @@ a.anchor-link {
 <tr>
 <th>440</th>
 <td>third_party</td>
-<td>外部办公服务提供商事件公告</td>
+<td>External office service provider incident notices</td>
 <td>16</td>
 <td>-0.358</td>
 <td>-0.490</td>
@@ -9941,9 +9941,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-%E7%BB%93%E8%AE%BA%E5%8F%8A%E5%90%8E%E7%BB%AD%E6%95%B0%E6%8D%AE%E9%9C%80%E6%B1%82">8. 结论及后续数据需求<a class="anchor-link" href="#8.-%E7%BB%93%E8%AE%BA%E5%8F%8A%E5%90%8E%E7%BB%AD%E6%95%B0%E6%8D%AE%E9%9C%80%E6%B1%82">¶</a></h2><p>12 类均有可用于探索的公开信号，FICC、NSCC 覆盖 12 类，DTC 覆盖 10 类。本次不是把所有类别的真实 DTCC 暴露“补齐”；其中多个类别依赖行业或选定服务提供商代理。482 项比较没有一项通过探索性多重检验 5%，样本量与季度粒度也限制识别能力。</p>
-<p>下一步应优先取得资产/供应商映射、事故及业务影响记录、人员数据、损失或违约标签。全部主指标的共同样本只有 12 个季度，当前不训练全风险联合预测模型，避免用参数过多的小样本模型制造高拟合效果。原有金融监测分数及中文/英文材料保留，不改称十二类综合风险评分。</p>
-<p>来源：<a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA 官方目录</a>、<a href="https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries">OpenFEMA</a>、<a href="https://status.cloud.google.com/products/L3ggmi3Jy4xJmgodFA9K/history">Compute Engine 历史</a>、<a href="https://status.cloud.google.com/products/hV87iK5DcEXKgWU2kDri/history">Cloud SQL 历史</a>、<a href="https://www.google.com/appsstatus/dashboard/products/prPt2Yra2CbGsbEm9cpC/history">Gmail 历史</a>、<a href="https://fred.stlouisfed.org/series/JTU5200QUR">BLS 主动离职率 via FRED</a>、<a href="https://fred.stlouisfed.org/series/USEPUINDXM">政策不确定性 via FRED</a>、<a href="https://fred.stlouisfed.org/series/DGS3MO">美联储三个月国债收益率 via FRED</a>、<a href="https://www.federalregister.gov/reader-aids/developer-resources/rest-api">Federal Register API</a>。DTCC 原始 PQD 精确链接在 <code>reused_input_manifest.json</code>，财务报告链接在 <code>business_financial_source_manifest.json</code>，财务指标页码与公式在 <code>data/business_metric_provenance.csv</code>。</p>
+<h2 id="8.-%E7%BB%93%E8%AE%BA%E5%8F%8A%E5%90%8E%E7%BB%AD%E6%95%B0%E6%8D%AE%E9%9C%80%E6%B1%82">8. Conclusions and further data needs<a class="anchor-link" href="#8.-%E7%BB%93%E8%AE%BA%E5%8F%8A%E5%90%8E%E7%BB%AD%E6%95%B0%E6%8D%AE%E9%9C%80%E6%B1%82">¶</a></h2><p>12 families all have public signals available for exploration; FICC and NSCC cover 12 families, DTC covers 10. This run does not“complete”the real DTCC exposure for all families; several families rely on industry or selected service-provider proxies. None of the 482 comparisons passed the exploratory 5% multiple-testing threshold, and sample size and quarterly granularity also limit identification.</p>
+<p>Next priorities are asset/vendor mappings, incident and business impact records, staff data, and loss or default labels. The common sample across all primary indicators has only 12 quarters, so no joint forecasting model over all risks is trained, to avoid manufacturing a high fit with an over-parameterized small-sample model. The existing financial monitoring scores and earlier materials are kept and are not relabelled as a twelve-family composite risk score.</p>
+<p>Sources:<a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA official catalog</a>,<a href="https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries">OpenFEMA</a>,<a href="https://status.cloud.google.com/products/L3ggmi3Jy4xJmgodFA9K/history">Compute Engine history</a>,<a href="https://status.cloud.google.com/products/hV87iK5DcEXKgWU2kDri/history">Cloud SQL history</a>,<a href="https://www.google.com/appsstatus/dashboard/products/prPt2Yra2CbGsbEm9cpC/history">Gmail history</a>,<a href="https://fred.stlouisfed.org/series/JTU5200QUR">BLS quits rate via FRED</a>,<a href="https://fred.stlouisfed.org/series/USEPUINDXM">policy uncertainty via FRED</a>,<a href="https://fred.stlouisfed.org/series/DGS3MO">Federal Reserve three-month Treasury yield via FRED</a>,<a href="https://www.federalregister.gov/reader-aids/developer-resources/rest-api">Federal Register API</a>. Exact DTCC original PQD links are in <code>reused_input_manifest.json</code>, financial report links in <code>business_financial_source_manifest.json</code>, and financial metric page numbers and formulas in <code>data/business_metric_provenance.csv</code>.</p>
 </div>
 </div>
 </div>

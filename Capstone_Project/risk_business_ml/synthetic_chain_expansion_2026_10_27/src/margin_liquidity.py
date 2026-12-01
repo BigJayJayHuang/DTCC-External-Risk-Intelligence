@@ -245,35 +245,35 @@ def combined_margin(treasury_exposure: float, futures_exposure: float, *,
 
 def scenario_definitions() -> list[dict]:
     out = []
-    service_cn = {'gsd': 'GSD国债', 'mbsd': 'MBSD房贷证券', 'nscc': 'NSCC股票'}
+    service_cn = {'gsd': 'GSD Treasuries', 'mbsd': 'MBSD mortgage securities', 'nscc': 'NSCC equities'}
     for service in ['gsd', 'mbsd', 'nscc']:
         model = 'ml_market_'+service
-        rows = [('baseline', '基准变动', 'Baseline move', 'baseline'),
-                ('stress', '价格与波动率冲击', 'Price and volatility shock', 'stress'),
-                ('hedged', '假设对冲降低净敞口', 'Assumed hedge reduces net exposure', 'mitigation'),
-                ('unrelated', '无关事件对照', 'Unrelated-event control', 'unrelated'),
-                ('vol_sensitivity', '更高波动率假设', 'Higher assumed volatility', 'sensitivity')]
+        rows = [('baseline', 'baseline moves', 'Baseline move', 'baseline'),
+                ('stress', 'price and volatility shock', 'Price and volatility shock', 'stress'),
+                ('hedged', 'hypothetical hedge reduces net exposure', 'Assumed hedge reduces net exposure', 'mitigation'),
+                ('unrelated', 'Unrelated-event control', 'Unrelated-event control', 'unrelated'),
+                ('vol_sensitivity', 'higher volatility assumption', 'Higher assumed volatility', 'sensitivity')]
         for suffix, cn, en, role in rows:
             out.append({'scenario_id': model+'_'+suffix, 'model_id': model,
-                        'label_cn': service_cn[service]+'：'+cn,
+                        'label_cn': service_cn[service]+':'+cn,
                         'label_en': service.upper()+': '+en, 'role': role})
     rows = {
-        'ml_concentration': [('baseline','分散头寸','Diversified positions','baseline'),
-                             ('stress','单一证券集中','Single-security concentration','stress'),
-                             ('diversified','降低集中度','Reduce concentration','mitigation'),
-                             ('unrelated','无关事件对照','Unrelated-event control','unrelated'),
-                             ('threshold_sensitivity','更低加收门槛','Lower assumed add-on threshold','sensitivity')],
-        'ml_sld': [('baseline','基准家族敞口','Baseline family exposures','baseline'),
-                   ('stress','最大家族敞口放大','Larger family liquidity exposures','stress'),
-                   ('cash_rescue','假设会员增加可用现金','Assumed extra member cash','mitigation'),
-                   ('unrelated','无关事件对照','Unrelated-event control','unrelated'),
-                   ('resource_sensitivity','更低基础流动性资源','Lower assumed base resources','sensitivity')],
-        'ml_cross_margin': [('baseline','对冲账簿基准','Offsetting-book baseline','baseline'),
-                            ('stress','相关性破裂与波动放大','Basis dislocation and volatility shock','stress'),
-                            ('correlation_rescue','恢复假设对冲相关性','Restore assumed hedge correlation','mitigation'),
-                            ('unrelated','无关事件对照','Unrelated-event control','unrelated'),
-                            ('wrong_way','同方向敞口敏感性','Same-direction exposure sensitivity','sensitivity'),
-                            ('no_offset','无相关性收益敏感性','No-correlation-benefit sensitivity','sensitivity')],
+        'ml_concentration': [('baseline','diversified positions','Diversified positions','baseline'),
+                             ('stress','single-security concentration','Single-security concentration','stress'),
+                             ('diversified','reduce concentration','Reduce concentration','mitigation'),
+                             ('unrelated','Unrelated-event control','Unrelated-event control','unrelated'),
+                             ('threshold_sensitivity','lower add-on threshold','Lower assumed add-on threshold','sensitivity')],
+        'ml_sld': [('baseline','baseline family exposure','Baseline family exposures','baseline'),
+                   ('stress','largest family exposure amplified','Larger family liquidity exposures','stress'),
+                   ('cash_rescue','hypothetical member adds available cash','Assumed extra member cash','mitigation'),
+                   ('unrelated','Unrelated-event control','Unrelated-event control','unrelated'),
+                   ('resource_sensitivity','lower base liquidity resources','Lower assumed base resources','sensitivity')],
+        'ml_cross_margin': [('baseline','hedged book baseline','Offsetting-book baseline','baseline'),
+                            ('stress','correlation breakdown and volatility amplification','Basis dislocation and volatility shock','stress'),
+                            ('correlation_rescue','restore hypothetical hedge correlation','Restore assumed hedge correlation','mitigation'),
+                            ('unrelated','Unrelated-event control','Unrelated-event control','unrelated'),
+                            ('wrong_way','same-direction exposure sensitivity','Same-direction exposure sensitivity','sensitivity'),
+                            ('no_offset','zero-correlation benefit sensitivity','No-correlation-benefit sensitivity','sensitivity')],
     }
     for model, cases in rows.items():
         for suffix, cn, en, role in cases:
@@ -284,33 +284,33 @@ def scenario_definitions() -> list[dict]:
 
 def chain_mappings() -> list[dict]:
     rows = [
-        ('FICC-GSD-01','ml_market_gsd','国债价格变动及波动率假设改变所需保证金。',
+        ('FICC-GSD-01','ml_market_gsd','Hypothetical Treasury price moves and volatility change the required margin.',
          'Assumed Treasury price moves/volatility alter required margin.',
-         '未复制VaR、组合净额、真实GSD头寸或保证金通知。',
+         'VaR, portfolio netting, real GSD positions or margin notices not replicated.',
          'No production VaR/netting, actual GSD portfolio or requirement notices.'),
-        ('FICC-MBSD-01','ml_market_mbsd','假设MBS因子变动改变VM现金及所需保证金。',
+        ('FICC-MBSD-01','ml_market_mbsd','Hypothetical MBS factor moves change VM cash and required margin.',
          'An assumed MBS factor move changes VM cash and required margin.',
-         '未分离利率、利差、凸性及真实TBA交易。',
+         'Rates, spreads, convexity and real TBA trades not separated.',
          'No separate rate/spread/convexity model or real TBA trades.'),
-        ('ECS-NSCC-01','ml_market_nscc','假设股价变动转为会员VM支付与收款。',
+        ('ECS-NSCC-01','ml_market_nscc','Hypothetical equity price moves turn into member VM payments and receipts.',
          'Assumed equity moves become member VM payments and receipts.',
-         '未模拟实际NSCC结算时序或会员资金网络。',
+         'Actual NSCC settlement timing or member funding networks not simulated.',
          'No actual NSCC settlement timing or member funding network.'),
-        ('TEAM-ECS-01','ml_market_nscc','假设波动率改变Clearing Fund要求及增量现金需求；与VM分列。',
+        ('TEAM-ECS-01','ml_market_nscc','Hypothetical volatility changes the Clearing Fund requirement and incremental cash needs; shown separately from VM.',
          'Assumed volatility changes Clearing Fund requirements and incremental cash needs, separate from VM.',
-         '未复制NSCC保证金公式或证明真实追加通知。',
+         'NSCC margin formula not replicated and real additional notices not proven.',
          'No production NSCC margin formula or evidence of actual calls.'),
-        ('ECS-NSCC-04','ml_concentration','同一会员证券集中度改变假设保证金加收。',
+        ('ECS-NSCC-04','ml_concentration','Security concentration at the same member changes the hypothetical margin add-on.',
          'Single-member security concentration alters a hypothetical margin add-on.',
-         '未验证资本承压、官方阈值、真实会员或实际风控决定。',
+         'Capital stress, official thresholds, real members or actual risk-control decisions not verified.',
          'No observed capital strain, official thresholds, real member or risk decision.'),
-        ('ECS-NSCC-05','ml_sld','最大关联家族流动性敞口转为假设补充存款追缴及未覆盖缺口。',
+        ('ECS-NSCC-05','ml_sld','The largest affiliated-family liquidity exposure turns into a hypothetical supplemental deposit call and uncovered shortfall.',
          'Largest affiliated-family liquidity exposure produces illustrative deposit calls and uncovered gaps.',
-         '未复制Rule 4(A)公式、动态需求、实际SLD通知及真实资源。',
+         'Rule 4(A) formula, dynamic demand, actual SLD notices and real resources not replicated.',
          'No Rule 4(A) formula, dynamic needs, actual SLD calls or real resources.'),
-        ('FICC-GSD-09','ml_cross_margin','国债和期货带符号敞口在假设相关性下改变组合风险及所需金额。',
+        ('FICC-GSD-09','ml_cross_margin','Signed Treasury and futures exposures change portfolio risk and required amounts under a hypothetical correlation.',
          'Signed Treasury/futures exposures alter combined risk and requirement under assumed correlation.',
-         '未模拟真实项目资格、机构间分配、清盘或GSD官方RFD。',
+         'Real program eligibility, inter-institution allocation, liquidation or the official GSD RFD not simulated.',
          'No actual program eligibility, inter-CCP allocation, liquidation or official GSD RFD.'),
     ]
     return [dict(zip(['chain_id','model_id','scope_cn','scope_en','not_modeled_cn','not_modeled_en'], row)) for row in rows]

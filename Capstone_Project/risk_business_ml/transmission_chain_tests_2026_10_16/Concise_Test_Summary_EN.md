@@ -62,7 +62,7 @@ The historical results have already been inspected, so this is an exploratory ex
 
 The CSV label **High** means only that both card thresholds were met. It is not a probability or evidence of robust causation; robustness limitations appear in the notes. This round did not assign business-scoring weights to arbitrary correlation coefficients.
 
-Rerunnable entry point: [Transmission_Chain_Validation.ipynb](Transmission_Chain_Validation.ipynb). Chain-level table: [chain_status_CN.csv](results/chain_status_CN.csv). Numerical results: [quarterly_test_results.csv](results/quarterly_test_results.csv), [event_test_summary.csv](results/event_test_summary.csv), [OFR regression](results/ofr_funding_hac.json), and [FTD regression](results/equity_volume_ftd_hac.json). These links point to the existing analysis files; the original notebook and chain-status table retain their original language.
+Rerunnable entry point: [Transmission_Chain_Validation.ipynb](Transmission_Chain_Validation.ipynb). Chain-level table: [chain_status_EN.csv](results/chain_status_EN.csv). Numerical results: [quarterly_test_results.csv](results/quarterly_test_results.csv), [event_test_summary.csv](results/event_test_summary.csv), [OFR regression](results/ofr_funding_hac.json), and [FTD regression](results/equity_volume_ftd_hac.json). These links point to the existing analysis files; the original notebook and chain-status table retain their original language.
 
 ## Key Public Sources
 
@@ -73,4 +73,4 @@ Rerunnable entry point: [Transmission_Chain_Validation.ipynb](Transmission_Chain
 - [DTCC 2008 Annual Report](https://www.dtcc.com/-/media/Files/Downloads/About/Annual-Reports/2008_report.pdf): Lehman default-management pathways. Indexed excerpts from the official source were checked; the legacy PDF link returned HTTP 404. A complete PDF download was not claimed.
 - [U.S. Treasury statement on the ICBC incident](https://home.treasury.gov/news/press-releases/jy2114) and [OFR 2024 Annual Report](https://www.financialresearch.gov/annual-reports/files/OFR-AR-2024_web.pdf): Treasury-market and BNY effects; these are insufficient to establish a DTC disruption directly.
 
-Additional cases and incomplete items are documented in [case_evidence.json](results/case_evidence.json) and [remaining_data_gaps.csv](data/remaining_data_gaps.csv). Methodological discipline draws on the Quant_tech Statistical Inference and Machine Learning3 notes; the specific tests follow the candidate cards supplied by the team.
+Additional cases and incomplete items are documented in [case_evidence.json](results/case_evidence.json) and [remaining_data_gaps.csv](data/remaining_data_gaps.csv). Methodological discipline draws on the Quant_tech Statistical Inference and Machine Learning 3 notes; the specific tests follow the candidate cards supplied by the team.

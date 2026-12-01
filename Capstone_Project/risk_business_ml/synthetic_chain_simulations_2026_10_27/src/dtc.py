@@ -181,14 +181,14 @@ def run_experiment(seed:int, replications:int=200, config:dict|None=None):
     if cfg['last_transaction_minute']>cfg['horizon_minutes']:raise ValueError('transactions must arrive by horizon')
     if not 0<=cfg['shock_funding_fraction']<=1:raise ValueError('shock funding fraction must be in [0,1]')
     scenarios=[
-        ('dtc_baseline','Baseline resources and funding','基准资源与资金到达','baseline','standard',None),
-        ('dtc_funding_shock','Funding delay/shortfall and collateral haircut','资金延迟/减少与抵押品折扣冲击','shock','standard',None),
-        ('dtc_high_buffer','Same shock with larger cap/collateral buffer','同一冲击、较大额度与抵押品缓冲','shock','high_buffer',None),
-        ('dtc_cash_rescue','Same shock plus explicitly supplied cash','同一冲击、额外现金注入','shock','standard','cash'),
-        ('dtc_cap_only_rescue','Same shock plus cap capacity only','同一冲击、仅增加额度容量','shock','standard','cap'),
-        ('dtc_unrelated_event','Unrelated event; baseline resources unchanged','无关联事件、基准资源不变','unrelated','standard',None),
-        ('dtc_sensitivity_haircut_low','Funding shock; lower assumed haircut','资金冲击、较低假设抵押品折扣','sensitivity_low','standard',None),
-        ('dtc_sensitivity_haircut_high','Funding shock; higher assumed haircut','资金冲击、较高假设抵押品折扣','sensitivity_high','standard',None),
+        ('dtc_baseline','Baseline resources and funding','baseline resources and funding arrival','baseline','standard',None),
+        ('dtc_funding_shock','Funding delay/shortfall and collateral haircut','funding delay/reduction and collateral haircut shock','shock','standard',None),
+        ('dtc_high_buffer','Same shock with larger cap/collateral buffer','same shock, larger limits and collateral buffer','shock','high_buffer',None),
+        ('dtc_cash_rescue','Same shock plus explicitly supplied cash','same shock, extra cash injection','shock','standard','cash'),
+        ('dtc_cap_only_rescue','Same shock plus cap capacity only','same shock, limit capacity increased only','shock','standard','cap'),
+        ('dtc_unrelated_event','Unrelated event; baseline resources unchanged','unrelated event, baseline resources unchanged','unrelated','standard',None),
+        ('dtc_sensitivity_haircut_low','Funding shock; lower assumed haircut','funding shock, lower hypothetical collateral haircut','sensitivity_low','standard',None),
+        ('dtc_sensitivity_haircut_high','Funding shock; higher assumed haircut','funding shock, higher hypothetical collateral haircut','sensitivity_high','standard',None),
     ]
     runs=[];inputs=[];traces=[]
     for replicate in range(replications):

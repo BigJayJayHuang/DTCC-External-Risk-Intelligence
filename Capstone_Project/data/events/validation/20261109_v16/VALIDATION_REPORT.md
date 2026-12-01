@@ -41,8 +41,8 @@ Classifier: 25 relevant, 68 irrelevant, 0 errors. Tokens: 141,461 input, 52,306 
 | 1f565142 DTCC Treasury clearing final steps | required, reject (no new info, EV0006) | **duplicate**: same_as **EV0005**, new_information false; never promoted | yes (outcome); recorded event is EV0005, not EV0006 |
 | c25bff32 French banking group supply-chain cyberattack | required, reject (non-US) | model: irrelevant (non-US, no stated US link) | yes |
 | b970bc72 Thinkorswim outage | required, reject (old article) | still **required**, now flagged `date_unverified`; feed date 2026-11-06, so `date_mismatch` cannot fire | no (flagged; still needs your reject) |
-| 59b09a07 Korea T+1 (아시아경제) | auto, reject | relevant, geography non_us, **filtered** to filtered_non_us.csv | yes |
-| 1609bdc0 Korea T+1 (뉴스웍스) | auto, reject | relevant, geography non_us, **filtered** | yes |
+| 59b09a07 Korea T+1 (Asia Economy) | auto, reject | relevant, geography non_us, **filtered** to filtered_non_us.csv | yes |
+| 1609bdc0 Korea T+1 (Newsworks) | auto, reject | relevant, geography non_us, **filtered** | yes |
 | c6d01837 BofA analyst downgrade | auto, reject | still **auto** (XE-MEMBER stage 1, S 3); the model treated an analyst downgrade as a stress signal despite "downgraded by a rating agency" | no |
 | c771bfa5 French bank €100M | auto, reject | both items: model irrelevant (non-US) | yes |
 | 5a1aeeb0 Arini | auto, keep | **auto** (XE-MEMBER, S 2) | yes |

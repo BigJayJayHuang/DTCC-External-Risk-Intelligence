@@ -7,19 +7,19 @@ from chain_review_notes import NOTES
 
 ROOT=Path(__file__).resolve().parents[1]
 LABELS={
- 'PARTIAL_NUMERIC':{'CN':'已做部分数值检验','EN':'Partial numerical tests'},
- 'CASE_REVIEW_ONLY':{'CN':'仅案例/条件核对','EN':'Case/condition review only'},
- 'NOT_RUN_DATA_GAP':{'CN':'未运行：缺专属数据','EN':'Not run: specific data missing'},
+ 'PARTIAL_NUMERIC':{'CN':'Partial numerical tests','EN':'Partial numerical tests'},
+ 'CASE_REVIEW_ONLY':{'CN':'Case/condition review only','EN':'Case/condition review only'},
+ 'NOT_RUN_DATA_GAP':{'CN':'Not run: specific data missing','EN':'Not run: specific data missing'},
 }
 TEST_NAMES={
- 'GCF_FUNDING':('GCF 融资价差','GCF funding spread'),
- 'MMF_GCF':('货币基金回购流量→GCF 活动','MMF repo flows to GCF activity'),
- 'TRIPARTY_GCF':('非美联储三方回购→GCF（补充）','Non-Fed triparty to GCF (supplementary)'),
- 'CROSS_MARGIN':('利率冲击→GSD 总保证金（代理）','Rate shock to GSD aggregate margin (proxy)'),
- 'AUCTION_GSD':('拍卖供给→GSD 总交收（代理）','Auction supply to GSD total settlement (proxy)'),
- 'TBA_PIPELINE':('MBSD 清算量→未交收头寸（代理）','MBSD cleared notional to unsettled positions (proxy)'),
- 'CONCENTRATION':('NSCC 集中度→保证金份额（内部诊断）','NSCC concentration to margin share (internal diagnostic)'),
- 'SLD_LIQUIDITY':('VIX→NSCC VM 支付（非 SLD）','VIX to NSCC VM payments (not SLD)'),
+ 'GCF_FUNDING':('GCF funding spread','GCF funding spread'),
+ 'MMF_GCF':('Money fund repo flows → GCF activity','MMF repo flows to GCF activity'),
+ 'TRIPARTY_GCF':('Non-Fed tri-party repo → GCF (supplemental)','Non-Fed triparty to GCF (supplementary)'),
+ 'CROSS_MARGIN':('Rate shock → GSD total margin (proxy)','Rate shock to GSD aggregate margin (proxy)'),
+ 'AUCTION_GSD':('Auction supply → GSD total settlement (proxy)','Auction supply to GSD total settlement (proxy)'),
+ 'TBA_PIPELINE':('MBSD Cleared volume → unsettled positions (proxy)','MBSD cleared notional to unsettled positions (proxy)'),
+ 'CONCENTRATION':('NSCC Concentration → margin share (internal diagnostic)','NSCC concentration to margin share (internal diagnostic)'),
+ 'SLD_LIQUIDITY':('VIX→NSCC VM payments (not SLD)','VIX to NSCC VM payments (not SLD)'),
 }
 SOURCES=[
  dict(id='OFR',url='https://data.financialresearch.gov/',local='raw/REPO-GCF_TV_TOT-F_metadata.json',note='New final-vintage repo data with separately downloaded metadata. Final series end2026-06-30; rate matched sample is much shorter than volume history.'),
@@ -69,11 +69,11 @@ def main():
             cid=c['chain_id'];cat,cn,en,gap_cn,gap_en=NOTES[cid]
             er=events[events.chain_id.eq(cid)];ar=primary[primary.chain_id.eq(cid)]
             if len(er):
-                e=er.iloc[0]; event=f"{e.status}; {int(e.events_hit)}/{int(e.events_available)}; " + (f"非事件预警比例 {e.non_event_alert_proxy:.1%}" if lang=='CN' else f"non-event alert proxy {e.non_event_alert_proxy:.1%}")
-            else:event='未运行：缺适用日/周信号、事件或专属结果' if lang=='CN' else 'Not run: applicable signal/events or process data unavailable'
-            assoc=' | '.join(r.test_id+': '+text_result(r,lang) for _,r in ar.iterrows()) or ('未运行：缺专属结果' if lang=='CN' else 'Not run: service-specific outcome unavailable')
+                e=er.iloc[0]; event=f"{e.status}; {int(e.events_hit)}/{int(e.events_available)}; " + (f"Non-event alert share {e.non_event_alert_proxy:.1%}" if lang=='CN' else f"non-event alert proxy {e.non_event_alert_proxy:.1%}")
+            else:event='Not run: applicable signal/events or process data unavailable' if lang=='CN' else 'Not run: applicable signal/events or process data unavailable'
+            assoc=' | '.join(r.test_id+': '+text_result(r,lang) for _,r in ar.iterrows()) or ('Not run: service-specific outcome unavailable' if lang=='CN' else 'Not run: service-specific outcome unavailable')
             rows.append(dict(chain_id=cid,dtcc_process=c['dtcc_process'][lang],work_status=LABELS[cat][lang],event_test=event,outcome_test=assoc,
-               finding=cn if lang=='CN' else en,full_chain_status='尚未验证（不是全部失败）' if lang=='CN' else 'Not yet validated (not a blanket failure)',
+               finding=cn if lang=='CN' else en,full_chain_status='Not yet validated (not a blanket failure)' if lang=='CN' else 'Not yet validated (not a blanket failure)',
                missing_data=gap_cn if lang=='CN' else gap_en,numerical_component_executed=cat=='PARTIAL_NUMERIC',full_chain_validated=False))
         frame=pd.DataFrame(rows);frame.to_csv(ROOT/'results'/f'new_chain_status_{lang}.csv',index=False,encoding='utf-8-sig' if lang=='CN' else 'utf-8');all_rows[lang]=rows
     # Updated view of definitions + new evidence. Freeze legacy definitions/mappings/results intact.
@@ -93,27 +93,27 @@ def main():
     (ROOT/'results/review_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     for lang in ['CN','EN']:
         if lang=='CN':
-            lines=['# 31 条新增传导链：检验汇总','', '2026-10-21 · 定义 v3 · 探索性分析','',
-             '**31 条均完成数据与证据核对，但并非 31 条都能做数值检验。** 10 条运行了部分事件筛查、关联或内部诊断；4 条仅做案例/条件核对；17 条仍缺专属数据。尚无新增链完成整条链验证。这不意味着 31 条链全部无效。','',
-             '7 条链运行事件筛查，复用 5 个信号；其中 5 条链的信号达到旧筛查门槛，实际上只涉及 3 个不同信号（融资、国债收益率变化、VIX）。8 种关联/诊断规格覆盖 7 条链，包括一项补充规格和一项内部诊断。不能把重复使用的信号或替代结果算成新的独立验证。','',
-             '## 主要发现','',
-             '- **拍卖供给→GSD 总交收**：同月变化 ρ=0.578，95% 区间 [0.451,0.688]，n=104 月。控制月份效应的 OLS-HAC p=0.204，稳健性不足；测量的是总业务吞吐，不是拍卖交收故障。',
-             f'- **MBSD 活动→未交收头寸**：水平 ρ={tba.rho:.3f}，区间 [{tba.ci_low:.3f},{tba.ci_high:.3f}]，n={int(tba.n)} 季；连续季度差分 ρ={tba.rho_changes:.3f}，后期水平 ρ={tba.rho_later:.3f}。剔除两期清算额单位修正值后，水平 ρ={tba_ex.rho:.3f}、差分 ρ={tba_ex.rho_changes:.3f}。关联值得继续研究，但仍缺独立外部冲击与真正的 TBA 远期管道。',
-             '- **利率→GSD 总保证金**：ρ=0.408，区间 [-0.014,0.764]，n=22，未达旧关联门槛；缺期货端和跨保证金账户数据。',
-             '- **融资压力→GCF 价格**：HAC 系数 0.021 bp、p=0.976，n=246 日；不支持该代理规格，也不能据此否定抵押品/资金交收机制。',
-             '- **NSCC 流动性**：VIX→VM 峰值 ρ=0.326，但区间跨零。VM 不是 SLD；下一季度 ρ=0.408 是单独的次要结果，不能取代主规格。',
-             '- 非美联储三方回购收缩没有命中预设四个压力窗口；商业票据利差信号只命中两个窗口之一。保留结果，不换窗口追求通过。','',
-             '## 方法与边界','',
-             '沿用旧方法：阈值仅用历史数据，日度为前252个有效观测的90分位、周度为前52周峰值的90分位；事件至少可观察两次、命中率至少2/3、非事件预警代理比例不超过15%，日度还要求事件内预警比例中位数至少25%。“非事件预警”不是真实误报率：事件清单不穷尽。', '',
-             '关联以同季度为主、下一季度为次；季度配对四季区块 bootstrap 2,000次，月度十二个月区块，固定种子20261016。旧季度门槛为 n≥12、ρ≥0.3、95%下界>0；新增月度规格要求n≥36。6项主规格做BH校正，普通p值/BH本身不校正时间依赖；依赖不确定性主要由区块区间/HAC体现。内部诊断和补充规格单列，不参与主规格选择。', '',
-             '方案在新相关性计算前固定，但旧结果和历史事件已知，因此不是预注册，也无盲测留出集。辅助数据使用当前修订/最终版本；下一期配对仅为描述性领先滞后关系，尤其联储季度流量有发布滞后，不能当成真实时间预测能力。当前规则只说明可行机制，不能追认历史年份已适用同一规则。','',
-             '框架仍为 S×V，不加 E 乘数。相关性检验不是脆弱度打分；没有为新增服务臆造V、权重、损失概率或机器学习风险分数。','',
-             '## 数据核对与覆盖','',
-             '发现2020Q4–2021Q3的GSD/MBSD PQD23.2.1原始数值较财务保证附注小1,000倍。逐期核对23份财务报表，早期不一致值使用附注“十亿美元”换算，原值仍保留；2024Q4无新增XLSX字段，未交收结果由当期财务附注明确补入。清算量仍缺该季，主配对n=22。修正规则和逐项证据见 data_quality_amendment.json、data/financial_guarantee_reconciliation.csv。', '',
-             '另有2021Q3、2022Q3的MBSD23.1.2清算额数值疑似以百万美元编码。按×1,000,000解读后，均与独立月度清算面值合计÷64个国债观测日所得日均额在50.1万美元的舍入容差内匹配。按该交叉核对解释单位，同时另做剔除这两期的敏感性检验；不凭相关性推断单位。见 data/mbsd_cleared_notional_reconciliation.csv。', '',
-             '新下载OFR最终数据截至2026-06-30；新拍卖记录筛选至2026-10-20，完整月度分析截至2026-09；联储流量截至2026Q2、版本2026-09-11。原市场快照各序列截至10月9日或13日，未改称10月21日行情。PQD结果截至2026Q2。每个序列实际覆盖见 results/series_coverage.csv。', '',
-             '增强型ACS于2025年3月上线，SFT服务于2022年推出；不把更早事件当成这些服务配置的历史结果。Lehman和Carter历史通知目前仅取得DTCC官方索引摘录、正文链接404，因此相关案例仅为有限线索/条件核对，不能标成完整案例验证。', '',
-             '## 逐链状态','', '| 链编号 | 已做工作 | 解释与关键缺项 |','|---|---|---|']
+            lines=['# 31 new transmission chains: test summary','', '2026-10-21 · Definitions v3 · exploratory analysis','',
+             '**31 chains all completed data and evidence review, but not all 31 can be tested numerically.** 10 ran partial event screens, associations or internal diagnostics; 4 had case/condition checks only; 17 still lack dedicated data. No new chain has completed whole-chain validation. This does not mean all 31 chains are invalid.','',
+             '7 chains ran event screens reusing 5 signals; signals for 5 chains met the old screening threshold, but only 3 distinct signals are involved (funding, Treasury yield change, VIX). 8 association/diagnostic specifications cover 7 chains, including one supplemental specification and one internal diagnostic. Reused signals or substitute results cannot be counted as new independent validations.','',
+             '## Main findings','',
+             '- **Auction supply → GSD total settlement**: same-month change ρ=0.578, 95% interval [0.451,0.688], n=104 months. OLS-HAC with month effects gives p=0.204, not robust; it measures total business throughput, not auction settlement failures.',
+             f'- **MBSD activity → unsettled positions**: level ρ={tba.rho:.3f}, interval [{tba.ci_low:.3f},{tba.ci_high:.3f}],n={int(tba.n)} quarters; consecutive-quarter difference ρ={tba.rho_changes:.3f}, later-period level ρ={tba.rho_later:.3f}. Excluding the two periods with cleared-amount unit corrections, level ρ={tba_ex.rho:.3f}, difference ρ={tba_ex.rho_changes:.3f}. The association merits further study, but an independent external shock and a true TBA forward pipeline are still missing.',
+             '- **Rates → GSD total margin**:ρ=0.408, interval [-0.014,0.764], n=22, below the old association threshold; futures-side and cross-margin account data are missing.',
+             '- **Funding stress → GCF price**: HAC coefficient 0.021 bp, p=0.976, n=246 days; does not support this proxy specification, nor can it reject the collateral/funds settlement mechanism.',
+             '- **NSCC liquidity**: VIX→VM peak ρ=0.326, but the interval crosses zero. VM is not SLD; next-quarter ρ=0.408 is a separate secondary result and cannot replace the main specification.',
+             '- The non-Fed tri-party repo contraction did not hit the four predefined stress windows; the commercial paper spread signal hit only one of two windows. Results are kept; windows were not changed to obtain a pass.','',
+             '## Methods and boundaries','',
+             'The old method is reused: thresholds use only historical data, daily at the 90th percentile of the previous 252 valid observations and weekly at the 90th percentile of the previous 52-week peak; events must be observable at least twice, hit rate at least 2/3, non-event alert proxy share at most 15%, and for daily data the median in-event alert share at least 25%.“Non-event alert”is not a true false-alarm rate: the event list is not exhaustive.', '',
+             'Associations are primarily same-quarter and secondarily next-quarter; quarterly pairs use four-quarter blocks bootstrap 2,000 draws, monthly twelve-month blocks, fixed seed 20261016. The old quarterly threshold is n≥12,ρ≥0.3, 95% lower bound >0; the new monthly specifications require n≥36. The 6 main specifications are BH-corrected; plain p-values/BH do not correct for time dependence, which is reflected mainly in block intervals/HAC. Internal diagnostics and supplemental specifications are listed separately and do not take part in choosing the main specifications.', '',
+             'The plan was fixed before the new correlations were computed, but old results and historical events were known, so this is not pre-registration and there is no blind hold-out set. Auxiliary data uses current revised/final versions; next-period pairs only describe lead-lag relationships, and Federal Reserve quarterly flows in particular have a publication lag, so this is not real-time forecasting ability. Current rules only show a feasible mechanism and cannot be retroactively assumed to have applied in historical years.','',
+             'The framework is still S×V, with no E multiplier. Correlation tests are not vulnerability scoring; no V, weights, loss probabilities or machine-learning risk scores were invented for the new services.','',
+             '## Data review and coverage','',
+             'The GSD/MBSD PQD 23.2.1 original values for 2020Q4–2021Q3 were found to be smaller than the financial guarantee notes by a factor of 1,000. All 23 financial statements were checked period by period; early inconsistent values are converted using the notes in“billions of US dollars”while keeping the original values; 2024Q4 has no new XLSX field, so the unsettled outcome was filled explicitly from that period financial notes. Cleared volume is still missing for that quarter, so the main pairing has n=22. The correction rule and item-level evidence are in data_quality_amendment.json and data/financial_guarantee_reconciliation.csv.', '',
+             'In addition, the MBSD 23.1.2 cleared amounts for 2021Q3 and 2022Q3 appear to be encoded in millions of US dollars. Read as×1,000,000, both match, within a rounding tolerance of USD 501,000, the daily average obtained from independent monthly cleared par totals over÷64 Treasury observation days. Units are interpreted from this cross-check, with a separate sensitivity test excluding these two periods; units are not inferred from correlations. See data/mbsd_cleared_notional_reconciliation.csv.', '',
+             'Newly downloaded OFR final data runs through 2026-06-30; new auction records are filtered through 2026-10-20 and the full monthly analysis runs through 2026-09; Federal Reserve flows run through 2026Q2, release 2026-09-11. Each series in the original market snapshot runs through October 9 or 13 and is not relabelled as October 21 market data. PQD outcomes run through 2026Q2. Actual coverage of each series is in results/series_coverage.csv.', '',
+             'The enhanced ACS launched in March 2025 and the SFT service in 2022; earlier events are not treated as historical results of these service configurations. For the Lehman and Carter historical notices only official DTCC index excerpts were obtained and the body links return 404, so these cases are only limited leads/condition checks and cannot be labelled as complete case validation.', '',
+             '## Status by chain','', '| Chain ID | Work done | Interpretation and key gaps |','|---|---|---|']
         else:
             lines=['# Test Summary: 31 New Transmission Chains','', 'October21,2026 · Definition v3 · Exploratory analysis','',
              '**All31 received an evidence/data review; not all31 support numerical testing.** Ten received partial event/association/internal diagnostics, four only case/condition reviews, and17 still lack specific data. No new chain is fully validated. This is not a blanket finding that all31 mechanisms are invalid.','',
@@ -138,28 +138,28 @@ def main():
              '## Chain-by-chain status','', '| Chain | Work completed | Interpretation and required evidence |','|---|---|---|']
         for row in all_rows[lang]:
             lines.append('| '+row['chain_id']+' | '+row['work_status']+' | '+row['finding']+' '+row['missing_data']+' |')
-        lines += ['', '## '+('已执行数值结果' if lang=='CN' else 'Executed numerical results'),'','| '+('规格 | 样本与结果 | 解释' if lang=='CN' else 'Specification | Sample and result | Scope')+' |','|---|---|---|']
+        lines += ['', '## '+('Executed numerical results' if lang=='CN' else 'Executed numerical results'),'','| '+('Specification | Sample and result | Scope' if lang=='CN' else 'Specification | Sample and result | Scope')+' |','|---|---|---|']
         for _,row in primary.iterrows():
             name=TEST_NAMES[row.test_id][0 if lang=='CN' else 1]
-            threshold=('数值分量达门槛；整链未验证' if lang=='CN' else 'Component gate met; full chain unvalidated') if row.component_threshold_met else ('数值分量未达门槛；并非否定机制' if lang=='CN' else 'Component gate unmet; mechanism not disproved')
-            if row.role=='internal_diagnostic':threshold='仅内部诊断，不是外部冲击验证' if lang=='CN' else 'Internal diagnostic, not external-shock validation'
+            threshold=('Component gate met; full chain unvalidated' if lang=='CN' else 'Component gate met; full chain unvalidated') if row.component_threshold_met else ('Component gate unmet; mechanism not disproved' if lang=='CN' else 'Component gate unmet; mechanism not disproved')
+            if row.role=='internal_diagnostic':threshold='Internal diagnostic, not external-shock validation' if lang=='CN' else 'Internal diagnostic, not external-shock validation'
             lines.append('| '+name+' | '+text_result(row,lang)+' | '+threshold+' |')
         lines+=['','![Quarterly confidence intervals](figures/quarterly_components.png)','','![MBSD levels and changes](figures/mbsd_levels_changes.png)','',
-          '## '+('交付与复跑' if lang=='CN' else 'Files and reproduction'),'',
-          '- '+('[逐链CSV](results/new_chain_status_CN.csv)' if lang=='CN' else '[Chain status CSV](results/new_chain_status_EN.csv)'),
+          '## '+('Files and reproduction' if lang=='CN' else 'Files and reproduction'),'',
+          '- '+('[Chain status CSV](results/new_chain_status_EN.csv)' if lang=='CN' else '[Chain status CSV](results/new_chain_status_EN.csv)'),
           '- [Executed notebook](New_Reference_Chain_Validation.ipynb)',
           '- [All association results](results/association_results.csv) / [event results](results/event_test_summary.csv)',
           '- [Source register](results/source_register.json) / [fetch attempts](fetch_manifest.json)',
           '- [Updated catalog view](chain_registry_v3_with_test_status.json)',
-          '', '## '+('主要公开来源' if lang=='CN' else 'Public-source references'),'']
+          '', '## '+('Public-source references' if lang=='CN' else 'Public-source references'),'']
         for s in SOURCES:lines.append(f"- [{s['id']}]({s['url']}): {s['note']}")
         (ROOT/f'Concise_Test_Summary_{lang}.md').write_text('\n'.join(lines)+'\n')
-    readme='''# New Reference Chain Tests / 新增传导链检验
+    readme='''# New Reference Chain Tests / New transmission chain tests
 
-2026-10-21. Start with **Concise_Test_Summary_CN.md** or **Concise_Test_Summary_EN.md**.
+2026-10-21. Start with **Concise_Test_Summary_EN.md** or **Concise_Test_Summary_EN.md**.
 All31 chains were reviewed;10 received partial numerical diagnostics,4 case/condition reviews,
 and17 remain unrun for lack of specific data. No new chain is fully validated.
-原有25条定义、22条旧映射及历史结果不变。新增检验没有校准风险评分或证明因果。
+The original 25 definitions, 22 old mappings and historical results are unchanged. The new tests do not calibrate risk scores or prove causation.
 
 The root contains bilingual summaries, an executed notebook and an updated catalog view.
 `results/` contains all31 statuses, statistics and provenance; `data/` exact pairs and cell/page
@@ -168,7 +168,7 @@ Files are grouped in this one folder. The earlier catalog is a definition snapsh
 new `chain_registry_v3_with_test_status.json` for the review status.
 
 New public inputs have also been stored in the existing project database:12,714 additional
-records,55,436 total. See **DATABASE_UPDATE_CN_EN.md** for dataset counts, provenance,
+records,55,436 total. See **DATABASE_UPDATE.md** for dataset counts, provenance,
 SQL examples and the distinction between this batch import and daily collectors.
 
 ## Offline reproduction

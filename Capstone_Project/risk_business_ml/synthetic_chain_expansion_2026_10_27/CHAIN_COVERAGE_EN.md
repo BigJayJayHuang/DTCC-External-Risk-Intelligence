@@ -1,4 +1,4 @@
-# Scenario coverage across56 catalog chains
+# Scenario coverage across 56 catalog chains
 
 Scenario coverage is not empirical validation. Original empirical statuses remain unchanged; reused IDs in other catalogs do not inherit results.
 

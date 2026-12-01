@@ -183,14 +183,14 @@ def run_experiment(seed: int, replications: int = 200,
     if replications < 1 or int(cfg['orders_per_replication']) < 1:
         raise ValueError('Positive replications and orders required')
     scenarios = [
-        ('epn_baseline', 'Baseline', '基准', 0.0, True, False, False),
-        ('epn_early_repair', 'Early message repair', '错误及时修复', 0.0, True, False, True),
-        ('epn_short_outage', 'Short relevant outage', '短时相关中断', cfg['short_outage_duration_min'], True, False, False),
-        ('epn_prolonged_outage', 'Prolonged relevant outage', '较长相关中断', cfg['prolonged_outage_duration_min'], True, False, False),
-        ('epn_severe_outage', 'Severe relevant outage', '严重相关中断', cfg['severe_outage_duration_min'], True, False, False),
-        ('epn_beyond_horizon', 'Outage beyond horizon', '超过观察期的中断', cfg['beyond_horizon_outage_duration_min'], True, False, False),
-        ('epn_unrelated_outage', 'Unrelated outage', '无关中断对照', cfg['prolonged_outage_duration_min'], False, False, False),
-        ('epn_capacity_rescue', 'Higher all-day processing capacity', '较高全天处理能力', cfg['prolonged_outage_duration_min'], True, True, False),
+        ('epn_baseline', 'Baseline', 'Baseline', 0.0, True, False, False),
+        ('epn_early_repair', 'Early message repair', 'errors fixed promptly', 0.0, True, False, True),
+        ('epn_short_outage', 'Short relevant outage', 'short related outage', cfg['short_outage_duration_min'], True, False, False),
+        ('epn_prolonged_outage', 'Prolonged relevant outage', 'longer related outage', cfg['prolonged_outage_duration_min'], True, False, False),
+        ('epn_severe_outage', 'Severe relevant outage', 'severe related outage', cfg['severe_outage_duration_min'], True, False, False),
+        ('epn_beyond_horizon', 'Outage beyond horizon', 'outage beyond the observation period', cfg['beyond_horizon_outage_duration_min'], True, False, False),
+        ('epn_unrelated_outage', 'Unrelated outage', 'unrelated outage control', cfg['prolonged_outage_duration_min'], False, False, False),
+        ('epn_capacity_rescue', 'Higher all-day processing capacity', 'higher all-day processing capacity', cfg['prolonged_outage_duration_min'], True, True, False),
     ]
     input_rows = []; event_frames = []; run_rows = []
     base_capacity = float(cfg['processing_capacity_orders_per_min'])

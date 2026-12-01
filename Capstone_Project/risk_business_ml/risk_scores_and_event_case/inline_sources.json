@@ -3,12 +3,12 @@
   "items": [
     {
       "id": "financial-monitoring-score",
-      "title": "FICC 与 ECS 相关业务金融压力监测",
+      "title": "FICC and ECS-related business financial stress monitoring",
       "queries": [
         {
           "id": "computed-scores",
           "source": {
-            "label": "本地公开数据与探索性关联结果",
+            "label": "Local public data and exploratory association results",
             "files": [
               "risk_quarterly.csv",
               "risk_business_associations.csv",
@@ -23,60 +23,60 @@
             ],
             "metricDefinitions": [
               {
-                "label": "金融压力监测指数",
-                "definition": "四项历史压力分位按探索性业务关联权重加权，范围为0至100。"
+                "label": "Financial stress monitoring index",
+                "definition": "Four historical stress percentiles weighted by exploratory business association weights, range 0 to 100."
               },
               {
-                "label": "ECS相关代理",
-                "definition": "NSCC与DTC法律实体金融监测指数较大值。"
+                "label": "ECS related proxy",
+                "definition": "NSCC and the larger of the DTC legal-entity financial monitoring indices."
               }
             ],
             "filters": [
-              "参考分布：2020Q1至2025Q2，共22个季度",
-              "业务关联：三个财务变化指标的最大Spearman绝对值，按四项金融代理归一化"
+              "Reference distribution: 2020Q1 to 2025Q2, 22 quarters",
+              "Business association: largest absolute Spearman across three financial change indicators, normalized across the four financial proxies"
             ],
             "caveats": [
-              "分数是新增的事后监测规则，不是校准的违约概率、真实损失或正式风险等级。",
-              "NSCC和DTC包含ECS以外业务，ECS没有独立分部数据。",
-              "已有78项关联比较均未通过探索性FDR 5%检查；权重使用截至2026Q2的描述性关联。"
+              "The score is a new after-the-fact monitoring rule, not a calibrated default probability, real loss or formal risk rating.",
+              "NSCC and DTC include business outside ECS; ECS has no standalone segment data.",
+              "None of the existing 78 association comparisons passed the exploratory FDR 5% check; weights use descriptive associations through 2026Q2."
             ],
             "executedAt": "2026-10-05T23:52:34.063542+00:00",
             "evidenceFlow": [
               {
                 "kind": "validation",
-                "title": "计算复核",
-                "body": "独立排序计数与原分位计算一致，权重和为1，分数在0至100范围，ECS聚合一致；等权评分也将2020Q1列为最高季度。"
+                "title": "Calculation check",
+                "body": "Independent sorted counts match the original percentile calculation, weights sum to 1, scores are within 0 to 100 and ECS aggregation is consistent; equal-weight scoring also ranks 2020Q1 as the highest quarter."
               }
             ]
           },
-          "reportingPeriod": "最新业务季度2026Q2；历史事件季度2020Q1",
+          "reportingPeriod": "Latest business quarter 2026Q2; historical event quarter 2020Q1",
           "columns": [
-            "季度",
-            "FICC监测指数",
-            "ECS相关代理指数",
-            "NSCC监测指数",
-            "DTC监测指数"
+            "quarter",
+            "FICC monitoring index",
+            "ECS related proxy index",
+            "NSCC monitoring index",
+            "DTC monitoring index"
           ],
           "rows": [
             {
-              "季度": "2026Q2",
-              "FICC监测指数": 50.4,
-              "ECS相关代理指数": 43.4,
-              "NSCC监测指数": 43.4,
-              "DTC监测指数": 33.4
+              "quarter": "2026Q2",
+              "FICC monitoring index": 50.4,
+              "ECS related proxy index": 43.4,
+              "NSCC monitoring index": 43.4,
+              "DTC monitoring index": 33.4
             },
             {
-              "季度": "2020Q1",
-              "FICC监测指数": 98.4,
-              "ECS相关代理指数": 98.4,
-              "NSCC监测指数": 98.0,
-              "DTC监测指数": 98.4
+              "quarter": "2020Q1",
+              "FICC monitoring index": 98.4,
+              "ECS related proxy index": 98.4,
+              "NSCC monitoring index": 98.0,
+              "DTC monitoring index": 98.4
             }
           ],
           "methods": [
             {
               "language": "calculation",
-              "code": "压力分位=100×参考季度中压力不高于当前值的比例；非正压力分位为0。业务指数=Σ(压力分位×归一化最大绝对Spearman权重)。ECS相关代理=max(NSCC指数,DTC指数)。"
+              "code": "Stress percentile = 100 × share of reference quarters with stress not above the current value; non-positive stress percentile is 0. Business index=Σ(stress percentile × normalized max absolute Spearman weight). ECS-related proxy = max(NSCC index,DTC index)."
             }
           ]
         }
@@ -84,46 +84,46 @@
     },
     {
       "id": "march-2020-ficc-event",
-      "title": "2020年3月压力进入FICC清算业务",
+      "title": "2020 March 2020 stress entered FICC clearing business",
       "queries": [
         {
           "id": "fed-market-review",
           "source": {
-            "label": "美联储2020年金融稳定报告",
+            "label": "Federal Reserve 2020 Financial Stability Report",
             "links": [
               "https://www.federalreserve.gov/publications/2020-november-financial-stability-report-borrowing.htm"
             ],
             "caveats": [
-              "市场机制回顾不能量化某个FICC会员的敞口或损失。"
+              "A review of market mechanisms cannot quantify any FICC member exposure or loss."
             ]
           },
-          "summary": "2020年3月国债与机构MBS市场流动性恶化，卖出压力与交易商中介能力受到约束。",
-          "reportingPeriod": "2020年3月"
+          "summary": "2020 In March 2020, liquidity in Treasury and agency MBS markets deteriorated, with selling pressure and constrained dealer intermediation capacity.",
+          "reportingPeriod": "2020 March 2020"
         },
         {
           "id": "dtcc-ficc-review",
           "source": {
-            "label": "DTCC对FICC疫情市场波动的回顾",
+            "label": "DTCC review of FICC pandemic market volatility",
             "links": [
               "https://www.dtcc.com/insights/2022/making-the-us-treasury-market-safer-for-all-participants"
             ],
             "caveats": [
-              "约43%的增幅比较通常日均，不能视为季度均值或净风险敞口。"
+              "The roughly 43% increase compares with the usual daily average and cannot be treated as a quarterly average or net risk exposure."
             ]
           },
-          "summary": "FICC国债日清算量超过6万亿美元，约高于通常日均43%；保持有序处理与结算，停止为一名会员服务没有导致其他会员损失分摊。",
-          "reportingPeriod": "2020年3月事件；回顾发表于2022年2月22日"
+          "summary": "FICC Daily Treasury clearing volume exceeded USD 6 trillion, about 43% above the usual daily average; processing and settlement stayed orderly, and ceasing to act for one member did not lead to loss allocation to other members.",
+          "reportingPeriod": "2020 March 2020 event; review published February 22, 2022"
         }
       ]
     },
     {
       "id": "ecs-transmission-and-evidence-limit",
-      "title": "ECS的风险机制与可核实结果",
+      "title": "ECS risk mechanism and verifiable outcomes",
       "queries": [
         {
           "id": "nscc-financial-statement",
           "source": {
-            "label": "NSCC 2020与2019年审计年报",
+            "label": "NSCC 2020 and 2019 audited annual report",
             "links": [
               "https://www.dtcc.com/-/media/Files/Downloads/legal/financials/2020/NSCC-Annual-Financial-Statements-2020-and-2019.pdf"
             ],
@@ -131,19 +131,19 @@
               "NSCC_Annual_2020_2019.pdf"
             ],
             "caveats": [
-              "全年没有对所述担保义务的参与者违约，不代表所有交易零延迟，也不能推断DTC零事故。",
-              "本案没有3月独立ECS保证金、DTC失败率或损失的量化证据。"
+              "no participant defaults on the described guarantee obligations for the full year, which does not mean zero delay for all trades and does not imply zero DTC incidents.",
+              "This case has no quantified evidence of standalone March ECS margin, DTC fail rates or losses."
             ],
             "evidenceFlow": [
               {
                 "kind": "source",
-                "title": "年报附注15与16",
-                "body": "读取本地原件PDF第24页的担保义务及无参与者违约表述，第26页的日内组合计算和追加保证金机制。"
+                "title": "annual report Note 15 and 16",
+                "body": "Read the guarantee obligation and no-participant-default statements on page 24 of the local original PDF, and the intraday portfolio calculation and additional margin mechanism on page 26."
               }
             ]
           },
-          "summary": "NSCC的交易担保及风险保证金连接市场波动与会员资金准备；2020和2019年对附注15所述担保义务没有参与者违约。",
-          "reportingPeriod": "2020与2019年度；3月案例的月度结果存在数据缺口"
+          "summary": "NSCC trade guarantee and risk margin link market volatility with member funding preparation; in 2020 and 2019 there were no participant defaults on the guarantee obligations described in Note 15.",
+          "reportingPeriod": "2020 and 2019 fiscal years; there is a data gap for the monthly results of the March case"
         }
       ]
     }

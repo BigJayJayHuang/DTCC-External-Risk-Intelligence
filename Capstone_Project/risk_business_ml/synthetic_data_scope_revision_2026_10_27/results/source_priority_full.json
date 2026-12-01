@@ -2,11 +2,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-01",
-    "event_cn": "国债抛售或收益率剧烈波动。",
+    "event_cn": "Treasury selloff or sharp yield swings.",
     "event_en": "Treasury selloff or sharp yield swings.",
-    "mechanism_cn": "会员已清算头寸的价格变动加大，改变其所需保证金。",
+    "mechanism_cn": "Larger price moves on members' cleared positions change required margin.",
     "mechanism_en": "Larger price moves on members' cleared positions change required margin.",
-    "process_cn": "GSD 保证金要求。",
+    "process_cn": "GSD margin requirements.",
     "process_en": "GSD margin requirements.",
     "empirical_mapping": [
       {
@@ -15,7 +15,7 @@
           "FICC-GSD-01"
         ],
         "action": {
-          "CN": "相似，按示例收敛到保证金；保留原检验。",
+          "CN": "Aligned to margin requirements; retain the original test.",
           "EN": "Aligned to margin requirements; retain the original test."
         },
         "validation_transfer": "same_specification"
@@ -50,13 +50,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "直接用真实国债收益率和GSD保证金环比；原n=22、ρ=0.408且区间跨零的结果保留。",
+    "real_steps_cn": "Use actual Treasury yields and GSD margin QoQ; retain n=22,rho0.408 and the interval crossing zero.",
     "real_steps_en": "Use actual Treasury yields and GSD margin QoQ; retain n=22,rho0.408 and the interval crossing zero.",
-    "missing_steps_cn": "会员级组合可解释性仍有限，但不是本规格数据缺失。",
+    "missing_steps_cn": "Member-portfolio attribution remains limited but is not missing data in this specification.",
     "missing_steps_en": "Member-portfolio attribution remains limited but is not missing data in this specification.",
-    "do_not_simulate_cn": "不再生成国债收益率、GSD保证金、宽泛虚拟头寸来重做同一链。",
+    "do_not_simulate_cn": "Do not generate yields, GSD margins or broad toy portfolios to rerun this same specification.",
     "do_not_simulate_en": "Do not generate yields, GSD margins or broad toy portfolios to rerun this same specification.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -77,11 +77,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-02",
-    "event_cn": "回购利率飙升或短期融资收紧。",
+    "event_cn": "Repo rates spike or short-term funding tightens.",
     "event_en": "Repo rates spike or short-term funding tightens.",
-    "mechanism_cn": "会员融资成本上升，每日结算支付更难筹集资金。",
+    "mechanism_cn": "Members' funding costs rise, making daily settlement payments harder to fund.",
     "mechanism_en": "Members' funding costs rise, making daily settlement payments harder to fund.",
-    "process_cn": "GSD 结算支付和流动性。",
+    "process_cn": "GSD settlement payments and liquidity.",
     "process_en": "GSD settlement payments and liquidity.",
     "empirical_mapping": [
       {
@@ -90,7 +90,7 @@
           "FICC-GSD-02"
         ],
         "action": {
-          "CN": "相似，按示例写结算流动性；利差结果仅为间接代理。",
+          "CN": "Aligned to settlement liquidity; the spread result remains an indirect proxy.",
           "EN": "Aligned to settlement liquidity; the spread result remains an indirect proxy."
         },
         "validation_transfer": "proxy_only"
@@ -125,13 +125,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "真实融资利差、GCF−DVP利率及PQD总量继续用真实数据；保留原HAC不支持结果。",
+    "real_steps_cn": "Keep observed funding spreads,GCF−DVP rates and aggregatePQD resources; retain the unsupported HAC result.",
     "real_steps_en": "Keep observed funding spreads,GCF−DVP rates and aggregatePQD resources; retain the unsupported HAC result.",
-    "missing_steps_cn": "会员日内现金、付款到期与融资时间、实际未付金额。",
+    "missing_steps_cn": "Member intraday cash, due/funding times and actual unpaid payments.",
     "missing_steps_en": "Member intraday cash, due/funding times and actual unpaid payments.",
-    "do_not_simulate_cn": "不生成已有SOFR/EFFR/OFR价格；不把GCF价格回归失败改成模拟通过。",
+    "do_not_simulate_cn": "Do not generate existing rates or turn a failed GCF-price regression into a simulated pass.",
     "do_not_simulate_en": "Do not generate existing rates or turn a failed GCF-price regression into a simulated pass.",
-    "permissible_simulation_cn": "只对缺失的会员现金缓冲和资金到达时间设区间，条件于实际融资压力日期检验付款约束；不是历史失败概率。",
+    "permissible_simulation_cn": "Vary only unavailable member cash buffers/funding timing conditional on observed stress dates; test payment constraints, not historical failure probabilities.",
     "permissible_simulation_en": "Vary only unavailable member cash buffers/funding timing conditional on observed stress dates; test payment constraints, not historical failure probabilities.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/event_test_summary.csv",
@@ -152,11 +152,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-03",
-    "event_cn": "国债集中清算合规节点临近、延期或调整。",
+    "event_cn": "Treasury central clearing deadlines approach, are extended, or change.",
     "event_en": "Treasury central clearing deadlines approach, are extended, or change.",
-    "mechanism_cn": "机构为满足规则接入清算，包括通过 Sponsored 模式接入，改变接入工作量和业务量。",
+    "mechanism_cn": "Firms onboard to meet the rule, including through Sponsored clearing, changing onboarding demand and volume.",
     "mechanism_en": "Firms onboard to meet the rule, including through Sponsored clearing, changing onboarding demand and volume.",
-    "process_cn": "GSD 客户接入和 Sponsored 业务量。",
+    "process_cn": "GSD onboarding and Sponsored volume.",
     "process_en": "GSD onboarding and Sponsored volume.",
     "empirical_mapping": [
       {
@@ -165,7 +165,7 @@
           "FICC-GSD-03"
         ],
         "action": {
-          "CN": "相似，保留接入和 Sponsored；移除必然集中于少数担保会员的结论。",
+          "CN": "Aligned to onboarding and Sponsored activity; remove inevitable sponsor-concentration claims.",
           "EN": "Aligned to onboarding and Sponsored activity; remove inevitable sponsor-concentration claims."
         },
         "validation_transfer": "descriptive_only"
@@ -193,13 +193,13 @@
         "boundary": "Volume is observed; announcement timing does not prove causality."
       }
     ],
-    "real_steps_cn": "复用真实SEC节点和Sponsored业务量，已有前后各20观测的描述对比。",
+    "real_steps_cn": "Reuse actualSEC milestones and Sponsored activity;20-observation before/after descriptions already exist.",
     "real_steps_en": "Reuse actualSEC milestones and Sponsored activity;20-observation before/after descriptions already exist.",
-    "missing_steps_cn": "实际接入会员数与未来合规节点结果；未来结果还没发生不能造历史数据。",
+    "missing_steps_cn": "Real onboarding counts and future compliance outcomes; future outcomes cannot be manufactured as history.",
     "missing_steps_en": "Real onboarding counts and future compliance outcomes; future outcomes cannot be manufactured as history.",
-    "do_not_simulate_cn": "不生成规则日期、Sponsored量或接入数量代替真实序列。",
+    "do_not_simulate_cn": "Do not generate rule dates,Sponsored volumes or onboarding counts as replacements.",
     "do_not_simulate_en": "Do not generate rule dates,Sponsored volumes or onboarding counts as replacements.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/sponsored_node_descriptives.csv",
@@ -218,11 +218,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-04",
-    "event_cn": "银行或交易商会员被降级、出现亏损或信用恶化，尚未确认违约。",
+    "event_cn": "A bank or dealer member is downgraded, reports losses, or deteriorates in credit without a confirmed default.",
     "event_en": "A bank or dealer member is downgraded, reports losses, or deteriorates in credit without a confirmed default.",
-    "mechanism_cn": "会员违约风险上升，增加风险监测和违约管理准备需求；实际违约另归 GSD-06。",
+    "mechanism_cn": "Higher member default risk increases surveillance and default-management preparedness; an actual default routes to GSD-06.",
     "mechanism_en": "Higher member default risk increases surveillance and default-management preparedness; an actual default routes to GSD-06.",
-    "process_cn": "FICC 会员信用监测及违约管理准备。",
+    "process_cn": "FICC member credit surveillance and default-management preparedness.",
     "process_en": "FICC member credit surveillance and default-management preparedness.",
     "empirical_mapping": [
       {
@@ -232,7 +232,7 @@
           "FICC-GSD-06"
         ],
         "action": {
-          "CN": "按示例拆分信用恶化与实际违约；不再把降级直接写成共同分摊损失。",
+          "CN": "Split credit deterioration from actual default; a downgrade does not directly imply mutualized losses.",
           "EN": "Split credit deterioration from actual default; a downgrade does not directly imply mutualized losses."
         },
         "validation_transfer": "split_event_stages"
@@ -256,13 +256,13 @@
         "boundary": "Facts apply only to named event/process; index-only/adjacent cases are not full chain validation."
       }
     ],
-    "real_steps_cn": "保留真实宏观信用利差和已核实事件；按具名实体区分信用恶化和实际违约。",
+    "real_steps_cn": "Retain observed macro credit spreads and verified events; distinguish named-entity deterioration from actual default.",
     "real_steps_en": "Retain observed macro credit spreads and verified events; distinguish named-entity deterioration from actual default.",
-    "missing_steps_cn": "历史会员身份、具名降级/亏损、监测决定及追加措施；Baa并非某会员信用事件。",
+    "missing_steps_cn": "Dated memberships,named downgrades/losses,surveillance decisions and risk actions; Baa is not a member event.",
     "missing_steps_en": "Dated memberships,named downgrades/losses,surveillance decisions and risk actions; Baa is not a member event.",
-    "do_not_simulate_cn": "不能随机生成真实会员评级、Watch List或风控决定来声称验证信用传导。",
+    "do_not_simulate_cn": "Do not fabricate member ratings,watch-list entries or risk decisions as validation.",
     "do_not_simulate_en": "Do not fabricate member ratings,watch-list entries or risk decisions as validation.",
-    "permissible_simulation_cn": "先定义具名会员和可解释决策规格；之后只能模拟假设风控措施的下游资源影响，不能验证是否真实触发。",
+    "permissible_simulation_cn": "First define named members and a defensible decision specification; then only conditional downstream resource effects could be simulated, not actual triggering.",
     "permissible_simulation_en": "First define named members and a defensible decision specification; then only conditional downstream resource effects could be simulated, not actual triggering.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/event_test_summary.csv",
@@ -281,11 +281,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-06",
-    "event_cn": "GSD 清算会员实际违约或 FICC 宣布停止为其提供服务。",
+    "event_cn": "A GSD clearing member actually defaults or FICC ceases to act for it.",
     "event_en": "A GSD clearing member actually defaults or FICC ceases to act for it.",
-    "mechanism_cn": "FICC 按违约程序动用违约会员资源；剩余缺口才按损失分摊规则处理，可能涉及存续会员清算基金。",
+    "mechanism_cn": "FICC applies the defaulting member's resources; any remaining shortfall is handled under loss-allocation rules and may involve surviving members' Clearing Fund deposits.",
     "mechanism_en": "FICC applies the defaulting member's resources; any remaining shortfall is handled under loss-allocation rules and may involve surviving members' Clearing Fund deposits.",
-    "process_cn": "GSD 损失分摊与清算基金互助机制。",
+    "process_cn": "GSD loss allocation and Clearing Fund mutualization.",
     "process_en": "GSD loss allocation and Clearing Fund mutualization.",
     "empirical_mapping": [
       {
@@ -295,7 +295,7 @@
           "FICC-GSD-06"
         ],
         "action": {
-          "CN": "按示例拆分信用恶化与实际违约；不再把降级直接写成共同分摊损失。",
+          "CN": "Split credit deterioration from actual default; a downgrade does not directly imply mutualized losses.",
           "EN": "Split credit deterioration from actual default; a downgrade does not directly imply mutualized losses."
         },
         "validation_transfer": "split_event_stages"
@@ -319,13 +319,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "实际违约事实及公开处置案例保留；PQD总资源只作真实总量背景。",
+    "real_steps_cn": "Retain actual default facts/public close-out accounts; use aggregatePQD resources only as real scale context.",
     "real_steps_en": "Retain actual default facts/public close-out accounts; use aggregatePQD resources only as real scale context.",
-    "missing_steps_cn": "违约会员组合、专属资源使用、真实平仓损失、分摊次序和剩余缺口。",
+    "missing_steps_cn": "Defaulter portfolio,own resources used,real close-out losses,allocation sequence and residual shortfall.",
     "missing_steps_en": "Defaulter portfolio,own resources used,real close-out losses,allocation sequence and residual shortfall.",
-    "do_not_simulate_cn": "不重生成违约事件，不将总清算基金当成违约会员自有资源。",
+    "do_not_simulate_cn": "Do not regenerate the default event or treat aggregate clearing-fund resources as the defaulter's own.",
     "do_not_simulate_en": "Do not regenerate the default event or treat aggregate clearing-fund resources as the defaulter's own.",
-    "permissible_simulation_cn": "仅对不可得的专属资源和损失比例做敏感性/守恒实验；保留真实事件与可比公开总量。",
+    "permissible_simulation_cn": "Run sensitivity/conservation experiments only for unavailable member resources/loss fractions while retaining actual events and compatible public aggregates.",
     "permissible_simulation_en": "Run sensitivity/conservation experiments only for unavailable member resources/loss fractions while retaining actual events and compatible public aggregates.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -342,11 +342,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-MBSD-01",
-    "event_cn": "房贷利率骤变或 MBS 利差扩大。",
+    "event_cn": "Mortgage rates jump or MBS spreads widen.",
     "event_en": "Mortgage rates jump or MBS spreads widen.",
-    "mechanism_cn": "TBA 价格波动改变会员头寸的盯市价值，带动变动保证金和保证金要求变化。",
+    "mechanism_cn": "TBA price swings change marked-to-market positions and affect variation margin and margin requirements.",
     "mechanism_en": "TBA price swings change marked-to-market positions and affect variation margin and margin requirements.",
-    "process_cn": "MBSD 保证金及变动保证金。",
+    "process_cn": "MBSD margin and variation margin.",
     "process_en": "MBSD margin and variation margin.",
     "empirical_mapping": [
       {
@@ -355,7 +355,7 @@
           "FICC-MBSD-01"
         ],
         "action": {
-          "CN": "相似，按示例保留 TBA 价格到保证金；保留代理及检验限制。",
+          "CN": "Aligned to TBA prices and margin; retain proxy and test limitations.",
           "EN": "Aligned to TBA prices and margin; retain proxy and test limitations."
         },
         "validation_transfer": "same_specification"
@@ -394,13 +394,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "直接使用真实房贷/国债利率代理和MBSD VM；保留n=22、ρ=0.150不显著的结果。",
+    "real_steps_cn": "Use observed mortgage/Treasury proxy and MBSD VM; retain n=22,rho0.150 and inconclusive evidence.",
     "real_steps_en": "Use observed mortgage/Treasury proxy and MBSD VM; retain n=22,rho0.150 and inconclusive evidence.",
-    "missing_steps_cn": "真实TBA价格、MBS OAS及会员组合解释仍未齐；这不要求重生成现有代理及VM。",
+    "missing_steps_cn": "TrueTBA prices,MBSOAS and member books remain incomplete; that doesnot call for replacing observed proxies/VM.",
     "missing_steps_en": "TrueTBA prices,MBSOAS and member books remain incomplete; that doesnot call for replacing observed proxies/VM.",
-    "do_not_simulate_cn": "不生成MBS冲击和VM来替代已有真实序列，也不把代理称成真实OAS。",
+    "do_not_simulate_cn": "Do not replace observed proxies/VM with synthetic MBS shocks/VM or relabel the proxy as actualOAS.",
     "do_not_simulate_en": "Do not replace observed proxies/VM with synthetic MBS shocks/VM or relabel the proxy as actualOAS.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -421,11 +421,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "FICC-GSD-08",
-    "event_cn": "承担 GSD 结算职能的清算银行出现运营或信用问题。",
+    "event_cn": "A clearing bank performing a GSD settlement role has an operational or credit problem.",
     "event_en": "A clearing bank performing a GSD settlement role has an operational or credit problem.",
-    "mechanism_cn": "经该银行完成的证券交收与 Fedwire 付款无法按时衔接，使对应 GSD 结算受阻。",
+    "mechanism_cn": "Securities delivery and Fedwire payment through that bank cannot complete on time, interrupting the affected GSD settlement.",
     "mechanism_en": "Securities delivery and Fedwire payment through that bank cannot complete on time, interrupting the affected GSD settlement.",
-    "process_cn": "GSD 经清算银行进行的证券结算。",
+    "process_cn": "GSD securities settlement via clearing banks.",
     "process_en": "GSD securities settlement via clearing banks.",
     "empirical_mapping": [
       {
@@ -435,7 +435,7 @@
           "TEAM-FICC-02"
         ],
         "action": {
-          "CN": "清算银行分支按示例 GSD-08；会员或供应商分支另保留。旧编号让给实际违约。",
+          "CN": "Align the clearing-bank branch to GSD-08; retain member/vendor operations separately. Reference GSD-06 means actual default.",
           "EN": "Align the clearing-bank branch to GSD-08; retain member/vendor operations separately. Reference GSD-06 means actual default."
         },
         "validation_transfer": "split_actor_roles"
@@ -459,13 +459,13 @@
         "boundary": "Do not convert combined systems or trailing12month counts into service-specific daily outages."
       }
     ],
-    "real_steps_cn": "保留ICBC事件、国债市场及BNY已证实事实，以及注明范围的PQD运营披露。",
+    "real_steps_cn": "Keep verified ICBC/Treasury/BNY facts and correctly scoped operational disclosures.",
     "real_steps_en": "Keep verified ICBC/Treasury/BNY facts and correctly scoped operational disclosures.",
-    "missing_steps_cn": "该银行在特定GSD交收中的角色、实际受阻的证券/资金腿和时点。",
+    "missing_steps_cn": "Verified bank role in specificGSD settlement,affected securities/cash legs and timing.",
     "missing_steps_en": "Verified bank role in specificGSD settlement,affected securities/cash legs and timing.",
-    "do_not_simulate_cn": "不把ICBC/BNY市场事件或共享系统指标改写成已观察到的GSD故障。",
+    "do_not_simulate_cn": "Do not recast ICBC/BNY market facts or shared-system measures as observed GSD failure.",
     "do_not_simulate_en": "Do not recast ICBC/BNY market facts or shared-system measures as observed GSD failure.",
-    "permissible_simulation_cn": "只在显式假设的清算银行依赖和双腿时序下检验阻断/恢复机制；事件事实不生成。",
+    "permissible_simulation_cn": "Test blocking/recovery only under explicitly hypothetical bank dependencies and two-leg timing; actual event facts are not generated.",
     "permissible_simulation_en": "Test blocking/recovery only under explicitly hypothetical bank dependencies and two-leg timing; actual event facts are not generated.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -482,11 +482,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-FICC-01",
-    "event_cn": "CME、ICE 等竞争对手推出国债清算服务、功能或客户接入。",
+    "event_cn": "A competitor such as CME or ICE launches Treasury clearing services, features, or onboarding.",
     "event_en": "A competitor such as CME or ICE launches Treasury clearing services, features, or onboarding.",
-    "mechanism_cn": "同一客户群可选择其他服务；只有客户迁移或可比业务量证据才能判断 FICC 份额变化。",
+    "mechanism_cn": "Customers may choose competing services; migration or comparable volume evidence is needed to assess changes in FICC share.",
     "mechanism_en": "Customers may choose competing services; migration or comparable volume evidence is needed to assess changes in FICC share.",
-    "process_cn": "GSD 新增业务获取与竞争地位。",
+    "process_cn": "GSD new-business acquisition and competitive position.",
     "process_en": "GSD new-business acquisition and competitive position.",
     "empirical_mapping": [
       {
@@ -495,7 +495,7 @@
           "TEAM-FICC-01"
         ],
         "action": {
-          "CN": "不同机制且不冲突，保留竞争链；新 GSD-05 专指 GCF 履约。",
+          "CN": "Retain competition as a separate extension; reference GSD-05 concerns GCF obligations.",
           "EN": "Retain competition as a separate extension; reference GSD-05 concerns GCF obligations."
         },
         "validation_transfer": "unrun_outcome"
@@ -512,13 +512,13 @@
         "boundary": "Facts apply only to named event/process; index-only/adjacent cases are not full chain validation."
       }
     ],
-    "real_steps_cn": "已有真实竞争者审批/服务公告；继续保留原始证据。",
+    "real_steps_cn": "Actual competitor approval/service announcements already exist and remain evidence.",
     "real_steps_en": "Actual competitor approval/service announcements already exist and remain evidence.",
-    "missing_steps_cn": "同口径竞争者实际业务量、客户迁移及市场份额。",
+    "missing_steps_cn": "Comparable competitor activity,customer migration and market shares.",
     "missing_steps_en": "Comparable competitor activity,customer migration and market shares.",
-    "do_not_simulate_cn": "不能随机生成迁移客户和份额，再声称竞争导致真实业务流失。",
+    "do_not_simulate_cn": "Do not fabricate migrating clients/shares and claim actual business loss.",
     "do_not_simulate_en": "Do not fabricate migrating clients/shares and claim actual business loss.",
-    "permissible_simulation_cn": "先补可比服务与客户选择规格；如做假设份额情景，只能展示算术敏感性，不属于该链的实证检验。",
+    "permissible_simulation_cn": "First specify comparable services/customer-choice model; assumed share scenarios could only illustrate arithmetic sensitivity,not empirically test the chain.",
     "permissible_simulation_en": "First specify comparable services/customer-choice model; assumed share scenarios could only illustrate arithmetic sensitivity,not empirically test the chain.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -534,11 +534,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-FICC-02",
-    "event_cn": "GSD 会员或其供应商发生网络攻击或系统故障。",
+    "event_cn": "A GSD member or its vendor suffers a cyberattack or system outage.",
     "event_en": "A GSD member or its vendor suffers a cyberattack or system outage.",
-    "mechanism_cn": "若故障确实影响该会员的 GSD 连接、提交或履约能力，交易提交或结算可能延迟。",
+    "mechanism_cn": "If the incident impairs that member's GSD connection, submissions, or obligations, trade submission or settlement may be delayed.",
     "mechanism_en": "If the incident impairs that member's GSD connection, submissions, or obligations, trade submission or settlement may be delayed.",
-    "process_cn": "GSD 会员交易提交及结算；银行结算通道问题另归 GSD-08。",
+    "process_cn": "GSD member submissions and settlement; clearing-bank disruptions route separately to GSD-08.",
     "process_en": "GSD member submissions and settlement; clearing-bank disruptions route separately to GSD-08.",
     "empirical_mapping": [
       {
@@ -548,7 +548,7 @@
           "TEAM-FICC-02"
         ],
         "action": {
-          "CN": "清算银行分支按示例 GSD-08；会员或供应商分支另保留。旧编号让给实际违约。",
+          "CN": "Align the clearing-bank branch to GSD-08; retain member/vendor operations separately. Reference GSD-06 means actual default.",
           "EN": "Align the clearing-bank branch to GSD-08; retain member/vendor operations separately. Reference GSD-06 means actual default."
         },
         "validation_transfer": "split_actor_roles"
@@ -572,13 +572,13 @@
         "boundary": "Do not convert combined systems or trailing12month counts into service-specific daily outages."
       }
     ],
-    "real_steps_cn": "复用具名网络事件及原始时间，不重生成新闻和事故频次。",
+    "real_steps_cn": "Reuse named incident facts/timing; do not generate replacement news or frequencies.",
     "real_steps_en": "Reuse named incident facts/timing; do not generate replacement news or frequencies.",
-    "missing_steps_cn": "会员/供应商到GSD依赖、受损指令、业务队列和恢复。",
+    "missing_steps_cn": "Member/vendor-to-GSDdependencies,impaired instructions,queues and recovery.",
     "missing_steps_en": "Member/vendor-to-GSDdependencies,impaired instructions,queues and recovery.",
-    "do_not_simulate_cn": "不以漏洞计数、行业事故或共享PQD字段证明GSD暴露。",
+    "do_not_simulate_cn": "Do not use vulnerability counts,industry incidents or sharedPQDfields to proveGSDexposure.",
     "do_not_simulate_en": "Do not use vulnerability counts,industry incidents or sharedPQDfields to proveGSDexposure.",
-    "permissible_simulation_cn": "只模拟显式假设暴露下的缺失提交/交收队列；保留现实事件与适用范围，并与GSD08根因去重。",
+    "permissible_simulation_cn": "Simulate only missing submission/settlement queues conditional on explicit assumed exposure; retain actual facts and deduplicate linkedGSD08root causes.",
     "permissible_simulation_en": "Simulate only missing submission/settlement queues conditional on explicit assumed exposure; retain actual facts and deduplicate linkedGSD08root causes.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -595,11 +595,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-FICC-03",
-    "event_cn": "GSE 托管、私有化或机构 MBS 担保安排出现实质变化。",
+    "event_cn": "A substantive change occurs in GSE conservatorship, privatization, or agency-MBS guarantees.",
     "event_en": "A substantive change occurs in GSE conservatorship, privatization, or agency-MBS guarantees.",
-    "mechanism_cn": "担保预期或交易约定变化可能改变机构 MBS 定价和 TBA 活动，进而影响 MBSD 清算及风险参数。",
+    "mechanism_cn": "Changes in guarantee expectations or trading conventions may alter agency-MBS pricing and TBA activity, affecting MBSD clearing and risk parameters.",
     "mechanism_en": "Changes in guarantee expectations or trading conventions may alter agency-MBS pricing and TBA activity, affecting MBSD clearing and risk parameters.",
-    "process_cn": "MBSD TBA 清算活动及相关风险参数。",
+    "process_cn": "MBSD TBA clearing activity and related risk parameters.",
     "process_en": "MBSD TBA clearing activity and related risk parameters.",
     "empirical_mapping": [
       {
@@ -608,7 +608,7 @@
           "TEAM-FICC-03"
         ],
         "action": {
-          "CN": "保留 GSE 改革；示例 MBSD-02 是池交付失败，不能按同号替换。",
+          "CN": "Retain GSE reform; reference MBSD-02 concerns pool-delivery fails, a different mechanism.",
           "EN": "Retain GSE reform; reference MBSD-02 concerns pool-delivery fails, a different mechanism."
         },
         "validation_transfer": "unrun_outcome"
@@ -636,13 +636,13 @@
         "boundary": "Agency/TBA activity cannot substitute for an undefined conservatorship-exit/privatization event."
       }
     ],
-    "real_steps_cn": "真实UMBS及改革材料、已有MBSD活动量保留。",
+    "real_steps_cn": "Retain actualUMBS/reform materials and observedMBSDactivity.",
     "real_steps_en": "Retain actualUMBS/reform materials and observedMBSDactivity.",
-    "missing_steps_cn": "明确适用的改革节点、正式TRACE数据访问/导出与对应MBSD反应。",
+    "missing_steps_cn": "A defined applicable reform node,authorizedTRACEdata/export and correspondingMBSDresponse.",
     "missing_steps_en": "A defined applicable reform node,authorizedTRACEdata/export and correspondingMBSDresponse.",
-    "do_not_simulate_cn": "不能生成未发生改革、担保变化或随机TRACE交易来填充真实事件史。",
+    "do_not_simulate_cn": "Do not fabricate unrealized reforms,guarantee changes orTRACEtrades as history.",
     "do_not_simulate_en": "Do not fabricate unrealized reforms,guarantee changes orTRACEtrades as history.",
-    "permissible_simulation_cn": "先固定结构假设和改革事件定义；没有规格前不以随机数据宣布检验。",
+    "permissible_simulation_cn": "Fix the structural assumptions/event definition first; without a specification,no random-data test should be declared.",
     "permissible_simulation_en": "Fix the structural assumptions/event definition first; without a specification,no random-data test should be declared.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -659,11 +659,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-NSCC-01",
-    "event_cn": "股市急跌或价格剧烈波动。",
+    "event_cn": "A sharp equity selloff or large price swings.",
     "event_en": "A sharp equity selloff or large price swings.",
-    "mechanism_cn": "每日盯市现金流大幅变化，会员需要当日调动更多现金。",
+    "mechanism_cn": "Daily mark-to-market payments change sharply, requiring members to move more cash that day.",
     "mechanism_en": "Daily mark-to-market payments change sharply, requiring members to move more cash that day.",
-    "process_cn": "NSCC 变动保证金。",
+    "process_cn": "NSCC variation margin.",
     "process_en": "NSCC variation margin.",
     "empirical_mapping": [
       {
@@ -672,7 +672,7 @@
           "ECS-NSCC-01"
         ],
         "action": {
-          "CN": "与示例股市波动到 VM 相同，采用其编号与流程。",
+          "CN": "Align equity volatility to VM using the reference ID and process.",
           "EN": "Align equity volatility to VM using the reference ID and process."
         },
         "validation_transfer": "same_specification"
@@ -707,13 +707,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "直接使用真实VIX和NSCC VM，保留ρ=0.081及原统计限制。",
+    "real_steps_cn": "Use actualVIX/NSCCVM and retain rho0.081 and original limitations.",
     "real_steps_en": "Use actualVIX/NSCCVM and retain rho0.081 and original limitations.",
-    "missing_steps_cn": "会员日内资金网络不在当前季度规格内；无须为已有VM重新造数据。",
+    "missing_steps_cn": "Intraday member funding networks are outside the current quarterlyspec; no replacementVMdata are needed.",
     "missing_steps_en": "Intraday member funding networks are outside the current quarterlyspec; no replacementVMdata are needed.",
-    "do_not_simulate_cn": "撤下用于重复同一VM传导规格的全合成股价/头寸/VM例子。",
+    "do_not_simulate_cn": "Retire all-synthetic price/position/VM examples as substitutes for this observedVMspec.",
     "do_not_simulate_en": "Retire all-synthetic price/position/VM examples as substitutes for this observedVMspec.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -734,11 +734,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-NSCC-02",
-    "event_cn": "短期融资紧张，券商筹资成本上升。",
+    "event_cn": "Short-term funding tightens and brokers face higher funding costs.",
     "event_en": "Short-term funding tightens and brokers face higher funding costs.",
-    "mechanism_cn": "券商可用于每日付款的现金减少，变动保证金和结算付款更难筹集。",
+    "mechanism_cn": "Brokers have less spare cash for daily payments, making variation margin and settlement payments harder to fund.",
     "mechanism_en": "Brokers have less spare cash for daily payments, making variation margin and settlement payments harder to fund.",
-    "process_cn": "NSCC 变动保证金和流动性。",
+    "process_cn": "NSCC variation margin and liquidity.",
     "process_en": "NSCC variation margin and liquidity.",
     "empirical_mapping": [
       {
@@ -747,7 +747,7 @@
           "ECS-NSCC-02"
         ],
         "action": {
-          "CN": "按示例定位 VM 和流动性；旧 IM 比例通过不等于新目标已通过。",
+          "CN": "Align to VM and liquidity; a legacy IM-ratio pass does not validate the revised target.",
           "EN": "Align to VM and liquidity; a legacy IM-ratio pass does not validate the revised target."
         },
         "validation_transfer": "target_changed"
@@ -782,13 +782,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "新目录要求VM/流动性，真实融资信号和VM已有23季配对，可按明确新规格重跑/报告；不能继承旧IM通过。",
+    "real_steps_cn": "For revisedVM/liquidity target,real funding/VMpairs already exist for23quarters; analyze under an explicit specification,without inheriting anIM-ratio pass.",
     "real_steps_en": "For revisedVM/liquidity target,real funding/VMpairs already exist for23quarters; analyze under an explicit specification,without inheriting anIM-ratio pass.",
-    "missing_steps_cn": "真实会员未付款、可动用现金及日内资金时间仍缺；不影响现有VM代理分析使用真实数据。",
+    "missing_steps_cn": "Member unpaid payments,availablecash and intraday timing remain absent; observedVMproxy analysis stays real.",
     "missing_steps_en": "Member unpaid payments,availablecash and intraday timing remain absent; observedVMproxy analysis stays real.",
-    "do_not_simulate_cn": "不生成SOFR、VM或IM来取代现有数据；数据不显著时保留结论。",
+    "do_not_simulate_cn": "Do not generateSOFR/VM/IMreplacement observations; retain inconclusive findings.",
     "do_not_simulate_en": "Do not generateSOFR/VM/IMreplacement observations; retain inconclusive findings.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -809,11 +809,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-NSCC-03",
-    "event_cn": "市场股票成交量异常激增。",
+    "event_cn": "Equity-market trading volume surges.",
     "event_en": "Equity-market trading volume surges.",
-    "mechanism_cn": "交付需求和证券可得性压力加大，可能留下更多尚未完成交收的头寸。",
+    "mechanism_cn": "Higher delivery demand and securities-availability pressures may leave more positions undelivered.",
     "mechanism_en": "Higher delivery demand and securities-availability pressures may leave more positions undelivered.",
-    "process_cn": "NSCC CNS 证券交收及未交割余额。",
+    "process_cn": "NSCC CNS settlement and outstanding fails.",
     "process_en": "NSCC CNS settlement and outstanding fails.",
     "empirical_mapping": [
       {
@@ -822,7 +822,7 @@
           "ECS-NSCC-03"
         ],
         "action": {
-          "CN": "与示例成交量到 CNS 失败相似，改号；FTD 仍是未交割余额。",
+          "CN": "Align volume to CNS fails and renumber; FTD remains an outstanding balance.",
           "EN": "Align volume to CNS fails and renumber; FTD remains an outstanding balance."
         },
         "validation_transfer": "same_specification"
@@ -865,13 +865,13 @@
         "boundary": "Do notsumdailystockvalues as newlyfailedflow."
       }
     ],
-    "real_steps_cn": "真实Cboe成交量和SEC CNS未交割余额已匹配，已有413周HAC分析。",
+    "real_steps_cn": "ActualCboevolume andSECCNSFTDbalances already aligned with413-weekHACanalysis.",
     "real_steps_en": "ActualCboevolume andSECCNSFTDbalances already aligned with413-weekHACanalysis.",
-    "missing_steps_cn": "证券可得性、容量和其他混杂是解释限制，不是生成FTD的理由。",
+    "missing_steps_cn": "Securityavailability,capacity andconfounders are explanationlimits,not reasons to generateFTD.",
     "missing_steps_en": "Securityavailability,capacity andconfounders are explanationlimits,not reasons to generateFTD.",
-    "do_not_simulate_cn": "不生成成交量或FTD替换现有实际记录。",
+    "do_not_simulate_cn": "Do notgeneratevolume/FTDreplacements.",
     "do_not_simulate_en": "Do notgeneratevolume/FTDreplacements.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/equity_volume_ftd_hac.json",
@@ -892,11 +892,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-SET-01",
-    "event_cn": "结算周期缩短或交易时段延长，例如 T+1、T+0 或 24x5。",
+    "event_cn": "A shorter settlement cycle or longer trading hours, such as T+1, T+0, or 24x5.",
     "event_en": "A shorter settlement cycle or longer trading hours, such as T+1, T+0, or 24x5.",
-    "mechanism_cn": "处理、确认和筹资窗口变化，迟到或手工步骤可能成为瓶颈；是否增加失败须看实际结果。",
+    "mechanism_cn": "Changed processing, affirmation, and funding windows may make late or manual steps bottlenecks; any increase in fails requires evidence.",
     "mechanism_en": "Changed processing, affirmation, and funding windows may make late or manual steps bottlenecks; any increase in fails requires evidence.",
-    "process_cn": "NSCC 与 DTC 结算；分别记录 CNS 和非 CNS 结果。",
+    "process_cn": "NSCC and DTC settlement; retain separate CNS and non-CNS outcomes.",
     "process_en": "NSCC and DTC settlement; retain separate CNS and non-CNS outcomes.",
     "empirical_mapping": [
       {
@@ -905,7 +905,7 @@
           "ECS-SET-01"
         ],
         "action": {
-          "CN": "与旧 DTC-01 合并事件链，NSCC 结果单独保留；不预设失败增加。",
+          "CN": "Merge the shared event with legacy DTC-01, retaining a separate NSCC outcome; do not presume rising fails.",
           "EN": "Merge the shared event with legacy DTC-01, retaining a separate NSCC outcome; do not presume rising fails."
         },
         "validation_transfer": "merged_separate_outcomes"
@@ -916,7 +916,7 @@
           "ECS-SET-01"
         ],
         "action": {
-          "CN": "并入共同制度事件链，但 DTC 非 CNS 结果不与 NSCC 混合。",
+          "CN": "Merge the rule-change event while retaining the separate DTC non-CNS outcome.",
           "EN": "Merge the rule-change event while retaining the separate DTC non-CNS outcome."
         },
         "validation_transfer": "merged_separate_outcomes"
@@ -948,13 +948,13 @@
         "boundary": "Isolatedsnapshots,notthecontinuous3-monthbefore/afterhistory; CNSandnon-CNSdistinct."
       }
     ],
-    "real_steps_cn": "实施日期和真实首日/已有月度快照继续直接使用；NSCC与DTC结果分开。",
+    "real_steps_cn": "Useactualimplementationdate,firstdayresults andexistingmonthlysnapshots,separatingNSCC/DTC.",
     "real_steps_en": "Useactualimplementationdate,firstdayresults andexistingmonthlysnapshots,separatingNSCC/DTC.",
-    "missing_steps_cn": "连续前后月度失败率须继续找真实资料；不可得的流程步骤时长和容量是可模拟部分。",
+    "missing_steps_cn": "Continuouspre/postmonthlyfailrates requirefurtherrealcollection; unavailableprocessingstage durations/capacitycanbesimulated.",
     "missing_steps_en": "Continuouspre/postmonthlyfailrates requirefurtherrealcollection; unavailableprocessingstage durations/capacitycanbesimulated.",
-    "do_not_simulate_cn": "不造月度历史失败率、实施日期或首日观察；不能预设T+1必然增加失败。",
+    "do_not_simulate_cn": "Donotfabricatemonthlyfailhistory,implementationdate orfirstdayobservations;donotassumeinevitableT+1failincrease.",
     "do_not_simulate_en": "Donotfabricatemonthlyfailhistory,implementationdate orfirstdayobservations;donotassumeinevitableT+1failincrease.",
-    "permissible_simulation_cn": "仅改变缺失的内部确认/处理/筹资窗口与步骤耗时，检验给定窗口下队列；不将模拟当真实T+1事件研究。",
+    "permissible_simulation_cn": "Varyonlymissinginternalconfirmation/processing/fundingwindows andlatencies;testconditionalqueues,notanactualT+1eventstudy.",
     "permissible_simulation_en": "Varyonlymissinginternalconfirmation/processing/fundingwindows andlatencies;testconditionalqueues,notanactualT+1eventstudy.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -971,11 +971,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-NSCC-06",
-    "event_cn": "NSCC 清算会员实际违约或 NSCC 停止为其提供服务。",
+    "event_cn": "An NSCC clearing member actually defaults or NSCC ceases to act for it.",
     "event_en": "An NSCC clearing member actually defaults or NSCC ceases to act for it.",
-    "mechanism_cn": "NSCC 处理该会员未平仓 CNS 多空头寸，面临买入及平仓期间的市场价格风险。",
+    "mechanism_cn": "NSCC closes out the member's open CNS long and short positions, facing market-price risk during buy-ins and liquidation.",
     "mechanism_en": "NSCC closes out the member's open CNS long and short positions, facing market-price risk during buy-ins and liquidation.",
-    "process_cn": "NSCC 停止服务后的 CNS 平仓。",
+    "process_cn": "NSCC CNS close-out after ceasing to act.",
     "process_en": "NSCC CNS close-out after ceasing to act.",
     "empirical_mapping": [
       {
@@ -985,7 +985,7 @@
           "ECS-NSCC-06"
         ],
         "action": {
-          "CN": "保留违约前信用链；实际违约按示例 CNS 平仓链。",
+          "CN": "Retain pre-default credit risk; align actual default to the reference CNS close-out chain.",
           "EN": "Retain pre-default credit risk; align actual default to the reference CNS close-out chain."
         },
         "validation_transfer": "split_event_stages"
@@ -1009,13 +1009,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "实际违约与公开CNS处置事实不重生成，PQD总量仍为真实背景。",
+    "real_steps_cn": "Keepactualdefault/publicCNScloseoutfacts andrealaggregatePQDcontext.",
     "real_steps_en": "Keepactualdefault/publicCNScloseoutfacts andrealaggregatePQDcontext.",
-    "missing_steps_cn": "违约会员的CNS多空、买入成交价格、逐笔平仓时点及成本。",
+    "missing_steps_cn": "DefaultermemberCNSlong/shortpositions,buy-inprices,closeouttimestamps/costs.",
     "missing_steps_en": "DefaultermemberCNSlong/shortpositions,buy-inprices,closeouttimestamps/costs.",
-    "do_not_simulate_cn": "不随机生成实际违约历史或把全市场头寸当成该会员的CNS簿。",
+    "do_not_simulate_cn": "Donotgenerateactualdefaulthistory orassignamarketaggregateasthedefaulterCNSbook.",
     "do_not_simulate_en": "Donotgenerateactualdefaulthistory orassignamarketaggregateasthedefaulterCNSbook.",
-    "permissible_simulation_cn": "只模拟缺失头寸构成与平仓时延/滑点的条件影响；方向/守恒检查不等于真实损失验证。",
+    "permissible_simulation_cn": "Simulateonlyunavailablebookcomposition andconditionaldelay/slippageeffects;direction/conservationchecksarenotreal-lossvalidation.",
     "permissible_simulation_en": "Simulateonlyunavailablebookcomposition andconditionaldelay/slippageeffects;direction/conservationchecksarenotreal-lossvalidation.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -1032,11 +1032,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-DTC-02",
-    "event_cn": "DTC 结算银行出现融资、信用或运营问题。",
+    "event_cn": "A DTC settling bank has a funding, credit, or operational problem.",
     "event_en": "A DTC settling bank has a funding, credit, or operational problem.",
-    "mechanism_cn": "若该银行拒绝或无法通过 Fedwire 完成汇总净额支付，其所代表参与者的日终资金结算不能按时完成。",
+    "mechanism_cn": "If the bank refuses or fails to settle its aggregate net-net balance over Fedwire, end-of-day money settlement cannot complete on time for the participants it represents.",
     "mechanism_en": "If the bank refuses or fails to settle its aggregate net-net balance over Fedwire, end-of-day money settlement cannot complete on time for the participants it represents.",
-    "process_cn": "DTC 结算银行日终资金结算。",
+    "process_cn": "DTC settling-bank money settlement.",
     "process_en": "DTC settling-bank money settlement.",
     "empirical_mapping": [
       {
@@ -1045,7 +1045,7 @@
           "ECS-DTC-02"
         ],
         "action": {
-          "CN": "按结算银行付款链改写；删除 DTC 必须补缺口的断言，须先证实银行角色。",
+          "CN": "Align to settling-bank payments; remove automatic DTC gap-funding claims and verify the bank role first.",
           "EN": "Align to settling-bank payments; remove automatic DTC gap-funding claims and verify the bank role first."
         },
         "validation_transfer": "scope_changed"
@@ -1084,13 +1084,13 @@
         "boundary": "Facts apply only to named event/process; index-only/adjacent cases are not full chain validation."
       }
     ],
-    "real_steps_cn": "真实CP/国库券融资背景与已核对公告保留；旧ECS-DTC04事件筛查失败结果保留。",
+    "real_steps_cn": "RetainactualCP/billfundingbackgroundandnotices;keepfailedlegacysignaltest.",
     "real_steps_en": "RetainactualCP/billfundingbackgroundandnotices;keepfailedlegacysignaltest.",
-    "missing_steps_cn": "真实结算银行/参与者映射、汇总净额、拒绝付款/确认时点及日终未付额。",
+    "missing_steps_cn": "Actualbank/participantmapping,net-netbalances,refusal/acknowledgementtimesandunpaidsettlement.",
     "missing_steps_en": "Actualbank/participantmapping,net-netbalances,refusal/acknowledgementtimesandunpaidsettlement.",
-    "do_not_simulate_cn": "不生成融资利率或声称宏观利差证明具体DTC银行拒付。",
+    "do_not_simulate_cn": "DonotgenerateratesorclaimmacrospreadprovesanamedDTCbankrefusal.",
     "do_not_simulate_en": "DonotgenerateratesorclaimmacrospreadprovesanamedDTCbankrefusal.",
-    "permissible_simulation_cn": "只对未知银行依赖、净额和确认截止门槛做条件模拟，生成映射明确是假设；不得生成真实银行身份。",
+    "permissible_simulation_cn": "Simulateonlyunknownbankdependency/balances/acknowledgementgates;generatedmapsareexplicitassumptions,notactualbankidentities.",
     "permissible_simulation_en": "Simulateonlyunknownbankdependency/balances/acknowledgementgates;generatedmapsareexplicitassumptions,notactualbankidentities.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/event_test_summary.csv",
@@ -1110,11 +1110,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "ECS-DTC-05",
-    "event_cn": "大型 DTC 参与者遭遇网络攻击或重大系统故障。",
+    "event_cn": "A large DTC participant suffers a cyber event or major system outage.",
     "event_en": "A large DTC participant suffers a cyber event or major system outage.",
-    "mechanism_cn": "参与者与 DTC 的连接或指令传输受损，使其账簿划转和结算受阻，可涉及参与者系统中断处理。",
+    "mechanism_cn": "Impaired participant connectivity or instruction transmission disrupts book-entry transfers and settlement, potentially invoking participant-system-disruption handling.",
     "mechanism_en": "Impaired participant connectivity or instruction transmission disrupts book-entry transfers and settlement, potentially invoking participant-system-disruption handling.",
-    "process_cn": "DTC 参与者系统中断及相关指令处理。",
+    "process_cn": "DTC participant system disruption and affected instructions.",
     "process_en": "DTC participant system disruption and affected instructions.",
     "empirical_mapping": [
       {
@@ -1124,7 +1124,7 @@
           "TEAM-ECS-08"
         ],
         "action": {
-          "CN": "参与者分支按示例 DTC-05；DTC 自身系统分支另保留。KEV 入库不证明暴露。",
+          "CN": "Align the participant branch to DTC-05 and retain DTC-owned system disruption separately. KEV additions do not establish exposure.",
           "EN": "Align the participant branch to DTC-05 and retain DTC-owned system disruption separately. KEV additions do not establish exposure."
         },
         "validation_transfer": "split_actor_roles"
@@ -1162,13 +1162,13 @@
         "boundary": "Facts apply only to named event/process; index-only/adjacent cases are not full chain validation."
       }
     ],
-    "real_steps_cn": "已有真实漏洞/供应商事故资料保留作线索，不能升级为DTC参与者已受影响。",
+    "real_steps_cn": "Keeprealvulnerability/providerrecordsasleadswithoutupgradingthemtoobservedDTCparticipantimpact.",
     "real_steps_en": "Keeprealvulnerability/providerrecordsasleadswithoutupgradingthemtoobservedDTCparticipantimpact.",
-    "missing_steps_cn": "具名参与者软件/连接依赖、真实攻击起止和受影响指令。",
+    "missing_steps_cn": "Namedparticipantsoftware/connectivitydependencies,actualattacktimesandaffectedinstructions.",
     "missing_steps_en": "Namedparticipantsoftware/connectivitydependencies,actualattacktimesandaffectedinstructions.",
-    "do_not_simulate_cn": "不随机生成真实攻击、会员名单、软件暴露或把KEV计数当发生率。",
+    "do_not_simulate_cn": "Donotfabricateactualattacks,memberships,softwareexposureoruseKEVcountsasincidentfrequency.",
     "do_not_simulate_en": "Donotfabricateactualattacks,memberships,softwareexposureoruseKEVcountsasincidentfrequency.",
-    "permissible_simulation_cn": "仅在明确假设的参与者连接中断下模拟指令积压/恢复；保留所有现实线索及未核实标记。",
+    "permissible_simulation_cn": "Simulateonlyinstructionqueues/recoveryunderexplicitassumedparticipantdisconnection;retainrealleadsandunverifiedflags.",
     "permissible_simulation_en": "Simulateonlyinstructionqueues/recoveryunderexplicitassumedparticipantdisconnection;retainrealleadsandunverifiedflags.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -1186,11 +1186,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-01",
-    "event_cn": "股市急跌或价格剧烈波动。",
+    "event_cn": "A sharp equity selloff or large price swings.",
     "event_en": "A sharp equity selloff or large price swings.",
-    "mechanism_cn": "头寸风险重估可能改变 Clearing Fund 要求，引发追加保证金需求。",
+    "mechanism_cn": "Reassessment of position risk may change Clearing Fund requirements and generate additional margin calls.",
     "mechanism_en": "Reassessment of position risk may change Clearing Fund requirements and generate additional margin calls.",
-    "process_cn": "NSCC Clearing Fund 追缴；区别于每日 VM 付款。",
+    "process_cn": "NSCC Clearing Fund calls, distinct from daily VM payments.",
     "process_en": "NSCC Clearing Fund calls, distinct from daily VM payments.",
     "empirical_mapping": [
       {
@@ -1199,7 +1199,7 @@
           "TEAM-ECS-01"
         ],
         "action": {
-          "CN": "IM 追缴与 VM 是不同流程，不冲突，单独保留。",
+          "CN": "Retain IM calls separately because they differ from VM payments.",
           "EN": "Retain IM calls separately because they differ from VM payments."
         },
         "validation_transfer": "same_specification"
@@ -1234,13 +1234,13 @@
         "boundary": "Real series remain real; broad market data do not identify a member, service dependency or failure."
       }
     ],
-    "real_steps_cn": "真实VIX、PQD追缴额和上季IM已形成22季配对，保留原ρ=0.195不显著结果。",
+    "real_steps_cn": "RealVIX,PQDcallsandprior-quarterIMform22pairs;retainrho0.195/inconclusiveevidence.",
     "real_steps_en": "RealVIX,PQDcallsandprior-quarterIMform22pairs;retainrho0.195/inconclusiveevidence.",
-    "missing_steps_cn": "会员级保证金公式不是当前总量检验的必需生成输入。",
+    "missing_steps_cn": "Membermarginformulaisnotarequiredsyntheticinputforthecurrentaggregateanalysis.",
     "missing_steps_en": "Membermarginformulaisnotarequiredsyntheticinputforthecurrentaggregateanalysis.",
-    "do_not_simulate_cn": "撤下用全合成波动率和保证金代替该已有数据检验的例子。",
+    "do_not_simulate_cn": "Retireall-syntheticvolatility/marginexamplesassubstitutesfortheexisting-dataanalysis.",
     "do_not_simulate_en": "Retireall-syntheticvolatility/marginexamplesassubstitutesfortheexisting-dataanalysis.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -1261,11 +1261,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-02",
-    "event_cn": "股市波动超过保证金模型覆盖预期。",
+    "event_cn": "Equity-market moves exceed the margin model's expected coverage.",
     "event_en": "Equity-market moves exceed the margin model's expected coverage.",
-    "mechanism_cn": "部分历史头寸损失超过模型所需保证金，产生回测突破并提示覆盖偏差。",
+    "mechanism_cn": "Losses on some historical positions exceed model-required margin, producing backtesting breaches that indicate coverage gaps.",
     "mechanism_en": "Losses on some historical positions exceed model-required margin, producing backtesting breaches that indicate coverage gaps.",
-    "process_cn": "NSCC 保证金模型覆盖及回测。",
+    "process_cn": "NSCC margin-model coverage and backtesting.",
     "process_en": "NSCC margin-model coverage and backtesting.",
     "empirical_mapping": [
       {
@@ -1274,7 +1274,7 @@
           "TEAM-ECS-02"
         ],
         "action": {
-          "CN": "回测覆盖是不同流程，保留；不把突破等同实际损失。",
+          "CN": "Retain backtesting coverage separately; breaches do not establish realized loss.",
           "EN": "Retain backtesting coverage separately; breaches do not establish realized loss."
         },
         "validation_transfer": "same_specification"
@@ -1302,13 +1302,13 @@
         "boundary": "Aggregates are not member-level cash, resources or payment records."
       }
     ],
-    "real_steps_cn": "真实VIX及PQD回测突破23季已有，保留区间跨零与过去12个月重叠限制。",
+    "real_steps_cn": "RealVIX/PQDbacktestbreachesexistfor23quarters;retaincross-zeroCIandtrailing12monthoverlap.",
     "real_steps_en": "RealVIX/PQDbacktestbreachesexistfor23quarters;retaincross-zeroCIandtrailing12monthoverlap.",
-    "missing_steps_cn": "更细持仓/模型归因未齐，但不能改造原突破数。",
+    "missing_steps_cn": "Detailedbook/modelattributionremainsabsentbutdoesnotjustifyreplacingbreachcounts.",
     "missing_steps_en": "Detailedbook/modelattributionremainsabsentbutdoesnotjustifyreplacingbreachcounts.",
-    "do_not_simulate_cn": "不生成回测突破数来取得更好的相关性或更多季度。",
+    "do_not_simulate_cn": "Donotgeneratebreachcountstoimprovecorrelationorexpandhistoricalquarters.",
     "do_not_simulate_en": "Donotgeneratebreachcountstoimprovecorrelationorexpandhistoricalquarters.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/quarterly_test_results.csv",
@@ -1328,11 +1328,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-03",
-    "event_cn": "股票成交量异常激增。",
+    "event_cn": "Equity trading volume surges.",
     "event_en": "Equity trading volume surges.",
-    "mechanism_cn": "若交易捕获和净额处理负荷接近实际容量，可能出现延迟或故障；须有独立运营证据。",
+    "mechanism_cn": "If trade-capture and netting loads approach actual capacity, delays or outages may occur; separate operational evidence is required.",
     "mechanism_en": "If trade-capture and netting loads approach actual capacity, delays or outages may occur; separate operational evidence is required.",
-    "process_cn": "NSCC 交易捕获及净额处理系统。",
+    "process_cn": "NSCC trade-capture and netting systems.",
     "process_en": "NSCC trade-capture and netting systems.",
     "empirical_mapping": [
       {
@@ -1341,7 +1341,7 @@
           "TEAM-ECS-03"
         ],
         "action": {
-          "CN": "系统容量与交割失败不同，不冲突，保留容量链。",
+          "CN": "Retain capacity separately from settlement fails.",
           "EN": "Retain capacity separately from settlement fails."
         },
         "validation_transfer": "unrun_outcome"
@@ -1369,13 +1369,13 @@
         "boundary": "Do not convert combined systems or trailing12month counts into service-specific daily outages."
       }
     ],
-    "real_steps_cn": "真实成交量与已做事件筛查保留；PQD共享口径不拆成独立NSCC事故。",
+    "real_steps_cn": "Keeprealvolume/executedscreening;donotsplitsharedPQDmeasureintoNSCCincidents.",
     "real_steps_en": "Keeprealvolume/executedscreening;donotsplitsharedPQDmeasureintoNSCCincidents.",
-    "missing_steps_cn": "NSCC专属消息到达、吞吐上限、处理耗时、排队与可比中断历史。",
+    "missing_steps_cn": "NSCC-specificmessagearrivals,capacity,latency,queuesandcomparableoutagehistory.",
     "missing_steps_en": "NSCC-specificmessagearrivals,capacity,latency,queuesandcomparableoutagehistory.",
-    "do_not_simulate_cn": "不生成已有Cboe成交量；不生成一段假NSCC故障历史进行相关性检验。",
+    "do_not_simulate_cn": "DonotgeneratereplacementCboevolumeorafakeNSCCoutagehistoryforcorrelation.",
     "do_not_simulate_en": "DonotgeneratereplacementCboevolumeorafakeNSCCoutagehistoryforcorrelation.",
-    "permissible_simulation_cn": "保留真实日度负荷形状，只对未知消息转换比例、容量和处理时长做区间模拟；不把股数当消息数。",
+    "permissible_simulation_cn": "Retainobserveddailyloadshape;varyonlyunknownmessageconversion/capacity/latency;sharesarenotmessages.",
     "permissible_simulation_en": "Retainobserveddailyloadshape;varyonlyunknownmessageconversion/capacity/latency;sharesarenotmessages.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/event_test_summary.csv",
@@ -1395,11 +1395,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-04",
-    "event_cn": "具名券商或银行会员信用恶化，尚未确认违约。",
+    "event_cn": "A named broker or bank member deteriorates in credit without a confirmed default.",
     "event_en": "A named broker or bank member deteriorates in credit without a confirmed default.",
-    "mechanism_cn": "信用风险增加可能触发会员监测或风险措施；实际违约后的 CNS 平仓另归 NSCC-06。",
+    "mechanism_cn": "Higher credit risk may prompt surveillance or risk measures; CNS close-out following actual default routes to NSCC-06.",
     "mechanism_en": "Higher credit risk may prompt surveillance or risk measures; CNS close-out following actual default routes to NSCC-06.",
-    "process_cn": "NSCC 会员信用监测与风险措施。",
+    "process_cn": "NSCC member credit surveillance and risk measures.",
     "process_en": "NSCC member credit surveillance and risk measures.",
     "empirical_mapping": [
       {
@@ -1409,7 +1409,7 @@
           "ECS-NSCC-06"
         ],
         "action": {
-          "CN": "保留违约前信用链；实际违约按示例 CNS 平仓链。",
+          "CN": "Retain pre-default credit risk; align actual default to the reference CNS close-out chain.",
           "EN": "Retain pre-default credit risk; align actual default to the reference CNS close-out chain."
         },
         "validation_transfer": "split_event_stages"
@@ -1433,13 +1433,13 @@
         "boundary": "Facts apply only to named event/process; index-only/adjacent cases are not full chain validation."
       }
     ],
-    "real_steps_cn": "真实信用背景和历史违约案例保留，违约前监测与实际平仓拆分。",
+    "real_steps_cn": "Keeprealcreditbackground/historicaldefaultcase,separatingpre-defaultsurveillancefromcloseout.",
     "real_steps_en": "Keeprealcreditbackground/historicaldefaultcase,separatingpre-defaultsurveillancefromcloseout.",
-    "missing_steps_cn": "具名NSCC会员信用恶化及其对应监测/风险措施。",
+    "missing_steps_cn": "NamedNSCCmemberdeteriorationandcorrespondingsurveillance/riskactions.",
     "missing_steps_en": "NamedNSCCmemberdeteriorationandcorrespondingsurveillance/riskactions.",
-    "do_not_simulate_cn": "不能随机生成会员被降级、监控或加收要求来验证触发关系。",
+    "do_not_simulate_cn": "Donotfabricatememberdowngrades,surveillanceorcallsastriggerrelationshipvalidation.",
     "do_not_simulate_en": "Donotfabricatememberdowngrades,surveillanceorcallsastriggerrelationshipvalidation.",
-    "permissible_simulation_cn": "先固定可解释政策/阈值；之后仅可检验假设措施对现金资源的后果，不能冒充真实决策。",
+    "permissible_simulation_cn": "Defineadefensiblepolicy/thresholdfirst;onlyconditionalresourceeffectsofanactioncouldbethentested,notactualdecisions.",
     "permissible_simulation_en": "Defineadefensiblepolicy/thresholdfirst;onlyconditionalresourceeffectsofanactioncouldbethentested,notactualdecisions.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/event_test_summary.csv",
@@ -1458,11 +1458,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-05",
-    "event_cn": "三巫日、Russell 调整或 S&P 指数再平衡等已知高峰日期。",
+    "event_cn": "Known peaks such as triple witching, Russell reconstitution, or S&P index rebalances.",
     "event_en": "Known peaks such as triple witching, Russell reconstitution, or S&P index rebalances.",
-    "mechanism_cn": "活动集中到可预知日期，增加当日处理负荷；额外失败或故障需单独验证。",
+    "mechanism_cn": "Activity bunches on predictable dates, raising processing load; additional fails or outages require separate validation.",
     "mechanism_en": "Activity bunches on predictable dates, raising processing load; additional fails or outages require separate validation.",
-    "process_cn": "NSCC 高峰日交易处理和后续交收。",
+    "process_cn": "NSCC peak-date processing and subsequent settlement.",
     "process_en": "NSCC peak-date processing and subsequent settlement.",
     "empirical_mapping": [
       {
@@ -1471,7 +1471,7 @@
           "TEAM-ECS-05"
         ],
         "action": {
-          "CN": "已知高峰日不等于示例的补充流动性存款，不冲突，保留并改号。",
+          "CN": "Retain known peak dates separately from the reference supplemental-liquidity-deposit mechanism.",
           "EN": "Retain known peak dates separately from the reference supplemental-liquidity-deposit mechanism."
         },
         "validation_transfer": "unrun_outcome"
@@ -1503,13 +1503,13 @@
         "boundary": "Actualoutstandingbalances,notfailrate."
       }
     ],
-    "real_steps_cn": "成交量和FTD实际数据已经具备；应冻结权威再平衡/到期日历后跑真实事件检验。",
+    "real_steps_cn": "Actualvolume/FTDalreadyexist;freezeanauthoritativeexpiry/rebalancecalendarthenrunarealeventtest.",
     "real_steps_en": "Actualvolume/FTDalreadyexist;freezeanauthoritativeexpiry/rebalancecalendarthenrunarealeventtest.",
-    "missing_steps_cn": "当前缺的是日历/窗口/通过规则设计，不是需要生成业务结果。",
+    "missing_steps_cn": "Thegapiscalendar/windows/pass-ruledesign,notarequirementtogenerateoutcomes.",
     "missing_steps_en": "Thegapiscalendar/windows/pass-ruledesign,notarequirementtogenerateoutcomes.",
-    "do_not_simulate_cn": "不随机生成三巫日或指数调整日，也不重生成现有成交量和FTD。",
+    "do_not_simulate_cn": "Donotgenerateexpiry/rebalancedatesorreplaceobservedvolume/FTD.",
     "do_not_simulate_en": "Donotgenerateexpiry/rebalancedatesorreplaceobservedvolume/FTD.",
-    "permissible_simulation_cn": "当前已有数据检验规格不使用模拟；不显著、未过门槛或样本短都不能作为改用生成数据的理由。",
+    "permissible_simulation_cn": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "permissible_simulation_en": "No simulation for the existing-data specification; insignificance, threshold failure or a short sample does not justify replacing observations.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/chain_status_EN.csv"
@@ -1527,11 +1527,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-06",
-    "event_cn": "云、网络或共享供应商发生广泛故障。",
+    "event_cn": "A cloud, network, or shared vendor has a widespread outage.",
     "event_en": "A cloud, network, or shared vendor has a widespread outage.",
-    "mechanism_cn": "只有确认 DTC 或参与者依赖该服务、且相关连接或指令受阻，才能判断其向 DTC 传导。",
+    "mechanism_cn": "Transmission requires a verified DTC or participant dependency and evidence that relevant connections or instructions were impaired.",
     "mechanism_en": "Transmission requires a verified DTC or participant dependency and evidence that relevant connections or instructions were impaired.",
-    "process_cn": "DTC 依赖服务及指令处理；参与者中断与 DTC-05 关联去重。",
+    "process_cn": "DTC service dependencies and instructions; link participant disruptions to DTC-05 without duplication.",
     "process_en": "DTC service dependencies and instructions; link participant disruptions to DTC-05 without duplication.",
     "empirical_mapping": [
       {
@@ -1540,7 +1540,7 @@
           "TEAM-ECS-06"
         ],
         "action": {
-          "CN": "供应商根因不冲突，保留；若归入同一参与者中断，仅链接一次事件。",
+          "CN": "Retain vendor causes; link once when they lead to the same participant disruption.",
           "EN": "Retain vendor causes; link once when they lead to the same participant disruption."
         },
         "validation_transfer": "unrun_outcome"
@@ -1564,13 +1564,13 @@
         "boundary": "KEVdateAddedisnotattackonset;actual_dtcc_exposure_verified=false;providerincidentsarenotDTCdependencies."
       }
     ],
-    "real_steps_cn": "已有真实Google等事故记录及其中可用起止时间保留；来源缺失仍标缺失。",
+    "real_steps_cn": "Retainactualproviderrecordsandavailablebegin/endtimes;keepsourcegapsmissing.",
     "real_steps_en": "Retainactualproviderrecordsandavailablebegin/endtimes;keepsourcegapsmissing.",
-    "missing_steps_cn": "DTC/参与者对供应商的实际依赖及服务指令受损、恢复时序。",
+    "missing_steps_cn": "ActualDTC/participant-vendordependencies,impairedinstructionsandrecoverytiming.",
     "missing_steps_en": "ActualDTC/participant-vendordependencies,impairedinstructionsandrecoverytiming.",
-    "do_not_simulate_cn": "不生成已知供应商事故或真实DTCC依赖关系，不能把行业故障直接当DTC故障。",
+    "do_not_simulate_cn": "DonotfabricateknownproviderincidentsoractualDTCCdependencies;provideroutageisnotDTCoutage.",
     "do_not_simulate_en": "DonotfabricateknownproviderincidentsoractualDTCCdependencies;provideroutageisnotDTCoutage.",
-    "permissible_simulation_cn": "仅对未披露依赖、冗余与恢复能力作假设情景；如果复用实际供应商事件时长，必须保留原值。",
+    "permissible_simulation_cn": "Simulateonlyundiscloseddependency,redundancyandrecoveryassumptions;retainactualproviderdurationsifused.",
     "permissible_simulation_en": "Simulateonlyundiscloseddependency,redundancyandrecoveryassumptions;retainactualproviderdurationsifused.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -1587,11 +1587,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-07",
-    "event_cn": "IPO 或债券发行量显著增加。",
+    "event_cn": "IPO or bond issuance rises sharply.",
     "event_en": "IPO or bond issuance rises sharply.",
-    "mechanism_cn": "新券资格审查和首次交收需求增加；是否形成积压取决于容量与实际处理情况。",
+    "mechanism_cn": "More issues increase eligibility-review and initial-settlement demand; backlogs depend on capacity and observed processing.",
     "mechanism_en": "More issues increase eligibility-review and initial-settlement demand; backlogs depend on capacity and observed processing.",
-    "process_cn": "DTC 新券资格及初始交收；业务归属暂沿用 ECS。",
+    "process_cn": "DTC new-issue eligibility and initial settlement; provisionally classified under ECS.",
     "process_en": "DTC new-issue eligibility and initial settlement; provisionally classified under ECS.",
     "empirical_mapping": [
       {
@@ -1600,7 +1600,7 @@
           "TEAM-ECS-07"
         ],
         "action": {
-          "CN": "新券处理与示例的市场中断不同，不冲突，保留并改号。",
+          "CN": "Retain new-issue processing separately from market disruption and renumber.",
           "EN": "Retain new-issue processing separately from market disruption and renumber."
         },
         "validation_transfer": "unrun_outcome"
@@ -1628,13 +1628,13 @@
         "boundary": "ActualDTCeligibility/issuanceactivity,notmarket-wide424Bfilingsnorprocessinglatency."
       }
     ],
-    "real_steps_cn": "DTC真实月度发行数量和金额已存在，直接复用。",
+    "real_steps_cn": "ReuseactualDTCmonthlyissuancecounts/amounts.",
     "real_steps_en": "ReuseactualDTCmonthlyissuancecounts/amounts.",
-    "missing_steps_cn": "市场范围424B历史是尚待采集的公开输入；审核服务时长、排队/退回及容量未披露。",
+    "missing_steps_cn": "Market-wide424Bhistoryisapubliccollectiongap;reviewlatencies,queues/rejectsandcapacityareunavailable.",
     "missing_steps_en": "Market-wide424Bhistoryisapubliccollectiongap;reviewlatencies,queues/rejectsandcapacityareunavailable.",
-    "do_not_simulate_cn": "不随机生成已有DTC发行量；424B尚未采集不等于不可得。",
+    "do_not_simulate_cn": "DonotgenerateDTCissuancealreadyobserved;uncollected424Bdoesnotmeanunavailable.",
     "do_not_simulate_en": "DonotgenerateDTCissuancealreadyobserved;uncollected424Bdoesnotmeanunavailable.",
-    "permissible_simulation_cn": "只对未知审核时长、每日到达分布和容量模拟排队；真实月度业务总量保留，不能生成一套替代月度量。",
+    "permissible_simulation_cn": "Simulateonlyunknownreviewlatency,intramontharrivalallocationandcapacity,retainingobservedmonthlytotals.",
     "permissible_simulation_en": "Simulateonlyunknownreviewlatency,intramontharrivalallocationandcapacity,retainingobservedmonthlytotals.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/chain_status_EN.csv"
@@ -1651,11 +1651,11 @@
   {
     "catalog_version": "expanded_v3",
     "chain_id": "TEAM-ECS-08",
-    "event_cn": "网络攻击或重大故障直接影响 DTC 自身的相关系统。",
+    "event_cn": "A cyberattack or major outage directly affects relevant DTC systems.",
     "event_en": "A cyberattack or major outage directly affects relevant DTC systems.",
-    "mechanism_cn": "若 DTC 的指令接收、处理或连接服务确实不可用，相关参与者的账簿划转与结算可能延迟。",
+    "mechanism_cn": "If DTC instruction intake, processing, or connectivity is unavailable, affected participants may experience delayed book-entry transfers and settlement.",
     "mechanism_en": "If DTC instruction intake, processing, or connectivity is unavailable, affected participants may experience delayed book-entry transfers and settlement.",
-    "process_cn": "DTC 自身服务连续性；区别于 DTC-05 的参与者系统中断。",
+    "process_cn": "DTC service continuity, distinct from participant system disruption under DTC-05.",
     "process_en": "DTC service continuity, distinct from participant system disruption under DTC-05.",
     "empirical_mapping": [
       {
@@ -1665,7 +1665,7 @@
           "TEAM-ECS-08"
         ],
         "action": {
-          "CN": "参与者分支按示例 DTC-05；DTC 自身系统分支另保留。KEV 入库不证明暴露。",
+          "CN": "Align the participant branch to DTC-05 and retain DTC-owned system disruption separately. KEV additions do not establish exposure.",
           "EN": "Align the participant branch to DTC-05 and retain DTC-owned system disruption separately. KEV additions do not establish exposure."
         },
         "validation_transfer": "split_actor_roles"
@@ -1696,13 +1696,13 @@
         "boundary": "Do not convert combined systems or trailing12month counts into service-specific daily outages."
       }
     ],
-    "real_steps_cn": "漏洞及供应商资料只保留为现实背景，不冒充DTC自身事故。",
+    "real_steps_cn": "Retainvulnerability/providerrecordsasbackground,notDTC-ownedincidents.",
     "real_steps_en": "Retainvulnerability/providerrecordsasbackground,notDTC-ownedincidents.",
-    "missing_steps_cn": "DTC自身实际停机起止、受影响服务、指令量及恢复；共享17.3不是该序列。",
+    "missing_steps_cn": "ActualDTCown-systemoutageonset/end,services,instructionsandrecovery;shared17.3isnotthatseries.",
     "missing_steps_en": "ActualDTCown-systemoutageonset/end,services,instructionsandrecovery;shared17.3isnotthatseries.",
-    "do_not_simulate_cn": "不能生成带真实日期的DTC故障记录或以KEV日期替代攻击日期。",
+    "do_not_simulate_cn": "DonotfabricatedatedDTCincidentrecordsorrelabelKEVdatesasattackdates.",
     "do_not_simulate_en": "DonotfabricatedatedDTCincidentrecordsorrelabelKEVdatesasattackdates.",
-    "permissible_simulation_cn": "可以单独设“若DTC指令接收中断X分钟”的故障注入测试，模拟未知队列/恢复，不推断真实发生率或归因。",
+    "permissible_simulation_cn": "Useexplicitfaultinjection:ifDTCinstructionintakewereunavailableforXminutes,testhypotheticalqueues/recoverywithoutinferringactualfrequency/attribution.",
     "permissible_simulation_en": "Useexplicitfaultinjection:ifDTCinstructionintakewereunavailableforXminutes,testhypotheticalqueues/recoverywithoutinferringactualfrequency/attribution.",
     "real_result_reference": [
       "risk_business_ml/transmission_chain_tests_2026_10_16/results/case_evidence.json"
@@ -1720,11 +1720,11 @@
   {
     "chain_id": "ECS-NSCC-04",
     "catalog_version": "expanded_v3",
-    "event_cn": "某一会员持有大量集中头寸。",
+    "event_cn": "Large concentrated positions at a member",
     "event_en": "Large concentrated positions at a member",
-    "mechanism_cn": "会员的资本或流动性承压。",
+    "mechanism_cn": "Member capital or liquidity is strained",
     "mechanism_en": "Member capital or liquidity is strained",
-    "process_cn": "NSCC 提高该会员的要求。",
+    "process_cn": "NSCC raises that member's requirements",
     "process_en": "NSCC raises that member's requirements",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -1740,13 +1740,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-04",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "同一匿名会员的证券级头寸、附加保证金规则及实际追缴。",
+    "missing_steps_cn": "Same-member security-level positions, add-on rule and actual calls.",
     "missing_steps_en": "Same-member security-level positions, add-on rule and actual calls.",
-    "do_not_simulate_cn": "不再生成或替换PQD前五持仓／保证金份额及已有内部诊断。",
+    "do_not_simulate_cn": "Do not synthesize or replace the observed top-five position/margin shares or existing diagnostic.",
     "do_not_simulate_en": "Do not synthesize or replace the observed top-five position/margin shares or existing diagnostic.",
-    "permissible_simulation_cn": "保留真实前五份额；只构造未披露的会员内证券分布和明确的假设加收函数，检验集中度改变是否改变追加要求。不能声称识别出真实会员。",
+    "permissible_simulation_cn": "Keep observed top-five shares; vary only undisclosed within-member security allocations and an explicit assumed add-on function. Test the conditional add-on response, without identifying real members.",
     "permissible_simulation_en": "Keep observed top-five shares; vary only undisclosed within-member security allocations and an explicit assumed add-on function. Test the conditional add-on response, without identifying real members.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Tested top-five position concentration against top-five margin share. This is an internal structure diagnostic, not a named member concentration add-on.",
@@ -1766,23 +1766,23 @@
   {
     "chain_id": "FICC-MBSD-02",
     "catalog_version": "expanded_v3",
-    "event_cn": "抵押贷款资产池供应或参考数据出现问题，例如月末结算前后的池分配或数据错误。",
+    "event_cn": "Mortgage-backed pool supply or reference data breaks down (for example pool allocation or data errors around month-end settlement)",
     "event_en": "Mortgage-backed pool supply or reference data breaks down (for example pool allocation or data errors around month-end settlement)",
-    "mechanism_cn": "会员无法按时履行资产池交付义务，导致交付失败；FICC 对每笔失败头寸的资金金额收取失败费用。",
+    "mechanism_cn": "Members cannot satisfy their Pool Deliver Obligations on time, so deliveries fail and the Corporation applies the fails charge to the funds amount of each failed position",
     "mechanism_en": "Members cannot satisfy their Pool Deliver Obligations on time, so deliveries fail and the Corporation applies the fails charge to the funds amount of each failed position",
-    "process_cn": "MBSD 资产池结算及交割失败费用。",
+    "process_cn": "MBSD pool settlement and fails charge",
     "process_en": "MBSD pool settlement and fails charge",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-02",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "MBSD资产池分配错误、通知／交割时点、Pool Deliver Obligations总额和失败额。",
+    "missing_steps_cn": "MBSD pool errors, notice/delivery times, total and failed Pool Deliver Obligations.",
     "missing_steps_en": "MBSD pool errors, notice/delivery times, total and failed Pool Deliver Obligations.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "在明确假设的池供给、错误修正及交割期限下，生成订单与时点，只测试通知／池不可用如何产生迟交；收费若模拟也必须另标假设费率。",
+    "permissible_simulation_cn": "Generate only missing orders/timestamps under explicit pool availability, correction and deadline assumptions; test conditional late deliveries. Any fee rate must also be labelled hypothetical.",
     "permissible_simulation_en": "Generate only missing orders/timestamps under explicit pool availability, correction and deadline assumptions; test conditional late deliveries. Any fee rate must also be labelled hypothetical.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed pool-settlement/fails-charge rules. Treasury or agency-debt fails were not substituted for MBSD pool-delivery failures.",
@@ -1799,23 +1799,23 @@
   {
     "chain_id": "FICC-MBSD-03",
     "catalog_version": "expanded_v3",
-    "event_cn": "清算会员遭遇财务压力，例如降级、负面新闻或业绩恶化。",
+    "event_cn": "A clearing member comes under financial stress (a downgrade, adverse news, or weaker results)",
     "event_en": "A clearing member comes under financial stress (a downgrade, adverse news, or weaker results)",
-    "mechanism_cn": "会员被列入观察名单后，FICC 可要求高于规则 4 金额的清算基金存款；会员须满足每次保证金追缴，不论金额大小。",
+    "mechanism_cn": "The member is placed on the Watch List, so the Corporation can require a Clearing Fund deposit above the Rule 4 amount and the member must meet every margin call regardless of size",
     "mechanism_en": "The member is placed on the Watch List, so the Corporation can require a Clearing Fund deposit above the Rule 4 amount and the member must meet every margin call regardless of size",
-    "process_cn": "MBSD 观察名单监测与清算基金要求。",
+    "process_cn": "MBSD Watch List surveillance and Clearing Fund requirements",
     "process_en": "MBSD Watch List surveillance and Clearing Fund requirements",
     "route": "NOT_READY",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-03",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "真实会员信用事件→观察名单的决定，以及同会员追加要求／现金履行。",
+    "missing_steps_cn": "Member credit event→Watch List decision and same-member extra requirement/cash performance.",
     "missing_steps_en": "Member credit event→Watch List decision and same-member extra requirement/cash performance.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "不能随机生成观察名单标签后证明新闻触发了风控决定。若未来另行给定观察名单进入情景，只能测试其下游假设追缴与资金履行。",
+    "permissible_simulation_cn": "Do not generate Watch List labels and call that proof of a credit-news trigger. A separately specified entry scenario could test only downstream assumed calls/funding.",
     "permissible_simulation_en": "Do not generate Watch List labels and call that proof of a credit-news trigger. A separately specified entry scenario could test only downstream assumed calls/funding.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Rules support Watch List monitoring and margin requirements. A broad Baa spread does not identify an MBSD member downgrade or Watch List entry.",
@@ -1832,11 +1832,11 @@
   {
     "chain_id": "FICC-GSD-05",
     "catalog_version": "expanded_v3",
-    "event_cn": "日内抵押品或融资市场收紧，例如三方回购或一般抵押品融资压力。",
+    "event_cn": "Collateral and funding markets tighten during the day (tri-party or general-collateral stress)",
     "event_en": "Collateral and funding markets tighten during the day (tri-party or general-collateral stress)",
-    "mechanism_cn": "净额结算会员未能在指定期限前履行 GCF 回购抵押品分配义务或现金义务，被视为其净头寸交收失败，并承担滞纳费用及利息。",
+    "mechanism_cn": "A netting member cannot meet its GCF Repo Collateral Allocation Obligation or cash obligation by the scheduled deadline, so it is deemed to fail on its net position and owes late fees and interest",
     "mechanism_en": "A netting member cannot meet its GCF Repo Collateral Allocation Obligation or cash obligation by the scheduled deadline, so it is deemed to fail on its net position and owes late fees and interest",
-    "process_cn": "GSD GCF 回购抵押品分配与资金结算。",
+    "process_cn": "GSD GCF Repo collateral allocation and funds settlement",
     "process_en": "GSD GCF Repo collateral allocation and funds settlement",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -1861,13 +1861,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-GSD-05",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "实际GCF净头寸、抵押品／现金义务、截止和迟到／失败。",
+    "missing_steps_cn": "Actual GCF net positions, collateral/cash obligations, cutoffs and late/failed outcomes.",
     "missing_steps_en": "Actual GCF net positions, collateral/cash obligations, cutoffs and late/failed outcomes.",
-    "do_not_simulate_cn": "保留真实融资事件筛查及GCF−DVP回归，包括不显著结果；不随机替换利差。",
+    "do_not_simulate_cn": "Keep the funding event screen and GCF−DVP regression, including its nonsignificant result; do not replace rates with random spreads.",
     "do_not_simulate_en": "Keep the funding event screen and GCF−DVP regression, including its nonsignificant result; do not replace rates with random spreads.",
-    "permissible_simulation_cn": "用已有真实融资冲击作为外生输入；只为未披露的义务、到款时点和抵押品缓冲设置范围，测试到期门槛。不得凭空估计融资冲击到真实义务的系数。",
+    "permissible_simulation_cn": "Replay observed funding shocks as external inputs; vary only undisclosed obligations, arrival times and buffers through declared ranges. Do not invent an empirically estimated shock-to-obligation coefficient.",
     "permissible_simulation_en": "Replay observed funding shocks as external inputs; vary only undisclosed obligations, arrival times and buffers through declared ranges. Do not invent an empirically estimated shock-to-obligation coefficient.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Ran funding-event screening and a GCF-minus-DVP rate-spread HAC regression. Price transmission is not evidence of late collateral allocation or funds-settlement failure.",
@@ -1888,11 +1888,11 @@
   {
     "chain_id": "FICC-GSD-07",
     "catalog_version": "expanded_v3",
-    "event_cn": "货币市场基金、企业等现金投资者减少回购出资。",
+    "event_cn": "Cash investors (money market funds, corporates) pull back from repo",
     "event_en": "Cash investors (money market funds, corporates) pull back from repo",
-    "mechanism_cn": "CCIT 三方回购业务量及与这些现金出资方面对交易的净额结算会员对手方收缩，推动资金流入或流出 GCF 回购服务。",
+    "mechanism_cn": "CCIT tri-party volume and the netting-member counterparties facing those cash lenders contract, shifting funding into or out of the GCF Repo service",
     "mechanism_en": "CCIT tri-party volume and the netting-member counterparties facing those cash lenders contract, shifting funding into or out of the GCF Repo service",
-    "process_cn": "GSD CCIT 三方回购服务与 GCF 回购。",
+    "process_cn": "GSD CCIT tri-party service and GCF Repo",
     "process_en": "GSD CCIT tri-party service and GCF Repo",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -1944,13 +1944,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-GSD-07",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "CCIT投资人身份、逐日到期和续作／撤出，以及资金转移到GCF的连接。",
+    "missing_steps_cn": "CCIT lender identities, daily maturities/rollovers/withdrawals and the CCIT-to-GCF funding link.",
     "missing_steps_en": "CCIT lender identities, daily maturities/rollovers/withdrawals and the CCIT-to-GCF funding link.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "保留实际MMF和三方/GCF序列，只对未观测的CCIT份额、续作率和替代资金安排做条件情景；不得把假设份额当作真实服务数据。",
+    "permissible_simulation_cn": "Keep observed MMF and triparty/GCF series; vary only unobserved CCIT shares, rollovers and replacement funding conditionally. Assumed shares are not actual service data.",
     "permissible_simulation_en": "Keep observed MMF and triparty/GCF series; vary only unobserved CCIT shares, rollovers and replacement funding conditionally. Assumed shares are not actual service data.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Extracted MMF repo asset transactions and tested their association with GCF activity; added a separate non-Fed triparty-contraction sensitivity.",
@@ -1974,11 +1974,11 @@
   {
     "chain_id": "FICC-MBSD-04",
     "catalog_version": "expanded_v3",
-    "event_cn": "全市场中断，例如交易所暂停交易、银行暂停营业或宣布紧急状态。",
+    "event_cn": "Market-wide disruption (exchange trading halt, banking moratorium, or declared emergency)",
     "event_en": "Market-wide disruption (exchange trading halt, banking moratorium, or declared emergency)",
-    "mechanism_cn": "FICC 启用市场中断或不可抗力相关权限，暂停、延长或调整结算时限及义务。",
+    "mechanism_cn": "The Corporation invokes its market-disruption / force-majeure powers to suspend, extend, or modify settlement timeframes and obligations",
     "mechanism_en": "The Corporation invokes its market-disruption / force-majeure powers to suspend, extend, or modify settlement timeframes and obligations",
-    "process_cn": "市场中断下的 MBSD 结算时限。",
+    "process_cn": "MBSD settlement timeframes under market disruption",
     "process_en": "MBSD settlement timeframes under market disruption",
     "route": "NOT_READY",
     "real_inputs": [
@@ -1994,13 +1994,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-04",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "实际紧急条款启动及原／新截止时间、受影响义务和恢复。",
+    "missing_steps_cn": "Actual emergency-rule invocation, original/revised cutoffs, affected obligations and recovery.",
     "missing_steps_en": "Actual emergency-rule invocation, original/revised cutoffs, affected obligations and recovery.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "不能随机给市场停市贴上DTCC紧急条款启动标签。只有先给定明确的假设启动决定和调整后的时间表，才能单独测试下游积压；不能检验新闻→启动决定。",
+    "permissible_simulation_cn": "Do not randomly label a market closure as a DTCC emergency invocation. Given an explicit hypothetical decision and revised schedule, only downstream backlog can be tested—not news→invocation.",
     "permissible_simulation_en": "Do not randomly label a market closure as a DTCC emergency invocation. Given an explicit hypothetical decision and revised schedule, only downstream backlog can be tested—not news→invocation.",
     "original_work_status": "Case/condition review only",
     "original_finding": "Used the January 9, 2025 market closure as a condition check: the indexed DTCC notice says available cash/securities settlement continued. Closure alone does not establish MBSD delay. The historical body URL is now unavailable.",
@@ -2017,23 +2017,23 @@
   {
     "chain_id": "FICC-MBSD-05",
     "catalog_version": "expanded_v3",
-    "event_cn": "大型会员系统遭遇网络事件或重大故障。",
+    "event_cn": "A cyber event or major outage hits a large member’s systems",
     "event_en": "A cyber event or major outage hits a large member’s systems",
-    "mechanism_cn": "会员与 DTCC 系统的连接受损，提交及交付受到干扰，FICC 可依参与者系统中断规则采取行动。",
+    "mechanism_cn": "The member’s connectivity to DTCC systems is impaired, so its submissions and deliveries are disrupted and the Corporation can act under the participant-system-disruption rule",
     "mechanism_en": "The member’s connectivity to DTCC systems is impaired, so its submissions and deliveries are disrupted and the Corporation can act under the participant-system-disruption rule",
-    "process_cn": "MBSD 参与者系统中断。",
+    "process_cn": "MBSD participant system disruption",
     "process_en": "MBSD participant system disruption",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-05",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "MBSD具体会员依赖、事故起止、提交／交割影响及对照。",
+    "missing_steps_cn": "Named MBSD dependencies, incident timing, submissions/deliveries and controls.",
     "missing_steps_en": "Named MBSD dependencies, incident timing, submissions/deliveries and controls.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "仅生成缺失的连接可用性、提交队列和交割时点，测试已假设受影响会员的中断持续时间与迟交。不随机生成真实攻击标签或归因。",
+    "permissible_simulation_cn": "Simulate missing connectivity, submission queues and delivery times, conditional on an assumed affected member. Do not manufacture real cyberattack labels or attribution.",
     "permissible_simulation_en": "Simulate missing connectivity, submission queues and delivery times, conditional on an assumed affected member. Do not manufacture real cyberattack labels or attribution.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed participant-system-disruption rules. The ICBC Treasury-market incident is not direct evidence of an MBSD participant outage.",
@@ -2050,11 +2050,11 @@
   {
     "chain_id": "FICC-GSD-09",
     "catalog_version": "expanded_v3",
-    "event_cn": "期货市场与国债市场同时出现剧烈变动。",
+    "event_cn": "A sharp move hits futures markets alongside Treasuries",
     "event_en": "A sharp move hits futures markets alongside Treasuries",
-    "mechanism_cn": "在交叉保证金安排下，关联期货清算机构的对冲头寸改变会员净风险，使 GSD 所需基金存款随组合账簿变化。",
+    "mechanism_cn": "Under a cross-margining arrangement, offsetting positions at the linked futures clearing organization change the member’s net risk, so GSD Required Fund Deposit moves with the combined book",
     "mechanism_en": "Under a cross-margining arrangement, offsetting positions at the linked futures clearing organization change the member’s net risk, so GSD Required Fund Deposit moves with the combined book",
-    "process_cn": "GSD 交叉保证金与所需基金存款。",
+    "process_cn": "GSD cross-margining and Required Fund Deposit",
     "process_en": "GSD cross-margining and Required Fund Deposit",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2097,13 +2097,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-GSD-09",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "同日现金国债／期货账户组合、资格、对冲和账户RFD。",
+    "missing_steps_cn": "Same-day linked Treasury/futures positions, eligibility, hedges and account Required Fund Deposits.",
     "missing_steps_en": "Same-day linked Treasury/futures positions, eligibility, hedges and account Required Fund Deposits.",
-    "do_not_simulate_cn": "不生成国债变动、总保证金、20.7.2及真实评论中的节省数字；不把0.992误作99.2%。",
+    "do_not_simulate_cn": "Do not generate Treasury moves, total margin,20.7.2 or reported savings comments; do not turn0.992 into99.2%.",
     "do_not_simulate_en": "Do not generate Treasury moves, total margin,20.7.2 or reported savings comments; do not turn0.992 into99.2%.",
-    "permissible_simulation_cn": "真实收益率变化与已披露20.7.2直接复用；只假设未披露的账户构成及抵销，做组合和相关性敏感性。实际期货行情应继续采集而不是生成；若尚无则只能明确留作未采集，不能估计真实相关性。",
+    "permissible_simulation_cn": "Reuse observed yield moves and20.7.2. Simulate only undisclosed account composition/offsets and explicit sensitivity assumptions. Collect actual futures prices when feasible rather than generating them; missing prices do not identify real correlations.",
     "permissible_simulation_en": "Reuse observed yield moves and20.7.2. Simulate only undisclosed account composition/offsets and explicit sensitivity assumptions. Collect actual futures prices when feasible rather than generating them; missing prices do not identify real correlations.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Tested Treasury-yield shocks against aggregate GSD margin changes and extracted PQD20.7.2. Futures-side and linked-account data are missing.",
@@ -2126,11 +2126,11 @@
   {
     "chain_id": "FICC-GSD-10",
     "catalog_version": "expanded_v3",
-    "event_cn": "国债拍卖周期发行量大，或拍卖交收不顺。",
+    "event_cn": "A Treasury auction cycle is heavy or an auction settles poorly",
     "event_en": "A Treasury auction cycle is heavy or an auction settles poorly",
-    "mechanism_cn": "符合净额结算条件的拍卖购买进入净额处理，并须在发行日交收，使当天的交付及融资义务集中。",
+    "mechanism_cn": "Netting-eligible auction purchases flow into netting and must settle on the issue date, concentrating delivery and funding obligations on that day",
     "mechanism_en": "Netting-eligible auction purchases flow into netting and must settle on the issue date, concentrating delivery and funding obligations on that day",
-    "process_cn": "GSD 拍卖购买的净额处理与结算。",
+    "process_cn": "GSD netting and settlement of auction purchases",
     "process_en": "GSD netting and settlement of auction purchases",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2164,13 +2164,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-GSD-10",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "获配／净额后落到GSD会员的拍卖义务、可用现金和日内交收异常。",
+    "missing_steps_cn": "Auction awards/netted GSD-member obligations, available cash and intraday exceptions.",
     "missing_steps_en": "Auction awards/netted GSD-member obligations, available cash and intraday exceptions.",
-    "do_not_simulate_cn": "不生成已获取的拍卖时间／规模和GSD月度总交收，不因HAC不显著而改用模拟。",
+    "do_not_simulate_cn": "Do not generate the collected auction dates/sizes or observed monthly GSD settlements; a nonsignificant HAC result is not a reason to substitute simulations.",
     "do_not_simulate_en": "Do not generate the collected auction dates/sizes or observed monthly GSD settlements; a nonsignificant HAC result is not a reason to substitute simulations.",
-    "permissible_simulation_cn": "以真实发行日期和发行规模为固定输入；仅对未知GSD覆盖份额、净额、会员分配及现金缓冲做范围假设，计算条件资金缺口。不得重造拍卖日历或把假设份额叫实际获配。",
+    "permissible_simulation_cn": "Fix actual issue dates and offered sizes; vary only unknown GSD share, netting/member allocations and cash buffers to calculate conditional gaps. Do not regenerate calendars or call assumed shares actual awards.",
     "permissible_simulation_en": "Fix actual issue dates and offered sizes; vary only unknown GSD share, netting/member allocations and cash buffers to calculate conditional gaps. Do not regenerate calendars or call assumed shares actual awards.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Collected completed-auction records, aggregated offered amount by issue/settlement month, and tested changes against GSD total settlement activity; evidence weakens after calendar-month controls.",
@@ -2192,11 +2192,11 @@
   {
     "chain_id": "FICC-MBSD-06",
     "catalog_version": "expanded_v3",
-    "event_cn": "远期业务管道大量积累，例如大量 TBA 发起交易约定于未来月份结算。",
+    "event_cn": "A large forward pipeline builds (heavy TBA origination into future months)",
     "event_en": "A large forward pipeline builds (heavy TBA origination into future months)",
-    "mechanism_cn": "远期净结算头寸持续积累，并在交收前缴纳保证金，因此后续利率变化可使庞大远期账簿的保证金和结算需求波动。",
+    "mechanism_cn": "Forward net settlement positions accumulate and are margined until they settle, so a later rate move can swing margin and settlement on a large forward book",
     "mechanism_en": "Forward net settlement positions accumulate and are margined until they settle, so a later rate move can swing margin and settlement on a large forward book",
-    "process_cn": "MBSD TBA 净额处理与远期结算头寸。",
+    "process_cn": "MBSD TBA netting and forward settlement positions",
     "process_en": "MBSD TBA netting and forward settlement positions",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2221,13 +2221,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-06",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "真正TBA份额、发起/预定交割月份、分期限头寸、撤销和延期。",
+    "missing_steps_cn": "True TBA share, origination/scheduled-settlement months, maturity buckets, cancellations and deferrals.",
     "missing_steps_en": "True TBA share, origination/scheduled-settlement months, maturity buckets, cancellations and deferrals.",
-    "do_not_simulate_cn": "不重造MBSD清算量或5620亿美元等已披露总额；不把强水平相关或较弱差分结果换成模拟相关。",
+    "do_not_simulate_cn": "Do not regenerate MBSD activity or disclosed totals such asUSD562billion; do not replace level/difference empirical associations with synthetic correlations.",
     "do_not_simulate_en": "Do not regenerate MBSD activity or disclosed totals such asUSD562billion; do not replace level/difference empirical associations with synthetic correlations.",
-    "permissible_simulation_cn": "保留逐期真实清算与未交收总量；只对未知TBA份额和到期/撤销/延期分布生成受约束情景，逐项满足头寸守恒。不能把生成的季度当作新样本。",
+    "permissible_simulation_cn": "Keep each actual cleared/unsettled total; generate only missing TBA shares and maturity/cancellation/deferral distributions under explicit constraints and stock-flow conservation. No generated quarter becomes a new historical observation.",
     "permissible_simulation_en": "Keep each actual cleared/unsettled total; generate only missing TBA shares and maturity/cancellation/deferral distributions under explicit constraints and stock-flow conservation. No generated quarter becomes a new historical observation.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Tested cleared notional against MBSD unsettled positions after reconciling early PQD23.2.1 scale discrepancies to guarantee notes. Levels correlate strongly; changes and later-period evidence are weaker.",
@@ -2248,23 +2248,23 @@
   {
     "chain_id": "FICC-MBSD-07",
     "catalog_version": "expanded_v3",
-    "event_cn": "期权到期附近的利率变动使大量 MBS 期权转为价内或价外。",
+    "event_cn": "A rate move around options expiry makes many MBS options go in or out of the money",
     "event_en": "A rate move around options expiry makes many MBS options go in or out of the money",
-    "mechanism_cn": "到期或行权时，会员须提交注销和所产生的交易；未平仓期权合约在结算前继续产生所需基金存款要求。",
+    "mechanism_cn": "On expiration or exercise, members must submit cancellations and resulting trades, and open option contracts keep drawing Required Fund Deposits until settled",
     "mechanism_en": "On expiration or exercise, members must submit cancellations and resulting trades, and open option contracts keep drawing Required Fund Deposits until settled",
-    "process_cn": "MBSD 期权到期与行权。",
+    "process_cn": "MBSD options expiration and exercise",
     "process_en": "MBSD options expiration and exercise",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-07",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "MBS期权合约、到期日、行权价、未平仓、价内转换及实际行权/交割。",
+    "missing_steps_cn": "MBS option contracts/expiries/strikes/open interest, moneyness transitions and exercise/settlement.",
     "missing_steps_en": "MBS option contracts/expiries/strikes/open interest, moneyness transitions and exercise/settlement.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "实际利率行情优先复用；只有未披露的虚拟合约簿和期限结构可生成，检验给定利率路径下的价内与到期义务。期权类型、行权规则和现金转换须先固定，不能冒充MBSD完整模型。",
+    "permissible_simulation_cn": "Reuse actual rates first; generate only undisclosed virtual contracts/tenors to test conditional moneyness and expiry obligations. Specify option type/exercise/cash mapping first; this is not the complete MBSD model.",
     "permissible_simulation_en": "Reuse actual rates first; generate only undisclosed virtual contracts/tenors to test conditional moneyness and expiry obligations. Specify option type/exercise/cash mapping first; this is not the complete MBSD model.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Confirmed option-trade/expiry/exercise provisions in MBSD rules. Ordinary rate movements were not substituted for near-expiry MBS option exposures.",
@@ -2281,23 +2281,23 @@
   {
     "chain_id": "FICC-MBSD-08",
     "catalog_version": "expanded_v3",
-    "event_cn": "通过资产池通知服务发送的池分配详情迟到或有误。",
+    "event_cn": "Pool-allocation details are sent late or with errors through the pool-notification messaging service",
     "event_en": "Pool-allocation details are sent late or with errors through the pool-notification messaging service",
-    "mechanism_cn": "EPN 消息错过良好交付的 T2 时间戳要求，或包含不准确的池数据，使对手方无法及时确认分配，干扰后续资产池结算。",
+    "mechanism_cn": "EPN messages miss good-delivery (T2) time stamps or carry inaccurate pool data, so counterparties cannot confirm allocations in time and downstream pool settlement is disrupted",
     "mechanism_en": "EPN messages miss good-delivery (T2) time stamps or carry inaccurate pool data, so counterparties cannot confirm allocations in time and downstream pool settlement is disrupted",
-    "process_cn": "MBSD 电子资产池通知 EPN 消息与良好交付。",
+    "process_cn": "MBSD Electronic Pool Notification (EPN) messaging and good delivery",
     "process_en": "MBSD Electronic Pool Notification (EPN) messaging and good delivery",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-08",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "时间戳EPN消息、校验错误/修正、池确认及配对交割；适用日历未完整取得。",
+    "missing_steps_cn": "Timestamped EPN validation/corrections, pool confirmations, matched settlement and full applicable calendar.",
     "missing_steps_en": "Timestamped EPN validation/corrections, pool confirmations, matched settlement and full applicable calendar.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "可生成缺失的消息/池确认轨迹，检验迟到、错误修正和队列容量→交割超期；能获取的实际日历/截止必须复用，尚缺时只能标明假设相对时间。",
+    "permissible_simulation_cn": "Generate missing message/pool-confirmation traces to test lateness, corrections and queue capacity→delivery delay. Reuse actual calendars/cutoffs when obtained; absent ones remain explicitly hypothetical relative times.",
     "permissible_simulation_en": "Generate missing message/pool-confirmation traces to test lateness, corrections and queue capacity→delivery delay. Reuse actual calendars/cutoffs when obtained; absent ones remain explicitly hypothetical relative times.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed EPN notification timing and disruption provisions; paired late/error messages and downstream settlements were unavailable.",
@@ -2314,23 +2314,23 @@
   {
     "chain_id": "FICC-MBSD-09",
     "catalog_version": "expanded_v3",
-    "event_cn": "网络威胁针对资产池通知通信通道或其用户。",
+    "event_cn": "A cyber threat targets the pool-notification messaging rail or its users",
     "event_en": "A cyber threat targets the pool-notification messaging rail or its users",
-    "mechanism_cn": "EPN 用户须维持网络安全计划及确认；网络事件可妨碍消息提交或接收，FICC 可拒绝处理不合规消息。",
+    "mechanism_cn": "EPN users must maintain a cybersecurity program and confirmation; a cyber event can impair message submission or receipt and the Corporation can decline to act on non-conforming messages",
     "mechanism_en": "EPN users must maintain a cybersecurity program and confirmation; a cyber event can impair message submission or receipt and the Corporation can decline to act on non-conforming messages",
-    "process_cn": "MBSD EPN 网络安全与消息资格。",
+    "process_cn": "MBSD EPN cybersecurity and message eligibility",
     "process_en": "MBSD EPN cybersecurity and message eligibility",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-MBSD-09",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "EPN用户技术依赖、真实事故、消息拒绝/延误和恢复。",
+    "missing_steps_cn": "EPN-user dependencies, actual incidents, rejected/delayed messages and recovery.",
     "missing_steps_en": "EPN-user dependencies, actual incidents, rejected/delayed messages and recovery.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "仅测试已假设技术依赖和中断下的消息可用性／恢复；不生成历史攻击、合规确认或“某新闻影响EPN”的标签。",
+    "permissible_simulation_cn": "Test message availability/recovery conditional on an assumed dependency/outage; do not create historical attacks, compliance attestations or news→EPN exposure labels.",
     "permissible_simulation_en": "Test message availability/recovery conditional on an assumed dependency/outage; do not create historical attacks, compliance attestations or news→EPN exposure labels.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Confirmed EPN user cybersecurity requirements and related disruption provisions; a CISA catalog addition does not establish an EPN attack or user exposure.",
@@ -2347,11 +2347,11 @@
   {
     "chain_id": "ECS-NSCC-05",
     "catalog_version": "expanded_v3",
-    "event_cn": "股票市场出现大额日内支付或流动性压力。",
+    "event_cn": "A large intraday payment or liquidity stress hits the equity market",
     "event_en": "A large intraday payment or liquidity stress hits the equity market",
-    "mechanism_cn": "NSCC 当日流动性需求上升，可向流动性敞口最大的会员及其关联家族追缴补充流动性存款。",
+    "mechanism_cn": "The Corporation’s daily liquidity need rises, so it can call Supplemental Liquidity Deposits from members (and affiliated families) with the largest liquidity exposure",
     "mechanism_en": "The Corporation’s daily liquidity need rises, so it can call Supplemental Liquidity Deposits from members (and affiliated families) with the largest liquidity exposure",
-    "process_cn": "NSCC 补充流动性存款。",
+    "process_cn": "NSCC supplemental liquidity deposits",
     "process_en": "NSCC supplemental liquidity deposits",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2376,13 +2376,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-05",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "最大会员/家族流动性敞口、可用QLR、实际SLD要求与收款。",
+    "missing_steps_cn": "Largest member/family exposure, available QLR, actual SLD requirements and collections.",
     "missing_steps_en": "Largest member/family exposure, available QLR, actual SLD requirements and collections.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "保留真实VIX和PQDVM；仅为缺失的家族/敞口分配、可用现金和SLD函数设假设，区分要求金额、已收金额和未覆盖缺口。不能把VM再生成成SLD。",
+    "permissible_simulation_cn": "Keep observed VIX/PQDVM; vary only missing family/exposure allocations, available cash and an assumed SLD mapping. Separate called, collected and uncovered amounts; do not transform VM into invented observed SLD.",
     "permissible_simulation_en": "Keep observed VIX/PQDVM; vary only missing family/exposure allocations, available cash and an assumed SLD mapping. Separate called, collected and uncovered amounts; do not transform VM into invented observed SLD.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Ran VIX event screening and association with maximum NSCC daily variation-margin payments. VM is a liquidity-demand proxy, not an SLD collection.",
@@ -2403,23 +2403,23 @@
   {
     "chain_id": "ECS-NSCC-07",
     "catalog_version": "expanded_v3",
-    "event_cn": "结算银行出现运营或信用问题。",
+    "event_cn": "A settling bank has an operational or credit problem",
     "event_en": "A settling bank has an operational or credit problem",
-    "mechanism_cn": "结算银行拒绝或未能通过 Fedwire 支付会员的最终净额，使该会员的 NSCC 资金结算无法按时完成。",
+    "mechanism_cn": "The settling bank refuses or fails to settle a member’s net-net balance over Fedwire, so NSCC money settlement for that member cannot complete on time",
     "mechanism_en": "The settling bank refuses or fails to settle a member’s net-net balance over Fedwire, so NSCC money settlement for that member cannot complete on time",
-    "process_cn": "NSCC 结算银行资金结算。",
+    "process_cn": "NSCC settling-bank money settlement",
     "process_en": "NSCC settling-bank money settlement",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-07",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "NSCC专属银行-会员映射、净净额、拒绝/失败及实际完成时点。",
+    "missing_steps_cn": "NSCC-specific bank/member mapping, net-net balances, refusal/failure and actual completion times.",
     "missing_steps_en": "NSCC-specific bank/member mapping, net-net balances, refusal/failure and actual completion times.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只生成缺失的NSCC银行与余额/时点并检验确认门槛；若有DTC数据也不可直接移植，假设映射不是已识别真实银行。",
+    "permissible_simulation_cn": "Generate only missing NSCC mappings/balances/times to test the acknowledgement gate; do not transfer DTC outcomes or identify actual banks from assumed mappings.",
     "permissible_simulation_en": "Generate only missing NSCC mappings/balances/times to test the acknowledgement gate; do not transfer DTC outcomes or identify actual banks from assumed mappings.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed settling-bank provisions. A Fedwire or generic bank outage does not by itself establish an uncompleted member NSCC net settlement.",
@@ -2436,11 +2436,11 @@
   {
     "chain_id": "ECS-NSCC-08",
     "catalog_version": "expanded_v3",
-    "event_cn": "零售券商倒闭或突然退出。",
+    "event_cn": "A retail broker fails or exits abruptly",
     "event_en": "A retail broker fails or exits abruptly",
-    "mechanism_cn": "大量客户账户须在规定时限内通过 ACATS 自动客户账户转移服务迁移，使账户转移及结算活动集中。",
+    "mechanism_cn": "A wave of customer accounts is moved through the Automated Customer Account Transfer Service (ACATS) within fixed timeframes, concentrating transfer and settlement activity",
     "mechanism_en": "A wave of customer accounts is moved through the Automated Customer Account Transfer Service (ACATS) within fixed timeframes, concentrating transfer and settlement activity",
-    "process_cn": "NSCC ACATS 客户账户转移。",
+    "process_cn": "NSCC ACATS customer account transfers",
     "process_en": "NSCC ACATS customer account transfers",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [
@@ -2456,13 +2456,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-08",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "券商逐笔ACATS请求、拒绝、完成、撤销与时间。",
+    "missing_steps_cn": "Broker-specific ACATS requests/rejections/completions/reversals/timing.",
     "missing_steps_en": "Broker-specific ACATS requests/rejections/completions/reversals/timing.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "生成缺失转户到达/状态轨迹，测试容量及撤销条件下的积压；转户高峰只是可选情景，不由券商失败自动推定。真实已有事故时间或通知不重造。",
+    "permissible_simulation_cn": "Generate missing transfer arrivals/state traces and test backlog with capacity/reversal conditions. A wave is a scenario, not an automatic consequence of failure. Do not regenerate known incident/notice timing.",
     "permissible_simulation_en": "Generate missing transfer arrivals/state traces and test backlog with capacity/reversal conditions. A wave is a scenario, not an automatic consequence of failure. Do not regenerate known incident/notice timing.",
     "original_work_status": "Case/condition review only",
     "original_finding": "Official indexed notices describe Lehman ACATS request restrictions and later process changes, supporting a broker-failure touchpoint, not an inevitable volume surge. Historical PDF bodies are unavailable.",
@@ -2479,11 +2479,11 @@
   {
     "chain_id": "ECS-NSCC-09",
     "catalog_version": "expanded_v3",
-    "event_cn": "回购或证券借贷等证券融资市场承压。",
+    "event_cn": "Securities-financing (repo / stock-loan) markets come under stress",
     "event_en": "Securities-financing (repo / stock-loan) markets come under stress",
-    "mechanism_cn": "SFT 清算服务中经合约更替的证券融资交易重新定价并重新计提保证金，使会员在 SFT 账簿上的抵押品与结算义务剧烈变化。",
+    "mechanism_cn": "Novated Securities Financing Transactions in the SFT clearing service reprice and remargin, so member collateral and settlement obligations on the SFT book move sharply",
     "mechanism_en": "Novated Securities Financing Transactions in the SFT clearing service reprice and remargin, so member collateral and settlement obligations on the SFT book move sharply",
-    "process_cn": "NSCC 证券融资交易 SFT 清算服务。",
+    "process_cn": "NSCC Securities Financing Transaction clearing service",
     "process_en": "NSCC Securities Financing Transaction clearing service",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2508,13 +2508,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-09",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "SFT专属头寸、抵押品、重估/保证金和结算义务。",
+    "missing_steps_cn": "SFT-service positions/collateral/repricing/margin/settlement obligations.",
     "missing_steps_en": "SFT-service positions/collateral/repricing/margin/settlement obligations.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "实际融资行情复用，只构造缺失的虚拟SFT账簿和抵押品/到期分布，检验条件重估和资金要求；不把SFTR报送量当清算量。",
+    "permissible_simulation_cn": "Reuse observed funding; generate only missing virtual SFT books/collateral/tenors to test conditional repricing/funding. SFTR reporting totals are not SFT clearing activity.",
     "permissible_simulation_en": "Reuse observed funding; generate only missing virtual SFT books/collateral/tenors to test conditional repricing/funding. SFTR reporting totals are not SFT clearing activity.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Screened the funding proxy only on post-2022 SFT-era SVB/2025 events; no SFT-specific clearing, repricing or collateral outcome was available.",
@@ -2535,11 +2535,11 @@
   {
     "chain_id": "ECS-DTC-01",
     "catalog_version": "expanded_v3",
-    "event_cn": "货币市场工具发行人或其发行及付款代理出现融资问题。",
+    "event_cn": "A money-market issuer or its issuing/paying agent has a funding problem",
     "event_en": "A money-market issuer or its issuing/paying agent has a funding problem",
-    "mechanism_cn": "发行及付款代理无法为当日提示的 MMI 付款作出融资确认，使对应发行人简称下的 MMI 到期和发行结算受阻。",
+    "mechanism_cn": "The issuing and paying agent cannot give the MMI funding acknowledgment for the day’s presentments, so MMI maturity and issuance settlement for that acronym stalls",
     "mechanism_en": "The issuing and paying agent cannot give the MMI funding acknowledgment for the day’s presentments, so MMI maturity and issuance settlement for that acronym stalls",
-    "process_cn": "DTC MMI 结算及融资确认。",
+    "process_cn": "DTC MMI settlement (funding acknowledgment)",
     "process_en": "DTC MMI settlement (funding acknowledgment)",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2564,13 +2564,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-DTC-01",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "发行人/IPA/简称映射、到期出示、融资确认时点/金额、PIF与结算异常。",
+    "missing_steps_cn": "Issuer/IPA/acronym mapping, presentments, funding-acknowledgement times/amounts, PIF and settlement exceptions.",
     "missing_steps_en": "Issuer/IPA/acronym mapping, presentments, funding-acknowledgement times/amounts, PIF and settlement exceptions.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "保留真实CP利差及原事件筛查；只生成缺失的简称/出示/确认轨迹，并以给定确认延迟测试门槛。不能从模拟确认记录推断利差导致了真实IPA失败。",
+    "permissible_simulation_cn": "Keep observed CP spreads and original screen; generate only missing acronym/presentment/acknowledgement traces and test declared acknowledgement delays. Do not infer actual IPA failure from synthetic records.",
     "permissible_simulation_en": "Keep observed CP spreads and original screen; generate only missing acronym/presentment/acknowledgement traces and test declared acknowledgement delays. Do not infer actual IPA failure from synthetic records.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Ran CP-minus-bill event screening and reviewed the MMI Funding Acknowledgment process; IPA/acronym funding outcomes were unavailable.",
@@ -2591,11 +2591,11 @@
   {
     "chain_id": "ECS-DTC-03",
     "catalog_version": "expanded_v3",
-    "event_cn": "全市场中断，例如交易所停市、银行暂停营业或宣布紧急状态。",
+    "event_cn": "Market-wide disruption (exchange halt, banking moratorium, or declared emergency)",
     "event_en": "Market-wide disruption (exchange halt, banking moratorium, or declared emergency)",
-    "mechanism_cn": "DTC 启用市场中断或不可抗力相关权限，暂停、延长或修改 DTC 结算义务与时限。",
+    "mechanism_cn": "The Corporation invokes its market-disruption / force-majeure powers to suspend, extend, or modify DTC settlement obligations and timeframes",
     "mechanism_en": "The Corporation invokes its market-disruption / force-majeure powers to suspend, extend, or modify DTC settlement obligations and timeframes",
-    "process_cn": "市场中断下的 DTC 结算时限。",
+    "process_cn": "DTC settlement timeframes under market disruption",
     "process_en": "DTC settlement timeframes under market disruption",
     "route": "NOT_READY",
     "real_inputs": [
@@ -2611,13 +2611,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-DTC-03",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "实际紧急条款启动及原／新截止时间、受影响义务和恢复。",
+    "missing_steps_cn": "Actual emergency-rule invocation, original/revised cutoffs, affected obligations and recovery.",
     "missing_steps_en": "Actual emergency-rule invocation, original/revised cutoffs, affected obligations and recovery.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "不能随机给市场停市贴上DTCC紧急条款启动标签。只有先给定明确的假设启动决定和调整后的时间表，才能单独测试下游积压；不能检验新闻→启动决定。",
+    "permissible_simulation_cn": "Do not randomly label a market closure as a DTCC emergency invocation. Given an explicit hypothetical decision and revised schedule, only downstream backlog can be tested—not news→invocation.",
     "permissible_simulation_en": "Do not randomly label a market closure as a DTCC emergency invocation. Given an explicit hypothetical decision and revised schedule, only downstream backlog can be tested—not news→invocation.",
     "original_work_status": "Case/condition review only",
     "original_finding": "The indexed January9 2025 notice indicates DTCC settlement could remain open during market closure; ordinary closure is not a DTC force-majeure invocation.",
@@ -2634,11 +2634,11 @@
   {
     "chain_id": "AssetSvc-DTC-01",
     "catalog_version": "expanded_v3",
-    "event_cn": "监管机构暂停某证券交易，或该证券被发现存在欺诈。",
+    "event_cn": "A regulator halts or suspends trading in a security, or fraud is identified",
     "event_en": "A regulator halts or suspends trading in a security, or fraud is identified",
-    "mechanism_cn": "DTC 对该证券实施存入冻结或全面锁定，限制所有参与者对其进行存入或账簿划转服务。",
+    "mechanism_cn": "The Corporation imposes a Deposit Chill or Global Lock, restricting deposits or book-entry services for that security across all participants",
     "mechanism_en": "The Corporation imposes a Deposit Chill or Global Lock, restricting deposits or book-entry services for that security across all participants",
-    "process_cn": "DTC 存入冻结与全面锁定。",
+    "process_cn": "DTC deposit chills and global locks",
     "process_en": "DTC deposit chills and global locks",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [
@@ -2654,13 +2654,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#AssetSvc-DTC-01",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "证券级限制决定、类型、开始/解除、原因及实际指令结果。",
+    "missing_steps_cn": "Security-level restriction decision/type/start/release/reason and actual instruction results.",
     "missing_steps_en": "Security-level restriction decision/type/start/release/reason and actual instruction results.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只能把明确假设的chill或lock作为外生门控输入，测试特定证券存入/划转；不得随机生成监管停牌→DTC锁定标签来验证触发关系。",
+    "permissible_simulation_cn": "Treat an explicit hypothetical chill/lock as an exogenous gate and test affected deposits/transfers. Never validate suspension→DTC restriction by generated decision labels.",
     "permissible_simulation_en": "Treat an explicit hypothetical chill/lock as an exogenous gate and test affected deposits/transfers. Never validate suspension→DTC restriction by generated decision labels.",
     "original_work_status": "Case/condition review only",
     "original_finding": "SEC historical material confirms IPWG service restrictions and procedural review. Rules support chill/lock mechanisms, but no matched sample establishes that every SEC suspension triggers a DTC lock.",
@@ -2678,23 +2678,23 @@
   {
     "chain_id": "AssetSvc-DTC-02",
     "catalog_version": "expanded_v3",
-    "event_cn": "发行人或过户代理出现转让或登记问题。",
+    "event_cn": "An issuer or transfer agent has transfer or registration problems",
     "event_en": "An issuer or transfer agent has transfer or registration problems",
-    "mechanism_cn": "在确认证券登记至 DTC 名义持有人之前，DTC 可拒绝记入该证券的存入，从而影响其托管与资产服务。",
+    "mechanism_cn": "The Corporation may decline to credit deposits of that issue until registration into its nominee is confirmed, so custody and asset-servicing of the affected security are disrupted",
     "mechanism_en": "The Corporation may decline to credit deposits of that issue until registration into its nominee is confirmed, so custody and asset-servicing of the affected security are disrupted",
-    "process_cn": "DTC 托管及存入和转让服务。",
+    "process_cn": "DTC custody / deposit and transfer services",
     "process_en": "DTC custody / deposit and transfer services",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#AssetSvc-DTC-02",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "过户代理/发行人事件、登记确认/拒绝与对应存入结果。",
+    "missing_steps_cn": "Transfer-agent/issuer events, registration confirmations/rejections and matched deposit outcomes.",
     "missing_steps_en": "Transfer-agent/issuer events, registration confirmations/rejections and matched deposit outcomes.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "仅生成缺失登记门控和指令轨迹，测试未确认不得入账与确认延迟；不能由普通信用新闻自动生成权属或登记失败。",
+    "permissible_simulation_cn": "Generate missing registration gates/instruction traces to test no credit before confirmation and confirmation delay; generic credit news does not create ownership/registration failures.",
     "permissible_simulation_en": "Generate missing registration gates/instruction traces to test no credit before confirmation and confirmation delay; generic credit news does not create ownership/registration failures.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed deposit/registration/custody procedures; a trading suspension or generic issuer credit story is not a transfer-agent registration failure.",
@@ -2711,11 +2711,11 @@
   {
     "chain_id": "FICC-GSD-11",
     "catalog_version": "expanded_v3",
-    "event_cn": "买方执行机构客户，例如对冲基金，承压或倒闭。",
+    "event_cn": "A buy-side executing-firm customer (for example a hedge fund) comes under stress or fails",
     "event_en": "A buy-side executing-firm customer (for example a hedge fund) comes under stress or fails",
-    "mechanism_cn": "提交客户交易的代理清算会员仍须向 FICC 对这些交易负责，使压力集中到该代理会员。",
+    "mechanism_cn": "The Agent Clearing Member that submitted the customer’s trades remains responsible to the Corporation for them, so the stress is concentrated on that agent member",
     "mechanism_en": "The Agent Clearing Member that submitted the customer’s trades remains responsible to the Corporation for them, so the stress is concentrated on that agent member",
-    "process_cn": "GSD 代理清算服务。",
+    "process_cn": "GSD Agent Clearing Service",
     "process_en": "GSD Agent Clearing Service",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [
@@ -2731,13 +2731,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#FICC-GSD-11",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "ACS客户→Agent会员映射、客户持仓和压力、Agent仍须履行的金额及实际保证金。",
+    "missing_steps_cn": "ACS client→agent mapping, client positions/stress, agent obligations and actual margin.",
     "missing_steps_en": "ACS client→agent mapping, client positions/stress, agent obligations and actual margin.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "保留真实服务起始/版本；只为未披露客户-代理关系及义务分配设情景，测试客户资金缺口如何集中到代理。不得把2025年前事件模拟成该新配置历史。",
+    "permissible_simulation_cn": "Keep actual service launch/version; vary only undisclosed client-agent mappings/obligations to test conditional gap concentration. Pre2025events cannot become observations of this new configuration.",
     "permissible_simulation_en": "Keep actual service launch/version; vary only undisclosed client-agent mappings/obligations to test conditional gap concentration. Pre2025events cannot become observations of this new configuration.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Confirmed the enhanced ACS launch in March2025. Older crises cannot validate the new-service configuration; earlier agency arrangements must be distinguished.",
@@ -2755,23 +2755,23 @@
   {
     "chain_id": "ECS-NSCC-10",
     "catalog_version": "expanded_v3",
-    "event_cn": "实物处理或后台运营中断，例如运营场所事件。",
+    "event_cn": "Physical processing or back-office operations are disrupted (for example a site event)",
     "event_en": "Physical processing or back-office operations are disrupted (for example a site event)",
-    "mechanism_cn": "ESS 信封结算服务的交付、纯资金费用及股息和利息索偿积压，使相关资金结算延迟。",
+    "mechanism_cn": "Envelope Settlement Service deliveries, money-only charges, and dividend/interest claims back up, delaying associated money settlement",
     "mechanism_en": "Envelope Settlement Service deliveries, money-only charges, and dividend/interest claims back up, delaying associated money settlement",
-    "process_cn": "NSCC 信封结算服务 ESS。",
+    "process_cn": "NSCC Envelope Settlement Service",
     "process_en": "NSCC Envelope Settlement Service",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-10",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "ESS场所事故、信封/索赔流量、队列和资金结算时点。",
+    "missing_steps_cn": "ESS-site incidents, envelope/claim volumes, queues and money-settlement timing.",
     "missing_steps_en": "ESS-site incidents, envelope/claim volumes, queues and money-settlement timing.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只对缺失的实物处理到达/容量/恢复生成明确服务状态情景，并分开信封与money-only收费/索赔；不能用集团灾害费用替代ESS延迟。",
+    "permissible_simulation_cn": "Generate missing physical arrivals/capacity/recovery with explicit ESS states, distinguishing envelopes andmoney-onlycharges/claims. Group disaster costs are not ESS delays.",
     "permissible_simulation_en": "Generate missing physical arrivals/capacity/recovery with explicit ESS states, distinguishing envelopes andmoney-onlycharges/claims. Group disaster costs are not ESS delays.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Reviewed ESS rules. Group Sandy expenses or Lehman envelope-service removal do not directly test a site outage causing ESS backlog.",
@@ -2788,23 +2788,23 @@
   {
     "chain_id": "WIS-NSCC-01",
     "catalog_version": "expanded_v3",
-    "event_cn": "保险公司或退休服务会员承压。",
+    "event_cn": "An insurance carrier or retirement-services member comes under stress",
     "event_en": "An insurance carrier or retirement-services member comes under stress",
-    "mechanism_cn": "保险与退休解决方案 I&RS 数据及会员间相关付款受干扰，影响年金、寿险和退休产品的结算资金流。",
+    "mechanism_cn": "Insurance & Retirement Solutions (I&RS) data and the related I&RS payments between members are disrupted, affecting that settlement flow for annuities, life insurance and retirement products",
     "mechanism_en": "Insurance & Retirement Solutions (I&RS) data and the related I&RS payments between members are disrupted, affecting that settlement flow for annuities, life insurance and retirement products",
-    "process_cn": "NSCC 保险与退休解决方案结算。",
+    "process_cn": "NSCC Insurance & Retirement Solutions settlement",
     "process_en": "NSCC Insurance & Retirement Solutions settlement",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#WIS-NSCC-01",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "I&RS保险公司会员映射、真实信用事件、服务消息/支付失败和恢复。",
+    "missing_steps_cn": "I&RS carrier/member mapping, credit events, message/payment failures and recovery.",
     "missing_steps_en": "I&RS carrier/member mapping, credit events, message/payment failures and recovery.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "若服务消息/支付状态事先定义清楚，可生成缺失轨迹测试假设故障下的延迟；不把保险公司负面新闻随机转成I&RS中断标签。",
+    "permissible_simulation_cn": "After defining service-specific message/payment states, generate missing traces to test conditional delay; do not map insurer news to randomly invented I&RS outages.",
     "permissible_simulation_en": "After defining service-specific message/payment states, generate missing traces to test conditional delay; do not map insurer news to randomly invented I&RS outages.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Rules establish I&RS service scope. Insurer stress does not automatically establish I&RS data/payment disruption.",
@@ -2821,23 +2821,23 @@
   {
     "chain_id": "ECS-DTC-04",
     "catalog_version": "expanded_v3",
-    "event_cn": "加拿大市场或 CDS 链接发生中断。",
+    "event_cn": "A disruption hits the Canadian market or the CDS link",
     "event_en": "A disruption hits the Canadian market or the CDS link",
-    "mechanism_cn": "DTC 与 CDS 接口中的加拿大链接跨境交易无法正常结算，使跨境交付及结算受阻。",
+    "mechanism_cn": "Canadian-Link cross-border transactions through the DTC-CDS interface cannot settle normally, so cross-border delivery and settlement stall",
     "mechanism_en": "Canadian-Link cross-border transactions through the DTC-CDS interface cannot settle normally, so cross-border delivery and settlement stall",
-    "process_cn": "DTC 加拿大链接跨境结算。",
+    "process_cn": "DTC Canadian-Link cross-border settlement",
     "process_en": "DTC Canadian-Link cross-border settlement",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-DTC-04",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "CDS基础设施事故、DTC-CDS状态、跨境义务和实际完成。",
+    "missing_steps_cn": "CDSinfrastructureincidents,DTC-CDSstate,cross-border obligations and actual completion.",
     "missing_steps_en": "CDSinfrastructureincidents,DTC-CDSstate,cross-border obligations and actual completion.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只生成缺失的DTC加拿大链接状态和指令；有真实事故/日历时固定不生成。与NSCC国际链接分账，不能将信用违约互换CDS或加拿大指数当该链接事故。",
+    "permissible_simulation_cn": "Generate only missing DTC Canadian-link states/instructions; fix actual incidents/calendars when available. Keep NSCC separate; credit-default swaps orCanadianindices are not link incidents.",
     "permissible_simulation_en": "Generate only missing DTC Canadian-link states/instructions; fix actual incidents/calendars when available. Keep NSCC separate; credit-default swaps orCanadianindices are not link incidents.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "CDS risk-model and DTC rules establish the cross-border link. Canadian market indices or credit-default-swap data are not CDS infrastructure outages.",
@@ -2854,23 +2854,23 @@
   {
     "chain_id": "AssetSvc-DTC-03",
     "catalog_version": "expanded_v3",
-    "event_cn": "衍生品清算机构或期货经纪商承压。",
+    "event_cn": "A derivatives clearing organization or futures broker comes under stress",
     "event_en": "A derivatives clearing organization or futures broker comes under stress",
-    "mechanism_cn": "掉期保证金隔离账户中的质权人或出质人操作指令受干扰，影响账户内持有的抵押品。",
+    "mechanism_cn": "Instructions on swap-margin segregated accounts (pledgee / pledgor access) are disrupted, affecting the collateral held in those segregated accounts",
     "mechanism_en": "Instructions on swap-margin segregated accounts (pledgee / pledgor access) are disrupted, affecting the collateral held in those segregated accounts",
-    "process_cn": "DTC 掉期保证金隔离账户。",
+    "process_cn": "DTC segregated accounts for swap margin",
     "process_en": "DTC segregated accounts for swap margin",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#AssetSvc-DTC-03",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "DCO/FCM至DTC隔离账户角色、实际余额及质押/指令访问故障。",
+    "missing_steps_cn": "DCO/FCM-to-DTCsegregated-accountroles,balances,pledge/access failures.",
     "missing_steps_en": "DCO/FCM-to-DTCsegregated-accountroles,balances,pledge/access failures.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只在明确虚拟账户权属和可用权限下生成缺失指令，检验权限故障是否阻断抵押品操作；不得冒充真实法律隔离保护或套用MFGlobal事件。",
+    "permissible_simulation_cn": "Generate missing instructions under explicit virtual ownership/permissions to test access blocks. This does not validate legal segregation or identify MFGlobal involvement.",
     "permissible_simulation_en": "Generate missing instructions under explicit virtual ownership/permissions to test access blocks. This does not validate legal segregation or identify MFGlobal involvement.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "DTC Rule36 establishes swap-margin segregated accounts. MF Global futures-customer-fund events are not evidence of instruction disruption in those accounts.",
@@ -2887,11 +2887,11 @@
   {
     "chain_id": "AssetSvc-DTC-04",
     "catalog_version": "expanded_v3",
-    "event_cn": "持有客户财产的期货佣金商 FCM 倒闭或承压。",
+    "event_cn": "A futures commission merchant that holds customer property fails or is stressed",
     "event_en": "A futures commission merchant that holds customer property fails or is stressed",
-    "mechanism_cn": "按 CFTC 隔离规则持有的客户财产隔离账户须转移或受到保护，使相关托管操作集中。",
+    "mechanism_cn": "Customer-property segregated accounts held under CFTC segregation rules must be moved or protected, concentrating activity on that custody flow",
     "mechanism_en": "Customer-property segregated accounts held under CFTC segregation rules must be moved or protected, concentrating activity on that custody flow",
-    "process_cn": "DTC 客户财产隔离账户。",
+    "process_cn": "DTC segregated accounts for customer property",
     "process_en": "DTC segregated accounts for customer property",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [
@@ -2907,13 +2907,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#AssetSvc-DTC-04",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "失败FCM至DTC客户财产账户映射、余额、保护/转移指令与完成时间。",
+    "missing_steps_cn": "FailedFCM-to-DTCcustomer-propertymapping,balances,protection/transferinstructionsandtiming.",
     "missing_steps_en": "FailedFCM-to-DTCcustomer-propertymapping,balances,protection/transferinstructionsandtiming.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "保留真实事件和监管叙述；只构造未披露的虚拟账户/转移队列，测试给定权限/截止条件下的转移。不能据此声称客户财产法律上已获保护。",
+    "permissible_simulation_cn": "Keep the actual event/regulatory context; generate only missing virtual accounts/transfer queues under explicit permissions/deadlines. This is not proof of legal customer-property protection.",
     "permissible_simulation_en": "Keep the actual event/regulatory context; generate only missing virtual accounts/transfer queues under explicit permissions/deadlines. This is not proof of legal customer-property protection.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "CFTC material confirms MF Global customer-fund events, but there is no matched DTC Rule37 account balance/transfer evidence to validate the DTC route.",
@@ -2931,11 +2931,11 @@
   {
     "chain_id": "WIS-NSCC-02",
     "catalog_version": "expanded_v3",
-    "event_cn": "共同基金承压或遭遇挤兑，例如大额赎回、定价或净值问题。",
+    "event_cn": "A stress or run hits mutual funds (large redemptions, a pricing or NAV problem)",
     "event_en": "A stress or run hits mutual funds (large redemptions, a pricing or NAV problem)",
-    "mechanism_cn": "Fund/SERV 申购赎回订单及基金与分销商间的相关资金结算激增或中断，使自动化结算流程承压。",
+    "mechanism_cn": "Fund/SERV purchase and redemption orders and the associated money settlement between funds and distributors spike or break, straining that automated settlement flow",
     "mechanism_en": "Fund/SERV purchase and redemption orders and the associated money settlement between funds and distributors spike or break, straining that automated settlement flow",
-    "process_cn": "NSCC Fund/SERV 共同基金订单与结算。",
+    "process_cn": "NSCC Fund/SERV mutual fund order and settlement",
     "process_en": "NSCC Fund/SERV mutual fund order and settlement",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -2951,13 +2951,13 @@
     ],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#WIS-NSCC-02",
-    "real_steps_cn": "已有行业季度净发行/赎回序列；保留作外部背景，目前不能做日度事件筛查或服务结果检验。",
+    "real_steps_cn": "Observed industry quarterly net issuance/redemptions are retained as external context; no daily event screen or service-outcome test is supported.",
     "real_steps_en": "Observed industry quarterly net issuance/redemptions are retained as external context; no daily event screen or service-outcome test is supported.",
-    "missing_steps_cn": "Fund/SERV逐期总申购/赎回、订单、支付、拒绝/迟交及真实基金/分销商映射。",
+    "missing_steps_cn": "Fund/SERV gross purchases/redemptions/orders/payments/rejections/delays and fund/distributormappings.",
     "missing_steps_en": "Fund/SERV gross purchases/redemptions/orders/payments/rejections/delays and fund/distributormappings.",
-    "do_not_simulate_cn": "不生成已存在的行业净流量；不将净流量当总订单，也不当作Fund/SERV服务净流量。",
+    "do_not_simulate_cn": "Do not generate observed industry netflows, interpret netflow as grossorders, or use it as actual Fund/SERV service netflow.",
     "do_not_simulate_en": "Do not generate observed industry netflows, interpret netflow as grossorders, or use it as actual Fund/SERV service netflow.",
-    "permissible_simulation_cn": "行业真实净流量只作外部背景；只对缺失的服务总订单和资金/处理容量设范围情景，不把行业净流量强行约束为Fund/SERV净流量或生成新的行业观测。",
+    "permissible_simulation_cn": "Keep observed industry netflow as context only; vary missing service grossorders/funding/capacity through assumptions. Do not impose industry netflow as actual Fund/SERV netflow or generate new industry observations.",
     "permissible_simulation_en": "Keep observed industry netflow as context only; vary missing service grossorders/funding/capacity through assumptions. Do not impose industry netflow as actual Fund/SERV netflow or generate new industry observations.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Extracted Federal Reserve quarterly mutual-fund net issuance/redemptions. Continuous Fund/SERV outcomes are missing; net outflow is not gross processing volume and cannot satisfy daily event screening.",
@@ -2975,23 +2975,23 @@
   {
     "chain_id": "WIS-NSCC-03",
     "catalog_version": "expanded_v3",
-    "event_cn": "私募市场或另类投资承压，例如估值、流动性或基金行政管理人出现问题。",
+    "event_cn": "Private-markets / alternative investments come under stress (valuation, liquidity or a fund-administrator problem)",
     "event_en": "Private-markets / alternative investments come under stress (valuation, liquidity or a fund-administrator problem)",
-    "mechanism_cn": "另类投资产品 AIP 数据及会员间的 AIP 付款受干扰，影响私募市场结算与报告流程。",
+    "mechanism_cn": "Alternative Investment Product (AIP) data and AIP payments between members are disrupted, affecting that private-markets settlement and reporting flow",
     "mechanism_en": "Alternative Investment Product (AIP) data and AIP payments between members are disrupted, affecting that private-markets settlement and reporting flow",
-    "process_cn": "NSCC 另类投资产品 AIP 服务。",
+    "process_cn": "NSCC Alternative Investment Product (AIP) service",
     "process_en": "NSCC Alternative Investment Product (AIP) service",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#WIS-NSCC-03",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "AIP基金/管理员关系、估值/流动性事件、消息/支付及失败延迟。",
+    "missing_steps_cn": "AIPfund/administratorrelations,valuation/liquidityevents,messages/paymentsandfailuretimes.",
     "missing_steps_en": "AIPfund/administratorrelations,valuation/liquidityevents,messages/paymentsandfailuretimes.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "先定义AIP特有数据/支付状态，再仅对缺失的估值确认、消息和付款时间生成条件情景；不得用共同基金流出替代实际AIP事件。",
+    "permissible_simulation_cn": "Define AIP-specific data/payment states first, then generate only missing valuation-confirmation/message/payment timings. Mutualfundoutflows are not actual AIP incidents.",
     "permissible_simulation_en": "Define AIP-specific data/payment states first, then generate only missing valuation-confirmation/message/payment timings. Mutualfundoutflows are not actual AIP incidents.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Rules establish the AIP service mechanism. Mutual-fund outflows or generic private-credit stories were not substituted for AIP data/payment incidents.",
@@ -3008,11 +3008,11 @@
   {
     "chain_id": "ECS-DTC-06",
     "catalog_version": "expanded_v3",
-    "event_cn": "价格出现日内剧烈变化，或参与者流动性紧张。",
+    "event_cn": "A sharp intraday price move or a participant liquidity squeeze",
     "event_en": "A sharp intraday price move or a participant liquidity squeeze",
-    "mechanism_cn": "接收方参与者日内净借记接近净借记上限，或抵押品监控器显示不足，DTC 因而阻止券款对付的账簿划转，直到抵押品或资金恢复。",
+    "mechanism_cn": "A receiving participant’s intraday net debit approaches its Net Debit Cap or its Collateral Monitor turns insufficient, so DTC blocks the DVP book-entry delivery until collateral or funding is restored",
     "mechanism_en": "A receiving participant’s intraday net debit approaches its Net Debit Cap or its Collateral Monitor turns insufficient, so DTC blocks the DVP book-entry delivery until collateral or funding is restored",
-    "process_cn": "DTC 风险管理控制，包括净借记上限与抵押品监控器。",
+    "process_cn": "DTC risk management controls (Net Debit Cap and Collateral Monitor)",
     "process_en": "DTC risk management controls (Net Debit Cap and Collateral Monitor)",
     "route": "REAL_PLUS_MISSING_LINK_SIMULATION",
     "real_inputs": [
@@ -3037,13 +3037,13 @@
     ],
     "real_test_available": true,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-DTC-06",
-    "real_steps_cn": "已有真实数据的部分数值检验保留，结论按原样报告。",
+    "real_steps_cn": "Retain the existing observed-data component and its actual result.",
     "real_steps_en": "Retain the existing observed-data component and its actual result.",
-    "missing_steps_cn": "会员日内借记、NDC、CollateralMonitor、被阻DVP金额/时长与放行资金。",
+    "missing_steps_cn": "Participantintradaydebit,NDC,CollateralMonitor,blockedDVPamounts/durationandfundingrelease.",
     "missing_steps_en": "Participantintradaydebit,NDC,CollateralMonitor,blockedDVPamounts/durationandfundingrelease.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "实际市场冲击直接复用；只为未知会员义务、借记/抵押品缓冲及资金到达设范围，测试门槛、积压和守恒；不随机生成市场VIX或实际“触顶”观测。",
+    "permissible_simulation_cn": "Reuse actual market shocks; vary only unknown obligations,debit/collateralbuffersandfundingarrivals to test gates/backlog/conservation. Do not inventVIXoractualcapbreachobservations.",
     "permissible_simulation_en": "Reuse actual market shocks; vary only unknown obligations,debit/collateralbuffersandfundingarrivals to test gates/backlog/conservation. Do not inventVIXoractualcapbreachobservations.",
     "original_work_status": "Partial numerical tests",
     "original_finding": "Ran daily VIX event screening and reviewed NDC/Collateral Monitor delivery controls; participant intraday cap usage and blocked deliveries were unavailable.",
@@ -3064,23 +3064,23 @@
   {
     "chain_id": "ECS-NSCC-12",
     "catalog_version": "expanded_v3",
-    "event_cn": "与 NSCC 建有链接的境外金融机构承压，或其市场发生中断。",
+    "event_cn": "A foreign financial institution linked to NSCC comes under stress or its market is disrupted",
     "event_en": "A foreign financial institution linked to NSCC comes under stress or its market is disrupted",
-    "mechanism_cn": "在国际链接安排下，该境外机构参与者与 NSCC 会员之间的跨境链接交易无法正常清算或结算。",
+    "mechanism_cn": "Cross-border link transactions between that foreign institution’s participants and NSCC Members cannot clear or settle normally under the International Links arrangement",
     "mechanism_en": "Cross-border link transactions between that foreign institution’s participants and NSCC Members cannot clear or settle normally under the International Links arrangement",
-    "process_cn": "NSCC 国际链接。",
+    "process_cn": "NSCC International Links",
     "process_en": "NSCC International Links",
     "route": "GAP_SIMULATION_CANDIDATE",
     "real_inputs": [],
     "real_test_available": false,
     "real_result_reference": "risk_business_ml/new_reference_chain_tests_2026_10_21/results/new_chain_status_EN.csv#ECS-NSCC-12",
-    "real_steps_cn": "已有规则或有限案例证据可作背景；没有匹配的服务量化观测。",
+    "real_steps_cn": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
     "real_steps_en": "Rules/limited cases provide context; no matched quantitative service outcomes are present.",
-    "missing_steps_cn": "境外机构/NSCC会员及链接版本映射、跨境交易/支付异常。",
+    "missing_steps_cn": "Foreigninstitution/NSCCmember/linkversionmapping,cross-bordertrade/paymentexceptions.",
     "missing_steps_en": "Foreigninstitution/NSCCmember/linkversionmapping,cross-bordertrade/paymentexceptions.",
-    "do_not_simulate_cn": "不重新生成已存在的实际数据，也不把规则文本或宏观代理改称该服务的实际结果。",
+    "do_not_simulate_cn": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
     "do_not_simulate_en": "Do not regenerate observed data or relabel rule text/macroeconomic proxies as actual service outcomes.",
-    "permissible_simulation_cn": "只对缺失的NSCC专属链接状态和跨境指令设条件情景，实际取得事故和日历时固定复用；与DTC链接的生成账簿/结果完全分开。",
+    "permissible_simulation_cn": "Generate only missing NSCC-specific linkstates/instructions; fix actual incidents/calendars when obtained. Keep simulated books/outcomes separate fromDTC links.",
     "permissible_simulation_en": "Generate only missing NSCC-specific linkstates/instructions; fix actual incidents/calendars when obtained. Keep simulated books/outcomes separate fromDTC links.",
     "original_work_status": "Not run: specific data missing",
     "original_finding": "Rules and CDS risk-model material establish international-link scope; foreign stress was not matched to NSCC link transaction failures.",

@@ -18,7 +18,7 @@ def main():
     old=ROOT.parents[1]/'reports/transmission_chain_alignment_2026_10_21/.qa/source_hashes_before.json'
     if old.exists():
         baseline=json.loads(old.read_text());assert all(digest(p)==h for p,h in baseline.items());checks['legacy_source_hashes_unchanged']=len(baseline)
-    cn=pd.read_csv(ROOT/'results/new_chain_status_CN.csv');en=pd.read_csv(ROOT/'results/new_chain_status_EN.csv')
+    cn=pd.read_csv(ROOT/'results/new_chain_status_EN.csv');en=pd.read_csv(ROOT/'results/new_chain_status_EN.csv')
     reference=json.loads((ROOT/'inputs/chain_registry_v3.json').read_text());updated=json.loads((ROOT/'chain_registry_v3_with_test_status.json').read_text())
     expected=reference['newly_added_chain_ids'];assert cn.chain_id.tolist()==en.chain_id.tolist()==expected
     assert len(cn)==len(en)==31 and cn.shape[1]==en.shape[1]

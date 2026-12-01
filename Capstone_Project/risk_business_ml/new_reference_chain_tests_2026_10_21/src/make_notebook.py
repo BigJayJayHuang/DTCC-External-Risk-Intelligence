@@ -16,7 +16,7 @@ def main():
     saved=pd.read_csv(ROOT/'results/association_results.csv')
     tba=saved[(saved.test_id=='TBA_PIPELINE')&(saved.lag==0)].iloc[0]
     nb.cells=[
-md('''# New Reference Chain Validation / 新增传导链检验
+md('''# New Reference Chain Validation / New transmission chain tests
 
 ## tl;dr
 
@@ -29,7 +29,7 @@ The strongest primary level/throughput associations require caution: MBSD levels
 to__TBA_CHANGE__ in changes; auction supply/total settlement rho0.578 weakens under month-effect OLS
 (HAC p0.204). These are proxies, not service-specific losses or disruptions.
 
-中文：31条均有核对记录，10条做了部分数值检验；没有把代理变量通过写成整链验证。'''),
+Summary: all 31 have review records and 10 had partial numerical tests; a proxy passing is never written up as validation of the whole chain.'''),
 md('''## Context & Methods
 
 Definition v3; report date2026-10-21. Plan: `analysis_plan.json`; any source repair:
@@ -176,7 +176,7 @@ md('''## Takeaways
 - Shared source data are collected once and linked to multiple chains; shared views do not add
   independent observations. No causal, predictive or calibrated scoring claim is made.
 
-中英文逐链明细与缺项：`Concise_Test_Summary_CN.md`、`Concise_Test_Summary_EN.md`。
+Per-chain details and missing items:`Concise_Test_Summary_EN.md`,`Concise_Test_Summary_EN.md`.
 Exact evidence: `results/source_register.json`, `fetch_manifest.json`, `input_manifest.json`,
 `data/new_pqd_cell_evidence.csv`, `data/financial_guarantee_reconciliation.csv`.
 

@@ -15,7 +15,7 @@ week-of-Nov-16 snapshot (`data/kalshi/2026-11-16/`) was changed, and no new snap
 | `candles_daily.json` | daily candles (`period_interval=1440`), Nov 13 – Nov 24 |
 | `candles_hourly.json`, `candles_hourly.csv` | hourly candles (`60`), Nov 22 12:00 ET – Nov 23 12:00 ET |
 | `candles_minute.json`, `candles_minute.csv` | 1-minute candles (`1`), same window; minutes with no activity are absent |
-| `fetch_manifest.json` | request paths and parameters, fetch time (2026-11-28 23:45:30Z), sha256 of each JSON file |
+| `fetch_manifest.json` | request paths and parameters, fetch time (2026-11-28 23:45:30Z), sha 256 of each JSON file |
 
 Public Kalshi market-data API (`https://external-api.kalshi.com/trade-api/v2`), no key. The CSVs are the JSON
 reduced to readable columns. Prices are in dollars (= probability of YES).
