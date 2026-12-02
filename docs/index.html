@@ -42,6 +42,7 @@ a{color:var(--brand-2)}
 .brand span{color:var(--muted);font-size:14.5px}
 .snap{margin-left:auto;justify-content:flex-end;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-width:0;max-width:100%}
 .snap select{max-width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}
+.also{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
 /* Live view: "Move to review" on each card for a signed-in analyst (live_sync.js shares it with every board) */
 .pullwrap{position:relative}
 .pullwrap>.card{padding-right:132px}
@@ -450,6 +451,7 @@ function norm(raw){
     sources:asArr(raw.sources).map(s=>typeof s==="string"?{name:s,url:""}:{name:s.name||s.url||"Source",url:s.url||""}),
     evSources:asArr(raw.event_sources).filter(s=>s&&httpUrl(s.url)).map(s=>({eventId:String(s.event_id||""),outlet:String(s.outlet||"Source"),headline:String(s.headline||""),url:String(s.url)})),
     evSignal:raw.event_signal&&raw.event_signal.event_id?raw.event_signal:null,
+    alsoEv:alsoActive(raw),
     analysis:raw.analysis_status||"",reviewLabel:raw.narrative_review_label||"",
     aiFields:asArr(raw.ai_generated_fields),related:relatedNews(raw.related_news),newsDisplay:asArr(raw.related_news_display).filter(e=>e&&Number.isInteger(e.index)),aiEvents:asArr(raw.ai_unreviewed_events).map(String),
     aiLabel:raw.ai_review_label||raw.event_review_label||(asArr(raw.ai_unreviewed_events).length?AI_LABEL:""),
@@ -800,6 +802,15 @@ function evSourceLink(s,i){
   return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${long?` title="${esc(label)}"`:""}>${esc(shown)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
 /* "Signal this week" for an event-scored card: "<kind> EV0015: <title> (effective <date>) · N outlets: A, B, C +k more",
    with the title linked to the top-ranked source. */
+/* other active register events on a card with more than one (event_manual.events), driving events left out, newest
+   effect date first: shown as "Also active: EV0012 <title> (effective <date>) · S 4" lines under the signal */
+function alsoActive(raw){const em=raw.event_manual||{}, ev=asArr(em.events).filter(e=>e&&e.event_id); if(ev.length<2) return [];
+  const drive=new Set([...asArr(em.driving_event_ids),raw.event_signal&&raw.event_signal.event_id].filter(Boolean).map(String));
+  return ev.filter(e=>!drive.has(String(e.event_id)))
+    .sort((a,b)=>String(b.effect_date||"").localeCompare(String(a.effect_date||""))||String(b.event_id).localeCompare(String(a.event_id)));}
+function alsoLines(i){return i.alsoEv.map(e=>{const u=asArr(e.source_urls).find(httpUrl);
+  const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title);
+  return `<p class="also">Also active: ${esc(e.event_id)} ${t}${e.effect_date?` (effective ${esc(fmtDay(toDate(e.effect_date)))})`:""}${isNum(e.S)?` · S ${esc(e.S)}`:""}</p>`;}).join("");}
 function signalLine(i){
   const s=i.evSignal, eff=fmtDay(toDate(s.effective));
   const title=httpUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title);
@@ -1066,7 +1077,7 @@ function renderDetail(id,snap){
   <div class="chips">${scoreChip(i)}${i.chg?`<span class="chip ${i.chg.k}">${esc(i.chg.t)}</span>`:""}</div>
   ${sharedNote(i)}
   ${aiNote(i)}
-  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${i.evSignal?signalLine(i):esc(i.what)}</p>
+  ${i.what?`<section class="sec"><h3 class="lab">Signal this week</h3><p>${i.evSignal?signalLine(i):esc(i.what)}</p>${alsoLines(i)}
     ${i.daily.length?`<div class="daily" aria-label="Daily values">${i.daily.map(d=>`<span>${esc(fmtDay(toDate(d.date)).replace(/, \d{4}$/,""))}: ${esc(fmtVal(d.value))}</span>`).join("")}</div>`:""}</section>`:""}
   <section class="sec two">
     <div class="box"><h3 class="lab">So what · detailed${i.sowhat?tagFor(i,"so_what"):""}</h3>${i.sowhat?`<p>${esc(i.sowhat)}</p>`:phFor(i)}</div>
