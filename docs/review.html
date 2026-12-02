@@ -489,10 +489,12 @@ function record(q){const i=q.raw, so=/Event (\S+) signed off by (.+?) (\d{4}-\d{
   const by=i.front_reviewer||i.narrative_reviewer||(so&&so[2])||"";
   const how=[i.front_decision?`card text: ${i.front_decision}`:"",i.narrative_decision?`narrative: ${i.narrative_decision}`:"",so?`event ${so[1]} signed off ${so[3]}`:""].filter(Boolean);
   return by?{st:"reviewed",by,how}:{st:"unrecorded"};}
-/* status shown: a review saved on this page (approved / edited / denied) wins, then "pulled" (moved off the board), then the record */
-function cstatus(q){const d=cardsDec()[ckey(q)]; if(d) return d.decision; if(pulledAll()[ckey(q)]) return "pulled"; return record(q).st;}
+/* status shown: "pulled" (moved off the board, here or on the board) wins, then a review saved on this page (approved / edited /
+   denied), then the record. Approving or denying a pulled card clears "pulled", so a pulled entry is always the newest action. */
+function cstatus(q){const d=cardsDec()[ckey(q)]; if(pulledAll()[ckey(q)]) return "pulled"; if(d) return d.decision; return record(q).st;}
 const isOpen=q=>["pending","pulled"].includes(cstatus(q));
 const stWord={reviewed:"Published · reviewed",noreview:"Published · no review needed",unrecorded:"Published · no review on record",pending:"Pending",pulled:"Pulled from board",approved:"Approved",edited:"Edited",denied:"Denied"};
+const RO_MSG="Read-only: use “Move back to review” to take it off the board and review it again.";
 const stLabel=(q,s)=>s==="reviewed"?`Published · reviewed by ${record(q).by}`:stWord[s];
 function cardsShown(Q){return Q.filter(q=>(F.line==="All"||q.lines.includes(F.line))
   &&(CF.status==="all"||(CF.status==="pending"?isOpen(q):!isOpen(q)))
@@ -560,11 +562,11 @@ function cardDetail(q,list){
   const fams=[...new Set([q.fam,...FAMNAMES])];
   const news=asList(i.related_news).slice(0,5);
   return `<div class="detail" aria-live="polite">
-  ${s==="reviewed"?(r=>`<div class="decided reviewed">Published · reviewed by ${esc(r.by)}${r.how.length?` (${esc(r.how.join(" · "))})`:""}. You can still approve, edit or deny it below.</div>`)(record(q))
-    :s==="unrecorded"?`<div class="decided unrecorded">Published · no review on record: the published data names no reviewer for this card this week. You can still approve, edit or deny it below.</div>`
+  ${s==="reviewed"?(r=>`<div class="decided reviewed">Published · reviewed by ${esc(r.by)}${r.how.length?` (${esc(r.how.join(" · "))})`:""}. ${RO_MSG}</div>`)(record(q))
+    :s==="unrecorded"?`<div class="decided unrecorded">Published · no review on record: the published data names no reviewer for this card this week. ${RO_MSG}</div>`
     :s==="pending"?`<div class="decided pulled">Needs an analyst sign-off before leaders rely on it.</div>`
     :rec||s==="pulled"?`<div class="decided ${s}">${s==="pulled"?`Pulled from the board by ${esc(pulledAll()[ckey(q)].by||"an analyst")}: off the board until you approve it (or restore it).`
-    :`${s==="approved"?"Approved as is":s==="edited"?"Approved with edits":"Denied"} by ${esc(rec.by||"an analyst")} · ${esc(new Date(rec.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}${s==="denied"?" · off the board":""}${rec.codes&&rec.codes.length?" · "+esc(rec.codes.join(", ")):""}. You can still change it below.`}</div>`:""}
+    :`${s==="approved"?"Approved as is":s==="edited"?"Approved with edits":"Denied"} by ${esc(rec.by||"an analyst")} · ${esc(new Date(rec.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}${s==="denied"?" · off the board":""}${rec.codes&&rec.codes.length?" · "+esc(rec.codes.join(", ")):""}. ${RO_MSG}`}</div>`:""}
   <div class="cdtop">
     <span class="sbig ${lvl(rv)}" id="cbig"><span class="n">${rv}</span><span class="l">${lvlName(rv).toUpperCase()}</span></span>
     <div style="min-width:0"><h2>${esc(q.title)}</h2>
@@ -612,17 +614,24 @@ function cardDetail(q,list){
     <div style="margin-top:10px"><div class="lab">Reason codes <span id="rcHint">${ed?"(pick at least one for an edit)":""}</span></div><div class="codes">${REASONS.map(r=>`<button type="button" class="code" data-code="${esc(r)}" aria-pressed="${d.codes.includes(r)}">${esc(r)}</button>`).join("")}</div></div>
     <textarea id="cmt" style="margin-top:10px" placeholder="What should the model have done differently? E.g. 'VIX jump overstates NSCC liquidity stress when the sell-off is concentrated in a few megacaps.'">${esc(d.comment)}</textarea>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="train" ${d.train?"checked":""}> Use this card as a training / calibration example</label></section>
-  <div class="cact">
+  <div class="cact">${isOpen(q)?`
     <button class="btn ok" id="capp" type="button" ${ed?"disabled":""}>Approve as is (A)</button>
     <button class="btn edit" id="capped" type="button" ${ed?"":"disabled"}>Approve with edits</button>
     <button class="btn no" id="cden" type="button">Deny (D)</button>
-    ${rec?`<button class="btn" id="cundo" type="button">Undo review</button>`:""}
-    <span class="msg" id="cmsg">${ed?"You changed the score or text. Pick a reason code, then approve with edits.":"Approving keeps the model's score on the board."}</span></div>
+    <span class="msg" id="cmsg">${ed?"You changed the score or text. Pick a reason code, then approve with edits.":"Approving keeps the model's score on the board."}</span>`
+    :`<button class="btn" id="cmove" type="button">Move back to review</button>
+    <span class="msg">${s==="denied"?"Off the board. Moving it back to review makes it pending again.":"Takes the card off the board and lists it under Pending, like “Move to review” on the board."}</span>`}</div>
   </div>`;
 }
 
 function bindCard(q,list){
   if(!q||!q.scored) return; const d=CDRAFT;
+  const idx=list.findIndex(x=>x.id===q.id), pv=document.getElementById("cprev"), nx=document.getElementById("cnext");
+  if(pv) pv.onclick=()=>{if(idx>0){CSEL=list[idx-1].id;CDRAFT=null;route();}};
+  if(nx) nx.onclick=()=>{if(idx<list.length-1){CSEL=list[idx+1].id;CDRAFT=null;route();}};
+  if(!isOpen(q)){                                               /* published or already reviewed: read-only */
+    document.querySelectorAll("#detail input,#detail select,#detail textarea,#detail [data-step],#detail [data-code]").forEach(e=>e.disabled=true);
+    const mv=document.getElementById("cmove"); if(mv) mv.onclick=()=>moveBackToReview(q); return; }
   const upd=()=>{const rv=d.S*d.V, ed=isEdited(q,d), b=document.getElementById("cbig");
     b.className="sbig "+lvl(rv); b.innerHTML=`<span class="n">${rv}</span><span class="l">${lvlName(rv).toUpperCase()}</span>`;
     document.getElementById("revEq").textContent=`${d.S} × ${d.V} = ${rv} → ${lvlName(rv)}`;
@@ -642,13 +651,15 @@ function bindCard(q,list){
   document.getElementById("capp").onclick=()=>decideCard(q,"approved");
   document.getElementById("capped").onclick=()=>decideCard(q,"edited");
   document.getElementById("cden").onclick=()=>decideCard(q,"denied");
-  const u=document.getElementById("cundo"); if(u) u.onclick=()=>{RHLive.set("cards",ckey(q),null);CDRAFT=null;toast("Card review undone.");route();};
-  const idx=list.findIndex(x=>x.id===q.id), pv=document.getElementById("cprev"), nx=document.getElementById("cnext");
-  if(pv) pv.onclick=()=>{if(idx>0){CSEL=list[idx-1].id;CDRAFT=null;route();}};
-  if(nx) nx.onclick=()=>{if(idx<list.length-1){CSEL=list[idx+1].id;CDRAFT=null;route();}};
 }
+/* same as "Move to review" on the board: the card leaves the board (shared "pulled" entry) and is pending here; a review
+   saved on this page is cleared so the card is reviewed again from the model's score */
+function moveBackToReview(q){const key=ckey(q);
+  if(cardsDec()[key]) RHLive.set("cards",key,null);
+  RHLive.set("pulled",key,{week:q.week,card_id:q.id,title:q.title,lines:q.lines,by:ME.name||ME.username,at:new Date().toISOString()});
+  CDRAFT=null; CSEL=q.id; toast(`Moved back to review: ${esc(q.title)} is off the board and pending. <a href="index.html">Open Live view ›</a>`); route();}
 function decideCard(q,decision){
-  if(!q||!q.scored) return;                                    /* unscored cards have no score to review */
+  if(!q||!q.scored||!isOpen(q)) return;                        /* only pending cards (pulled / needing sign-off) are decided */
   const d=CDRAFT||draftFor(q), ed=isEdited(q,d);
   if(decision==="approved"&&ed){ toast("You changed the score or text: use Approve with edits."); return; }
   if(decision==="edited"&&!d.codes.length){ toast("Pick at least one reason code for an edit."); return; }
@@ -666,7 +677,7 @@ function cardKey(k){
   const list=cardsShown(cardQueue()), i=list.findIndex(q=>q.id===CSEL); if(CSUB!=="review") return;
   if(k==="j"&&i<list.length-1){CSEL=list[i+1].id;CDRAFT=null;route();}
   else if(k==="k"&&i>0){CSEL=list[i-1].id;CDRAFT=null;route();}
-  else if(k==="a"&&i>=0&&list[i].scored) decideCard(list[i],"approved"); else if(k==="d"&&i>=0&&list[i].scored) decideCard(list[i],"denied");
+  else if(k==="a"&&i>=0) decideCard(list[i],"approved"); else if(k==="d"&&i>=0) decideCard(list[i],"denied");   /* decideCard ignores cards that are not pending */
 }
 
 /* ---------- Cards: feedback & learning, exports ---------- */
