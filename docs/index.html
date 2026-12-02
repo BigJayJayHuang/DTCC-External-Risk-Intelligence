@@ -802,12 +802,17 @@ function evSourceLink(s,i){
   return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${long?` title="${esc(label)}"`:""}>${esc(shown)}</a>${multi&&s.eventId?` <span class="rv">(${esc(s.eventId)})</span>`:""}`;}
 /* "Signal this week" for an event-scored card: "<kind> EV0015: <title> (effective <date>) · N outlets: A, B, C +k more",
    with the title linked to the top-ranked source. */
-/* other active register events on a card with more than one (event_manual.events), driving events left out, newest
-   effect date first: shown as "Also active: EV0012 <title> (effective <date>) · S 4" lines under the signal */
+/* other active register events on a card with more than one (event_manual.events), driving events left out, shown as
+   "Also active: EV0012 <title> (effective <date>) · S 4" lines under the signal. Order: highest S first; then events in
+   effect by the week's as-of date (week_as_of, else the snapshot's Sunday), most recent first; future-dated events last,
+   soonest first. */
 function alsoActive(raw){const em=raw.event_manual||{}, ev=asArr(em.events).filter(e=>e&&e.event_id); if(ev.length<2) return [];
   const drive=new Set([...asArr(em.driving_event_ids),raw.event_signal&&raw.event_signal.event_id].filter(Boolean).map(String));
+  const wa=asArr(DATA&&DATA.week_as_of).find(w=>w&&w.snapshot===raw.snapshot), sd=toDate(raw.snapshot);
+  const asOf=String(wa&&wa.as_of||(sd?new Date(sd.getTime()+6*864e5).toISOString().slice(0,10):"9999-12-31"));
+  const d=e=>String(e.effect_date||""), fut=e=>d(e)>asOf, S=e=>isNum(e.S)?e.S:-1;
   return ev.filter(e=>!drive.has(String(e.event_id)))
-    .sort((a,b)=>String(b.effect_date||"").localeCompare(String(a.effect_date||""))||String(b.event_id).localeCompare(String(a.event_id)));}
+    .sort((a,b)=>S(b)-S(a)||fut(a)-fut(b)||(fut(a)?d(a).localeCompare(d(b)):d(b).localeCompare(d(a)))||String(b.event_id).localeCompare(String(a.event_id)));}
 function alsoLines(i){return i.alsoEv.map(e=>{const u=asArr(e.source_urls).find(httpUrl);
   const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title);
   return `<p class="also">Also active: ${esc(e.event_id)} ${t}${e.effect_date?` (effective ${esc(fmtDay(toDate(e.effect_date)))})`:""}${isNum(e.S)?` · S ${esc(e.S)}`:""}</p>`;}).join("");}
