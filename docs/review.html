@@ -134,7 +134,8 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 .cseg button{border:0;background:var(--bg);padding:5px 10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
 .cseg button+button{border-left:1px solid var(--line)}
 .cseg button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand)}
-.chip.st-published{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}.decided.published{background:var(--brand-soft);color:var(--brand);font-weight:500}
+.chip.st-reviewed,.chip.st-noreview{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}.chip.st-unrecorded{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.decided.reviewed,.decided.noreview{background:var(--brand-soft);color:var(--brand);font-weight:500}.decided.unrecorded{background:var(--surface);color:var(--ink);font-weight:500;border:1px solid var(--line)}
 .chip.st-approved{background:#E1F3EA;border-color:#1E8A5A;color:#1E8A5A}.chip.st-edited{background:#E3EDF9;border-color:#2D6CB5;color:#2D6CB5}
 .chip.st-denied{background:var(--high-soft);border-color:var(--high);color:var(--high-ink)}.chip.st-pulled{background:var(--note);border-color:var(--med);color:var(--note-ink)}
 .cdtop{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -464,24 +465,35 @@ function cardWeeks(){return [...new Set(RAW.filter(scored).map(i=>i.snapshot))].
 function cardQueue(){
   if(!CW) CW=cardWeeks()[0]||"";
   const by={};
-  RAW.filter(i=>i.snapshot===CW&&scored(i)).forEach(i=>{const k=i.card_id||i.id;
+  RAW.filter(i=>i.snapshot===CW).forEach(i=>{const k=i.card_id||i.id;     /* every card on the board that week, scored or not */
     if(by[k]){ if(i.business_line&&!by[k].lines.includes(i.business_line)) by[k].lines.push(i.business_line); return; }
-    by[k]={raw:i,id:k,week:CW,lines:i.business_line?[i.business_line]:[]};});
-  return Object.values(by).map(o=>{const i=o.raw, S=i.shock, V=i.vulnerability, sev=S*V;
+    by[k]={raw:i,id:k,week:CW,scored:scored(i),lines:i.business_line?[i.business_line]:[]};});
+  return Object.values(by).map(o=>{const i=o.raw, S=o.scored?i.shock:null, V=o.scored?i.vulnerability:null, sev=o.scored?S*V:null;
     const prev=RAW.filter(p=>(p.card_id||p.id)===o.id&&p.snapshot<CW&&scored(p)).sort((a,b)=>a.snapshot<b.snapshot?1:-1)[0];
-    const flags=[]; if(lvlName(sev)!=="Low") flags.push(lvlName(sev)+" severity");
+    const flags=[]; if(o.scored&&lvlName(sev)!=="Low") flags.push(lvlName(sev)+" severity");
     if(i.V_tier==="public_proxy") flags.push("public-proxy V"); if(asList(i.ai_unreviewed_events).length) flags.push("AI-proposed event");
     if(i.needs_human_signoff) flags.push("needs sign-off");
-    return {...o,title:i.front_headline||i.title||o.id,fam:i.risk_family||"Unassigned",S,V,sev,lvl:lvlName(sev),prevSev:prev?prev.shock*prev.vulnerability:null,flags,
+    return {...o,title:i.front_headline||i.title||o.id,fam:i.risk_family||"Unassigned",S,V,sev,lvl:o.scored?lvlName(sev):"None",prevSev:prev?prev.shock*prev.vulnerability:null,flags,
       soWhat:i.front_so_what||i.so_what||"",nowWhat:i.front_so_now_what||i.so_now_what||"",conf:i.confidence||"Not rated"};})
-    .sort((a,b)=>b.sev-a.sev||b.S-a.S);
+    .sort((a,b)=>(b.sev??-1)-(a.sev??-1)||(b.S??0)-(a.S??0)||a.title.localeCompare(b.title));
 }
 const asList=v=>Array.isArray(v)?v:(v==null||v===""?[]:[v]);
-/* every scored card in risk_output.json is already published on the board: it is "published" unless an analyst reviewed it
-   here, moved it off the board ("pulled") or the data asks for a human sign-off ("pending"). Only pulled and pending need review. */
-function cstatus(q){const d=cardsDec()[ckey(q)]; if(d) return d.decision; if(pulledAll()[ckey(q)]) return "pulled"; return q.raw.needs_human_signoff?"pending":"published";}
+/* the published review record in risk_output.json: front / narrative reviewer and decision (approve / edit), and an event
+   sign-off in review_status ("Event EV0006 signed off by <name> <time>"). Every card in the file is already on the board:
+   reviewed → "Published · reviewed by <name>"; unscored (no relevant news / not scanned) → "Published · no review needed";
+   scored with no reviewer on record (weeks before analyst review of card text) → "Published · no review on record";
+   needs_human_signoff without a sign-off → "Pending". */
+function record(q){const i=q.raw, so=/Event (\S+) signed off by (.+?) (\d{4}-\d{2}-\d{2})/.exec(i.review_status||"");
+  if(i.needs_human_signoff&&!so) return {st:"pending"};
+  if(!q.scored) return {st:"noreview"};
+  const by=i.front_reviewer||i.narrative_reviewer||(so&&so[2])||"";
+  const how=[i.front_decision?`card text: ${i.front_decision}`:"",i.narrative_decision?`narrative: ${i.narrative_decision}`:"",so?`event ${so[1]} signed off ${so[3]}`:""].filter(Boolean);
+  return by?{st:"reviewed",by,how}:{st:"unrecorded"};}
+/* status shown: a review saved on this page (approved / edited / denied) wins, then "pulled" (moved off the board), then the record */
+function cstatus(q){const d=cardsDec()[ckey(q)]; if(d) return d.decision; if(pulledAll()[ckey(q)]) return "pulled"; return record(q).st;}
 const isOpen=q=>["pending","pulled"].includes(cstatus(q));
-const stWord={published:"Published",pending:"Pending",pulled:"Pulled from board",approved:"Approved",edited:"Edited",denied:"Denied"};
+const stWord={reviewed:"Published · reviewed",noreview:"Published · no review needed",unrecorded:"Published · no review on record",pending:"Pending",pulled:"Pulled from board",approved:"Approved",edited:"Edited",denied:"Denied"};
+const stLabel=(q,s)=>s==="reviewed"?`Published · reviewed by ${record(q).by}`:stWord[s];
 function cardsShown(Q){return Q.filter(q=>(F.line==="All"||q.lines.includes(F.line))
   &&(CF.status==="all"||(CF.status==="pending"?isOpen(q):!isOpen(q)))
   &&(CF.min==="All"||(CF.min==="Medium+"?q.sev>=8:q.sev>=15)));}
@@ -497,7 +509,7 @@ function bindModeTabs(){document.querySelectorAll("[data-mode]").forEach(b=>b.on
 
 function cardsView(){
   const Q=cardQueue(), weeks=cardWeeks();
-  if(!Q.length){ app.innerHTML=header()+modeTabs()+`<div class="banner">No scored cards to review yet (docs/data/risk_output.json).</div>`; bindHeader(); bindModeTabs(); return; }
+  if(!Q.length){ app.innerHTML=header()+modeTabs()+`<div class="banner">No cards to review yet (docs/data/risk_output.json).</div>`; bindHeader(); bindModeTabs(); return; }
   const inLine=Q.filter(q=>F.line==="All"||q.lines.includes(F.line));
   const cnt=s=>inLine.filter(q=>cstatus(q)===s).length, pend=inLine.filter(isOpen).length;
   const pendL=l=>Q.filter(q=>(l==="All"||q.lines.includes(l))&&isOpen(q)).length;
@@ -510,6 +522,7 @@ function cardsView(){
     <div class="kpi ok"><div class="n">${cnt("approved")}</div><div class="t">Approved as is</div></div>
     <div class="kpi ed"><div class="n">${cnt("edited")}</div><div class="t">Approved with edits</div></div>
     <div class="kpi dn"><div class="n">${cnt("denied")}</div><div class="t">Denied</div></div></div>
+  <p class="small" id="pubct" style="margin:-6px 0 12px">Published: ${cnt("reviewed")} reviewed · ${cnt("noreview")} no review needed · ${cnt("unrecorded")} no review on record</p>
   <div class="subt"><span class="cseg" role="group" aria-label="View">${[["review","Review cards"],["learn","Feedback & learning"]].map(([k,l])=>`<button type="button" data-csub="${k}" aria-pressed="${CSUB===k}">${l}</button>`).join("")}</span>
     <span class="sp"><select id="cw" aria-label="Week" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;background:var(--bg)">${weeks.map((w,n)=>`<option value="${esc(w)}" ${w===CW?"selected":""}>Week of ${esc(w)}${n===0?" (latest)":""}</option>`).join("")}</select>
       <button class="btn" id="expfb" type="button">Export feedback for model</button></span></div>
@@ -518,8 +531,8 @@ function cardsView(){
       <span class="cseg">${["All","Medium+","High"].map(k=>`<button type="button" data-cmin="${k}" aria-pressed="${CF.min===k}">${k}</button>`).join("")}</span></div>
     <div class="count">${list.length} card${list.length===1?"":"s"} · keys J / K to move, A approve, D deny</div>
     <div class="list">${list.length?list.map(q=>{const s=cstatus(q), d=cardsDec()[ckey(q)], v=d&&d.decision==="edited"?d.S*d.V:q.sev; return `<button class="qi" type="button" data-csel="${esc(q.id)}" aria-current="${q.id===CSEL}">
-      <span class="s ${lvl(v)}" aria-label="Severity ${v}">${v}</span>
-      <span><span class="t">${esc(q.title)}</span><span class="chips"><span class="chip st-${s}">${stWord[s]}</span><span class="chip">${esc(q.id)}</span><span class="chip">${esc(q.lines.join(" · "))}</span>${q.prevSev!=null&&q.prevSev!==q.sev?`<span class="chip">${q.sev>q.prevSev?"▲":"▼"} from ${q.prevSev}</span>`:""}</span></span></button>`;}).join("")
+      <span class="s ${lvl(v)}" aria-label="${v==null?"Not scored this week":"Severity "+v}">${v??"–"}</span>
+      <span><span class="t">${esc(q.title)}</span><span class="chips"><span class="chip st-${s}">${esc(stLabel(q,s))}</span><span class="chip">${esc(q.id)}</span><span class="chip">${esc(q.lines.join(" · "))}</span>${q.sev!=null&&q.prevSev!=null&&q.prevSev!==q.sev?`<span class="chip">${q.sev>q.prevSev?"▲":"▼"} from ${q.prevSev}</span>`:""}</span></span></button>`;}).join("")
       :`<p class="empty">Nothing here. ${CF.status==="pending"?"Nothing is waiting for review: every card in this view is published or reviewed. Cards moved off the board with “Move to review” show up here.":"Try another filter."}</p>`}</div>
   </div><div id="detail">${list.length?cardDetail(Q.find(q=>q.id===CSEL),list):`<div class="detail"><p class="empty">Select a card.</p></div>`}</div></div>`}`;
   bindHeader(); bindModeTabs();
@@ -536,12 +549,19 @@ function cardsView(){
 
 function cardDetail(q,list){
   if(!q) return "";
+  if(!q.scored){ const s=cstatus(q), p=pulledAll()[ckey(q)];      /* nothing scored this week: read-only, no score to approve or edit */
+    return `<div class="detail" aria-live="polite">
+    ${s==="pulled"?`<div class="decided pulled">Pulled from the board by ${esc(p.by||"an analyst")}: off the board until restored. <button class="btn sm" type="button" data-restore="${esc(ckey(q))}" style="margin-left:8px">Restore to board</button></div>`
+      :`<div class="decided noreview">Published · no review needed: nothing was scored for this card this week, so the board shows it as “${esc(q.raw.status==="news_not_scanned"?"news not scanned":"no relevant news")}”.</div>`}
+    <h2>${esc(q.title)}</h2><div class="chips"><span class="chip">Card ${esc(q.id)}</span><span class="chip">${esc(q.lines.join(" · "))}</span><span class="chip">${esc(String(q.raw.status||"").replace(/_/g," "))}</span></div>
+    ${q.raw.status_reason?`<p class="small" style="margin-top:10px">${esc(q.raw.status_reason)}</p>`:""}</div>`;}
   const i=q.raw, d=CDRAFT&&CDRAFT.id===q.id?CDRAFT:(CDRAFT=draftFor(q)), s=cstatus(q), rec=cardsDec()[ckey(q)];
   const rv=d.S*d.V, ed=isEdited(q,d), t=i.transmission||{}, sig=i.signal||{}, idx=list.findIndex(x=>x.id===q.id);
   const fams=[...new Set([q.fam,...FAMNAMES])];
   const news=asList(i.related_news).slice(0,5);
   return `<div class="detail" aria-live="polite">
-  ${s==="published"?`<div class="decided published">Already published on the board. No analyst review recorded here; you can still approve, edit or deny it below.</div>`
+  ${s==="reviewed"?(r=>`<div class="decided reviewed">Published · reviewed by ${esc(r.by)}${r.how.length?` (${esc(r.how.join(" · "))})`:""}. You can still approve, edit or deny it below.</div>`)(record(q))
+    :s==="unrecorded"?`<div class="decided unrecorded">Published · no review on record: the published data names no reviewer for this card this week. You can still approve, edit or deny it below.</div>`
     :s==="pending"?`<div class="decided pulled">Needs an analyst sign-off before leaders rely on it.</div>`
     :rec||s==="pulled"?`<div class="decided ${s}">${s==="pulled"?`Pulled from the board by ${esc(pulledAll()[ckey(q)].by||"an analyst")}: off the board until you approve it (or restore it).`
     :`${s==="approved"?"Approved as is":s==="edited"?"Approved with edits":"Denied"} by ${esc(rec.by||"an analyst")} · ${esc(new Date(rec.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}${s==="denied"?" · off the board":""}${rec.codes&&rec.codes.length?" · "+esc(rec.codes.join(", ")):""}. You can still change it below.`}</div>`:""}
@@ -602,7 +622,7 @@ function cardDetail(q,list){
 }
 
 function bindCard(q,list){
-  if(!q) return; const d=CDRAFT;
+  if(!q||!q.scored) return; const d=CDRAFT;
   const upd=()=>{const rv=d.S*d.V, ed=isEdited(q,d), b=document.getElementById("cbig");
     b.className="sbig "+lvl(rv); b.innerHTML=`<span class="n">${rv}</span><span class="l">${lvlName(rv).toUpperCase()}</span>`;
     document.getElementById("revEq").textContent=`${d.S} × ${d.V} = ${rv} → ${lvlName(rv)}`;
@@ -628,6 +648,7 @@ function bindCard(q,list){
   if(nx) nx.onclick=()=>{if(idx<list.length-1){CSEL=list[idx+1].id;CDRAFT=null;route();}};
 }
 function decideCard(q,decision){
+  if(!q||!q.scored) return;                                    /* unscored cards have no score to review */
   const d=CDRAFT||draftFor(q), ed=isEdited(q,d);
   if(decision==="approved"&&ed){ toast("You changed the score or text: use Approve with edits."); return; }
   if(decision==="edited"&&!d.codes.length){ toast("Pick at least one reason code for an edit."); return; }
@@ -645,7 +666,7 @@ function cardKey(k){
   const list=cardsShown(cardQueue()), i=list.findIndex(q=>q.id===CSEL); if(CSUB!=="review") return;
   if(k==="j"&&i<list.length-1){CSEL=list[i+1].id;CDRAFT=null;route();}
   else if(k==="k"&&i>0){CSEL=list[i-1].id;CDRAFT=null;route();}
-  else if(k==="a"&&i>=0) decideCard(list[i],"approved"); else if(k==="d"&&i>=0) decideCard(list[i],"denied");
+  else if(k==="a"&&i>=0&&list[i].scored) decideCard(list[i],"approved"); else if(k==="d"&&i>=0&&list[i].scored) decideCard(list[i],"denied");
 }
 
 /* ---------- Cards: feedback & learning, exports ---------- */
@@ -660,7 +681,7 @@ function learnView(Q){
     if(d.soWhat!==q.soWhat||d.nowWhat!==q.nowWhat) lessons.push(`<b>${esc(q.id)}</b>: card text rewritten. Use it as an example for the narrative prompt.`);});
   dn.forEach(({q,d})=>lessons.push(`<b>${esc(q.id)}</b> denied (${esc(asList(d.codes).join(", ")||"comment only")}). Added as a negative example; three denials of the same chain send it back to the team for revision.`));
   return `<div class="lgrid">
-    <div class="lcard"><h3>This week so far</h3><table class="tkv"><tr><td>Reviewed</td><td><b>${recs.length}</b> of ${Q.length}</td></tr>
+    <div class="lcard"><h3>This week so far</h3><table class="tkv"><tr><td>Reviewed</td><td><b>${recs.length}</b> of ${Q.filter(q=>q.scored).length} scored</td></tr>
       <tr><td>Approval rate</td><td><b>${recs.length?Math.round(100*(recs.length-dn.length)/recs.length):0}%</b> (${ed.length} with edits)</td></tr>
       <tr><td>Average edit to S</td><td><b>${dS>0?"+":""}${dS}</b></td></tr><tr><td>Average edit to V</td><td><b>${dV>0?"+":""}${dV}</b></td></tr>
       <tr><td>Chain steps marked wrong</td><td>${Object.keys(steps).length?Object.entries(steps).map(([k,v])=>`${esc((STEPS.find(s=>s[0]===k)||[k,k])[1])} (${v})`).join(", "):"none yet"}</td></tr></table></div>
