@@ -134,6 +134,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8
 .cseg button{border:0;background:var(--bg);padding:5px 10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
 .cseg button+button{border-left:1px solid var(--line)}
 .cseg button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand)}
+.chip.st-published{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}.decided.published{background:var(--brand-soft);color:var(--brand);font-weight:500}
 .chip.st-approved{background:#E1F3EA;border-color:#1E8A5A;color:#1E8A5A}.chip.st-edited{background:#E3EDF9;border-color:#2D6CB5;color:#2D6CB5}
 .chip.st-denied{background:var(--high-soft);border-color:var(--high);color:var(--high-ink)}.chip.st-pulled{background:var(--note);border-color:var(--med);color:var(--note-ink)}
 .cdtop{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -311,7 +312,7 @@ function loginView(msg){
 /* ---------- queue ---------- */
 const lvl=n=>n==null?"":n>=15?"h":n>=8?"m":"l";
 function statusOf(q){const d=decisions()[q.id]; if(d) return d.decision; const s=(q.sheet_decision||"").toLowerCase();
-  return /approve|accept|keep/.test(s)?"approved":/reject|deny|drop/.test(s)?"denied":"pending";}
+  return /approve|accept|keep|edit/.test(s)?"approved":/reject|deny|drop/.test(s)?"denied":"pending";}
 function topSev(q){const v=Object.values(q.severity||{}).map(x=>x&&x.severity).filter(x=>typeof x==="number"); return v.length?Math.max(...v):null;}
 function visible(){return QUEUE.filter(q=>(!F.week||qKey(q)===F.week)&&(F.line==="All"||linesOf(q).has(F.line))&&(F.status==="all"||statusOf(q)===F.status)&&(F.tier==="all"||q.tier===F.tier))
   .sort((a,b)=>(topSev(b)??-1)-(topSev(a)??-1));}
@@ -327,7 +328,7 @@ function queueView(){
   if(SEL&&!items.some(q=>q.id===SEL)) SEL=null;
   if(!SEL&&items.length) SEL=items[0].id;
   app.innerHTML=header()+modeTabs()+`<div class="tabs" role="tablist" aria-label="Business line">${["All",...LINE_KEYS].map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===F.line}" data-line="${esc(k)}">${esc(k)}<span class="ct" aria-label="${pend(k)} pending">${pend(k)}</span></button>`).join("")}</div>
-  <div class="banner">${F.line==="All"?"":`${esc(F.line)} · `}Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.</div>
+  <div class="banner">${F.line==="All"?"":`${esc(F.line)} · `}Review queue for the ${esc(qLabel(F.week).replace(/^Week/,"week"))}${SHEET?` (${esc(SHEET)})`:""}: news the AI proposed for the board. Approve to put an article on its card (open <b>Live view</b> to see it); deny to keep it off. ${n("pending")} pending · ${n("approved")} approved · ${n("denied")} denied.${n("pending")&&RAW.some(i=>i.snapshot===qMonday(F.week))?" <b>This week is already published; these items were not reviewed and are not on the board.</b>":""}</div>
   <div class="grid"><div>
     <div class="filters" role="group" aria-label="Filters">
       <select id="fw" aria-label="Week">${weeks.map(w=>`<option value="${esc(w)}" ${w===F.week?"selected":""}>${esc(qLabel(w))}</option>`).join("")}</select>
@@ -476,10 +477,13 @@ function cardQueue(){
     .sort((a,b)=>b.sev-a.sev||b.S-a.S);
 }
 const asList=v=>Array.isArray(v)?v:(v==null||v===""?[]:[v]);
-function cstatus(q){const d=cardsDec()[ckey(q)]; if(d) return d.decision; return pulledAll()[ckey(q)]?"pulled":"pending";}
-const stWord={pending:"Pending",pulled:"Pulled from board",approved:"Approved",edited:"Edited",denied:"Denied"};
+/* every scored card in risk_output.json is already published on the board: it is "published" unless an analyst reviewed it
+   here, moved it off the board ("pulled") or the data asks for a human sign-off ("pending"). Only pulled and pending need review. */
+function cstatus(q){const d=cardsDec()[ckey(q)]; if(d) return d.decision; if(pulledAll()[ckey(q)]) return "pulled"; return q.raw.needs_human_signoff?"pending":"published";}
+const isOpen=q=>["pending","pulled"].includes(cstatus(q));
+const stWord={published:"Published",pending:"Pending",pulled:"Pulled from board",approved:"Approved",edited:"Edited",denied:"Denied"};
 function cardsShown(Q){return Q.filter(q=>(F.line==="All"||q.lines.includes(F.line))
-  &&(CF.status==="all"||(CF.status==="pending"?["pending","pulled"].includes(cstatus(q)):!["pending","pulled"].includes(cstatus(q))))
+  &&(CF.status==="all"||(CF.status==="pending"?isOpen(q):!isOpen(q)))
   &&(CF.min==="All"||(CF.min==="Medium+"?q.sev>=8:q.sev>=15)));}
 function draftFor(q){const d=cardsDec()[ckey(q)];
   return {id:q.id,S:d&&d.S!=null?d.S:q.S,V:d&&d.V!=null?d.V:q.V,family:d&&d.family||q.fam,soWhat:d&&d.soWhat!=null?d.soWhat:q.soWhat,nowWhat:d&&d.nowWhat!=null?d.nowWhat:q.nowWhat,
@@ -487,7 +491,7 @@ function draftFor(q){const d=cardsDec()[ckey(q)];
 const isEdited=(q,d)=>d.S!==q.S||d.V!==q.V||d.family!==q.fam||d.soWhat!==q.soWhat||d.nowWhat!==q.nowWhat;
 
 function modeTabs(){
-  const nc=cardQueue().filter(q=>["pending","pulled"].includes(cstatus(q))).length, nn=QUEUE.filter(q=>statusOf(q)==="pending").length;
+  const nc=cardQueue().filter(isOpen).length, nn=QUEUE.filter(q=>statusOf(q)==="pending").length;
   return `<div class="mtabs" role="tablist" aria-label="What to review"><button class="mtab" role="tab" type="button" data-mode="cards" aria-selected="${MODE==="cards"}">Cards<span class="ct">${nc}</span></button><button class="mtab" role="tab" type="button" data-mode="news" aria-selected="${MODE==="news"}">News queue<span class="ct">${nn}</span></button></div>`;}
 function bindModeTabs(){document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{MODE=b.dataset.mode; try{localStorage.setItem("rh-review-mode",MODE)}catch(e){} route();});}
 
@@ -495,14 +499,14 @@ function cardsView(){
   const Q=cardQueue(), weeks=cardWeeks();
   if(!Q.length){ app.innerHTML=header()+modeTabs()+`<div class="banner">No scored cards to review yet (docs/data/risk_output.json).</div>`; bindHeader(); bindModeTabs(); return; }
   const inLine=Q.filter(q=>F.line==="All"||q.lines.includes(F.line));
-  const cnt=s=>inLine.filter(q=>cstatus(q)===s).length, pend=cnt("pending")+cnt("pulled");
-  const pendL=l=>Q.filter(q=>(l==="All"||q.lines.includes(l))&&["pending","pulled"].includes(cstatus(q))).length;
+  const cnt=s=>inLine.filter(q=>cstatus(q)===s).length, pend=inLine.filter(isOpen).length;
+  const pendL=l=>Q.filter(q=>(l==="All"||q.lines.includes(l))&&isOpen(q)).length;
   const list=cardsShown(Q); if(CSEL&&!list.some(q=>q.id===CSEL)) {CSEL=null;CDRAFT=null;} if(!CSEL&&list.length) CSEL=list[0].id;
   app.innerHTML=header()+modeTabs()+`<div class="tabs" role="tablist" aria-label="Business line">${["All",...LINE_KEYS].map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===F.line}" data-cline="${esc(k)}">${esc(k)}<span class="ct" aria-label="${pendL(k)} pending">${pendL(k)}</span></button>`).join("")}</div>
   ${pulledPanel()}
   <div class="kpis"><div class="kpi"><div class="n">${inLine.length}</div><div class="t">Cards this week</div></div>
     <div class="kpi"><div class="n">${pend}</div><div class="t">Still pending</div></div>
-    <div class="kpi hi"><div class="n">${inLine.filter(q=>q.lvl==="High"&&["pending","pulled"].includes(cstatus(q))).length}</div><div class="t">High cards pending</div></div>
+    <div class="kpi hi"><div class="n">${inLine.filter(q=>q.lvl==="High"&&isOpen(q)).length}</div><div class="t">High cards pending</div></div>
     <div class="kpi ok"><div class="n">${cnt("approved")}</div><div class="t">Approved as is</div></div>
     <div class="kpi ed"><div class="n">${cnt("edited")}</div><div class="t">Approved with edits</div></div>
     <div class="kpi dn"><div class="n">${cnt("denied")}</div><div class="t">Denied</div></div></div>
@@ -516,7 +520,7 @@ function cardsView(){
     <div class="list">${list.length?list.map(q=>{const s=cstatus(q), d=cardsDec()[ckey(q)], v=d&&d.decision==="edited"?d.S*d.V:q.sev; return `<button class="qi" type="button" data-csel="${esc(q.id)}" aria-current="${q.id===CSEL}">
       <span class="s ${lvl(v)}" aria-label="Severity ${v}">${v}</span>
       <span><span class="t">${esc(q.title)}</span><span class="chips"><span class="chip st-${s}">${stWord[s]}</span><span class="chip">${esc(q.id)}</span><span class="chip">${esc(q.lines.join(" · "))}</span>${q.prevSev!=null&&q.prevSev!==q.sev?`<span class="chip">${q.sev>q.prevSev?"▲":"▼"} from ${q.prevSev}</span>`:""}</span></span></button>`;}).join("")
-      :`<p class="empty">Nothing here. ${CF.status==="pending"?"Every card in this view is reviewed.":"Try another filter."}</p>`}</div>
+      :`<p class="empty">Nothing here. ${CF.status==="pending"?"Nothing is waiting for review: every card in this view is published or reviewed. Cards moved off the board with “Move to review” show up here.":"Try another filter."}</p>`}</div>
   </div><div id="detail">${list.length?cardDetail(Q.find(q=>q.id===CSEL),list):`<div class="detail"><p class="empty">Select a card.</p></div>`}</div></div>`}`;
   bindHeader(); bindModeTabs();
   document.querySelectorAll("[data-cline]").forEach(b=>b.onclick=()=>{F.line=b.dataset.cline;try{localStorage.setItem("rh-review-line",F.line)}catch(e){};CSEL=null;CDRAFT=null;route();});
@@ -537,7 +541,9 @@ function cardDetail(q,list){
   const fams=[...new Set([q.fam,...FAMNAMES])];
   const news=asList(i.related_news).slice(0,5);
   return `<div class="detail" aria-live="polite">
-  ${s!=="pending"?`<div class="decided ${s}">${s==="pulled"?`Pulled from the board by ${esc(pulledAll()[ckey(q)].by||"an analyst")}: off the board until you approve it (or restore it).`
+  ${s==="published"?`<div class="decided published">Already published on the board. No analyst review recorded here; you can still approve, edit or deny it below.</div>`
+    :s==="pending"?`<div class="decided pulled">Needs an analyst sign-off before leaders rely on it.</div>`
+    :rec||s==="pulled"?`<div class="decided ${s}">${s==="pulled"?`Pulled from the board by ${esc(pulledAll()[ckey(q)].by||"an analyst")}: off the board until you approve it (or restore it).`
     :`${s==="approved"?"Approved as is":s==="edited"?"Approved with edits":"Denied"} by ${esc(rec.by||"an analyst")} · ${esc(new Date(rec.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}${s==="denied"?" · off the board":""}${rec.codes&&rec.codes.length?" · "+esc(rec.codes.join(", ")):""}. You can still change it below.`}</div>`:""}
   <div class="cdtop">
     <span class="sbig ${lvl(rv)}" id="cbig"><span class="n">${rv}</span><span class="l">${lvlName(rv).toUpperCase()}</span></span>
@@ -590,7 +596,7 @@ function cardDetail(q,list){
     <button class="btn ok" id="capp" type="button" ${ed?"disabled":""}>Approve as is (A)</button>
     <button class="btn edit" id="capped" type="button" ${ed?"":"disabled"}>Approve with edits</button>
     <button class="btn no" id="cden" type="button">Deny (D)</button>
-    ${rec?`<button class="btn" id="cundo" type="button">Move back to pending</button>`:""}
+    ${rec?`<button class="btn" id="cundo" type="button">Undo review</button>`:""}
     <span class="msg" id="cmsg">${ed?"You changed the score or text. Pick a reason code, then approve with edits.":"Approving keeps the model's score on the board."}</span></div>
   </div>`;
 }
@@ -616,7 +622,7 @@ function bindCard(q,list){
   document.getElementById("capp").onclick=()=>decideCard(q,"approved");
   document.getElementById("capped").onclick=()=>decideCard(q,"edited");
   document.getElementById("cden").onclick=()=>decideCard(q,"denied");
-  const u=document.getElementById("cundo"); if(u) u.onclick=()=>{RHLive.set("cards",ckey(q),null);CDRAFT=null;toast("Card back to pending.");route();};
+  const u=document.getElementById("cundo"); if(u) u.onclick=()=>{RHLive.set("cards",ckey(q),null);CDRAFT=null;toast("Card review undone.");route();};
   const idx=list.findIndex(x=>x.id===q.id), pv=document.getElementById("cprev"), nx=document.getElementById("cnext");
   if(pv) pv.onclick=()=>{if(idx>0){CSEL=list[idx-1].id;CDRAFT=null;route();}};
   if(nx) nx.onclick=()=>{if(idx<list.length-1){CSEL=list[idx+1].id;CDRAFT=null;route();}};
@@ -632,7 +638,7 @@ function decideCard(q,decision){
     model:{S:q.S,V:q.V,severity:q.sev,family:q.fam}});
   if(pulledAll()[key]) RHLive.set("pulled",key,null);           /* a reviewed card is no longer "pulled": approved puts it back, denied keeps it off */
   toast(decision==="approved"?"Approved as is: the model's score stays on the board.":decision==="edited"?`Approved with edits: the board now shows ${d.S} × ${d.V} = ${d.S*d.V}${RHLive.hasToken()?" for everyone":""}. <a href="index.html">Open Live view ›</a>`:"Denied: the card is off the board.");
-  const list=cardsShown(cardQueue()), nxt=list.find(x=>x.id!==q.id&&["pending","pulled"].includes(cstatus(x)));
+  const list=cardsShown(cardQueue()), nxt=list.find(x=>x.id!==q.id&&isOpen(x));
   CDRAFT=null; if(nxt) CSEL=nxt.id; route();
 }
 function cardKey(k){
@@ -709,7 +715,7 @@ function historyPop(){
         ${r.note?`<span class="hpn" title="${esc(r.note)}">“${esc(r.note)}”</span>`:""}</div>
       <button class="btn sm" type="button" data-undo="${esc(r.id)}" aria-label="Undo decision on ${esc(r.title||r.id)}">Undo</button></div>`;}).join("")
       :`<p class="hpe">${all.length?"Nothing in this filter.":"No decisions yet."}</p>`}</div>
-    <div class="hpfoot">Undo puts a decision back to pending; on a pulled card it restores the card. ${RHLive.hasToken()?"Shared through GitHub.":"Kept in this browser until a GitHub token is added."}</div></div>`;
+    <div class="hpfoot">Undo removes a decision: news goes back to pending, a card back to how it was published; on a pulled card it restores the card. ${RHLive.hasToken()?"Shared through GitHub.":"Kept in this browser until a GitHub token is added."}</div></div>`;
 }
 let LAST_UNDO=null;
 function bindHistory(){
@@ -718,7 +724,7 @@ function bindHistory(){
   document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=e=>{e.stopPropagation(); H.kind=b.dataset.kind; route();});
   document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=e=>{e.stopPropagation(); const id=b.dataset.undo;
     if(id.startsWith("pull:")){ restorePulled(id.slice(5)); return; }
-    if(id.startsWith("card:")){ RHLive.set("cards",id.slice(5),null); CDRAFT=null; toast("Card review undone: back to pending."); route(); return; }
+    if(id.startsWith("card:")){ RHLive.set("cards",id.slice(5),null); CDRAFT=null; toast("Card review undone."); route(); return; }
     const prev=decisions()[id];
     saveDecision(id,null); LAST_UNDO={id,prev}; route();
     toast(`Undone: “${esc((prev&&prev.title||id).slice(0,60))}” is pending again. <a href="#" id="redo">Redo</a>`);
